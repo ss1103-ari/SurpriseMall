@@ -26,4 +26,8 @@ export { PopViewUtil } from './src/main/ets/utils/PopViewUtil';
 
 export { UserInfoModel } from './src/main/ets/models/UserInfoModel';
 
-export { Formatter } from './src/main/ets/utils/Formatter'
+export { Formatter } from './src/main/ets/utils/Formatter';
+
+export { LanguageManager, LanguageType, type LanguageConfig } from './src/main/ets/utils/LanguageManager'
+
+export { ThemeManager, ThemeType, type ThemeConfig, THEME_CONFIGS } from './src/main/ets/utils/ThemeManager'

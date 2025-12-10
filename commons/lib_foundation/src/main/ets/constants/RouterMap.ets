@@ -15,9 +15,9 @@ export enum RouterMap {
   USER_CUSTOM_SERVICE = 'CustomServicePage',
   USER_COLLECTION = 'MyCollectionPage',
   USER_VIEW_HISTORY = 'ViewHistoryPage',
-  USER_MEMBER_BENEFITS = 'MemberBenefitsPage',
-  USER_POINTS_RECORD = 'PointsRecordPage',
-  USER_REDEMPTION_SUBMIT = 'RedemptionSubmitPage',
+  // USER_MEMBER_BENEFITS = 'MemberBenefitsPage',
+  // USER_POINTS_RECORD = 'PointsRecordPage',
+  // USER_REDEMPTION_SUBMIT = 'RedemptionSubmitPage',
 
   PRODUCT_SWIPER = 'ProductSwiperPage',
   PRODUCT_SEARCH = 'ProductSearchPage',

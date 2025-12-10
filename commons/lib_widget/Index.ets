@@ -13,3 +13,5 @@ export { CommonLoading } from './src/main/ets/components/CommonLoading';
 export { CommonSymbol } from './src/main/ets/components/CommonSymbol';
 
 export { CustomServiceSheet } from './src/main/ets/components/CustomService';
+
+export { LanguageSelector, LanguageSelectorDialog, LanguageSelectorSimple } from './src/main/ets/components/LanguageSelector';

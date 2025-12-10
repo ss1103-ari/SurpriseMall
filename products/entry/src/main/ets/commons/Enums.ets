@@ -7,7 +7,7 @@ export enum MainMenuOption {
 
 export enum SubMenuOption {
   VIEW_HISTORY,
-  FEEDBACK,
-  CUSTOM_SERVICE,
+  // FEEDBACK,
+  // CUSTOM_SERVICE,
   SETTINGS,
 }

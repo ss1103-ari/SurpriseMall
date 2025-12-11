@@ -122,7 +122,7 @@ function buildSpecialDivider() {
       .borderRadius(10)
       .linearGradient({
         angle: -130.6,
-        colors: [['#FFE64566', 0.3], ['#00E64566', 1.0]],
+        colors: [['#FF000000', 0.3], ['#00000000', 1.0]],
       })
       .margin({ right: 10 })
     Column()
@@ -131,9 +131,9 @@ function buildSpecialDivider() {
       .borderRadius(10)
       .linearGradient({
         angle: -130.6,
-        colors: [['#FFE64566', 0.3], ['#00E64566', 1.0]],
+        colors: [['#FF000000', 0.3], ['#00000000', 1.0]],
       })
-    Text('推荐商品')
+    Text('猜你喜欢')
       .fontSize(15)
       .fontColor('#E6000000')
       .margin({ left: 15, right: 15 })
@@ -143,7 +143,7 @@ function buildSpecialDivider() {
       .borderRadius(10)
       .linearGradient({
         angle: 130.6,
-        colors: [['#FFE64566', 0.3], ['#00E64566', 1.0]],
+        colors: [['#FF000000', 0.3], ['#00000000', 1.0]],
       })
     Column()
       .width(5.5)
@@ -151,7 +151,7 @@ function buildSpecialDivider() {
       .borderRadius(10)
       .linearGradient({
         angle: 130.6,
-        colors: [['#FFE64566', 0.3], ['#00E64566', 1.0]],
+        colors: [['#FF000000', 0.3], ['#00000000', 1.0]],
       })
       .margin({ left: 10 })
   }

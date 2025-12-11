@@ -4,7 +4,7 @@ import { ContainerColumn } from 'lib_widget';
 @Builder
 export function buildNoOrderCard(canJump: boolean = false) {
   ContainerColumn() {
-    Image($r('app.media.empty_status_logo'))
+    Image($r('app.media.empty_status_pic'))
       .width(160)
       .height(160)
       .draggable(false)

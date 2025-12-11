@@ -29,7 +29,7 @@ export struct ProfilePage {
       })
 
       Scroll() {
-        Column({ space: 12 }) {
+        Column({ space: 8 }) {
           if (BreakpointSystem.currentBreakpoint.value === BreakpointTypeEnum.LG) {
             Flex({ space: { main: LengthMetrics.vp(16) } }) {
               Row() {
@@ -122,7 +122,7 @@ function buildUserInfoArea() {
     })
 
     if (iData.global.isLogin) {
-      Divider().margin({ top: $r('app.float.space_m'), bottom: $r('app.float.space_m') })
+      Divider().margin({ top: 12, bottom: 12 })
       Row() {
         Text('签到可领取积分兑换好物').fontSize(14).fontColor($r('app.color.font_color_level1'))
         Button('前往签到')
@@ -159,6 +159,8 @@ function buildMainMenuArea() {
               .height(40)
             Text(item.label).commonLabelStyle()
           }
+          .height(56)
+          .justifyContent(FlexAlign.Center)
         };
       } else {
         Column() {
@@ -167,6 +169,8 @@ function buildMainMenuArea() {
             .height(40)
           Text(item.label).commonLabelStyle()
         }
+        .height(56)
+        .justifyContent(FlexAlign.Center)
         .onClick(() => {
           ProfileUtil.handleMainMenuClick(item.type)
         })
@@ -199,7 +203,7 @@ function buildOrderInfoArea() {
       routerStack.pushPathByName(RouterMap.ORDER_LIST, 0);
     })
     .width('100%')
-    .margin({ bottom: 16 });
+    .margin({ bottom: 12 });
 
     Row() {
       buildOrderTab($r('app.media.ic_order_pending_payment'), '待付款', 1);
@@ -260,8 +264,9 @@ function buildOrderTab(icon: ResourceStr, label: string, type: number) {
     Text(label)
       .commonLabelStyle()
   }
+  .height(40)
   .alignItems(HorizontalAlign.Center)
-  .justifyContent(FlexAlign.Start)
+  .justifyContent(FlexAlign.Center)
   .onClick(() => {
     if (!iData.global.isLogin) {
       promptLogin();
@@ -276,7 +281,7 @@ function containerStyle() {
   .width('100%')
   .backgroundColor(Style.BACKGROUND_COLOR)
   .borderRadius(16)
-  .padding(12);
+  .padding(8);
 }
 
 @Extend(Text)

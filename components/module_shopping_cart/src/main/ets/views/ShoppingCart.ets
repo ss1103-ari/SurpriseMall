@@ -193,7 +193,7 @@ export struct ShoppingCart {
         },
       })
       Column() {
-        Image($r('app.media.empty_status_logo'))
+        Image($r('app.media.empty_status_pic'))
           .width(160)
           .height(160)
           .draggable(false)
@@ -269,13 +269,13 @@ export struct ShoppingCart {
   cartEmptyBuilder() {
     Column() {
       Column() {
-        Image($r('app.media.empty_status_logo'))
+        Image($r('app.media.empty_status_pic'))
           .width(160)
           .height(160)
           .draggable(false)
           .objectFit(ImageFit.Cover)
-          .margin({ bottom: 16 })
-        Text('购物车空空如也，去逛逛吧~')
+          .margin({ bottom: 16, top: 80 })
+        Text('购物车空空如也，逛逛有惊喜喔~')
           .fontSize(12)
           .fontColor($r('sys.color.mask_secondary'))
           .margin({ bottom: 24 })
@@ -286,11 +286,11 @@ export struct ShoppingCart {
       .height('100%')
     }
     .width('100%')
-    .height('45%')
-    .constraintSize({ minHeight: 200 })
+    .height('70%')
+    .constraintSize({ minHeight: 400 })
     .padding(16)
     .alignItems(HorizontalAlign.Center)
-    .justifyContent(FlexAlign.Center)
+    .justifyContent(FlexAlign.Start)
 
   }
 }

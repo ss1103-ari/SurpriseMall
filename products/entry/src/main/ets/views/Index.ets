@@ -14,7 +14,7 @@ struct EmptyPage {
     BreakpointSystem.register(uiContext)
     WindowUtil.initWindowUtil(uiContext)
     routerStack.pushPath({
-      name: RouterMap.SAFE_PAGE,
+      name: RouterMap.MAIN_ENTRY,
     }, false)
   }
 

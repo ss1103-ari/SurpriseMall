@@ -27,7 +27,7 @@
           "fullscreen",
           "floating"
         ],
-        "startWindowIcon": "$media:app_icon",
+        "startWindowIcon": "$media:empty_status_pic",
         "startWindowBackground": "$color:start_window_background",
         "exported": true,
         "skills": [

@@ -32,7 +32,9 @@ export struct ProductSwiper {
   }
 
   build() {
-    Swiper() {
+    Column() {
+      // 主图轮播卡片化
+      Swiper() {
       ForEach(this.imgList, (item: ResourceStr) => {
         Image(item)
           .height('100%')
@@ -43,22 +45,44 @@ export struct ProductSwiper {
           .objectFit(ImageFit.Cover)
           .padding(this.imagePadding)
       }, (item: ResourceStr) => JSON.stringify(item));
+      }
+      .index(this.curIndex)
+      .width('100%')
+      .padding({ left: this.swiperPadding, right: this.swiperPadding })
+      .prevMargin(this.outImageDisplayWidth, true)
+      .nextMargin(this.outImageDisplayWidth, true)
+      .indicatorInteractive(true)
+      .backgroundColor($r('app.color.background_color_white'))
+      .borderRadius($r('sys.float.corner_radius_level11'))
+      .shadow({ radius: 10, color: '#22000000', offsetX: 0, offsetY: 4 })
+      .indicator(
+        new DotIndicator()
+          .selectedItemWidth(10)
+          .selectedItemHeight(4)
+          .selectedColor(Constants.THEME_COLOR)
+          .itemWidth(4)
+          .itemHeight(4)
+          .color($r('sys.color.comp_background_secondary')),
+      );
+
+      // 底部缩略图条（非平板显示）
+      if (!BreakpointSystem.isTablet && this.imgList.length > 1) {
+        Row({ space: 8 }) {
+          ForEach(this.imgList, (item: ResourceStr, idx: number) => {
+            Image(item)
+              .width(54)
+              .height(54)
+              .objectFit(ImageFit.Cover)
+              .borderRadius($r('sys.float.corner_radius_level10'))
+              .borderWidth(this.curIndex === idx ? 2 : 0)
+              .borderColor(this.curIndex === idx ? Constants.THEME_COLOR : Constants.BACKGROUND_COLOR)
+              .onClick(() => { this.curIndex = idx })
+          }, (item: ResourceStr, idx: number) => idx + JSON.stringify(item))
+        }
+        .margin({ top: 12 })
+        .padding({ left: this.swiperPadding, right: this.swiperPadding })
+        .justifyContent(FlexAlign.Center)
+      }
     }
-    .index(this.curIndex)
-    .width('100%')
-    .padding({ left: this.swiperPadding, right: this.swiperPadding })
-    .prevMargin(this.outImageDisplayWidth, true)
-    .nextMargin(this.outImageDisplayWidth, true)
-    .indicatorInteractive(true)
-    .backgroundColor($r('app.color.background_color_grey'))
-    .indicator(
-      new DotIndicator()
-        .selectedItemWidth(12)
-        .selectedItemHeight(6)
-        .selectedColor(Constants.THEME_COLOR)
-        .itemWidth(6)
-        .itemHeight(6)
-        .color($r('sys.color.comp_background_secondary')),
-    );
   }
 }

@@ -98,10 +98,16 @@ export struct ProductDetail {
             GridCol({ span: 1 }) {
               Scroll() {
                 Column() {
-                  // 基本信息
+                  // 顶部信息卡（仅价格 / 标题；隐藏两行小字）
                   ProductInfoCard({
                     productInfo: this.util.options.productInfo,
+                    showServices: false,
                   }).margin({ bottom: 8 });
+                  // 中部卡片（仅展示额外标签 + 48小时发货/运费险）
+                    ProductInfoCard({
+                      productInfo: this.util.options.productInfo,
+                      showExtraOnly: true,
+                    }).margin({ bottom: 8 });
                   // 用户评价
                   this.productReviewBuilder()
                   // 详情介绍
@@ -122,10 +128,16 @@ export struct ProductDetail {
               ProductSwiper({
                 imgList: this.util.options.productInfo?.banners ?? [],
               });
-              // 基本信息
+              // 顶部信息卡（仅价格 / 标题；隐藏两行小字）
               ProductInfoCard({
                 productInfo: this.util.options.productInfo,
+                showServices: false,
               }).margin({ bottom: 8 });
+              // 中部卡片（仅展示额外标签 + 48小时发货/运费险）
+                  ProductInfoCard({
+                    productInfo: this.util.options.productInfo,
+                    showExtraOnly: true,
+                  }).margin({ bottom: 8 });
               // 用户评价
               this.productReviewBuilder()
               // 详情介绍
@@ -165,17 +177,21 @@ export struct ProductDetail {
     .width('100%')
     .alignItems(HorizontalAlign.Start)
     .backgroundColor(Constants.BACKGROUND_COLOR)
-    .padding({ top: 12, bottom: 12 });
+    .padding({ top: 12, bottom: 12, left: 12, right: 12 })
+    .borderRadius($r('sys.float.corner_radius_level10'))
+    .shadow({
+      radius: 8,
+      color: '#22000000',
+      offsetX: 0,
+      offsetY: 2,
+    });
   }
 
   @Builder
   productReviewBuilder() {
     Column({ space: 16 }) {
       Row() {
-        Text() {
-          Span('商品评价')
-          Span(`(${this.reviewNum})`)
-        }
+        Text(`商品评价 · ${this.reviewNum}`)
         .fontWeight(FontWeight.Bold)
         .layoutWeight(1)
 
@@ -204,8 +220,15 @@ export struct ProductDetail {
       }
     }
     .padding($r('app.string.space_l'))
-    .margin({ bottom: 8 })
+    .margin({ bottom: 12, left: 12, right: 12 })
     .backgroundColor(Constants.BACKGROUND_COLOR)
+    .borderRadius($r('sys.float.corner_radius_level10'))
+    .shadow({
+      radius: 8,
+      color: '#22000000',
+      offsetX: 0,
+      offsetY: 2,
+    })
     .onClick(() => {
       if (this.reviewList.length) {
         this.stack.pushPath({ name: Constants.REVIEW_ROUTER, param: this.productId })
@@ -217,20 +240,7 @@ export struct ProductDetail {
   @Builder
   bottomOperationBarBuilder() {
     Row() {
-      Column() {
-        SymbolGlyph($r('sys.symbol.service'))
-          .fontSize(24)
-          .fontColor([$r('sys.color.icon_primary')])
-          .margin({ bottom: 2 });
-
-        Text('客服')
-          .fontSize(12)
-          .fontColor(Constants.FONT_COLOR_LEVEL1);
-      }
-      .onClick(() => {
-        this.clickCustomService?.()
-      })
-      .margin({ right: $r('app.string.space_l') })
+      // 客服入口删除（按任务要求）
 
       Badge({
         count: this.isLogin ? this.cartProdNum : 0,
@@ -259,14 +269,14 @@ export struct ProductDetail {
 
 
       Blank();
-      Button('加入购物车')
+      Button('加入购物袋')
         .bottomButtonStyle(BreakpointSystem.isTablet)
         .borderColor(Constants.BACKGROUND_COLOR_GREY_2)
         .fontColor(Constants.THEME_COLOR)
         .backgroundColor(Constants.BACKGROUND_COLOR_GREY_2)
         .borderRadius({
-          topLeft: $r('sys.float.corner_radius_level10'),
-          bottomLeft: $r('sys.float.corner_radius_level10'),
+          topLeft: $r('sys.float.corner_radius_level11'),
+          bottomLeft: $r('sys.float.corner_radius_level11'),
           topRight: 0,
           bottomRight: 0,
         })
@@ -281,19 +291,15 @@ export struct ProductDetail {
         .borderRadius({
           topLeft: 0,
           bottomLeft: 0,
-          topRight: $r('sys.float.corner_radius_level10'),
-          bottomRight: $r('sys.float.corner_radius_level10'),
+          topRight: $r('sys.float.corner_radius_level11'),
+          bottomRight: $r('sys.float.corner_radius_level11'),
         })
         .onClick(() => {
           this.util.handleButtonClick(ProductOperationType.PAY_NOW);
         });
     }
     .width('100%')
-    .padding({
-      left: 16,
-      right: 16,
-      top: 16,
-    })
+    .padding({ left: 16, right: 16, top: 16 })
     .backgroundColor(Constants.BACKGROUND_COLOR)
     .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.BOTTOM])
   }

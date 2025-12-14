@@ -24,8 +24,8 @@ export struct ProductReviewCard {
       if (this.reviewItem) {
         Row() {
           Image(this.reviewItem.userAvatar)
-            .width(24)
-            .height(24)
+            .width(32)
+            .height(32)
             .borderRadius($r('app.string.border_radius_capsule'))
             .margin({ right: $r('app.string.space_s') })
           Text() {
@@ -39,7 +39,7 @@ export struct ProductReviewCard {
               }
             }, (item: string, index: number) => index + item)
           }
-          .fontSize($r('app.string.font_size_12'))
+          .fontSize($r('app.string.font_size_14'))
 
           .fontColor(Constants.FONT_COLOR_LEVEL3)
           .layoutWeight(1)
@@ -48,8 +48,8 @@ export struct ProductReviewCard {
           Row({ space: 4 }) {
             ForEach([1, 2, 3, 4, 5], (item: number) => {
               Image(this.reviewItem!.rating >= item ? $r('app.media.ic_star_filled') : $r('app.media.ic_star_grey'))
-                .width(12)
-                .height(12)
+                .width(14)
+                .height(14)
             }, (item: number) => item.toString())
           }
         }
@@ -103,6 +103,10 @@ export struct ProductReviewCard {
     .width($r('app.string.size_percent_full'))
     .justifyContent(FlexAlign.Start)
     .alignItems(HorizontalAlign.Start)
+    .backgroundColor(Constants.BACKGROUND_COLOR)
+    .borderRadius($r('sys.float.corner_radius_level10'))
+    .shadow({ radius: 8, color: '#22000000', offsetX: 0, offsetY: 2 })
+    .padding({ left: 12, right: 12, top: 12, bottom: 12 })
     .bindContentCover(
       $$this.openPreview,
       this.previewSheet(),

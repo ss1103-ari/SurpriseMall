@@ -1,8 +1,7 @@
 import { promptAction } from '@kit.ArkUI';
 import { iData, routerStack, RouterMap, WindowUtil, BreakpointSystem } from 'lib_foundation';
-import { CommonConfirmDialog, CommonSymbol, ContainerColumn, CustomServiceSheet, NavTitleBar } from 'lib_widget';
+import { CommonConfirmDialog, CommonSymbol, NavTitleBar } from 'lib_widget';
 import { ProductDetail } from 'module_product_detail';
-import { ProductResource, ProductShare } from 'module_product_share';
 import { CartApi } from 'module_shopping_cart';
 import { PreOrderInfoReq, ProductApis } from 'lib_network';
 
@@ -15,8 +14,6 @@ export struct ProductInfoNewPage {
   @Local
   cartNum: number = iData.global.cartTotal;
   @Local
-  productResource: ProductResource | undefined = undefined;
-  @Local
   collectedStatus: boolean = false
 
   build() {
@@ -26,23 +23,13 @@ export struct ProductInfoNewPage {
       }) {
         Row({ space: 16 }) {
 
-          if (this.productResource) {
-            CommonSymbol({
-              src: this.collectedStatus ? $r('sys.symbol.star_fill') : $r('sys.symbol.star'),
-              color: this.collectedStatus ? $r('app.color.theme_color') : $r('sys.color.font_primary'),
+          CommonSymbol({
+            src: this.collectedStatus ? $r('sys.symbol.star_fill') : $r('sys.symbol.star'),
+            color: this.collectedStatus ? $r('app.color.theme_color') : $r('sys.color.font_primary'),
+          })
+            .onClick(() => {
+              this.changeCollectStatus()
             })
-              .onClick(() => {
-                this.changeCollectStatus()
-              })
-
-            ProductShare({
-              productResource: this.productResource,
-            }) {
-              Image($r('app.media.ic_share'))
-                .width(40)
-                .height(40);
-            }
-          }
         }
         .justifyContent(FlexAlign.End)
         .layoutWeight(1)
@@ -54,17 +41,6 @@ export struct ProductInfoNewPage {
           isLogin: this.isLogin,
           productId: this.productId,
           cartProdNum: this.cartNum,
-          getProductInfo: (data) => {
-            this.productResource = {
-              image: data.banners[0],
-              title: data.title,
-              price: Number(data.price),
-              url: `http://test/${data.id}`,
-            };
-          },
-          clickCustomService: () => {
-            CustomServiceSheet.show()
-          },
           clickCart: () => {
             routerStack.pushPath({ name: RouterMap.PRODUCT_CART });
           },

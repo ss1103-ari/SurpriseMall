@@ -63,7 +63,7 @@ export struct OtherLoginPage {
                 .width(72)
                 .height(72)
                 .draggable(false)
-                .objectFit(ImageFit.Cover)
+                .objectFit(ImageFit.Contain)
                 .margin({ top: 62 })
               TextInput({ text: this.phone, placeholder: '请输入手机号' })
                 .height(40)

@@ -139,12 +139,6 @@ export const ORDER_STATUS_REFUND_IN_PROGRESS: OrderStatusInfo = {
   status: OrderStatusMap.REFUND_IN_PROGRESS,
   action: [
     {
-      style: OrderButtonStyleMap.OUTLINE,
-      actionType: OrderActionMap.CONTACT_CUSTOMER_SERVICE,
-      label: '联系客服',
-      enableHide: true,
-    },
-    {
       style: OrderButtonStyleMap.FULFILL,
       actionType: OrderActionMap.CANCEL_REFUND,
       label: '取消退款',

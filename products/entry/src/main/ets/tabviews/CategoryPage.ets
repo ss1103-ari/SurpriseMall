@@ -72,11 +72,11 @@ export struct CategoryPageContent {
           categoryTabs: this.categoryTabs,
           productList: this.productList,
           isLoading: this.isLoading,
-          handleSubCategoryChange: (id) => {
-            this.getCategoryProductData(id)
+          handleSubCategoryChange: (id: string) => {
+            this.getCategoryProductData(id);
           },
-          handleClickCard: (item) => {
-            routerStack.pushPath({ name: RouterMap.PRODUCT_SUBCATEGORY, param: item })
+          handleClickCard: (item: ProductSummaryItem) => {
+            routerStack.pushPath({ name: RouterMap.PRODUCT_SUBCATEGORY, param: item });
           },
         })
       }

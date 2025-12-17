@@ -6,6 +6,7 @@ import {
   CartDto,
   MockCart,
   UpdateCartReq,
+  AddProductInfo,
 } from '../commons/Model';
 import { MockProductData } from './MockProductData';
 
@@ -112,7 +113,67 @@ export class CartApi {
         cartData.cards.unshift(cartItem);
         cartData.version = util.generateRandomUUID(false);
         cartData.total = cartData.cards.length;
+      } else {
+        // 如果找不到SKU，使用skuCode创建一个默认商品项
+        console.warn(`SKU not found: ${skuCode}, creating default cart item`);
+        const productId = skuCode.replace('sku_', 'product_');
+        const cartItem: CartCardDto = {
+          productId: productId,
+          skuCode: skuCode,
+          skuDesc: '默认规格',
+          stock: 10,
+          count: count,
+          banner: 'app://dev/media/spec/mock_spec_pink.jpg',
+          title: '时尚轻商务系列针织打底纯羊毛内搭',
+          serviceDesc: '运费险｜7天无理由',
+          price: 188,
+          dashPrice: 200,
+          isSelected: false,
+        };
+        cartData.cards.unshift(cartItem);
+        cartData.version = util.generateRandomUUID(false);
+        cartData.total = cartData.cards.length;
       }
+    }
+    CartApi._setCartData(cartData);
+    return Promise.resolve('0');
+  }
+
+  // 添加自定义商品信息到购物车
+  public static addProductToCart(productInfo: AddProductInfo): Promise<string> {
+    const cartData = CartApi._getCartData();
+    const skuCode = productInfo.productId.replace('product_', 'sku_') + '1';
+    
+    // 转换banner从ResourceStr到string
+    let bannerStr: string = '';
+    if (typeof productInfo.banner === 'string') {
+      bannerStr = productInfo.banner;
+    } else {
+      // 如果是Resource类型，使用默认值
+      bannerStr = 'app://dev/media/spec/mock_spec_pink.jpg';
+    }
+    
+    // 检查是否已存在
+    const card = cartData.cards.find((item) => item.productId === productInfo.productId);
+    if (card) {
+      card.count = Math.min(card.stock, card.count + (productInfo.count || 1));
+    } else {
+      const cartItem: CartCardDto = {
+        productId: productInfo.productId,
+        skuCode: skuCode,
+        skuDesc: '默认规格',
+        stock: 10,
+        count: productInfo.count || 1,
+        banner: bannerStr,
+        title: productInfo.title,
+        serviceDesc: '运费险｜7天无理由',
+        price: productInfo.price,
+        dashPrice: productInfo.dashPrice || 0,
+        isSelected: false,
+      };
+      cartData.cards.unshift(cartItem);
+      cartData.version = util.generateRandomUUID(false);
+      cartData.total = cartData.cards.length;
     }
     CartApi._setCartData(cartData);
     return Promise.resolve('0');

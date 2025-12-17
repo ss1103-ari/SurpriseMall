@@ -14,6 +14,16 @@ struct AddressManagePage {
     this.ctx.addressMgr.initialize();
   }
 
+  @Computed
+  private get totalCount(): number {
+    return this.ctx.addressMgr.list.length;
+  }
+
+  @Computed
+  private get defaultCount(): number {
+    return this.ctx.addressMgr.list.filter(item => item.isDefault).length;
+  }
+
   public build(): void {
     NavDestination() {
       Column() {
@@ -40,6 +50,8 @@ struct AddressManagePage {
   @Builder
   private buildMainContent(): void {
     Column() {
+      this.buildHeroSection();
+
       Column() {
         if (this.ctx.addressMgr.list.length > 0) {
           List({ space: IStyle.CARD_GAP }) {
@@ -57,9 +69,15 @@ struct AddressManagePage {
           .contentEndOffset(IStyle.CARD_GAP)
           .padding({ left: IStyle.CARD_GAP, right: IStyle.CARD_GAP })
         } else {
-          Text('您还没有添加收货地址')
-            .fontSize(14)
-            .fontColor(IColor.BLACK_TRANSPARENT_60)
+          Column({ space: 8 }) {
+            Text('暂无收货地址')
+              .fontSize(16)
+              .fontWeight(FontWeight.Medium)
+              .fontColor(IColor.BLACK_TRANSPARENT_90)
+            Text('添加一个常用地址，结算时即可一键选择')
+              .fontSize(12)
+              .fontColor(IColor.BLACK_TRANSPARENT_60)
+          }
         }
       }
       .width('100%')
@@ -74,52 +92,54 @@ struct AddressManagePage {
 
   @Builder
   private buildAddressCard(address: AddressVM): void {
-    Column() {
-      Column() {
-        Text(address.title)
-          .width('100%')
-          .fontColor(IColor.BLACK_TRANSPARENT_90)
-          .fontSize(14)
-          .fontWeight(600)
-          .maxLines(1)
-          .textOverflow({ overflow: TextOverflow.Ellipsis })
-        Text(address.fullAddress)
-          .width('100%')
-          .fontColor(IColor.BLACK_TRANSPARENT_60)
-          .fontSize(12)
-          .maxLines(2)
-          .textOverflow({ overflow: TextOverflow.Ellipsis })
-          .margin({ top: 5 })
+    Column({ space: 12 }) {
+      Row({ space: 8 }) {
+        Column({ space: 6 }) {
+          Text(address.title)
+            .width('100%')
+            .fontColor(IColor.BLACK_TRANSPARENT_90)
+            .fontSize(15)
+            .fontWeight(600)
+            .maxLines(1)
+            .textOverflow({ overflow: TextOverflow.Ellipsis })
+          Text(address.fullAddress)
+            .width('100%')
+            .fontColor(IColor.BLACK_TRANSPARENT_60)
+            .fontSize(12)
+            .maxLines(2)
+            .textOverflow({ overflow: TextOverflow.Ellipsis })
+            .lineHeight(16)
+        }
+        .layoutWeight(1)
+
+        if (address.isDefault) {
+          Text('默认')
+            .fontSize(10)
+            .fontColor(IColor.THEME_PRIMARY)
+            .padding({ left: 10, right: 10, top: 4, bottom: 4 })
+            .backgroundColor('#1AE64566')
+            .borderRadius(12)
+        }
       }
 
       Row() {
         Row() {
           Checkbox()
-            .width(14)
-            .height(14)
+            .width(16)
+            .height(16)
             .margin(0)
             .hitTestBehavior(HitTestMode.None)
             .selectedColor(IColor.THEME_PRIMARY)
             .shape(CheckBoxShape.CIRCLE)
             .select(address.isDefault)
-          Text(address.isDefault ? '已默认' : '设为默认')
+          Text(address.isDefault ? '已设为默认' : '设为默认')
             .fontColor($r('sys.color.font_primary'))
             .fontSize(12)
             .margin({ left: 8 })
         }
         .responseRegion([
-          {
-            x: 0,
-            y: '-50%',
-            width: '100%',
-            height: '200%',
-          },
-          {
-            x: -16,
-            y: '-50%',
-            width: 16,
-            height: '200%',
-          },
+          { x: 0, y: '-50%', width: '100%', height: '200%' },
+          { x: -16, y: '-50%', width: 16, height: '200%' },
         ])
         .onClick(() => {
           const dto: AddressDTO = address.toDTO();
@@ -131,7 +151,7 @@ struct AddressManagePage {
           Row() {
             Text('删除')
               .fontColor(IColor.BLACK_TRANSPARENT_60)
-              .fontSize(10)
+              .fontSize(11)
           }
           .buttonStyle()
           .onClick(() => {
@@ -145,9 +165,9 @@ struct AddressManagePage {
           })
 
           Row() {
-            Text('修改')
+            Text('编辑')
               .fontColor(IColor.BLACK_TRANSPARENT_60)
-              .fontSize(10)
+              .fontSize(11)
           }
           .buttonStyle()
           .onClick(() => {
@@ -162,12 +182,10 @@ struct AddressManagePage {
       .justifyContent(FlexAlign.SpaceBetween)
     }
     .width('100%')
-    .height(110)
-    .borderRadius(8)
+    .borderRadius(14)
     .backgroundColor(IColor.WHITE)
     .padding(16)
-    .alignItems(HorizontalAlign.Start)
-    .justifyContent(FlexAlign.SpaceBetween)
+    .shadow({ radius: 12, color: IColor.BLACK_TRANSPARENT_5, offsetX: 0, offsetY: 6 })
     .onClick(() => {
       if (this.ctx.isSelectMode) {
         this.ctx.onSelect(address.toDTO());
@@ -181,10 +199,12 @@ struct AddressManagePage {
     Column() {
       Row() {
         Button('添加新地址')
-          .width('80%')
-          .height(40)
-          .fontWeight(500)
+          .width('88%')
+          .height(44)
+          .fontWeight(600)
+          .fontSize(15)
           .backgroundColor(IColor.THEME_PRIMARY)
+          .borderRadius(12)
           .onClick(() => {
             this.ctx.editingAddressDTO = null;
             this.ctx.operation = Operation.CREATE;
@@ -192,12 +212,53 @@ struct AddressManagePage {
           })
       }
       .width('100%')
-      .height(52)
+      .height(64)
       .alignItems(VerticalAlign.Center)
       .justifyContent(FlexAlign.Center)
     }
     .backgroundColor(IColor.WHITE)
     .expandSafeArea([SafeAreaType.SYSTEM, SafeAreaType.CUTOUT], [SafeAreaEdge.BOTTOM, SafeAreaEdge.TOP])
+  }
+
+  @Builder
+  private buildHeroSection(): void {
+    Row({ space: 12 }) {
+      Column({ space: 6 }) {
+        Text('地址管理')
+          .fontSize(18)
+          .fontWeight(FontWeight.Bold)
+          .fontColor(IColor.BLACK_TRANSPARENT_90)
+        Text('常用地址一目了然')
+          .fontSize(12)
+          .fontColor(IColor.BLACK_TRANSPARENT_60)
+      }
+      .layoutWeight(1)
+
+      Column({ space: 4 }) {
+        Text('地址数').fontSize(11).fontColor(IColor.BLACK_TRANSPARENT_60)
+        Text(`${this.totalCount}`)
+          .fontSize(20)
+          .fontWeight(FontWeight.Medium)
+          .fontColor(IColor.THEME_PRIMARY)
+      }
+      .padding({ left: 12, right: 12, top: 10, bottom: 10 })
+      .backgroundColor(IColor.WHITE)
+      .borderRadius(12)
+      .shadow({ radius: 10, color: IColor.BLACK_TRANSPARENT_5, offsetX: 0, offsetY: 4 })
+
+      Column({ space: 4 }) {
+        Text('默认地址').fontSize(11).fontColor(IColor.BLACK_TRANSPARENT_60)
+        Text(`${this.defaultCount}`)
+          .fontSize(20)
+          .fontWeight(FontWeight.Medium)
+          .fontColor(IColor.BLACK_TRANSPARENT_90)
+      }
+      .padding({ left: 12, right: 12, top: 10, bottom: 10 })
+      .backgroundColor('#FFF7F7F9')
+      .borderRadius(12)
+    }
+    .width('100%')
+    .padding({ left: IStyle.CARD_GAP, right: IStyle.CARD_GAP, top: IStyle.CARD_GAP, bottom: IStyle.CARD_GAP })
   }
 }
 

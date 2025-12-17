@@ -294,33 +294,32 @@ function buildMainMenuArea() {
     }
 
     GridItem() {
-      Column({ space: 12 }) {
-        Image($r('app.media.ic_mine_address'))
-          .width(24)
-          .height(24)
-          .fillColor('#00D96F');
+      AddressManage({
+        navPathStack: routerStack,
+        onBeforeNavigate: () => {
+          if (! iData.global.isLogin) {
+            promptLogin();
+            return false;
+          }
+          return true;
+        },
+      }) {
+        Column({ space: 12 }) {
+          Image($r('app.media.ic_mine_address'))
+            .width(24)
+            .height(24)
+            .fillColor('#00D96F');
 
-        Text('地址管理')
-          .fontSize(13)
-          .fontColor('#333333')
-          .fontWeight(FontWeight.Medium)
-          .textAlign(TextAlign.Center);
+          Text('地址管理')
+            .fontSize(13)
+            .fontColor('#333333')
+            .fontWeight(FontWeight.Medium)
+            .textAlign(TextAlign.Center);
+        }
+        .width('100%')
+        .alignItems(HorizontalAlign.Center)
+        .justifyContent(FlexAlign.Center);
       }
-      .width('100%')
-      .alignItems(HorizontalAlign.Center)
-      .justifyContent(FlexAlign.Center)
-      .onClick(() => {
-        AddressManage({
-          navPathStack: routerStack,
-          onBeforeNavigate: () => {
-            if (! iData.global.isLogin) {
-              promptLogin();
-              return false;
-            }
-            return true;
-          },
-        });
-      })
     }
   }
   .columnsTemplate('1fr 1fr 1fr 1fr')

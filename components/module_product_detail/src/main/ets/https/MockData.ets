@@ -1,12 +1,12 @@
-import { ReviewMediaType } from '../commons/Enums';
+﻿import { ReviewMediaType } from '../commons/Enums';
 import { ProductInfo, ProductReviewItem } from '../commons/Types';
 
 export const PRODUCT_ITEM1: ProductInfo = {
   id: 'product_10001',
   banners: [
-    $r('app.media.mock_spec_pink'),
-    $r('app.media.mock_spec_white'),
-    $r('app.media.mock_spec_yellow'),
+    $r('app.media.mock_pink'),
+    $r('app.media.mock_white'),
+    $r('app.media.mock_yellow'),
   ],
   price: '188',
   dashPrice: '200',
@@ -21,13 +21,13 @@ export const PRODUCT_ITEM1: ProductInfo = {
   ],
   service: [{ icon: $r('app.media.ic_heart'), content: '运费险｜7天无理由' }],
   pictures: [
-    $r('app.media.mock_spec_pink'),
-    $r('app.media.mock_spec_white'),
-    $r('app.media.mock_spec_yellow'),
-    $r('app.media.mock_spec_green'),
+    $r('app.media.mock_pink'),
+    $r('app.media.mock_white'),
+    $r('app.media.mock_yellow'),
+    $r('app.media.mock_green'),
   ],
   selectionInfo: {
-    defaultBanner: $r('app.media.mock_spec_pink'),
+    defaultBanner: $r('app.media.mock_pink'),
     basicPrice: '188',
     priceRange: '188-200',
     priceRemark: '实付',
@@ -137,22 +137,22 @@ export const PRODUCT_ITEM1: ProductInfo = {
         {
           id: 'uuid_pink',
           text: '粉色',
-          image: $r('app.media.mock_spec_pink'),
+          image: $r('app.media.mock_pink'),
         },
         {
           id: 'uuid_white',
           text: '白色',
-          image: $r('app.media.mock_spec_white'),
+          image: $r('app.media.mock_white'),
         },
         {
           id: 'uuid_stripe',
           text: '黄色',
-          image: $r('app.media.mock_spec_yellow'),
+          image: $r('app.media.mock_yellow'),
         },
         {
           id: 'uuid_green',
           text: '绿色',
-          image: $r('app.media.mock_spec_green'),
+          image: $r('app.media.mock_green'),
         },
       ],
     },
@@ -172,13 +172,13 @@ export const PRODUCT_ITEM2: ProductInfo = {
   ],
   service: [{ icon: $r('app.media.ic_heart'), content: '运费险｜7天无理由' }],
   pictures: [
-    $r('app.media.mock2_spec_white'),
-    $r('app.media.mock2_spec_shirt'),
-    $r('app.media.mock2_spec_blue'),
-    $r('app.media.mock2_spec_black'),
+    $r('app.media.mock2_white'),
+    $r('app.media.mock2_shirt'),
+    $r('app.media.mock2_blue'),
+    $r('app.media.mock2_black'),
   ],
   selectionInfo: {
-    defaultBanner: $r('app.media.mock2_spec_white'),
+    defaultBanner: $r('app.media.mock2_white'),
     basicPrice: '98',
     priceRange: '98-128',
     priceRemark: '实付',
@@ -288,22 +288,22 @@ export const PRODUCT_ITEM2: ProductInfo = {
         {
           id: 'uuid_black',
           text: '黑色',
-          image: $r('app.media.mock2_spec_black'),
+          image: $r('app.media.mock2_black'),
         },
         {
           id: 'uuid_white',
           text: '白色',
-          image: $r('app.media.mock2_spec_white'),
+          image: $r('app.media.mock2_white'),
         },
         {
           id: 'uuid_blue',
           text: '浅蓝色长袖',
-          image: $r('app.media.mock2_spec_blue'),
+          image: $r('app.media.mock2_blue'),
         },
         {
           id: 'uuid_shirt',
           text: '深蓝色长袖',
-          image: $r('app.media.mock2_spec_shirt'),
+          image: $r('app.media.mock2_shirt'),
         },
       ],
     },
@@ -316,10 +316,10 @@ export function getProductListMock(): ProductInfo[] {
     const element = JSON.parse(JSON.stringify(PRODUCT_ITEM1)) as ProductInfo;
     element.id = `product_1000${index + 1}`;
     const bannerList: ResourceStr[] = [
-      $r('app.media.mock_spec_pink'),
-      $r('app.media.mock_spec_white'),
-      $r('app.media.mock_spec_yellow'),
-      $r('app.media.mock_spec_green'),
+      $r('app.media.mock_pink'),
+      $r('app.media.mock_white'),
+      $r('app.media.mock_yellow'),
+      $r('app.media.mock_green'),
     ];
     const first = bannerList.splice(index % 4, 1);
     bannerList.unshift(...first);
@@ -330,10 +330,10 @@ export function getProductListMock(): ProductInfo[] {
     const element = JSON.parse(JSON.stringify(PRODUCT_ITEM2)) as ProductInfo;
     element.id = `product_2000${index + 1}`;
     const bannerList: ResourceStr[] = [
-      $r('app.media.mock2_spec_black'),
-      $r('app.media.mock2_spec_blue'),
-      $r('app.media.mock2_spec_shirt'),
-      $r('app.media.mock2_spec_white'),
+      $r('app.media.mock2_black'),
+      $r('app.media.mock2_blue'),
+      $r('app.media.mock2_shirt'),
+      $r('app.media.mock2_white'),
     ];
     const first = bannerList.splice(index % 4, 1);
     bannerList.unshift(...first);

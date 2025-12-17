@@ -38,6 +38,15 @@ export interface CartDto {
   cards: CartCardDto[];
 }
 
+export interface AddProductInfo {
+  productId: string;
+  title: string;
+  banner: ResourceStr;
+  price: number;
+  dashPrice?: number;
+  count?: number;
+}
+
 export interface ProductSkuItem {
   productId: string;
   skuCode: string;

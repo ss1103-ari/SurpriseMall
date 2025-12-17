@@ -1,4 +1,4 @@
-import { util } from '@kit.ArkTS';
+﻿import { util } from '@kit.ArkTS';
 import { PersistenceV2 } from '@kit.ArkUI';
 import {
   CartCardDto,
@@ -123,7 +123,7 @@ export class CartApi {
           skuDesc: '默认规格',
           stock: 10,
           count: count,
-          banner: 'app://dev/media/spec/mock_spec_pink.jpg',
+          banner: 'app://dev/media/spec/mock_pink.jpg',
           title: '时尚轻商务系列针织打底纯羊毛内搭',
           serviceDesc: '运费险｜7天无理由',
           price: 188,
@@ -150,7 +150,7 @@ export class CartApi {
       bannerStr = productInfo.banner;
     } else {
       // 如果是Resource类型，使用默认值
-      bannerStr = 'app://dev/media/spec/mock_spec_pink.jpg';
+      bannerStr = 'app://dev/media/spec/mock_pink.jpg';
     }
     
     // 检查是否已存在

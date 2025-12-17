@@ -1,4 +1,4 @@
-import {
+﻿import {
   AddressInfo,
   LogisticsItem,
   OrderExpressInfo,
@@ -11,7 +11,7 @@ const mockSku1: OrderSkuItem = {
   skuCode: 'sku_100001',
   skuDesc: '粉色;160/80A',
   count: 1,
-  banner: $r('app.media.mock_spec_pink'),
+  banner: $r('app.media.mock_pink'),
   title: '时尚轻商务系列针织打底纯羊毛内搭',
   serviceDesc: '运费险｜7天无理由',
   price: 200,
@@ -23,7 +23,7 @@ const mockSku2: OrderSkuItem = {
   skuCode: 'sku_100004',
   skuDesc: '白色;160/80A',
   count: 2,
-  banner: $r('app.media.mock_spec_white'),
+  banner: $r('app.media.mock_white'),
   title: '时尚轻商务系列针织打底纯羊毛内搭',
   serviceDesc: '运费险｜7天无理由',
   price: 200,

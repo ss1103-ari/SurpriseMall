@@ -239,125 +239,35 @@ export struct ProductDetail {
 
   @Builder
   bottomOperationBarBuilder() {
-
     Row() {
-      // 客服入口删除（按任务要求）
-    Column() {
-      // 对比功能栏
-      if (this.util.options.productInfo) {
-        Row() {
-          Button() {
-            Row({ space: 4 }) {
-              SymbolGlyph($r('sys.symbol.list_bullet'))
-                .fontSize(18)
-                .fontColor([$r('sys.color.icon_primary')]);
-              Text('对比')
-                .fontSize(12)
-                .fontColor(Constants.THEME_COLOR);
-            }
-            .justifyContent(FlexAlign.Center);
-          }
-          .type(ButtonType.Normal)
-          .width(60)
-          .height(40)
-          .borderWidth(1)
-          .borderColor(Constants.THEME_COLOR)
-          .backgroundColor('transparent')
-          .borderRadius(4)
-          .onClick(() => {
-            // TODO: 集成对比功能
-          });
-
-          Blank();
-
-          // 原有的加入购物车和立即购买按钮
-          Button('加入购物车')
-            .bottomButtonStyle(BreakpointSystem.isTablet)
-            .borderColor($r('app.color.background_color_grey'))
-            .fontColor(Constants.THEME_COLOR)
-            .backgroundColor($r('app.color.background_color_grey'))
-            .borderRadius({
-              topLeft: $r('sys.float.corner_radius_level10'),
-              bottomLeft: $r('sys.float.corner_radius_level10'),
-              topRight: 0,
-              bottomRight: 0,
-            })
-            .onClick(() => {
-              this.util.handleButtonClick(ProductOperationType.ADD_TO_CART);
-            });
-
-          Button('立即购买')
-            .bottomButtonStyle(BreakpointSystem.isTablet)
-            .borderColor(Constants.THEME_COLOR)
-            .backgroundColor(Constants.THEME_COLOR)
-            .borderRadius({
-              topLeft: 0,
-              bottomLeft: 0,
-              topRight: $r('sys.float.corner_radius_level10'),
-              bottomRight: $r('sys.float.corner_radius_level10'),
-            })
-            .onClick(() => {
-              this.util.handleButtonClick(ProductOperationType.PAY_NOW);
-            });
-        }
-        .width('100%')
-        .alignItems(VerticalAlign.Center)
-        .padding({ left: 16, right: 16, bottom: 16 });
-      }
-
-      // 其他操作（客服、购物车）
-      Row() {
+      // 购物车按钮
+      Badge({
+        count: this.isLogin ? this.cartProdNum : 0,
+        style: {
+          badgeSize: 16,
+          badgeColor: Constants.THEME_COLOR,
+          fontWeight: FontWeight.Medium,
+          fontSize: 10,
+        },
+        position: BadgePosition.RightTop,
+      }) {
         Column() {
-          SymbolGlyph($r('sys.symbol.service'))
+          SymbolGlyph($r('sys.symbol.cart'))
             .fontSize(24)
             .fontColor([$r('sys.color.icon_primary')])
             .margin({ bottom: 2 });
-
-          Text('客服')
+          Text('购物车')
             .fontSize(12)
             .fontColor(Constants.FONT_COLOR_LEVEL1);
         }
-        .onClick(() => {
-          this.clickCustomService?.()
-        })
-        .margin({ right: $r('app.string.space_l') })
-
-        Badge({
-          count: this.isLogin ? this.cartProdNum : 0,
-          style: {
-            badgeSize: 16,
-            badgeColor: Constants.THEME_COLOR,
-            fontWeight: FontWeight.Medium,
-            fontSize: 10,
-          },
-          position: BadgePosition.RightTop,
-        }) {
-          Column() {
-            SymbolGlyph($r('sys.symbol.cart'))
-              .fontSize(24)
-              .fontColor([$r('sys.color.icon_primary')])
-              .margin({ bottom: 2 });
-            Text('购物车')
-              .fontSize(12)
-              .fontColor(Constants.FONT_COLOR_LEVEL1);
-          }
-          .padding(4);
-        }
-        .onClick(() => {
-          this.clickCart?.();
-        });
-
-        Blank();
+        .padding(4);
       }
-      .width('100%')
-      .padding({
-        left: 16,
-        right: 16,
-        top: 16,
+      .onClick(() => {
+        this.clickCart?.();
       });
 
-
       Blank();
+
       Button('加入购物袋')
         .bottomButtonStyle(BreakpointSystem.isTablet)
         .borderColor(Constants.BACKGROUND_COLOR_GREY_2)
@@ -389,8 +299,6 @@ export struct ProductDetail {
     }
     .width('100%')
     .padding({ left: 16, right: 16, top: 16 })
-    }
-    .width('100%')
     .backgroundColor(Constants.BACKGROUND_COLOR)
     .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.BOTTOM])
   }

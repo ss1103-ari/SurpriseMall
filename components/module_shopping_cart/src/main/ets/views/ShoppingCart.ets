@@ -212,7 +212,7 @@ export struct ShoppingCart {
         .width(100)
         .height(38)
         .type(ButtonType.Normal)
-        .backgroundColor('#FFE64566')
+        .backgroundColor('#18A999')
         .borderRadius(21)
         .onClick(() => {
           this.onLogin && this.onLogin();

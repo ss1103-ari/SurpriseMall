@@ -139,7 +139,7 @@ struct AddressEditPage {
               .padding(10)
               .backgroundColor('#FFF1F3F5')
               .focusable(this.isFocusable)
-            Text('示例：唐小虎，112xxxxxxxx，江苏省南京市鼓楼区美景雅苑xxx号')
+            Text('示例：鸭鸭，112xxxxxxxx，广东省广州市中山大学明德园6号菜鸟驿站')
               .width('100%')
               .fontSize(IFontSize.BODY)
               .fontColor(IColor.THEME_PRIMARY)

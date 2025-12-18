@@ -74,7 +74,7 @@ export struct OrderSubmitPage {
     })
     .hideTitleBar(true)
     .linearGradient({
-      colors: [[0xFFE64566, 0.1], [0x00f1f3f5, 0.5]],
+      colors: [[0x1A18A999, 0.1], [0x00f1f3f5, 0.5]],
     });
   }
 
@@ -131,7 +131,7 @@ export struct OrderSubmitPage {
             Text() {
               Span('预留电话');
               Span(' ').letterSpacing(2);
-              Span(this.vm.SHOP_PHONE).fontColor(Style.THEME_COLOR);
+              Span(this.vm.SHOP_PHONE).fontColor('#18A999');
             }.customerLabelStyle();
           }
           .layoutWeight(1)
@@ -161,7 +161,7 @@ export struct OrderSubmitPage {
       this.infoItemBuilder({
         label: '优惠券',
         content: '-¥' + this.vm.discountPrice,
-        contentColor: Style.THEME_COLOR,
+        contentColor: '#18A999',
         callback: () => {
           Coupons.select({
             totalMoney: this.vm.totalPrice,
@@ -208,68 +208,98 @@ export struct OrderSubmitPage {
       Blank()
       Radio({ value: '华为支付', group: 'payment' })
         .checked(true)
-        .radioStyle({ checkedBackgroundColor: Style.THEME_COLOR })
+        .radioStyle({ checkedBackgroundColor: '#18A999' })
     }
     .containerStyle();
   }
 
   @Builder
   bottomButtonBuilder() {
-    Row() {
-      Column() {
-        Text() {
-          Span(`共${this.vm.totalProductCount}件, `).fontColor(Style.FONT_COLOR_LEVEL3);
-          Span('合计: ');
-          Span('¥ ').fontWeight(FontWeight.Medium).fontColor(Style.THEME_COLOR);
-          Span(this.vm.finalPrice.toString())
-            .fontWeight(FontWeight.Medium)
-            .fontColor(Style.THEME_COLOR)
-            .fontSize(Style.FONT_SIZE_16);
-        }
-        .fontSize(Style.FONT_SIZE_12)
-        .fontColor(Style.FONT_COLOR_LEVEL1)
-        .margin({ bottom: 4 });
+    Column() {
+      Row() {
+        Column() {
+          Row() {
+            Text('共')
+              .fontSize(12)
+              .fontColor('#666666');
+            Text(this.vm.totalProductCount.toString())
+              .fontSize(14)
+              .fontColor('#18A999')
+              .fontWeight(FontWeight.Medium)
+              .margin({ left: 2, right: 2 });
+            Text('件')
+              .fontSize(12)
+              .fontColor('#666666');
+          }
+          .margin({ bottom: 4 });
+          
+          Text() {
+            Span('合计 ')
+              .fontSize(13)
+              .fontColor('#333333');
+            Span('¥')
+              .fontSize(16)
+              .fontWeight(FontWeight.Bold)
+              .fontColor('#18A999');
+            Span(this.vm.finalPrice.toString())
+              .fontSize(22)
+              .fontWeight(FontWeight.Bold)
+              .fontColor('#18A999');
+          };
 
-        Row() {
-          Text('查看明细')
-            .fontColor(Style.THEME_COLOR)
-            .fontSize(Style.FONT_SIZE_12);
-          Image($r('sys.media.ohos_ic_public_arrow_up'))
-            .width(16)
-            .height(16)
-            .fillColor(Style.THEME_COLOR);
+          Row() {
+            Text('明细')
+              .fontColor('#18A999')
+              .fontSize(12);
+            Image($r('sys.media.ohos_ic_public_arrow_up'))
+              .width(14)
+              .height(14)
+              .fillColor('#18A999')
+              .margin({ left: 4 });
+          }
+          .margin({ top: 4 })
+          .onClick(() => {
+            this.showPriceDetail = !this.showPriceDetail;
+          });
         }
-        .onClick(() => {
-          this.showPriceDetail = !this.showPriceDetail;
-        });
+        .alignItems(HorizontalAlign.Start);
+        
+        Blank();
+
+        Button('提交订单')
+          .width(140)
+          .height(48)
+          .fontSize(16)
+          .fontWeight(FontWeight.Bold)
+          .backgroundColor('#18A999')
+          .borderRadius(24)
+          .shadow({ radius: 16, color: 'rgba(76, 175, 80, 0.3)', offsetX: 0, offsetY: 4 })
+          .onClick(() => {
+            this.vm.onSubmit();
+          });
       }
-      .margin({ right: 16 })
-      .alignItems(HorizontalAlign.End);
-
-      Button('提交订单')
-        .backgroundColor(Style.THEME_COLOR)
-        .onClick(() => {
-          this.vm.onSubmit();
-        });
+      .width('100%')
+      .alignItems(VerticalAlign.Center);
     }
     .width('100%')
-    .justifyContent(FlexAlign.End)
-    .backgroundColor(Style.BACKGROUND_COLOR)
+    .backgroundColor('#FFFFFF')
     .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.BOTTOM])
     .padding({
-      top: 8,
-      bottom: 8,
+      top: 12,
+      bottom: 12,
       left: 16,
       right: 16,
-    });
+    })
+    .shadow({ radius: 16, color: 'rgba(0,0,0,0.08)', offsetX: 0, offsetY: -2 });
   }
 
   @Builder
   infoItemBuilder($$: InfoBuilderParam) {
     Row() {
       Text($$.label)
-        .fontColor(Style.FONT_COLOR_LEVEL2)
-        .fontSize(Style.FONT_SIZE_14)
+        .fontColor('#666666')
+        .fontSize(14)
+        .fontWeight(FontWeight.Medium)
 
       Blank().constraintSize({ minWidth: 48 })
 
@@ -285,9 +315,10 @@ export struct OrderSubmitPage {
           });
       }
     }
-    .alignItems(VerticalAlign.Top)
+    .alignItems(VerticalAlign.Center)
     .width('100%')
-    .margin({ top: 16 });
+    .padding({ top: 14, bottom: 14 })
+    .border({ width: { bottom: 1 }, color: '#F0F0F0' });
   }
 
   @Builder
@@ -309,7 +340,7 @@ export struct OrderSubmitPage {
           Span('¥').fontSize(12);
           Span(this.vm.finalPrice.toString());
         }
-        .fontColor(Style.THEME_COLOR)
+        .fontColor('#18A999')
         .fontWeight(FontWeight.Medium);
       }
       .width('100%')
@@ -350,7 +381,7 @@ export struct OrderSubmitPage {
           TextArea({ text: this.vm.remark, placeholder: '选填，建议先与商家沟通后再填写' })
             .width('100%')
             .height(120)
-            .caretColor(Style.THEME_COLOR)
+            .caretColor('#18A999')
             .fontColor(Style.FONT_COLOR_LEVEL1)
             .fontSize(Style.FONT_SIZE_14)
             .placeholderFont({ size: Style.FONT_SIZE_14 })
@@ -374,7 +405,7 @@ export struct OrderSubmitPage {
         .width('100%')
         .height(40)
         .margin({ bottom: $r('app.string.space_m') })
-        .backgroundColor(Style.THEME_COLOR)
+        .backgroundColor('#18A999')
         .onClick(() => {
           this.vm.remark = this.vm.remarkCache;
           this.showRemarkSheet = false;
@@ -396,11 +427,12 @@ function arrowStyle() {
 
 @Styles
 function containerStyle() {
-  .backgroundColor(Style.BACKGROUND_COLOR)
-  .padding(12)
-  .borderRadius(Style.BORDER_RADIUS_16)
+  .backgroundColor('#FFFFFF')
+  .padding(16)
+  .borderRadius(16)
   .width('100%')
-  .margin({ bottom: 16 });
+  .margin({ bottom: 12 })
+  .shadow({ radius: 12, color: 'rgba(0,0,0,0.04)', offsetX: 0, offsetY: 2 });
 }
 
 @Extend(Text)

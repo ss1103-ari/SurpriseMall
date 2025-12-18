@@ -44,29 +44,30 @@ export struct OrderListPageNew {
     Row() {
       Row() {
         Image($r('app.media.ic_search'))
-          .width(16)
-          .fillColor($r('app.color.font_color_level2'))
-          .margin({ right: $r('app.float.space_s') })
+          .width(18)
+          .fillColor('#999999')
+          .margin({ right: 8 })
         Text('搜索订单')
-          .fontSize($r('app.float.font_size_14'))
-          .fontColor($r('app.color.font_color_level2'))
+          .fontSize(14)
+          .fontColor('#999999')
       }
       .width($r('app.string.size_percent_full'))
-      .backgroundColor($r('app.color.background_color_grey'))
-      .borderRadius($r('app.float.border_radius_capsule'))
+      .backgroundColor('#F5F5F5')
+      .borderRadius(20)
       .padding({
-        top: $r('app.float.space_s'),
-        bottom: $r('app.float.space_s'),
-        left: $r('app.float.space_m'),
-        right: $r('app.float.space_m'),
+        top: 10,
+        bottom: 10,
+        left: 16,
+        right: 16,
       })
     }
     .padding({
-      left: $r('app.float.space_l'),
-      right: $r('app.float.space_l'),
-      bottom: $r('app.float.space_m'),
-      top: $r('app.float.space_m'),
+      left: 16,
+      right: 16,
+      bottom: 12,
+      top: 12,
     })
+    .backgroundColor($r('app.color.background_color_white'))
     .onClick(() => {
       routerStack.pushPath({ name: RouterMap.ORDER_SEARCH })
     })
@@ -95,18 +96,18 @@ export struct OrderListPageNew {
         .layoutWeight(1)
         .align(Alignment.Top)
         .width($r('app.string.size_percent_full'))
-        .backgroundColor($r('app.color.background_color_grey'))
+        .backgroundColor('#F8F8F8')
         .padding({
-          left: $r('app.float.space_l'),
-          right: $r('app.float.space_l'),
-          top: $r('app.float.space_l'),
+          left: 12,
+          right: 12,
+          top: 12,
         })
       }, (_tab: OrderType, index: number) => index.toString())
     }
     .width($r('app.string.size_percent_full'))
     .layoutWeight(1)
     .vertical(false)
-    .barHeight(42)
+    .barHeight(48)
     .animationDuration(0)
     .barMode(BarMode.Scrollable)
     .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.BOTTOM])
@@ -178,31 +179,30 @@ export struct OrderListPageNew {
   buildTabBarItem(name: string, index: number) {
     Column() {
       Text(name)
-        .fontColor(this.vm.currentIndex === index ? $r('app.color.theme_color') :
-          $r('app.color.font_color_level1'))
-        .fontSize($r('app.float.font_size_14'))
-        .fontWeight(400)
+        .fontColor(this.vm.currentIndex === index ? '#4CAF50' : '#666666')
+        .fontSize(15)
+        .fontWeight(this.vm.currentIndex === index ? FontWeight.Bold : FontWeight.Normal)
         .lineHeight(22)
-        .margin({ top: $r('app.float.space_s'), bottom: $r('app.float.space_s') });
+        .margin({ top: 8, bottom: 6 });
       Row()
         .height(3)
-        .width(this.curBreakpoint.value === BreakpointTypeEnum.SM ? 20 : 40)
-        .backgroundColor($r('app.color.theme_color'))
-        .borderRadius($r('app.float.border_radius_capsule'))
+        .width(this.curBreakpoint.value === BreakpointTypeEnum.SM ? 24 : 44)
+        .backgroundColor('#4CAF50')
+        .borderRadius(2)
         .opacity(this.vm.currentIndex === index ? 1 : 0);
     }
     .backgroundColor($r('app.color.background_color_white'))
     .padding({
-      left: $r('app.float.space_m'),
-      right: $r('app.float.space_m'),
+      left: 12,
+      right: 12,
     })
   }
 }
 
 @Extend(Text)
 function reviewTabStyle(isSelected: boolean) {
-  .fontSize($r('app.float.font_size_14'))
-  .fontWeight(FontWeight.Medium)
-  .margin({ left: $r('app.float.space_m') })
-  .fontColor(isSelected ? $r('app.color.theme_color') : $r('app.color.font_color_level1'))
+  .fontSize(15)
+  .fontWeight(isSelected ? FontWeight.Bold : FontWeight.Normal)
+  .margin({ left: 16 })
+  .fontColor(isSelected ? '#4CAF50' : '#666666')
 }

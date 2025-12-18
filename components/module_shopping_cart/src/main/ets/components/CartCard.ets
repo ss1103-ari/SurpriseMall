@@ -43,7 +43,7 @@ export struct CartCard {
   checkboxBuilder() {
     Row() {
       Checkbox({ group: 'checkboxGroup', name: this.data.skuCode })
-        .selectedColor('#FFE64566')
+        .selectedColor('#18A999')
         .shape(CheckBoxShape.CIRCLE)
         .select(this.data.isSelected)
         .onChange((value: boolean) => {
@@ -102,8 +102,8 @@ export struct CartCard {
 
       Row() {
         Text() {
-          Span('¥').fontSize(10).fontColor('#FFE84026')
-          Span(this.data.price.toString()).fontSize(16).fontColor('#FFE84026')
+          Span('¥').fontSize(10).fontColor('#18A999')
+          Span(this.data.price.toString()).fontSize(16).fontColor('#18A999')
 
           if (this.data.dashPrice) {
             Span(' ').letterSpacing(2)
@@ -127,7 +127,7 @@ export struct CartCard {
             Image($r('app.media.ic_delete')).fillColor(Color.White).width(14).height(14)
           }
           .padding(4)
-          .backgroundColor($r('app.color.theme_color'))
+          .backgroundColor('#18A999')
           .borderRadius(4)
           .onClick(() => {
             this.onDelete && this.onDelete(this.data.skuCode);

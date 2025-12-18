@@ -30,7 +30,7 @@ export struct CartControlPanel {
       Row() {
         Row() {
           CheckboxGroup({ group: 'checkboxGroup' })
-            .selectedColor('#FFE64566')
+            .selectedColor('#18A999')
             .checkboxShape(CheckBoxShape.CIRCLE)
             .onChange((event: CheckboxGroupResult) => {
               this.visible = false;
@@ -113,11 +113,11 @@ export struct CartControlPanel {
         .fontColor('#E6000000')
       Text('¥')
         .fontSize(12)
-        .fontColor($r('app.color.theme_color'))
+        .fontColor('#18A999')
         .fontWeight(FontWeight.Medium)
       Text(this.totalPrice.toString())
         .fontSize(16)
-        .fontColor($r('app.color.theme_color'))
+        .fontColor('#18A999')
         .fontWeight(FontWeight.Medium)
     }
     .justifyContent(FlexAlign.End)
@@ -140,15 +140,15 @@ export struct CartControlPanel {
             Span('共减 ¥')
             Span(this.discountAmount.toString())
           }
-          .fontSize(10).fontColor($r('app.color.theme_color'))
+          .fontSize(10).fontColor('#18A999')
           .margin({ right: 8 })
         }
-        Text('查看明细').fontSize(10).fontColor($r('app.color.theme_color')).margin({ right: 2 })
+        Text('查看明细').fontSize(10).fontColor('#18A999').margin({ right: 2 })
         Image($r('app.media.ic_left_arrow'))
           .height(12)
           .objectFit(ImageFit.Contain)
           .rotate({ angle: 90 })
-          .fillColor($r('app.color.theme_color'))
+          .fillColor('#18A999')
           .draggable(false)
       }
       .onClick(() => {
@@ -169,7 +169,7 @@ export struct CartControlPanel {
     .width(80)
     .height(32)
     .type(ButtonType.Normal)
-    .backgroundColor('#FFE64566')
+    .backgroundColor('#18A999')
     .borderRadius(21)
     .margin({ left: 16 })
     .onClick(() => {
@@ -197,7 +197,7 @@ export struct CartControlPanel {
           Span(this.totalPrice.toString())
             .fontSize(16)
         }
-        .fontColor($r('app.color.theme_color'))
+        .fontColor('#18A999')
         .fontWeight(FontWeight.Medium)
       }
       .width('100%')

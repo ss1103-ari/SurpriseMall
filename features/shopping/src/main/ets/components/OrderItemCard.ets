@@ -10,57 +10,84 @@ export struct OrderItemCard {
     if (this.sku) {
       Row() {
         Image(iResourceMgr.resolveUri(this.sku.banner as string))
-          .width(80)
-          .height(80)
+          .width(100)
+          .height(100)
           .objectFit(ImageFit.Cover)
-          .borderRadius(Style.BORDER_RADIUS_8)
-          .margin({ right: 12 })
-          .backgroundColor(Style.ICON_COLOR_GREY);
+          .borderRadius(12)
+          .margin({ right: 14 })
+          .backgroundColor('#F5F5F5')
+          .shadow({ radius: 8, color: 'rgba(0,0,0,0.06)', offsetX: 0, offsetY: 2 });
         Column() {
           Text(this.sku.title)
-            .maxLines(1)
+            .maxLines(2)
             .textOverflow({ overflow: TextOverflow.Ellipsis })
-            .fontSize(Style.FONT_SIZE_14)
-            .fontColor(Style.FONT_COLOR_LEVEL1)
-            .fontWeight(FontWeight.Medium);
-          Text('规格：' + this.sku.skuDesc).textSecondaryStyle();
-          Text('数量：' + this.sku.count).textSecondaryStyle();
+            .fontSize(15)
+            .fontColor('#333333')
+            .fontWeight(FontWeight.Medium)
+            .lineHeight(22);
+          
+          Row() {
+            Text(this.sku.skuDesc)
+              .fontSize(12)
+              .fontColor('#999999')
+              .backgroundColor('#F5F5F5')
+              .padding({ left: 8, right: 8, top: 4, bottom: 4 })
+              .borderRadius(4)
+              .maxLines(1)
+              .textOverflow({ overflow: TextOverflow.Ellipsis });
+            Text('x' + this.sku.count)
+              .fontSize(13)
+              .fontColor('#666666')
+              .margin({ left: 8 });
+          }
+          .margin({ top: 8 });
+          
           Blank();
-          Text(this.sku.serviceDesc).textThirdlyStyle();
+          
+          Row() {
+            Text(this.sku.serviceDesc)
+              .fontSize(11)
+              .fontColor('#4CAF50')
+              .backgroundColor('#E8F5E9')
+              .padding({ left: 6, right: 6, top: 2, bottom: 2 })
+              .borderRadius(3);
+          };
         }
         .layoutWeight(1)
-        .margin({ right: 16 })
+        .margin({ right: 14 })
         .height('100%')
         .justifyContent(FlexAlign.Start)
         .alignItems(HorizontalAlign.Start);
 
         Column() {
           Text() {
-            Span('¥').fontSize(Style.FONT_SIZE_12);
-            Span(this.sku.price.toString());
+            Span('¥').fontSize(13).fontWeight(FontWeight.Medium);
+            Span(this.sku.price.toString()).fontSize(18).fontWeight(FontWeight.Bold);
           }
-          .fontColor(Style.THEME_COLOR)
-          .fontWeight(FontWeight.Medium);
+          .fontColor('#18A999')
+          .margin({ bottom: 6 });
 
           Text() {
-            Span('¥');
-            Span(this.sku.dashPrice.toString());
+            Span('¥').fontSize(11);
+            Span(this.sku.dashPrice.toString()).fontSize(11);
           }
           .decoration({
             type: TextDecorationType.LineThrough,
-            color: Style.FONT_COLOR_LEVEL3,
+            color: '#BDBDBD',
           })
-          .fontSize(Style.FONT_SIZE_10)
-          .fontColor(Style.FONT_COLOR_LEVEL3)
-          .fontWeight(FontWeight.Medium)
-          .margin({ top: 4 });
+          .fontColor('#BDBDBD');
         }
         .height('100%')
+        .justifyContent(FlexAlign.SpaceBetween)
         .alignItems(HorizontalAlign.End)
       }
       .width('100%')
-      .height(80)
-      .margin({ bottom: 16 });
+      .height(100)
+      .padding(14)
+      .backgroundColor('#FFFFFF')
+      .borderRadius(12)
+      .shadow({ radius: 12, color: 'rgba(0,0,0,0.04)', offsetX: 0, offsetY: 2 })
+      .margin({ bottom: 12 });
     }
 
   }

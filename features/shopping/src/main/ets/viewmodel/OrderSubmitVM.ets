@@ -47,7 +47,7 @@ export class OrderSubmitVM {
   remarkCache: string = '';
   @Trace
   preOrderRequest: PreOrderInfoReq | undefined = undefined;
-  readonly SHOP_ADDRESS: string = '江苏省南京市XX路';
+  readonly SHOP_ADDRESS: string = '广东省广州市XX路';
   readonly SHOP_PHONE: string = '12345678';
 
   @Computed

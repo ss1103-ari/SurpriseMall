@@ -13,38 +13,43 @@ import { OrderUtil } from '../utils/OrderUtil';
 export function buildOrderBaseInfoCard(skuInfo: OrderSkuItem) {
   Row() {
     Image(iResourceMgr.resolveUri(skuInfo.banner))
-      .width(60)
-      .height(60)
-      .borderRadius($r('app.float.border_radius_s'))
-      .margin({ right: $r('app.float.space_m') })
-    Column({ space: 4 }) {
+      .width(70)
+      .height(70)
+      .borderRadius(8)
+      .margin({ right: 12 })
+    Column({ space: 6 }) {
       Text(skuInfo.title)
-        .fontColor($r('app.color.font_color_level1'))
+        .fontColor('#333333')
         .fontWeight(FontWeight.Medium)
-        .fontSize($r('app.float.font_size_14'))
-        .maxLines(1)
+        .fontSize(15)
+        .maxLines(2)
         .textOverflow({ overflow: TextOverflow.Ellipsis })
       Text(skuInfo.skuDesc)
-        .fontSize($r('app.float.font_size_14'))
-        .fontColor($r('app.color.font_color_level2'))
+        .fontSize(13)
+        .fontColor('#999999')
+        .maxLines(1)
+        .textOverflow({ overflow: TextOverflow.Ellipsis })
     }
     .alignItems(HorizontalAlign.Start)
     .layoutWeight(1)
 
-    Column({ space: 4 }) {
+    Column({ space: 8 }) {
       Text('¥' + skuInfo.price)
-        .fontSize($r('app.float.font_size_14'))
-        .fontColor($r('app.color.font_color_level1'))
-        .fontWeight(FontWeight.Medium)
+        .fontSize(16)
+        .fontColor('#333333')
+        .fontWeight(FontWeight.Bold)
       Text('x' + skuInfo.count)
-        .fontSize($r('app.float.font_size_14'))
-        .fontColor($r('app.color.font_color_level2'))
+        .fontSize(13)
+        .fontColor('#999999')
     }
-    .width(48)
+    .width(60)
     .alignItems(HorizontalAlign.End)
   }
   .alignItems(VerticalAlign.Top)
   .width($r('app.string.size_percent_full'))
+  .padding(12)
+  .backgroundColor('#FAFAFA')
+  .borderRadius(8)
 }
 
 /**
@@ -81,17 +86,28 @@ export function buildButtonList(orderInfo: OrderInfo, buttonSize: ControlSize = 
 export function buildOrderInfoCard(order: OrderItem) {
   Row() {
     Text(formatFullDate(new Date(order.orderInfo.orderTime)))
-      .fontColor($r('app.color.font_color_level3'))
-      .fontSize($r('app.float.font_size_12'))
-    Text(OrderUtil.getStatusLabel(order.orderInfo.status))
-      .fontColor($r('app.color.theme_color'))
-      .fontSize($r('app.float.font_size_14'))
+      .fontColor('#999999')
+      .fontSize(12)
+    
+    Row() {
+      Text(OrderUtil.getStatusLabel(order.orderInfo.status))
+        .fontColor('#4CAF50')
+        .fontSize(14)
+        .fontWeight(FontWeight.Bold)
+      Image($r('app.media.ic_arrow_right'))
+        .width(12)
+        .height(12)
+        .fillColor('#4CAF50')
+        .margin({ left: 4 })
+    }
   }
   .width($r('app.string.size_percent_full'))
   .justifyContent(FlexAlign.SpaceBetween)
-  .margin({ bottom: $r('app.float.space_l') })
+  .margin({ bottom: 12 })
+  .padding({ bottom: 12 })
+  .border({ width: { bottom: 1 }, color: '#F0F0F0' })
 
-  Column({ space: 12 }) {
+  Column({ space: 8 }) {
     ForEach(order.skuInfo, (skuInfo: OrderSkuItem) => {
       Column() {
         buildOrderBaseInfoCard(skuInfo)
@@ -100,24 +116,34 @@ export function buildOrderInfoCard(order: OrderItem) {
         routerStack.pushPath({ name: RouterMap.ORDER_INFO, param: order.orderInfo.orderNo })
       })
     }, (item: OrderSkuItem, index: number) => index + '__' + item.skuCode)
-    Text() {
-      Span('总价')
-      Span(' ').letterSpacing(2)
-      Span('¥' + order.orderInfo.originalPrice)
-      Span(' ').letterSpacing(8)
-      Span('实付')
-      Span(' ').letterSpacing(2)
-      Span('¥' + order.orderInfo.finalPrice)
-        .fontSize($r('app.float.font_size_16'))
-        .fontColor($r('app.color.font_color_level1'))
-        .fontWeight(FontWeight.Medium)
+    
+    Row() {
+      Text() {
+        Span('总价 ')
+          .fontSize(12)
+          .fontColor('#999999')
+        Span('¥' + order.orderInfo.originalPrice)
+          .fontSize(12)
+          .fontColor('#999999')
+          .decoration({ type: TextDecorationType.LineThrough })
+      }
+      
+      Text() {
+        Span('实付 ')
+          .fontSize(13)
+          .fontColor('#666666')
+        Span('¥' + order.orderInfo.finalPrice)
+          .fontSize(18)
+          .fontColor('#18A999')
+          .fontWeight(FontWeight.Bold)
+      }
+      .margin({ left: 16 })
     }
     .width($r('app.string.size_percent_full'))
-    .textAlign(TextAlign.End)
-    .fontSize($r('app.float.font_size_12'))
-    .fontColor($r('app.color.font_color_level3'))
+    .justifyContent(FlexAlign.End)
+    .alignItems(VerticalAlign.Center)
   }
-  .margin({ bottom: $r('app.float.space_l') })
+  .margin({ bottom: 16 })
 
   if (order.logisticInfo.length) {
   }

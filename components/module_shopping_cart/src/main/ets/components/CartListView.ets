@@ -65,7 +65,7 @@ export struct CartListView {
       }
       .height('100%')
       .padding({ left: 14, right: 14 })
-      .backgroundColor($r('app.color.theme_color'))
+      .backgroundColor('#18A999')
       .onClick(() => {
         this.onDelete && this.onDelete(card.skuCode);
       })

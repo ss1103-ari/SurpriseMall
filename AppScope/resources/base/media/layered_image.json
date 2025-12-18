@@ -1,6 +1,6 @@
 {
   "layered-image": {
     "background": "$media:background",
-    "foreground": "$media:app_icon"
+    "foreground": "$media:empty_status_pic"
   }
 }

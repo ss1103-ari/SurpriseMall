@@ -95,7 +95,7 @@ export struct HuaweiQuickLoginPage {
                   .width(72)
                   .height(72)
                   .draggable(false)
-                  .objectFit(ImageFit.Cover)
+                  .objectFit(ImageFit.Contain)
                   .margin({ top: 62 })
                 Column() {
                   Text(this.anonymousPhone)

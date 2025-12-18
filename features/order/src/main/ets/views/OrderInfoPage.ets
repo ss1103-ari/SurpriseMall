@@ -1,4 +1,4 @@
-import { CommonLoading, CommonScroll, ContainerColumn, CustomServiceSheet } from 'lib_widget'
+import { CommonLoading, CommonScroll, ContainerColumn } from 'lib_widget'
 import { DiscountItem, OrderInfo, OrderItem, OrderSkuItem } from 'lib_network'
 import { Formatter, iResourceMgr } from 'lib_foundation'
 import { OrderFormItem } from '../components/OrderFormItem'
@@ -78,8 +78,8 @@ export struct OrderInfoPageNew {
     .width($r('app.string.size_percent_full'))
     .alignItems(HorizontalAlign.Start)
     .padding({
-      top: $r('app.float.space_l'),
-      bottom: $r('app.float.space_l'),
+      top: 12,
+      bottom: 12,
     })
   }
 
@@ -153,29 +153,10 @@ export struct OrderInfoPageNew {
         }, (item: OrderSkuItem, index: number) => index + '__' + item.skuCode)
       }
 
-      Divider()
-        .color($r('sys.color.comp_divider'))
-        .margin({
-          top: $r('app.float.space_l'),
-          bottom: $r('app.float.space_l'),
-        })
-      Row() {
-        Image($r('app.media.tel'))
-          .width(16)
-          .height(16)
-          .margin({ right: $r('app.float.space_s') })
-
-        Text('联系客服')
-          .fontSize($r('app.float.font_size_14'))
-          .fontColor($r('sys.color.font_primary'))
-      }
-      .onClick(() => {
-        CustomServiceSheet.show()
-      })
     }
 
     ContainerColumn() {
-      Column({ space: 16 }) {
+      Column({ space: 12 }) {
         OrderFormItem({ label: '商品金额' }) {
           Text('¥' + orderItem.orderInfo.originalPrice)
             .fontSize($r('app.float.font_size_12'))
@@ -201,7 +182,7 @@ export struct OrderInfoPageNew {
     }
 
     ContainerColumn({ title: '订单信息' }) {
-      Column({ space: 16 }) {
+      Column({ space: 12 }) {
         OrderFormItem({ label: '订单号码' }) {
           Text(orderItem.orderInfo.orderNo)
             .fontSize($r('app.float.font_size_12'))

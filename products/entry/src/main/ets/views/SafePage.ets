@@ -14,8 +14,8 @@ struct SafePage {
   build() {
     NavDestination() {
       PrivacyAgreementView({
-        appIcon: $r('app.media.app_icon'),
-        appName: '综合商城模板',
+        appIcon: $r('app.media.empty_status_pic'),
+        appName: '惊喜商城',
         appDesc: '这是一个适用于网络购物的综合商城应用模板',
         stack: routerStack,
         handleConfirm: () => {

@@ -1,4 +1,4 @@
-import {
+﻿import {
   ProductCardItem,
   ProductSkuItem,
 } from '../../types/responses/ProductResponse';
@@ -10,7 +10,7 @@ export class MockProductData {
       productId: 'product_10001',
       skuDesc: '粉色;160/80A',
       stock: 10,
-      banner: 'app://dev/media/spec/mock_spec_pink.jpg',
+      banner: 'app://dev/media/spec/mock_pink.jpg',
       title: '时尚轻商务系列针织打底纯羊毛内搭',
       serviceDesc: '运费险｜7天无理由',
       price: 188,
@@ -21,7 +21,7 @@ export class MockProductData {
       productId: 'product_10001',
       skuDesc: '粉色;165/84A',
       stock: 10,
-      banner: 'app://dev/media/spec/mock_spec_pink.jpg',
+      banner: 'app://dev/media/spec/mock_pink.jpg',
       title: '时尚轻商务系列针织打底纯羊毛内搭',
       serviceDesc: '运费险｜7天无理由',
       price: 188,
@@ -31,7 +31,7 @@ export class MockProductData {
       productId: 'product_10001',
       skuDesc: '粉色;170/88A',
       stock: 10,
-      banner: 'app://dev/media/spec/mock_spec_pink.jpg',
+      banner: 'app://dev/media/spec/mock_pink.jpg',
       title: '时尚轻商务系列针织打底纯羊毛内搭',
       serviceDesc: '运费险｜7天无理由',
       price: 188,
@@ -41,7 +41,7 @@ export class MockProductData {
       productId: 'product_10001',
       skuDesc: '白色;160/80A',
       stock: 10,
-      banner: 'app://dev/media/spec/mock_spec_white.jpg',
+      banner: 'app://dev/media/spec/mock_white.jpg',
       title: '时尚轻商务系列针织打底纯羊毛内搭',
       serviceDesc: '运费险｜7天无理由',
       price: 200,
@@ -51,7 +51,7 @@ export class MockProductData {
       productId: 'product_20001',
       skuDesc: '黑色;S',
       stock: 10,
-      banner: 'app://dev/media/spec/mock2_spec_black.png',
+      banner: 'app://dev/media/spec/mock2_black.png',
       title: '休闲简约经典商务衬衫T恤日系风高级感',
       serviceDesc: '运费险｜7天无理由',
       price: 98,
@@ -61,7 +61,7 @@ export class MockProductData {
       productId: 'product_20001',
       skuDesc: '黑色;M',
       stock: 10,
-      banner: 'app://dev/media/spec/mock2_spec_black.png',
+      banner: 'app://dev/media/spec/mock2_black.png',
       title: '休闲简约经典商务衬衫T恤日系风高级感',
       serviceDesc: '运费险｜7天无理由',
       price: 98,
@@ -71,7 +71,7 @@ export class MockProductData {
       productId: 'product_20001',
       skuDesc: '黑色;L',
       stock: 10,
-      banner: 'app://dev/media/spec/mock2_spec_black.png',
+      banner: 'app://dev/media/spec/mock2_black.png',
       title: '休闲简约经典商务衬衫T恤日系风高级感',
       serviceDesc: '运费险｜7天无理由',
       price: 98,
@@ -81,7 +81,7 @@ export class MockProductData {
       productId: 'product_20001',
       skuDesc: '白色;S',
       stock: 10,
-      banner: 'app://dev/media/spec/mock2_spec_white.png',
+      banner: 'app://dev/media/spec/mock2_white.png',
       title: '休闲简约经典商务衬衫T恤日系风高级感',
       serviceDesc: '运费险｜7天无理由',
       price: 128,
@@ -91,7 +91,7 @@ export class MockProductData {
       productId: 'product_20001',
       skuDesc: '浅蓝色长袖;S',
       stock: 10,
-      banner: 'app://dev/media/spec/mock2_spec_blue.png',
+      banner: 'app://dev/media/spec/mock2_blue.png',
       title: '休闲简约经典商务衬衫T恤日系风高级感',
       serviceDesc: '运费险｜7天无理由',
       price: 128,
@@ -104,7 +104,7 @@ export class MockProductData {
       price: 188,
       dashPrice: 200,
       title: '时尚轻商务系列针织打底纯羊毛内搭',
-      banner: $r('app.media.mock_spec_pink'),
+      banner: $r('app.media.mock_pink'),
       promotion: ['任选2件7.5折,任选3件7折'],
       label: [
         {
@@ -130,7 +130,7 @@ export class MockProductData {
       price: 188,
       dashPrice: 200,
       title: '时尚轻商务系列针织打底纯羊毛内搭',
-      banner: $r('app.media.mock_spec_white'),
+      banner: $r('app.media.mock_white'),
       promotion: [],
       label: [],
       summary: {
@@ -147,7 +147,7 @@ export class MockProductData {
       price: 188,
       dashPrice: 200,
       title: '时尚轻商务系列针织打底纯羊毛内搭',
-      banner: $r('app.media.mock_spec_yellow'),
+      banner: $r('app.media.mock_yellow'),
       promotion: ['8.5折'],
       label: [],
       summary: {
@@ -164,7 +164,7 @@ export class MockProductData {
       price: 188,
       dashPrice: 200,
       title: '时尚轻商务系列针织打底纯羊毛内搭',
-      banner: $r('app.media.mock_spec_green'),
+      banner: $r('app.media.mock_green'),
       promotion: [],
       label: [],
       summary: {
@@ -181,7 +181,7 @@ export class MockProductData {
       price: 188,
       dashPrice: 200,
       title: '时尚轻商务系列针织打底纯羊毛内搭',
-      banner: $r('app.media.mock_spec_pink'),
+      banner: $r('app.media.mock_pink'),
       promotion: ['任选2件7.5折,任选3件7折'],
       label: [
         {
@@ -207,7 +207,7 @@ export class MockProductData {
       price: 188,
       dashPrice: 200,
       title: '时尚轻商务系列针织打底纯羊毛内搭',
-      banner: $r('app.media.mock_spec_white'),
+      banner: $r('app.media.mock_white'),
       promotion: [],
       label: [],
       summary: {
@@ -224,7 +224,7 @@ export class MockProductData {
       price: 188,
       dashPrice: 200,
       title: '时尚轻商务系列针织打底纯羊毛内搭',
-      banner: $r('app.media.mock_spec_yellow'),
+      banner: $r('app.media.mock_yellow'),
       promotion: ['8.5折'],
       label: [],
       summary: {
@@ -241,7 +241,7 @@ export class MockProductData {
       price: 188,
       dashPrice: 200,
       title: '时尚轻商务系列针织打底纯羊毛内搭',
-      banner: $r('app.media.mock_spec_green'),
+      banner: $r('app.media.mock_green'),
       promotion: [],
       label: [],
       summary: {
@@ -258,7 +258,7 @@ export class MockProductData {
       price: 98,
       dashPrice: 128,
       title: '休闲简约经典商务衬衫T恤日系风高级感',
-      banner: $r('app.media.mock2_spec_black'),
+      banner: $r('app.media.mock2_black'),
       promotion: ['单件包邮'],
       label: [
         {
@@ -280,7 +280,7 @@ export class MockProductData {
       price: 98,
       dashPrice: 128,
       title: '休闲简约经典商务衬衫T恤日系风高级感',
-      banner: $r('app.media.mock2_spec_blue'),
+      banner: $r('app.media.mock2_blue'),
       promotion: ['单件包邮'],
       label: [
         {
@@ -302,7 +302,7 @@ export class MockProductData {
       price: 98,
       dashPrice: 128,
       title: '休闲简约经典商务衬衫T恤日系风高级感',
-      banner: $r('app.media.mock2_spec_shirt'),
+      banner: $r('app.media.mock2_shirt'),
       promotion: [],
       label: [],
       summary: {
@@ -319,7 +319,7 @@ export class MockProductData {
       price: 98,
       dashPrice: 128,
       title: '休闲简约经典商务衬衫T恤日系风高级感',
-      banner: $r('app.media.mock2_spec_white'),
+      banner: $r('app.media.mock2_white'),
       promotion: [],
       label: [],
       summary: {
@@ -336,7 +336,7 @@ export class MockProductData {
       price: 98,
       dashPrice: 128,
       title: '休闲简约经典商务衬衫T恤日系风高级感',
-      banner: $r('app.media.mock2_spec_black'),
+      banner: $r('app.media.mock2_black'),
       promotion: ['单件包邮'],
       label: [
         {
@@ -358,7 +358,7 @@ export class MockProductData {
       price: 98,
       dashPrice: 128,
       title: '休闲简约经典商务衬衫T恤日系风高级感',
-      banner: $r('app.media.mock2_spec_blue'),
+      banner: $r('app.media.mock2_blue'),
       promotion: ['单件包邮'],
       label: [
         {
@@ -380,7 +380,7 @@ export class MockProductData {
       price: 98,
       dashPrice: 128,
       title: '休闲简约经典商务衬衫T恤日系风高级感',
-      banner: $r('app.media.mock2_spec_shirt'),
+      banner: $r('app.media.mock2_shirt'),
       promotion: [],
       label: [],
       summary: {
@@ -397,7 +397,7 @@ export class MockProductData {
       price: 98,
       dashPrice: 128,
       title: '休闲简约经典商务衬衫T恤日系风高级感',
-      banner: $r('app.media.mock2_spec_white'),
+      banner: $r('app.media.mock2_white'),
       promotion: [],
       label: [],
       summary: {

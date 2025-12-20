@@ -4,7 +4,6 @@ import { ProductOperationType } from '../commons/Enums';
 import { ProductInfo, ProductReviewItem } from '../commons/Types';
 import { ProductInfoCard } from '../components/ProductInfoCard';
 import { ProductReviewCard } from '../components/ProductReviewCard';
-import { ProductSwiper } from '../components/ProductSwiper';
 import { ProductDetailApis } from '../https/Apis';
 import { ProductSaleUtil } from '../utils/ProductSaleUtil';
 
@@ -87,12 +86,17 @@ export struct ProductDetail {
           }) {
             GridCol({ span: 1 }) {
               Column() {
-                // 顶部轮播
-                ProductSwiper({
-                  imgList: this.util.options.productInfo?.banners ?? [],
-                });
+                // 商品主图
+                Image(this.util.options.productInfo?.banners?.[0] ?? '')
+                  .width('100%')
+                  .aspectRatio(1.0)
+                  .objectFit(ImageFit.Cover)
+                  .borderRadius($r('sys.float.corner_radius_level11'))
+                  .backgroundColor($r('app.color.background_color_white'))
+                  .shadow({ radius: 10, color: '#22000000', offsetX: 0, offsetY: 4 });
               }
               .layoutWeight(1)
+              .padding(12)
             }
 
             GridCol({ span: 1 }) {
@@ -124,10 +128,16 @@ export struct ProductDetail {
         } else {
           Scroll() {
             Column() {
-              // 顶部轮播
-              ProductSwiper({
-                imgList: this.util.options.productInfo?.banners ?? [],
-              });
+              // 商品主图
+              Image(this.util.options.productInfo?.banners?.[0] ?? '')
+                .width('100%')
+                .aspectRatio(1.0)
+                .objectFit(ImageFit.Cover)
+                .borderRadius($r('sys.float.corner_radius_level11'))
+                .backgroundColor($r('app.color.background_color_white'))
+                .shadow({ radius: 10, color: '#22000000', offsetX: 0, offsetY: 4 })
+                .margin({ left: 16, right: 16, top: 16, bottom: 8 });
+              
               // 顶部信息卡（仅价格 / 标题；隐藏两行小字）
               ProductInfoCard({
                 productInfo: this.util.options.productInfo,

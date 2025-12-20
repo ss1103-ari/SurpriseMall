@@ -67,8 +67,8 @@ export struct ProductSwiperPage {
         Column(){
           this.buildHeader()
           Swiper() {
-            ForEach(this.dataList, (card: ProductCardItem) => {
-              this.buildProductCard(card)
+            ForEach(this.dataList, (card: ProductCardItem, index: number) => {
+              this.buildProductCard(card, index)
             }, (card: ProductCardItem) => card.productId)
           }
           .cachedCount(3)
@@ -81,7 +81,6 @@ export struct ProductSwiperPage {
           .index($$this.curIndex)
           .disableSwipe(false)
           .displayCount(1)
-          .nextMargin(32, true)
           .expandSafeArea([SafeAreaType.SYSTEM])
         }
         .height('100%')
@@ -132,13 +131,13 @@ export struct ProductSwiperPage {
   }
 
   @Builder
-  buildProductCard(card: ProductCardItem) {
+  buildProductCard(card: ProductCardItem, index: number) {
     Column() {
       Image(card.banner)
         .width($r('app.string.size_percent_full'))
         .objectFit(ImageFit.Contain)
-        .layoutWeight(1)
-        .margin({ bottom: $r('app.float.space_l') })
+        .constraintSize({ maxHeight: '65%' })
+        .margin({ top: 40, bottom: 60 })
         .onClick(() => {
           routerStack.pushPath({
             name: RouterMap.PRODUCT_INFO,
@@ -206,6 +205,22 @@ export struct ProductSwiperPage {
         .width($r('app.string.size_percent_full'))
         .margin({ bottom: $r('app.float.space_m') })
 
+        Row({ space: 12 }) {
+          Text('全场包邮')
+            .fontSize(12)
+            .fontColor($r('app.color.font_color_level3'))
+
+          Text('退货包运费')
+            .fontSize(12)
+            .fontColor($r('app.color.font_color_level3'))
+
+          Text('7天无理由')
+            .fontSize(12)
+            .fontColor($r('app.color.font_color_level3'))
+        }
+        .width($r('app.string.size_percent_full'))
+        .margin({ bottom: $r('app.float.space_m') })
+
         Row() {
           Button('加入购物车')
             .bottomButtonStyle()
@@ -248,12 +263,10 @@ export struct ProductSwiperPage {
       .padding({
         left: $r('app.float.space_l'),
         right: $r('app.float.space_l'),
+        bottom: 24,
       })
-      .margin({ bottom: $r('app.float.space_l') })
     }
     .backgroundColor($r('app.color.background_color_white'))
-    // .padding({ bottom: $r('app.float.space_l') })
-    .margin({ bottom: $r('app.float.space_l') })
   }
 
   initUtil() {

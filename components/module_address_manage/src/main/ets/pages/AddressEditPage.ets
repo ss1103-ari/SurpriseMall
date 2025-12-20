@@ -99,89 +99,6 @@ struct AddressEditPage {
     Column() {
       Scroll() {
         Column() {
-          Row() {
-            Text('获取华为账号地址')
-              .layoutWeight(1)
-              .fontSize(IFontSize.BODY)
-              .fontColor(IColor.BLACK_TRANSPARENT_60)
-              .maxLines(1)
-            Image($r('app.media.ic_left_arrow'))
-              .height(16)
-              .objectFit(ImageFit.Contain)
-              .rotate({ angle: -180 })
-              .fillColor(IColor.BLACK_TRANSPARENT_40)
-              .draggable(false)
-          }
-          .width('100%')
-          .height(48)
-          .backgroundColor(IColor.WHITE)
-          .borderRadius(8)
-          .padding({ left: 16, right: 16 })
-          .margin({ bottom: IStyle.CARD_GAP })
-          .onClick(() => this.handleSelectAddress())
-
-          // 地址解析
-          Column() {
-            TextArea({ text: this.clipboardText, placeholder: '在此粘贴复制的地址信息，自动拆分姓名，电话和地址' })
-              .width('100%')
-              .height(105)
-              .selectedBackgroundColor($r('app.color.theme_color'))
-              .placeholderColor(IColor.BLACK_TRANSPARENT_40)
-              .placeholderFont({ size: 14 })
-              .caretColor(IColor.THEME_PRIMARY)
-              .fontColor(IColor.BLACK_TRANSPARENT_90)
-              .fontSize(IFontSize.BODY)
-              .maxLength(Config.ADDRESS_PARSE_TEXT_CHAR_LIMIT)
-              .showCounter(true, { thresholdPercentage: 50, highlightBorder: false })
-              .barState(BarState.Off)
-              .onChange((value: string) => this.clipboardText = value)
-              .borderRadius(8)
-              .padding(10)
-              .backgroundColor('#FFF1F3F5')
-              .focusable(this.isFocusable)
-            Text('示例：鸭鸭，112xxxxxxxx，广东省广州市中山大学明德园6号菜鸟驿站')
-              .width('100%')
-              .fontSize(IFontSize.BODY)
-              .fontColor(IColor.THEME_PRIMARY)
-              .margin({ top: 12 })
-            Row() {
-              PasteButton({
-                icon: PasteIconStyle.LINES,
-                text: PasteDescription.PASTE,
-                buttonType: ButtonType.Normal,
-              })
-                .width(80)
-                .height(28)
-                .borderRadius(16)
-                .fontSize(IFontSize.BODY)
-                .fontColor(IColor.WHITE)
-                .backgroundColor(IColor.THEME_PRIMARY)
-                .onClick((_: ClickEvent, result: PasteButtonOnClickResult) => {
-                  this.handlePasteButtonOnClickResult(result);
-                })
-              Button('识别')
-                .width(80)
-                .height(28)
-                .fontWeight(400)
-                .backgroundColor(IColor.THEME_PRIMARY)
-                .margin({ left: 16 })
-                .onClick(() => {
-                  this.handleResolvingClipboardText();
-                })
-            }
-          }
-          .width('100%')
-          .backgroundColor(IColor.WHITE)
-          .alignItems(HorizontalAlign.End)
-          .borderRadius(8)
-          .padding({
-            left: 10,
-            right: 10,
-            top: 12,
-            bottom: 12,
-          })
-          .margin({ bottom: IStyle.CARD_GAP })
-
           // 收货人 & 手机号码
           Column() {
             Row() {
@@ -254,34 +171,24 @@ struct AddressEditPage {
                 .fontColor(IColor.BLACK_TRANSPARENT_60)
                 .textAlign(TextAlign.Start)
                 .margin({ right: 24 })
-              Row() {
-                if (this.address.region) {
-                  Text(this.address.region)
-                    .layoutWeight(1)
-                    .fontSize(14)
-                    .maxLines(1)
-                    .textOverflow({ overflow: TextOverflow.Ellipsis })
-                    .fontColor(IColor.BLACK_TRANSPARENT_90)
-                    .textAlign(TextAlign.Start)
-                } else {
-                  Text('省市区县、乡镇等')
-                    .layoutWeight(1)
-                    .fontSize(14)
-                    .maxLines(1)
-                    .textOverflow({ overflow: TextOverflow.Ellipsis })
-                    .fontColor(IColor.BLACK_TRANSPARENT_40)
-                    .textAlign(TextAlign.Start)
-                }
-                Image($r('app.media.ic_left_arrow'))
-                  .height(16)
-                  .objectFit(ImageFit.Contain)
-                  .rotate({ angle: -180 })
-                  .fillColor(IColor.BLACK_TRANSPARENT_40)
-                  .draggable(false)
-              }
-              .layoutWeight(1)
-              .height('100%')
-              .onClick(() => this.handleSelectDistrict())
+              TextInput({ text: this.address.region, placeholder: '省市区县、乡镇等' })
+                .layoutWeight(1)
+                .placeholderColor(IColor.BLACK_TRANSPARENT_40)
+                .placeholderFont({ size: 14 })
+                .caretColor(IColor.THEME_PRIMARY)
+                .fontColor(IColor.BLACK_TRANSPARENT_90)
+                .fontSize(14)
+                .borderRadius(0)
+                .padding(0)
+                .maxLines(1)
+                .backgroundColor(IColor.WHITE)
+                .onChange((value: string) => {
+                  this.address.province = value;
+                  this.address.city = '';
+                  this.address.district = '';
+                  this.address.street = '';
+                })
+                .focusable(this.isFocusable)
             }
             .width('100%')
             .height(48)
@@ -336,7 +243,7 @@ struct AddressEditPage {
               .fontSize(14)
               .fontColor(IColor.BLACK_TRANSPARENT_60)
             Toggle({ type: ToggleType.Switch, isOn: this.address.isDefault })
-              .selectedColor(IColor.THEME_PRIMARY)
+              .selectedColor('#18A999')
               .onChange((isOn: boolean) => {
                 this.address.isDefault = isOn;
               })
@@ -373,7 +280,7 @@ struct AddressEditPage {
           .width('80%')
           .height(40)
           .fontWeight(500)
-          .backgroundColor(IColor.THEME_PRIMARY)
+          .backgroundColor('#18A999')
           .onClick(() => {
             if (this.verify()) {
               const address: AddressDTO = this.address.toDTO();
@@ -548,10 +455,6 @@ struct AddressEditPage {
     }
     if (!this.address.phone) {
       this.promptAction.showToast({ message: '请输入手机号码' });
-      return false;
-    }
-    if (!this.formatNational.isValidNumber(this.address.phone)) {
-      this.promptAction.showToast({ message: '手机号码不正确' });
       return false;
     }
     if (!this.address.region) {

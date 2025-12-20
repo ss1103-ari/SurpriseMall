@@ -199,11 +199,6 @@ export struct OrderSubmitPage {
   @Builder
   paymentBuilder() {
     Row() {
-      Image($r('app.media.ic_huawei_pay'))
-        .height(24)
-        .borderRadius(8)
-        .margin({ right: 12 })
-
       Text('华为支付').formContentStyle().fontSize(16)
       Blank()
       Radio({ value: '华为支付', group: 'payment' })

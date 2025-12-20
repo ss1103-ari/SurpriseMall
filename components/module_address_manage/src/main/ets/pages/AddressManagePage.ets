@@ -92,23 +92,23 @@ struct AddressManagePage {
 
   @Builder
   private buildAddressCard(address: AddressVM): void {
-    Column({ space: 12 }) {
-      Row({ space: 8 }) {
-        Column({ space: 6 }) {
+    Column({ space: 14 }) {
+      Row({ space: 10 }) {
+        Column({ space: 8 }) {
           Text(address.title)
             .width('100%')
             .fontColor(IColor.BLACK_TRANSPARENT_90)
-            .fontSize(15)
+            .fontSize(16)
             .fontWeight(600)
             .maxLines(1)
             .textOverflow({ overflow: TextOverflow.Ellipsis })
           Text(address.fullAddress)
             .width('100%')
             .fontColor(IColor.BLACK_TRANSPARENT_60)
-            .fontSize(12)
+            .fontSize(13)
             .maxLines(2)
             .textOverflow({ overflow: TextOverflow.Ellipsis })
-            .lineHeight(16)
+            .lineHeight(18)
         }
         .layoutWeight(1)
 
@@ -117,7 +117,7 @@ struct AddressManagePage {
             .fontSize(10)
             .fontColor(IColor.THEME_PRIMARY)
             .padding({ left: 10, right: 10, top: 4, bottom: 4 })
-            .backgroundColor('#1AE64566')
+            .backgroundColor('#1A18A999')
             .borderRadius(12)
         }
       }
@@ -129,7 +129,7 @@ struct AddressManagePage {
             .height(16)
             .margin(0)
             .hitTestBehavior(HitTestMode.None)
-            .selectedColor(IColor.THEME_PRIMARY)
+            .selectedColor('#18A999')
             .shape(CheckBoxShape.CIRCLE)
             .select(address.isDefault)
           Text(address.isDefault ? '已设为默认' : '设为默认')
@@ -184,7 +184,7 @@ struct AddressManagePage {
     .width('100%')
     .borderRadius(14)
     .backgroundColor(IColor.WHITE)
-    .padding(16)
+    .padding(18)
     .shadow({ radius: 12, color: IColor.BLACK_TRANSPARENT_5, offsetX: 0, offsetY: 6 })
     .onClick(() => {
       if (this.ctx.isSelectMode) {
@@ -203,7 +203,7 @@ struct AddressManagePage {
           .height(44)
           .fontWeight(600)
           .fontSize(15)
-          .backgroundColor(IColor.THEME_PRIMARY)
+          .backgroundColor('#18A999')
           .borderRadius(12)
           .onClick(() => {
             this.ctx.editingAddressDTO = null;

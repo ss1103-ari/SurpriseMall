@@ -316,8 +316,9 @@ export struct SubCategoryPage {
             if (this.isLoading && this.dataList.isEmpty()) {
               LoadingProgress()
                 .width(32)
+                .margin({ top: 100 })
             } else if (!this.dataList.totalCount()) {
-              Column() {
+              Column({ space: 12 }) {
                 Image($r('app.media.ic_search_empty'))
                   .width(120)
                   .height(120)
@@ -325,6 +326,9 @@ export struct SubCategoryPage {
                   .fontSize(14)
                   .fontColor($r('app.color.font_color_level2'))
               }
+              .width('100%')
+              .justifyContent(FlexAlign.Center)
+              .padding({ top: 80 })
             } else {
               WaterFlow({ scroller: this.scroller }) {
                 LazyForEach(this.dataList, (item: ProductCardItem, index: number) => {
@@ -381,6 +385,11 @@ export struct SubCategoryPage {
         if (this.showPriceFilter) {
           this.priceFilterDialogBuilder()
         }
+
+        // 对比弹窗
+        if (this.showCompareSheet) {
+          this.compareDialogBuilder()
+        }
       }
       .alignContent(Alignment.BottomEnd)
     }
@@ -391,11 +400,6 @@ export struct SubCategoryPage {
         this.title = param.title
         this.curCategoryId = param.id
       }
-    })
-    .bindSheet($$this.showCompareSheet, this.compareSheetBuilder(), {
-      height: '70%',
-      showClose: false,
-      dragBar: false,
     })
   }
 
@@ -421,6 +425,32 @@ export struct SubCategoryPage {
     .onClick(() => {
       this.showPriceFilter = false
     })
+  }
+
+  @Builder
+  compareDialogBuilder() {
+    Column() {
+      // 半透明背景遮罩
+      Column()
+        .width('100%')
+        .layoutWeight(1)
+        .backgroundColor('rgba(0,0,0,0.5)')
+        .onClick(() => {
+          this.showCompareSheet = false
+        })
+
+      // 底部弹出内容
+      Column() {
+        this.compareSheetBuilder()
+      }
+      .width('100%')
+      .height('60%')
+      .backgroundColor($r('app.color.background_color_white'))
+      .borderRadius({ topLeft: 16, topRight: 16 })
+    }
+    .width('100%')
+    .height('100%')
+    .justifyContent(FlexAlign.End)
   }
 
   @Builder
@@ -478,38 +508,31 @@ export struct SubCategoryPage {
       .backgroundColor($r('app.color.background_color_white'))
       .width('100%')
 
-      // 多选模式下显示复选框
+      // 多选模式下显示复选框，贴顶对齐，减少空白
       if (this.compareMode) {
-        Column() {
-          Row() {
-            Blank()
-            // 使用refreshTrigger确保状态更新
-            if (this.refreshTrigger >= 0 && this.compareManager.isProductSelected(item.productId)) {
-              Stack() {
-                Circle({ width: 24, height: 24 })
-                  .fill($r('app.color.theme_color'))
-                Text('✓')
-                  .fontSize(16)
-                  .fontColor($r('sys.color.ohos_id_color_text_primary_contrary'))
-                  .fontWeight(FontWeight.Bold)
-              }
-              .alignContent(Alignment.Center)
-              .margin(8)
-            } else {
+        Row() {
+          // 使用refreshTrigger确保状态更新
+          if (this.refreshTrigger >= 0 && this.compareManager.isProductSelected(item.productId)) {
+            Stack() {
               Circle({ width: 24, height: 24 })
-                .stroke($r('app.color.font_color_level3'))
-                .strokeWidth(2)
-                .fillOpacity(0)
-                .margin(8)
+                .fill($r('app.color.theme_color'))
+              Text('✓')
+                .fontSize(16)
+                .fontColor($r('sys.color.ohos_id_color_text_primary_contrary'))
+                .fontWeight(FontWeight.Bold)
             }
+            .alignContent(Alignment.Center)
+          } else {
+            Circle({ width: 24, height: 24 })
+              .stroke($r('app.color.font_color_level3'))
+              .strokeWidth(2)
+              .fillOpacity(0)
           }
-          .width('100%')
-
-          Blank()
         }
+        .padding({ top: 8, right: 8 })
         .width('100%')
-        .height('100%')
-        .borderRadius(16)
+        .justifyContent(FlexAlign.End)
+        .alignItems(VerticalAlign.Top)
       }
     }
     .width('100%')
@@ -546,29 +569,40 @@ export struct SubCategoryPage {
   @Builder
   compareSheetBuilder() {
     Column() {
-      // 顶部操作栏
-      Row() {
-        Text('商品对比')
-          .fontSize(18)
-          .fontWeight(FontWeight.Bold)
-          .fontColor($r('app.color.font_color_level1'))
+      // 顶部操作栏 - 使用Stack定位确保按钮完整显示
+      Stack() {
+        Row({ space: 8 }) {
+          Text('商品对比')
+            .fontSize(18)
+            .fontWeight(FontWeight.Bold)
+            .fontColor($r('app.color.font_color_level1'))
+        }
+        .width('100%')
+        .justifyContent(FlexAlign.Start)
+        .padding({ left: 16 })
 
-        Blank()
-
-        Button('✕')
-          .type(ButtonType.Normal)
-          .width(36)
-          .height(36)
-          .fontSize(20)
-          .fontColor($r('app.color.font_color_level2'))
-          .backgroundColor($r('app.color.background_color_grey'))
-          .onClick(() => {
-            this.showCompareSheet = false
-          })
+        // 关闭按钮 - 使用绝对定位
+        Row() {
+          Button('✕')
+            .type(ButtonType.Normal)
+            .width(36)
+            .height(36)
+            .fontSize(18)
+            .fontColor($r('sys.color.ohos_id_color_text_primary_contrary'))
+            .backgroundColor($r('app.color.theme_color'))
+            .borderRadius(18)
+            .onClick(() => {
+              this.showCompareSheet = false
+            })
+        }
+        .width('100%')
+        .justifyContent(FlexAlign.End)
+        .padding({ right: 12 })
       }
       .width('100%')
-      .padding({ left: 16, right: 16, top: 16 })
-      .margin({ bottom: 16 })
+      .height(56)
+      .alignContent(Alignment.Center)
+      .padding({ top: 32, bottom: 16 })
 
       if (this.compareManager.getSelectedCount() === 0) {
         Column() {
@@ -593,7 +627,7 @@ export struct SubCategoryPage {
                   Stack() {
                     Image(item.banner)
                       .width('100%')
-                      .aspectRatio(1)
+                      .height(140)
                       .borderRadius(8)
                       .objectFit(ImageFit.Cover)
 
@@ -625,32 +659,39 @@ export struct SubCategoryPage {
                     .justifyContent(FlexAlign.SpaceBetween)
                   }
                   .alignContent(Alignment.Top)
+                  .height(140)
 
-                  Text(item.title)
-                    .fontSize(13)
-                    .fontColor($r('app.color.font_color_level1'))
-                    .maxLines(2)
-                    .textOverflow({ overflow: TextOverflow.Ellipsis })
-                    .fontWeight(FontWeight.Medium)
+                  Column({ space: 4 }) {
+                    Text(item.title)
+                      .fontSize(13)
+                      .fontColor($r('app.color.font_color_level1'))
+                      .maxLines(2)
+                      .textOverflow({ overflow: TextOverflow.Ellipsis })
+                      .fontWeight(FontWeight.Medium)
+                      .width('100%')
 
-                  Row({ space: 8 }) {
-                    Text(`¥${item.price}`)
-                      .fontSize(15)
-                      .fontWeight(FontWeight.Bold)
-                      .fontColor($r('app.color.theme_color'))
+                    Row({ space: 8 }) {
+                      Text(`¥${item.price}`)
+                        .fontSize(15)
+                        .fontWeight(FontWeight.Bold)
+                        .fontColor($r('app.color.theme_color'))
 
-                    if (item.dashPrice && item.dashPrice > item.price) {
-                      Text(`¥${item.dashPrice}`)
-                        .fontSize(11)
-                        .fontColor($r('app.color.font_color_level2'))
-                        .decoration({
-                          type: TextDecorationType.LineThrough
-                        })
+                      if (item.dashPrice && item.dashPrice > item.price) {
+                        Text(`¥${item.dashPrice}`)
+                          .fontSize(11)
+                          .fontColor($r('app.color.font_color_level2'))
+                          .decoration({
+                            type: TextDecorationType.LineThrough
+                          })
+                      }
                     }
+                    .width('100%')
                   }
+                  .width('100%')
+                  .alignItems(HorizontalAlign.Start)
                 }
                 .width('100%')
-                .padding(12)
+                .padding(8)
                 .borderRadius(8)
                 .backgroundColor($r('app.color.background_color_grey'))
               }, (item: CompareProductItem) => item.id + '_' + this.refreshTrigger)
@@ -659,9 +700,10 @@ export struct SubCategoryPage {
             .indicator(false)
             .displayCount(this.compareManager.getSelectedCount() <= 2 ?
             this.compareManager.getSelectedCount() : 2)
-            .itemSpace(12)
+            .itemSpace(8)
+            .height(260)
           }
-          .padding({ left: 16, right: 16 })
+          .padding({ left: 12, right: 12 })
           .width('100%')
         }
         .layoutWeight(1)

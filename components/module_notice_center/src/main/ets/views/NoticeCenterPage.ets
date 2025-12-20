@@ -18,10 +18,18 @@ export struct NoticeCenterPage {
   @Local
   loading:boolean = false
 
+  @Computed
+  get unreadTotal(): number {
+    let total = 0;
+    this.groups.forEach(item => total += item.unreadCount);
+    return total;
+  }
+
   build() {
     NavDestination() {
       Column() {
         this.buildHeader()
+        this.buildHero()
         if(this.loading){
           LoadingProgress().width(32).height(32).layoutWeight(1)
         }else{
@@ -47,7 +55,7 @@ export struct NoticeCenterPage {
 
   @Builder
   buildHeader() {
-    Row() {
+    Row({ space: 12 }) {
       if (this.stack?.size?.()) {
         Image($r('app.media.ic_back'))
           .width(40)
@@ -71,82 +79,127 @@ export struct NoticeCenterPage {
         .fontColor($r('app.color.font_color_level1'))
         .fontWeight(FontWeight.Bold)
       Blank()
-      Row() {
-        SymbolGlyph($r('sys.symbol.clean'))
-          .fontSize(24)
-          .fontColor([$r('sys.color.font_primary')])
-      }
-      .width(40)
-      .height(40)
-      .borderRadius(20)
-      .backgroundColor($r('sys.color.comp_background_tertiary'))
-      .justifyContent(FlexAlign.Center)
-      .onClick(() => {
-        NoticeApis.changeAllNoticeReadStatus().then(async (res) => {
-          if (res === 0) {
-            await this.getMessageGroup()
-            this.getUIContext().getPromptAction().showToast({
-              message: '操作成功',
-            })
-          }
-        })
-      })
+      this.buildClearAll()
     }
     .width('100%')
   }
 
   @Builder
+  buildClearAll() {
+    Row() {
+      SymbolGlyph($r('sys.symbol.clean'))
+        .fontSize(22)
+        .fontColor([$r('sys.color.font_primary')])
+    }
+    .width(42)
+    .height(42)
+    .borderRadius(21)
+    .backgroundColor('rgba(0,0,0,0.04)')
+    .justifyContent(FlexAlign.Center)
+    .onClick(() => {
+      NoticeApis.changeAllNoticeReadStatus().then(async (res) => {
+        if (res === 0) {
+          await this.getMessageGroup()
+          this.getUIContext().getPromptAction().showToast({
+            message: '操作成功',
+          })
+        }
+      })
+    })
+  }
+
+  @Builder
+  buildHero() {
+    Column({ space: 8 }) {
+      Text('收件箱概览')
+        .fontSize(14)
+        .fontColor('#8A8A9E')
+
+      Row({ space: 12 }) {
+        Column({ space: 4 }) {
+          Text('未读消息')
+            .fontSize(12)
+            .fontColor('#8A8A9E')
+          Text(`${this.unreadTotal}`)
+            .fontSize(28)
+            .fontWeight(FontWeight.Bold)
+            .fontColor($r('app.color.theme_color'))
+        }
+        .padding({ left: 14, right: 14, top: 12, bottom: 12 })
+        .backgroundColor('rgba(255,77,142,0.08)')
+        .borderRadius(16)
+
+        Column({ space: 4 }) {
+          Text('全部分组')
+            .fontSize(12)
+            .fontColor('#8A8A9E')
+          Text(`${this.groups.length}`)
+            .fontSize(18)
+            .fontWeight(FontWeight.Medium)
+            .fontColor('#2C2F36')
+        }
+        .padding({ left: 14, right: 14, top: 12, bottom: 12 })
+        .backgroundColor('#FFFFFF')
+        .borderRadius(16)
+        .shadow({ radius: 12, color: 'rgba(0,0,0,0.04)', offsetX: 0, offsetY: 4 })
+      }
+    }
+    .padding({ top: 12, bottom: 4 })
+  }
+
+  @Builder
   buildMessageGroup() {
-    List() {
+    List({ space: 12 }) {
       ForEach(this.groups, (group: MessageGroup) => {
         ListItem() {
-          Row() {
-            Badge({
-              count: group.unreadCount,
-              style: {
-                badgeSize: 16,
-                badgeColor: $r('app.color.theme_color'),
-                fontWeight: FontWeight.Medium,
-                fontSize: 10,
-              },
-              position: BadgePosition.RightTop,
-            }) {
-              Image(group.icon)
-                .width(48)
-                .height(48)
-                .borderRadius(24)
-            }
-            .margin({ right: $r('app.string.space_s') })
+          Column({ space: 8 }) {
+            Row({ space: 12 }) {
+              Badge({
+                count: group.unreadCount,
+                style: {
+                  badgeSize: 16,
+                  badgeColor: $r('app.color.theme_color'),
+                  fontWeight: FontWeight.Medium,
+                  fontSize: 10,
+                },
+                position: BadgePosition.RightTop,
+              }) {
+                Image(group.icon)
+                  .width(52)
+                  .height(52)
+                  .borderRadius(16)
+              }
 
-            Column({ space: 4 }) {
-              Row() {
-                Text(group.title)
-                  .layoutWeight(1)
+              Column({ space: 6 }) {
+                Row({ space: 6 }) {
+                  Text(group.title)
+                    .layoutWeight(1)
+                    .maxLines(1)
+                    .textOverflow({ overflow: TextOverflow.Ellipsis })
+                    .fontWeight(FontWeight.Medium)
+                  Text(formatTimestamp(group.latestTime))
+                    .fontSize(12)
+                    .fontColor('#8A8A9E')
+                }
+
+                Text(group.latestContent)
+                  .width('100%')
+                  .fontSize(13)
+                  .fontColor('#4B4F59')
                   .maxLines(1)
                   .textOverflow({ overflow: TextOverflow.Ellipsis })
-                  .fontWeight(FontWeight.Medium)
-                Text(formatTimestamp(group.latestTime))
-                  .fontSize(12)
-                  .fontColor($r('app.color.font_color_level2'))
-
               }
-              .width('100%')
+              .layoutWeight(1)
 
-
-              Text(group.latestContent)
-                .width('100%')
-                .fontSize(12)
-                .fontColor($r('app.color.font_color_level2'))
-                .maxLines(1)
-                .textOverflow({ overflow: TextOverflow.Ellipsis })
+              SymbolGlyph($r('sys.symbol.chevron_right'))
+                .fontSize(18)
+                .fontColor([$r('sys.color.font_secondary')])
             }
-            .justifyContent(FlexAlign.Start)
-            .layoutWeight(1)
           }
-          .padding({
-            top: $r('app.string.space_m'),
-            bottom: $r('app.string.space_m'),
-          })
+          .padding({ left: 12, right: 12, top: 12, bottom: 12 })
+          .backgroundColor($r('app.color.background_color_white'))
+          .borderRadius(16)
+          .shadow({ radius: 10, color: 'rgba(0,0,0,0.06)', offsetX: 0, offsetY: 4 })
           .onClick(() => {
             this.stack.pushPath({ name: NoticeRouterMap.NOTICE_LIST, param: group })
             NoticeApis.changeNoticeReadStatus(group.type)
@@ -154,12 +207,8 @@ export struct NoticeCenterPage {
         }
       }, (group: MessageGroup) => group.type + group.title)
     }
-    .divider({
-      strokeWidth: 1,
-      startMargin: 56,
-    })
     .scrollBar(BarState.Off)
-    .padding({ top: $r('app.string.space_l') })
+    .padding({ top: 12, bottom: 12 })
   }
 
   async getMessageGroup() {

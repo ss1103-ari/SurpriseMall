@@ -68,14 +68,8 @@ struct MemberBenefitsPage {
         }
         .fontWeight(FontWeight.Medium)
         .margin({ right: $r('app.float.space_s') })
-
-        Image($r('app.media.ic_arrow_right'))
-          .width(16)
-          .height(16)
       }
-      .onClick(() => {
-        routerStack.pushPath({ name: RouterMap.USER_POINTS_RECORD })
-      })
+      // 移除路由跳转：USER_POINTS_RECORD 已被删除
 
       Text(this.vm.isCheckedToday ? '今日积分已领取，坚持领取积分可兑换更多好物' :
         '今天还没有签到，快点击签到领取积分吧~')
@@ -117,14 +111,9 @@ struct MemberBenefitsPage {
                   .controlSize(ControlSize.SMALL)
                   .backgroundColor($r('app.color.theme_color'))
                   .enabled(this.vm.isProductValid(product.price))
+                  // 移除路由跳转：USER_REDEMPTION_SUBMIT 已被删除
                   .onClick(() => {
-                    routerStack.pushPath({
-                      name: RouterMap.USER_REDEMPTION_SUBMIT,
-                      param: product,
-                      onPop: () => {
-                        this.vm.getUserPoints()
-                      },
-                    })
+                    // TODO: 实现兑换逻辑
                   })
               }
               .width($r('app.string.size_percent_full'))

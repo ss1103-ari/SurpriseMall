@@ -26,12 +26,14 @@ export struct NoticeListPage {
       if (this.isLoading) {
         LoadingProgress().height(32)
       } else if (!this.list.length) {
-        Column() {
-          Image($r('app.media.ic_search_empty'))
-            .width(120)
+        Column({ space: 12 }) {
+          Image($r('app.media.ic_search_empty')).width(120).opacity(0.8)
           Text('暂无消息通知')
+            .fontSize(14)
+            .fontColor('#8A8A9E')
+          Text('保持关注，我们会在第一时间推送重要消息')
             .fontSize(12)
-            .fontColor($r('app.color.font_color_level2'))
+            .fontColor('#C4C6D1')
         }
         .layoutWeight(1)
         .justifyContent(FlexAlign.Center)
@@ -93,26 +95,49 @@ export struct NoticeListPage {
   @Builder
   buildMessageCard(message: MessageItem) {
     if (this.group) {
-      Column() {
-        Row() {
+      Column({ space: 8 }) {
+        Row({ space: 6 }) {
           Image(this.group.icon)
-            .height(16)
-            .margin({ right: $r('app.string.space_xs') })
+            .width(24)
+            .height(24)
+            .borderRadius(8)
 
-          Text(this.group.title).contentStyle()
-          Blank()
-          Text(formatTimestamp(message.timestamp)).contentStyle()
+          Column({ space: 2 }) {
+            Text(this.group.title)
+              .fontSize(13)
+              .fontWeight(FontWeight.Medium)
+              .fontColor('#2C2F36')
+            Text(formatTimestamp(message.timestamp))
+              .contentStyle()
+          }
+
+          Blank().layoutWeight(1)
+
+          if (!message.isRead) {
+            Text('未读')
+              .fontSize(11)
+              .fontColor($r('app.color.theme_color'))
+              .padding({ left: 8, right: 8, top: 4, bottom: 4 })
+              .backgroundColor('rgba(255,77,142,0.08)')
+              .borderRadius(12)
+          }
         }
-        .width($r('app.string.size_percent_full'))
 
-        Text(message.title).titleStyle()
-        Text(message.content).contentStyle()
+        Text(message.title)
+          .titleStyle()
+          .fontSize(15)
+
+        Text(message.content)
+          .contentStyle()
+          .fontSize(13)
+          .lineHeight(18)
       }
       .backgroundColor($r('app.color.background_color_white'))
       .borderRadius($r('app.string.border_radius_16'))
       .padding($r('app.string.space_m'))
       .width($r('app.string.size_percent_full'))
       .alignItems(HorizontalAlign.Start)
+      .shadow({ radius: 10, color: 'rgba(0,0,0,0.05)', offsetX: 0, offsetY: 4 })
     }
 
   }

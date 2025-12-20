@@ -1,6 +1,6 @@
 import { iData, RouterMap, routerStack } from 'lib_foundation';
-import { CustomServiceSheet } from 'lib_widget';
-import { FeedbackRouteMap } from 'module_feedback';
+// import { CustomServiceSheet } from 'lib_widget';
+// import { FeedbackRouteMap } from 'module_feedback';
 import { NoticeRouterMap } from 'module_notice_center';
 import { MainMenuOption, SubMenuOption } from '../commons/Enums';
 import { MainMenuItem, SubMenuItem } from '../commons/Types';
@@ -34,16 +34,16 @@ export class ProfileUtil {
       icon: $r('sys.symbol.arrow_counterclockwise_clock'),
       label: '浏览历史',
     },
-    {
-      type: SubMenuOption.FEEDBACK,
-      icon: $r('sys.symbol.doc_plaintext_and_pencil'),
-      label: '意见反馈',
-    },
-    {
-      type: SubMenuOption.CUSTOM_SERVICE,
-      icon: $r('sys.symbol.service'),
-      label: '联系客服',
-    },
+    // {
+    //   type: SubMenuOption.FEEDBACK,
+    //   icon: $r('sys.symbol.doc_plaintext_and_pencil'),
+    //   label: '意见反馈',
+    // },
+    // {
+    //   type: SubMenuOption.CUSTOM_SERVICE,
+    //   icon: $r('sys.symbol.service'),
+    //   label: '联系客服',
+    // },
     {
       type: SubMenuOption.SETTINGS,
       icon: $r('sys.symbol.gearshape'),
@@ -81,12 +81,12 @@ export class ProfileUtil {
         }
         routerStack.pushPath({ name: RouterMap.USER_VIEW_HISTORY });
         break;
-      case SubMenuOption.FEEDBACK:
-        routerStack.pushPath({ name: FeedbackRouteMap.FeedbackSubmit });
-        break;
-      case SubMenuOption.CUSTOM_SERVICE:
-        CustomServiceSheet.show();
-        break;
+      // case SubMenuOption.FEEDBACK:
+      //   routerStack.pushPath({ name: FeedbackRouteMap.FeedbackSubmit });
+      //   break;
+      // case SubMenuOption.CUSTOM_SERVICE:
+      //   CustomServiceSheet.show();
+      //   break;
       case SubMenuOption.SETTINGS:
         routerStack.pushPathByName(RouterMap.SETTING, null);
         break;

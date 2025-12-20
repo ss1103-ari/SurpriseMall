@@ -40,17 +40,6 @@ export class MockHomeConfig {
       subCategory: subCategoryMock,
     },
     {
-      id: '4',
-      label: '安睡香氛',
-      iconUrl: 'app://dev/media/category/icon4.png',
-    },
-    {
-      id: '5',
-      label: '福利',
-      subCategory: subCategoryMock,
-      iconUrl: 'app://dev/media/category/icon5.png',
-    },
-    {
       id: '6',
       label: '运动休闲',
       iconUrl: 'app://dev/media/category/icon6.png',
@@ -61,11 +50,6 @@ export class MockHomeConfig {
       iconUrl: 'app://dev/media/category/icon7.png',
     },
     {
-      id: '8',
-      label: '折扣商品',
-      iconUrl: 'app://dev/media/category/icon8.png',
-    },
-    {
       id: '9',
       label: '美妆彩妆',
       iconUrl: 'app://dev/media/category/icon9.png',
@@ -74,6 +58,11 @@ export class MockHomeConfig {
       id: '10',
       label: '饰品首饰',
       iconUrl: 'app://dev/media/category/icon10.png',
+    },
+    {
+      id: '11',
+      label: '电子数码',
+      iconUrl: 'app://dev/media/category/icon4.png',
     },
   ];
   static readonly categoryDataList: ProductSummaryItem[] = [

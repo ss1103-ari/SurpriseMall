@@ -9,7 +9,7 @@ export class IColor {
   public static readonly BACKGROUND: ResourceStr = '#F2F1F3F5';
 
   // 高亮红粉色 (用于主题色)
-  public static readonly THEME_PRIMARY: ResourceStr = '#FFE64566';
+  public static readonly THEME_PRIMARY: ResourceStr = '#18A999';
 
   // 黑色 5% 透明
   public static readonly BLACK_TRANSPARENT_5: ResourceStr = '#0D000000';

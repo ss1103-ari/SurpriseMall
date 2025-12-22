@@ -34,28 +34,29 @@ export class EditProfileVM {
     error: BusinessError,
     data: functionalButtonComponentManager.ChooseAvatarResult,
   ) {
-    if (error) {
-      promptAction.showToast({ message: '获取头像失败，请稍后重试' });
-      return;
+    promptAction.showToast({ message: '当前版本暂不支持修改头像' });
+    return;
+  }
+
+  private resolveAvatarPath(uri: string): string | null {
+    // 支持 file://，以及常见的 content://、datashare:// 形式
+    if (!uri) {
+      return null;
     }
-    let avatarFile: fs.File | null = null;
-    try {
-      avatarFile = fs.openSync(data.avatarUri!, fs.OpenMode.READ_ONLY);
-      let newPath =
-        getContext().filesDir + `/${util.generateRandomUUID(false)}.png`;
-      fs.copyFileSync(avatarFile.fd, newPath);
-      this.avatar = 'file://' + newPath;
-    } catch (err) {
-      console.error('get photo error:' + err);
-    } finally {
-      if (avatarFile) {
-        try {
-          fs.closeSync(avatarFile);
-        } catch (err) {
-          console.error('close file failed,error:' + JSON.stringify(err));
-        }
-      }
+    if (uri.startsWith('file://')) {
+      return uri.slice('file://'.length);
     }
+    if (uri.startsWith('content://')) {
+      return uri; // 直接返回原 URI，供 Image 使用
+    }
+    if (uri.startsWith('datashare://')) {
+      return uri; // 直接返回原 URI，供 Image 使用
+    }
+    // 兜底：如果看起来像绝对路径，直接返回
+    if (uri.startsWith('/')) {
+      return uri;
+    }
+    return null;
   }
 
   handleSave() {

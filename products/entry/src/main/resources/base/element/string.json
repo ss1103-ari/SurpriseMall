@@ -23,6 +23,14 @@
     {
       "name": "agcit_huawei_comprehensive_mall",
       "value": "1.0.2"
+    },
+    {
+      "name": "permission_read_imagevideo_reason",
+      "value": "用于读取本地的图片和视频内容，便于展示媒体资源"
+    },
+    {
+      "name": "permission_write_imagevideo_reason",
+      "value": "用于保存或更新图片和视频到本地媒体库"
     }
   ]
 }

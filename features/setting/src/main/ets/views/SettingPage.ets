@@ -1,6 +1,11 @@
 import { LanguageManager, LanguageType, LanguageConfig, iData, routerStack, RouterMap, WindowUtil, ThemeManager, ThemeType, THEME_CONFIGS, ThemeConfig } from 'lib_foundation'
 import { LanguageSelector, NavTitleBar, CommonConfirmDialog } from 'lib_widget'
 
+interface AgreementParam {
+  label: string
+  url: string
+}
+
 /**
  * 增强版设置页面 - 包含语言和主题切换
  */
@@ -262,9 +267,14 @@ export struct SettingPage {
                 .padding({ left: 16, bottom: 8 })
 
               Column() {
-                this.buildSimpleSettingItem('关于我们', '')
-                this.buildSimpleSettingItem('隐私政策', '')
-                this.buildSimpleSettingItem('用户协议', '')
+                this.buildSettingItem('关于我们', '', true, () => {
+                  const param: AgreementParam = { label: '关于我们', url: 'resource://rawfile/static/html/authentication-terms.html' }
+                  routerStack.pushPathByName(RouterMap.SETTING_AGREEMENT, param)
+                })
+                this.buildSettingItem('用户协议', '', true, () => {
+                  const param: AgreementParam = { label: '用户协议', url: 'resource://rawfile/static/html/user-agreement.html' }
+                  routerStack.pushPathByName(RouterMap.SETTING_AGREEMENT, param)
+                })
                 this.buildSimpleSettingItem('版本号', 'v1.0.0')
               }
               .width('100%')

@@ -14,7 +14,6 @@ import {
   BreakpointTypeEnum,
 } from 'lib_foundation';
 import { CategoryItem, HomeApis } from 'lib_network';
-import { CustomScanOptions, ScanRouterMap } from 'module_product_scan';
 import { LoneTakeAnimationsTransition, LongTakeTransitionParam } from 'module_transition';
 
 const TAG: string = '[HomePageVM]';
@@ -65,36 +64,6 @@ export class HomePageVM {
 
   public jumpToCategoryPage(id: string) {
     routerStack.pushPathByName(RouterMap.PRODUCT_CATEGORY, id);
-  }
-
-  public jumpToScanPage() {
-    routerStack.pushPath({
-      name: ScanRouterMap.CUSTOM_SCAN_PAGE,
-      param: {
-        enableMultiMode: true,
-        enableAlbum: true,
-        handleScanResult: (url: string) => {
-          const id = url.split('/').pop();
-          if (id) {
-            routerStack.pushPath({
-              name: RouterMap.PRODUCT_INFO,
-              param: id,
-            });
-          } else {
-            WindowUtil.toast('未识别到有效商品，请重新扫描');
-          }
-        },
-        handlePhotoResult: (uri: string | PixelMap) => {
-          if (typeof uri === 'string') {
-            this._readFileToPixelMap(uri).then((res) => {
-              this._getSegmentationImage(res);
-            });
-          } else {
-            this._getSegmentationImage(uri);
-          }
-        },
-      } as CustomScanOptions,
-    });
   }
 
   public jumpToSearchPage(uiContext: UIContext, snapShotComponentId: string) {

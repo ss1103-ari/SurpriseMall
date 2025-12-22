@@ -20,62 +20,8 @@ const subCategoryMock: SubCategoryItem[] = [
 ];
 
 export class MockHomeConfig {
-  static readonly categoryBarList: CategoryItem[] = [
-    {
-      id: '1',
-      label: '精选',
-      iconUrl: 'app://dev/media/category/icon1.png',
-      subCategory: subCategoryMock,
-    },
-    {
-      id: '2',
-      label: '清洁用品',
-      iconUrl: 'app://dev/media/category/icon2.png',
-      subCategory: subCategoryMock,
-    },
-    {
-      id: '3',
-      label: '全棉用品',
-      iconUrl: 'app://dev/media/category/icon3.png',
-      subCategory: subCategoryMock,
-    },
-    {
-      id: '4',
-      label: '安睡香氛',
-      iconUrl: 'app://dev/media/category/icon4.png',
-    },
-    {
-      id: '5',
-      label: '福利',
-      subCategory: subCategoryMock,
-      iconUrl: 'app://dev/media/category/icon5.png',
-    },
-    {
-      id: '6',
-      label: '运动休闲',
-      iconUrl: 'app://dev/media/category/icon6.png',
-    },
-    {
-      id: '7',
-      label: '成人服装',
-      iconUrl: 'app://dev/media/category/icon7.png',
-    },
-    {
-      id: '8',
-      label: '折扣商品',
-      iconUrl: 'app://dev/media/category/icon8.png',
-    },
-    {
-      id: '9',
-      label: '美妆彩妆',
-      iconUrl: 'app://dev/media/category/icon9.png',
-    },
-    {
-      id: '10',
-      label: '饰品首饰',
-      iconUrl: 'app://dev/media/category/icon10.png',
-    },
-  ];
+  // 首页/分类入口全部清空，避免直接沿用开源模板的“精选”“全棉用品”等文案
+  static readonly categoryBarList: CategoryItem[] = [];
   static readonly categoryDataList: ProductSummaryItem[] = [
     {
       banner: $r('app.media.mock2_white'),

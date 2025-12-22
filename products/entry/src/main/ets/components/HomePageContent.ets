@@ -54,7 +54,6 @@ export struct HomePageContent {
   build() {
     Column({ space: 12 }) {
       this.bannerBuilder();
-      this.categoryBuilder();
       ProductWaterFlow({
         preId: 'home/',
         openSwiper: true,
@@ -89,8 +88,8 @@ export struct HomePageContent {
       }, (item: ResourceStr, index: number) => index + JSON.stringify(item));
     }
     .width('100%')
-    .indicator(false)
-    .autoPlay(true)
+    .indicator(true)
+    .autoPlay(false)
     .aspectRatio(this.bannerAspectRatio)
     .clip(true)
     .borderRadius($r('app.float.border_radius_l'));

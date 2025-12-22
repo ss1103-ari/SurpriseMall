@@ -25,6 +25,18 @@ interface SimpleOrderStatusConfig {
   type: number;
 }
 
+interface SimpleMenuItemConfig {
+  icon: ResourceStr;
+  label: string;
+  type: MainMenuOption;
+}
+
+interface SimpleOrderStatusConfig {
+  icon: ResourceStr;
+  label: string;
+  type: number;
+}
+
 @Builder
 export function buildProfilePage() {
   ProfilePage();
@@ -41,6 +53,7 @@ export struct ProfilePage {
       Scroll() {
         Column({ space: 8 }) {
           if (BreakpointSystem.currentBreakpoint.value === BreakpointTypeEnum.LG) {
+            Column({ space: 16 }) {
             Column({ space: 16 }) {
               Row() {
                 buildUserInfoArea()
@@ -61,16 +74,21 @@ export struct ProfilePage {
           buildSubMenuArea()
         }
         .padding({ bottom: 20 })
+        }
+        .padding({ bottom: 20 })
       }
       .layoutWeight(1)
       .align(Alignment.Top)
       .edgeEffect(EdgeEffect.Spring)
       .scrollBar(BarState.Off)
       .padding({ left: $r('app.string.space_l'), right: $r('app.string.space_l'), top: 8 })
+      .padding({ left: $r('app.string.space_l'), right: $r('app.string.space_l'), top: 8 })
     }
     .height('100%')
     .width('100%')
     .linearGradient({
+      angle: 180,
+      colors: [['#FFFFFF', 0], ['#F5F7FA', 0.6], ['#F0F3F8', 1]]
       angle: 180,
       colors: [['#FFFFFF', 0], ['#F5F7FA', 0.6], ['#F0F3F8', 1]]
     })
@@ -81,6 +99,95 @@ export struct ProfilePage {
 
 @Builder
 function buildUserInfoArea() {
+  if (iData.global.isLogin) {
+    Column() {
+      // 彩色渐变背景卡片
+      Row({ space: 16 }) {
+        Stack() {
+          // VIP徽章背景圆形
+          Column()
+            .width(72)
+            .height(72)
+            .linearGradient({
+              angle: 135,
+              colors: [['#FFD700', 0], ['#FFA500', 1]]
+            })
+            .borderRadius(36)
+            .opacity(0.15);
+
+          // 头像
+          Image(iData.global.userInfo.avatar ? iData.global.userInfo.avatar : $r('app.media.default_avatar'))
+            .width(64)
+            .height(64)
+            .borderRadius(64)
+            .draggable(false)
+            .border({ width: 2, color: '#FFFFFF' });
+
+          // VIP标签
+          Column() {
+            Text('VIP')
+              .fontSize(8)
+              .fontWeight(FontWeight.Bold)
+              .fontColor('#FFFFFF')
+              .textAlign(TextAlign.Center);
+          }
+          .width(26)
+          .height(26)
+          .linearGradient({
+            angle: 135,
+            colors: [['#FFD700', 0], ['#FFA500', 1]]
+          })
+          .borderRadius(13)
+          .justifyContent(FlexAlign.Center)
+          .alignItems(HorizontalAlign.Center)
+          .position({ bottom: -2, right: -2 })
+          .border({ width: 2, color: '#FFFFFF' });
+        }
+        .width(72)
+        .height(72)
+        .alignContent(Alignment.Center);
+
+        Column({ space: 8 }) {
+          Text(iData.global.userInfo.nickname ? iData.global.userInfo.nickname : '华为用户')
+            .fontSize(20)
+            .fontWeight(FontWeight.Bold)
+            .fontColor('#FFFFFF');
+
+          // 会员等级显示
+          Row({ space: 6 }) {
+            Circle()
+              .width(6)
+              .height(6)
+              .backgroundColor('#FFD700');
+            Text('会员等级：黄金会员')
+              .fontSize(12)
+              .fontColor('#FFE4B5');
+          }
+
+          Text(iData.global.userInfo.anonymousPhone)
+            .fontSize(12)
+            .fontColor('#FFFFFF');
+        }
+        .layoutWeight(1)
+        .alignItems(HorizontalAlign.Start)
+        .justifyContent(FlexAlign.Center)
+      }
+      .width('100%')
+      .padding({ left: 16, right: 16, top: 20, bottom: 20 })
+      .alignItems(VerticalAlign.Center)
+    }
+    .width('100%')
+    .linearGradient({
+      angle: 135,
+      colors: [['#FF69B4', 0], ['#87CEEB', 1]]
+    })
+    .borderRadius(18)
+    .shadow({
+      radius: 8,
+      color: 'rgba(255, 105, 180, 0.3)',
+      offsetX: 0,
+      offsetY: 4
+    })
   if (iData.global.isLogin) {
     Column() {
       // 彩色渐变背景卡片
@@ -224,6 +331,59 @@ function buildUserInfoArea() {
       offsetX: 0,
       offsetY: 4
     })
+      routerStack.pushPath({ name: RouterMap.USER_PROFILE_EDIT });
+    })
+  } else {
+    Column({ space: 12 }) {
+      Row({ space: 12 }) {
+        Image($r('app.media.default_avatar'))
+          .width(56)
+          .height(56)
+          .borderRadius(56)
+          .draggable(false)
+          .opacity(0.3);
+
+        Column({ space: 4 }) {
+          Text('登录账户')
+            .fontSize(18)
+            .fontWeight(FontWeight.Bold)
+            .fontColor('#FFFFFF');
+          Text('享受专属优惠和福利')
+            .fontSize(12)
+            .fontColor('#F0F0F0');
+        }
+        .layoutWeight(1)
+        .alignItems(HorizontalAlign.Start)
+        .justifyContent(FlexAlign.Center)
+      }
+      .width('100%')
+      .alignItems(VerticalAlign.Center)
+
+      Button('立即登录')
+        .width('100%')
+        .height(44)
+        .backgroundColor('#FFFFFF')
+        .fontColor('#FF69B4')
+        .fontSize(14)
+        .fontWeight(FontWeight.Bold)
+        .borderRadius(10)
+        .onClick(() => {
+          promptLogin();
+        })
+    }
+    .width('100%')
+    .linearGradient({
+      angle: 135,
+      colors: [['#FF69B4', 0], ['#87CEEB', 1]]
+    })
+    .borderRadius(18)
+    .padding(16)
+    .shadow({
+      radius: 8,
+      color: 'rgba(255, 105, 180, 0.3)',
+      offsetX: 0,
+      offsetY: 4
+    })
   }
 }
 
@@ -294,32 +454,33 @@ function buildMainMenuArea() {
     }
 
     GridItem() {
-      AddressManage({
-        navPathStack: routerStack,
-        onBeforeNavigate: () => {
-          if (! iData.global.isLogin) {
-            promptLogin();
-            return false;
-          }
-          return true;
-        },
-      }) {
-        Column({ space: 12 }) {
-          Image($r('app.media.ic_mine_address'))
-            .width(24)
-            .height(24)
-            .fillColor('#00D96F');
+      Column({ space: 12 }) {
+        Image($r('app.media.ic_mine_address'))
+          .width(24)
+          .height(24)
+          .fillColor('#00D96F');
 
-          Text('地址管理')
-            .fontSize(13)
-            .fontColor('#333333')
-            .fontWeight(FontWeight.Medium)
-            .textAlign(TextAlign.Center);
-        }
-        .width('100%')
-        .alignItems(HorizontalAlign.Center)
-        .justifyContent(FlexAlign.Center);
+        Text('地址管理')
+          .fontSize(13)
+          .fontColor('#333333')
+          .fontWeight(FontWeight.Medium)
+          .textAlign(TextAlign.Center);
       }
+      .width('100%')
+      .alignItems(HorizontalAlign.Center)
+      .justifyContent(FlexAlign.Center)
+      .onClick(() => {
+        AddressManage({
+          navPathStack: routerStack,
+          onBeforeNavigate: () => {
+            if (! iData.global.isLogin) {
+              promptLogin();
+              return false;
+            }
+            return true;
+          },
+        });
+      })
     }
   }
   .columnsTemplate('1fr 1fr 1fr 1fr')

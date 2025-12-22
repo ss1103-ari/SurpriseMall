@@ -15,7 +15,7 @@ export struct HomePage {
   build(): void {
     Column() {
       NavTitleBar({
-        title: '首页',
+        title: '惊喜好物',
         bgColor: this.vm.isTablet ? $r('app.color.background_color_transparent') :
           $r('app.color.background_color_white'),
       }) {
@@ -48,11 +48,11 @@ export struct HomePage {
               })
                 .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.BOTTOM])
             } else {
-              Text('当前页面加载失败，请重新发起尝试')
+              Text('页面开小差了，点下面再试一次～')
                 .fontSize($r('app.float.font_size_14'))
                 .margin({ bottom: $r('app.float.space_l') })
                 .fontColor($r('sys.color.mask_secondary'));
-              Button('重新加载')
+              Button('再试一次')
                 .backgroundColor($r('app.color.theme_color'))
                 .onClick(() => {
                   this.vm.loadHomePage()
@@ -102,7 +102,7 @@ export struct HomePage {
             Text(str).fontColor($r('app.color.font_color_level2'))
           }, (str: string, index: number) => index + str)
           if (!this.vm.searchList.length) {
-            Text('请输入关键字搜索').fontColor($r('app.color.font_color_level2'))
+            Text('搜一搜今日惊喜好物').fontColor($r('app.color.font_color_level2'))
           }
         }
         .indicator(false)
@@ -128,12 +128,6 @@ export struct HomePage {
       .onClick(() => {
         this.vm.jumpToSearchPage(this.getUIContext(), 'search')
       })
-
-      Image($r('app.media.ic_scan'))
-        .width(40)
-        .onClick(() => {
-          this.vm.jumpToScanPage()
-        })
     }
     .width(this.vm.isTablet ? 400 : $r('app.string.size_percent_full'))
     .height(56)
@@ -151,13 +145,13 @@ export struct HomePage {
       if (this.vm.refreshStatus === RefreshStatus.Refresh) {
         LoadingProgress().width($r('app.float.loading_icon_size'))
       } else if (this.vm.refreshStatus === RefreshStatus.OverDrag) {
-        Text('释放可刷新页面')
+        Text('松手刷新好物')
           .fontColor($r('sys.color.font_secondary'))
           .fontSize($r('sys.float.Body_M'))
           .lineHeight(32)
           .halfLeading(true);
       } else if (this.vm.refreshStatus === RefreshStatus.Drag) {
-        Text('下拉刷新')
+        Text('下拉发现惊喜')
           .fontColor($r('sys.color.font_secondary'))
           .fontSize($r('sys.float.Body_M'))
           .lineHeight(32)

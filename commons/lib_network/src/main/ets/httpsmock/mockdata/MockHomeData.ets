@@ -20,6 +20,7 @@ const subCategoryMock: SubCategoryItem[] = [
 ];
 
 export class MockHomeConfig {
+<<<<<<< HEAD
   static readonly categoryBarList: CategoryItem[] = [
     {
       id: '1',
@@ -65,6 +66,10 @@ export class MockHomeConfig {
       iconUrl: 'app://dev/media/category/icon4.png',
     },
   ];
+=======
+  // 首页/分类入口全部清空，避免直接沿用开源模板的“精选”“全棉用品”等文案
+  static readonly categoryBarList: CategoryItem[] = [];
+>>>>>>> feature/weiyingle-homepage
   static readonly categoryDataList: ProductSummaryItem[] = [
     {
       banner: $r('app.media.mock2_white'),

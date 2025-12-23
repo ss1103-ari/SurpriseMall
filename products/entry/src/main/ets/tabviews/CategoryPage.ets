@@ -35,12 +35,22 @@ export struct CategoryPageContent {
     HomeApis.getHomeConfig().then((res) => {
       if (res.code === 0) {
         this.categoryTabs = res.categoryList;
-        const index = this.categoryTabs.findIndex((item) => item.id === this.initId);
-        if (index >= 0) {
-          this.curIndex = index;
-          if (this.categoryTabs[0].subCategory?.length) {
-            this.getCategoryProductData(this.categoryTabs[0].subCategory[0].id)
-          }
+
+        if (!this.categoryTabs?.length) {
+          this.productList = [];
+          return;
+        }
+
+        const matchedIndex = this.categoryTabs.findIndex((item) => item.id === this.initId);
+        const targetIndex = matchedIndex >= 0 ? matchedIndex : 0;
+
+        this.curIndex = targetIndex;
+
+        const subCategories = this.categoryTabs[targetIndex]?.subCategory ?? [];
+        if (subCategories.length) {
+          this.getCategoryProductData(subCategories[0].id)
+        } else {
+          this.productList = [];
         }
       }
     })

@@ -315,8 +315,9 @@ export struct SubCategoryPage {
           Column() {
             if (this.isLoading && this.dataList.isEmpty()) {
               LoadingProgress()
-                .width(32)
-                .margin({ top: 100 })
+                .width('100%')
+                .height(4)
+                .margin({ top: 0 })
             } else if (!this.dataList.totalCount()) {
               Column({ space: 12 }) {
                 Image($r('app.media.ic_search_empty'))
@@ -471,7 +472,6 @@ export struct SubCategoryPage {
           .aspectRatio(1)
           .borderRadius({ topLeft: 16, topRight: 16 })
           .objectFit(ImageFit.Cover)
-          .opacity(this.compareMode && !this.compareManager.isProductSelected(item.productId) ? 0.5 : 1)
 
         Column({ space: 8 }) {
           Text(item.title)
@@ -536,6 +536,7 @@ export struct SubCategoryPage {
       }
     }
     .width('100%')
+    .opacity(this.compareMode ? (this.refreshTrigger >= 0 && this.compareManager.isProductSelected(item.productId) ? 1 : 0.5) : 1)
   }
 
   @Builder

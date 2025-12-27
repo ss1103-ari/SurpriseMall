@@ -1,4 +1,4 @@
-import { iResourceMgr, RouterMap, routerStack } from 'lib_foundation';
+import { iResourceMgr, resolveResourceToString, RouterMap, routerStack } from 'lib_foundation';
 import { OrderInfo, OrderItem, OrderSkuItem } from 'lib_network';
 import { OrderActionMap, OrderShipmentMap } from '../common/Enums';
 import { MyButtonModifier, OrderAction } from '../common/Types';
@@ -19,14 +19,14 @@ export function buildOrderBaseInfoCard(skuInfo: OrderSkuItem) {
       .margin({ right: 12 })
     Column({ space: 6 }) {
       Text(skuInfo.title)
-        .fontColor('#333333')
+        .fontColor($r('app.color.color_text_primary'))
         .fontWeight(FontWeight.Medium)
         .fontSize(15)
         .maxLines(2)
         .textOverflow({ overflow: TextOverflow.Ellipsis })
       Text(skuInfo.skuDesc)
         .fontSize(13)
-        .fontColor('#999999')
+        .fontColor($r('app.color.color_text_secondary'))
         .maxLines(1)
         .textOverflow({ overflow: TextOverflow.Ellipsis })
     }
@@ -34,21 +34,21 @@ export function buildOrderBaseInfoCard(skuInfo: OrderSkuItem) {
     .layoutWeight(1)
 
     Column({ space: 8 }) {
-      Text('¥' + skuInfo.price)
+      Text(resolveResourceToString($r('app.string.symbol_yuan')) + skuInfo.price)
         .fontSize(16)
-        .fontColor('#333333')
+        .fontColor($r('app.color.color_text_primary'))
         .fontWeight(FontWeight.Bold)
-      Text('x' + skuInfo.count)
+      Text(resolveResourceToString($r('app.string.symbol_multiply')) + skuInfo.count)
         .fontSize(13)
-        .fontColor('#999999')
+        .fontColor($r('app.color.color_text_secondary'))
     }
     .width(60)
     .alignItems(HorizontalAlign.End)
   }
   .alignItems(VerticalAlign.Top)
-  .width($r('app.string.size_percent_full'))
+  .width('100%')
   .padding(12)
-  .backgroundColor('#FAFAFA')
+  .backgroundColor($r('app.color.color_bg_surface'))
   .borderRadius(8)
 }
 
@@ -72,9 +72,9 @@ export function buildButtonList(orderInfo: OrderInfo, buttonSize: ControlSize = 
             })
         }
       }
-    }, (action: OrderAction, index: number) => index + action.label)
+    }, (action: OrderAction, index: number) => index + '_label')
   }
-  .width($r('app.string.size_percent_full'))
+  .width('100%')
   .justifyContent(FlexAlign.End)
 }
 
@@ -86,26 +86,26 @@ export function buildButtonList(orderInfo: OrderInfo, buttonSize: ControlSize = 
 export function buildOrderInfoCard(order: OrderItem) {
   Row() {
     Text(formatFullDate(new Date(order.orderInfo.orderTime)))
-      .fontColor('#999999')
+      .fontColor($r('app.color.color_text_secondary'))
       .fontSize(12)
     
     Row() {
       Text(OrderUtil.getStatusLabel(order.orderInfo.status))
-        .fontColor('#4CAF50')
+        .fontColor($r('app.color.color_success'))
         .fontSize(14)
         .fontWeight(FontWeight.Bold)
       Image($r('app.media.ic_arrow_right'))
         .width(12)
         .height(12)
-        .fillColor('#4CAF50')
+        .fillColor($r('app.color.color_success'))
         .margin({ left: 4 })
     }
   }
-  .width($r('app.string.size_percent_full'))
+  .width('100%')
   .justifyContent(FlexAlign.SpaceBetween)
   .margin({ bottom: 12 })
   .padding({ bottom: 12 })
-  .border({ width: { bottom: 1 }, color: '#F0F0F0' })
+  .border({ width: { bottom: 1 }, color: $r('app.color.color_divider') })
 
   Column({ space: 8 }) {
     ForEach(order.skuInfo, (skuInfo: OrderSkuItem) => {
@@ -119,27 +119,27 @@ export function buildOrderInfoCard(order: OrderItem) {
     
     Row() {
       Text() {
-        Span('总价 ')
+        Span(resolveResourceToString($r('app.string.label_total_price')) + resolveResourceToString($r('app.string.symbol_space')))
           .fontSize(12)
-          .fontColor('#999999')
-        Span('¥' + order.orderInfo.originalPrice)
+          .fontColor($r('app.color.color_text_secondary'))
+        Span(resolveResourceToString($r('app.string.symbol_yuan')) + order.orderInfo.originalPrice)
           .fontSize(12)
-          .fontColor('#999999')
+          .fontColor($r('app.color.color_text_secondary'))
           .decoration({ type: TextDecorationType.LineThrough })
       }
       
       Text() {
-        Span('实付 ')
+        Span(resolveResourceToString($r('app.string.label_amount_paid')) + resolveResourceToString($r('app.string.symbol_space')))
           .fontSize(13)
-          .fontColor('#666666')
-        Span('¥' + order.orderInfo.finalPrice)
+          .fontColor($r('app.color.color_text_tertiary'))
+        Span(resolveResourceToString($r('app.string.symbol_yuan')) + order.orderInfo.finalPrice)
           .fontSize(18)
-          .fontColor('#18A999')
+          .fontColor($r('app.color.color_brand_secondary'))
           .fontWeight(FontWeight.Bold)
       }
       .margin({ left: 16 })
     }
-    .width($r('app.string.size_percent_full'))
+    .width('100%')
     .justifyContent(FlexAlign.End)
     .alignItems(VerticalAlign.Center)
   }

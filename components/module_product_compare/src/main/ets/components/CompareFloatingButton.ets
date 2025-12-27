@@ -38,18 +38,18 @@ export struct CompareFloatingButton {
         Row({ space: 8 }) {
           Stack() {
             Circle({ width: 24, height: 24 })
-              .fill($r('app.color.background_color_white'));
+              .fill($r('app.color.color_bg_card'));
 
             Text(this.selectedCount.toString())
               .fontSize(12)
-              .fontColor($r('app.color.theme_color'))
+              .fontColor($r('app.color.color_brand_primary'))
               .fontWeight(FontWeight.Bold);
           }
           .alignContent(Alignment.Center);
 
-          Text(`对比(${this.selectedCount})`)
+          Text($r('app.string.action_compare_with_count', this.selectedCount))
             .fontSize(14)
-            .fontColor($r('sys.color.ohos_id_color_text_primary_contrary'))
+            .fontColor($r('app.color.color_text_on_primary'))
             .fontWeight(FontWeight.Medium);
         }
         .width('auto')
@@ -60,14 +60,14 @@ export struct CompareFloatingButton {
       .type(ButtonType.Capsule)
       .width('auto')
       .height(44)
-      .backgroundColor($r('app.color.theme_color'))
+      .backgroundColor($r('app.color.color_brand_primary'))
       .onClick(() => {
         this.onShowCompareSheet();
       })
       .margin({ bottom: 16, right: 16 })
       .shadow({
         radius: 8,
-        color: 'rgba(0,0,0,0.2)',
+        color: $r('app.color.color_shadow_medium'),
         offsetX: 0,
         offsetY: 4
       });

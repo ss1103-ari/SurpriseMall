@@ -2,6 +2,7 @@ import { HistorySearchItem } from '../commons/Types';
 import { LengthMetrics, PromptAction } from '@kit.ArkUI';
 import { Constants } from '../commons/Constants';
 import { Logger } from '../utils/Logger';
+import type { ResourceStr } from 'lib_foundation';
 
 const TAG: string = '[HistorySearch]';
 
@@ -10,7 +11,7 @@ export struct HistorySearch {
   @Param
   historyList: HistorySearchItem[] = [];
   @Event
-  handleClickItem: (label: string) => void;
+  handleClickItem: (label: ResourceStr | string) => void;
   @Event
   updateList: (list: HistorySearchItem[]) => void;
   @Local
@@ -41,7 +42,7 @@ export struct HistorySearch {
     if (this.tempHistoryList.length) {
       Column() {
         Row() {
-          Text('历史搜索')
+          Text($r('app.string.search_history_title'))
             .fontSize(14)
             .fontColor(Constants.FONT_COLOR_LEVEL2);
           if (!this.isEdit) {
@@ -51,14 +52,14 @@ export struct HistorySearch {
                 .height(16)
                 .fillColor(Constants.FONT_COLOR_LEVEL2)
                 .margin({ right: Constants.SPACE_XS });
-              Text('删除').labelStyle();
+              Text($r('app.string.action_delete')).labelStyle();
             }
             .onClick(() => {
               this.isEdit = true;
             });
           } else {
             Row() {
-              Text('全部删除')
+              Text($r('app.string.search_history_delete_all'))
                 .labelStyle()
                 .onClick(() => {
                   this.deleteAll();
@@ -67,7 +68,7 @@ export struct HistorySearch {
                 .height(16)
                 .vertical(true)
                 .margin({ left: Constants.SPACE_S, right: Constants.SPACE_S });
-              Text('完成')
+              Text($r('app.string.action_done'))
                 .labelStyle()
                 .onClick(() => {
                   this.updateList?.(this.tempHistoryList);
@@ -95,7 +96,7 @@ export struct HistorySearch {
         });
 
         if (!this.showAll) {
-          Text('查看全部')
+          Text($r('app.string.action_view_all'))
             .labelStyle()
             .margin({ top: Constants.SPACE_S })
             .onClick(() => {
@@ -137,15 +138,15 @@ export struct HistorySearch {
     let promptAction: PromptAction = uiContext.getPromptAction();
     try {
       promptAction.showDialog({
-        message: '确定要清空所有搜索历史吗？',
+        message: $r('app.string.search_history_clear_confirm_message'),
         buttons: [
           {
-            text: '取消',
-            color: Constants.FONT_COLOR_LEVEL2,
+            text: $r('app.string.action_cancel'),
+            color: $r('app.color.color_text_secondary'),
           },
           {
-            text: '删除',
-            color: Constants.THEME_COLOR,
+            text: $r('app.string.action_delete'),
+            color: $r('app.color.color_brand_primary'),
           },
         ],
       }, (err, data) => {

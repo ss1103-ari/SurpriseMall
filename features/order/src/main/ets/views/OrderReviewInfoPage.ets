@@ -27,12 +27,12 @@ export struct OrderReviewInfoPage {
         }
         .scrollBar(BarState.Off)
         .divider({
-          color: $r('sys.color.comp_divider'),
+          color: $r('app.color.color_divider'),
           strokeWidth: 0.5,
         })
       }
     }
-    .title('评价详情')
+    .title($r('app.string.page_review_detail_title'))
     .onReady((context) => {
       this.orderItem = context.pathInfo.param as OrderItem | undefined
     })
@@ -55,7 +55,7 @@ export struct OrderReviewInfoPage {
           }
           .indicator(
             new DotIndicator()
-              .color($r('sys.color.comp_background_secondary'))
+              .color($r('app.color.color_bg_surface_secondary'))
               .selectedColor($r('app.color.theme_color')),
           )
         }

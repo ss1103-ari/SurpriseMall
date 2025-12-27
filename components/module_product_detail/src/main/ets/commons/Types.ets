@@ -1,13 +1,14 @@
 import { ProductOperationType, ReviewMediaType } from './Enums';
+import type { ResourceStr } from 'lib_foundation';
 
 export interface ProductInfo {
   id: string;
   banners: ResourceStr[];
   price: string;
   dashPrice: string;
-  sales: string;
-  title: string;
-  tags: string[];
+  sales: ResourceStr;
+  title: ResourceStr;
+  tags: ResourceStr[];
   logistics: ProductServiceItem[];
   service: ProductServiceItem[];
   pictures: ResourceStr[];
@@ -16,16 +17,16 @@ export interface ProductInfo {
 
 export interface ProductServiceItem {
   icon: ResourceStr;
-  content: string;
+  content: ResourceStr;
 }
 
 export interface ProductSelectionInfo {
   defaultBanner: ResourceStr;
   basicPrice: string;
   priceRange: string;
-  priceRemark: string;
-  totalPriceRemark: string;
-  services: string[];
+  priceRemark: ResourceStr;
+  totalPriceRemark: ResourceStr;
+  services: ResourceStr[];
   skuItems: SkuItem[];
   specOptions: SpecOption[];
   specOptionWithImage: SpecOption | null;
@@ -41,25 +42,25 @@ export interface SkuItem {
 
 export interface SpecValue {
   id: string;
-  text: string;
+  text: ResourceStr;
   image?: ResourceStr;
 }
 
 export interface SpecOption {
   key: string;
-  label: string;
+  label: ResourceStr;
   values: SpecValue[];
 }
 
 export interface ProductReviewItem {
   productId: string;
   userAvatar: ResourceStr;
-  userName: string;
+  userName: ResourceStr;
   skuCode: string;
-  skuDesc: string[];
+  skuDesc: ResourceStr[];
   rating: number;
   date: number; //时间戳
-  content: string;
+  content: ResourceStr;
   mediaList: ReviewMediaItem[];
 }
 

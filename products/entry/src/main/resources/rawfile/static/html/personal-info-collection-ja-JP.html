@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>個人情報収集リスト</title>
+    <style>
+        
+    :root {
+        color-scheme: light dark;
+        --bg: #ffffff;
+        --text: #333333;
+        --card: #f5f5f5;
+        --border: #e0e0e0;
+        --primary: #007aff;
+        --header-bg: #ffffff;
+        --header-text: #000000;
+    }
+    @media (prefers-color-scheme: dark) {
+        :root {
+            --bg: #000000;
+            --text: #e0e0e0;
+            --card: #1c1c1e;
+            --border: #333333;
+            --primary: #0a84ff;
+            --header-bg: #000000;
+            --header-text: #ffffff;
+        }
+    }
+    body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        background-color: var(--bg);
+        color: var(--text);
+        line-height: 1.6;
+        margin: 0;
+        padding: 20px;
+        transition: background-color 0.3s, color 0.3s;
+    }
+    h1 {
+        font-size: 24px;
+        margin-bottom: 20px;
+        text-align: center;
+    }
+    h2 {
+        font-size: 18px;
+        margin-top: 20px;
+        margin-bottom: 10px;
+        color: var(--primary);
+    }
+    p {
+        margin-bottom: 15px;
+        text-align: justify;
+    }
+    ul {
+        margin-bottom: 15px;
+        padding-left: 20px;
+    }
+    li {
+        margin-bottom: 5px;
+    }
+    .container {
+        max-width: 800px;
+        margin: 0 auto;
+    }
+    .header {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        height: 44px;
+        margin-bottom: 20px;
+        background-color: var(--header-bg);
+        color: var(--header-text);
+    }
+    .header-title {
+        font-size: 18px;
+        font-weight: bold;
+    }
+
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="header-title">個人情報収集リスト</div>
+        </div>
+        
+        <p>当社は、正当、合法、かつ必要最小限の原則に従い、本リストに記載された目的のためにお客様の個人情報を収集および使用します。</p>
+        <ul>
+            <li>
+                <strong>アカウント登録</strong>
+                <p>収集情報：電話番号、パスワード</p>
+                <p>使用シーン：ユーザー登録、ログイン</p>
+            </li>
+            <li>
+                <strong>商品購入</strong>
+                <p>収集情報：受取人氏名、電話番号、配送先住所</p>
+                <p>使用シーン：商品配送</p>
+            </li>
+            <li>
+                <strong>カスタマーサービス</strong>
+                <p>収集情報：連絡先、通信記録</p>
+                <p>使用シーン：ユーザーからの問い合わせ、苦情への対応</p>
+            </li>
+        </ul>
+
+    </div>
+</body>
+</html>

@@ -7,6 +7,54 @@
     {
       "name": "agcittype_huawei_comprehensive_mall_module_shopping_cart",
       "value": "serviceComponent"
+    },
+    {
+      "name": "product_title_knitwear",
+      "value": "时尚轻商务系列针织打底纯羊毛内搭"
+    },
+    {
+      "name": "product_title_shirt",
+      "value": "休闲简约经典商务衬衫T恤日系风高级感"
+    },
+    {
+      "name": "sku_pink_160",
+      "value": "粉色;160/80A"
+    },
+    {
+      "name": "sku_pink_165",
+      "value": "粉色;165/84A"
+    },
+    {
+      "name": "sku_pink_170",
+      "value": "粉色;170/88A"
+    },
+    {
+      "name": "sku_white_160",
+      "value": "白色;160/80A"
+    },
+    {
+      "name": "sku_black_s",
+      "value": "黑色;S"
+    },
+    {
+      "name": "sku_black_m",
+      "value": "黑色;M"
+    },
+    {
+      "name": "sku_black_l",
+      "value": "黑色;L"
+    },
+    {
+      "name": "sku_white_s",
+      "value": "白色;S"
+    },
+    {
+      "name": "sku_blue_s",
+      "value": "浅蓝色长袖;S"
+    },
+    {
+      "name": "service_desc",
+      "value": "运费险｜7天无理由"
     }
   ]
 }

@@ -1,4 +1,5 @@
 import { ReviewMediaType } from './Enums';
+import type { ResourceStr } from 'lib_foundation';
 
 export interface ProductReviewItem {
   productId: string;
@@ -20,11 +21,11 @@ export interface ReviewMediaItem {
 export interface OrderSkuItem {
   productId: string;
   skuCode: string;
-  skuDesc: string;
+  skuDesc: ResourceStr;
   count: number;
   banner: ResourceStr;
-  title: string;
-  serviceDesc: string;
+  title: ResourceStr;
+  serviceDesc: ResourceStr;
   dashPrice: number;
   price: number;
 }

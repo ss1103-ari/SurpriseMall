@@ -6,6 +6,7 @@ import { ParsedAddressDTO } from '../model/ParsedAddressDTO';
 import { AddressDTO } from '../model/AddressDTO';
 import { AddressVM } from '../viewmodel/AddressVM';
 import { Config, IColor, IFontSize, IStyle, Operation, ShippingAddressErrorCode } from '../common/CommonConst';
+import { resolveResourceToString } from 'lib_foundation'
 
 import shippingAddress from '@hms.core.account.shippingAddress';
 import pasteboard from '@ohos.pasteboard';
@@ -76,14 +77,14 @@ struct AddressEditPage {
       .height('100%')
       .alignItems(HorizontalAlign.Start)
       .justifyContent(FlexAlign.Start)
-      .backgroundColor(IColor.BACKGROUND)
+      .backgroundColor($r('app.color.color_bg_page'))
       .expandSafeArea([SafeAreaType.SYSTEM, SafeAreaType.CUTOUT], [SafeAreaEdge.BOTTOM, SafeAreaEdge.TOP])
     }
-    .title(this.ctx.operation === Operation.EDIT ? '编辑地址' : '新增地址')
+    .title(this.ctx.operation === Operation.EDIT ? $r('app.string.page_address_edit_title_edit') : $r('app.string.page_address_edit_title_create'))
     .onBackPressed(() => {
       if (this.hasChange) {
         CommonConfirmDialog.show({
-          content: '当前编辑内容未保存，是否确认返回？',
+          content: $r('app.string.address_edit_confirm_discard'),
           confirm: () => {
             this.ctx.navPathStack.pop()
           },
@@ -102,24 +103,24 @@ struct AddressEditPage {
           // 收货人 & 手机号码
           Column() {
             Row() {
-              Text('收货人')
+              Text($r('app.string.address_field_receiver'))
                 .width(56)
                 .fontSize(14)
-                .fontColor(IColor.BLACK_TRANSPARENT_60)
+                .fontColor($r('app.color.color_text_secondary'))
                 .textAlign(TextAlign.Start)
                 .margin({ right: 24 })
-              TextInput({ text: this.address.name, placeholder: '请填写收货人姓名' })
+              TextInput({ text: this.address.name, placeholder: $r('app.string.address_placeholder_receiver') })
                 .layoutWeight(1)
-                .placeholderColor($r('sys.color.font_secondary'))
-                .caretColor(IColor.THEME_PRIMARY)
+                .placeholderColor($r('app.color.color_text_secondary'))
+                .caretColor($r('app.color.color_brand_primary'))
                 .maxLength(25)
-                .fontColor(IColor.BLACK_TRANSPARENT_90)
+                .fontColor($r('app.color.color_text_primary'))
                 .fontSize(14)
                 .placeholderFont({ size: 14 })
                 .borderRadius(0)
                 .padding(0)
                 .maxLines(1)
-                .backgroundColor(IColor.WHITE)
+                .backgroundColor($r('app.color.color_bg_card'))
                 .onChange((value: string) => this.address.name = value)
                 .focusable(this.isFocusable)
             }
@@ -129,27 +130,27 @@ struct AddressEditPage {
 
             Divider()
               .height(IStyle.DIVIDER_HEIGHT)
-              .backgroundColor(IColor.BACKGROUND)
+              .backgroundColor($r('app.color.color_divider'))
             Row() {
-              Text('手机号码')
+              Text($r('app.string.address_field_phone'))
                 .width(56)
                 .fontSize(14)
-                .fontColor(IColor.BLACK_TRANSPARENT_60)
+                .fontColor($r('app.color.color_text_secondary'))
                 .textAlign(TextAlign.Start)
                 .margin({ right: 24 })
-              TextInput({ text: this.address.phone, placeholder: '请填写收货人手机号' })
+              TextInput({ text: this.address.phone, placeholder: $r('app.string.address_placeholder_phone') })
                 .layoutWeight(1)
                 .type(InputType.PhoneNumber)
-                .placeholderColor($r('sys.color.font_secondary'))
-                .caretColor(IColor.THEME_PRIMARY)
+                .placeholderColor($r('app.color.color_text_secondary'))
+                .caretColor($r('app.color.color_brand_primary'))
                 .maxLength(11)
-                .fontColor(IColor.BLACK_TRANSPARENT_90)
+                .fontColor($r('app.color.color_text_primary'))
                 .fontSize(14)
                 .placeholderFont({ size: 14 })
                 .borderRadius(0)
                 .padding(0)
                 .maxLines(1)
-                .backgroundColor(IColor.WHITE)
+                .backgroundColor($r('app.color.color_bg_card'))
                 .onChange((value: string) => this.address.phone = value)
                 .focusable(this.isFocusable)
             }
@@ -158,30 +159,30 @@ struct AddressEditPage {
             .alignItems(VerticalAlign.Center)
           }
           .width('100%')
-          .backgroundColor(IColor.WHITE)
+          .backgroundColor($r('app.color.color_bg_card'))
           .borderRadius(8)
           .padding({ left: 16, right: 16 })
 
           // 所在区域 & 详细地址
           Column() {
             Row() {
-              Text('所在区域')
+              Text($r('app.string.address_field_region'))
                 .width(56)
                 .fontSize(14)
-                .fontColor(IColor.BLACK_TRANSPARENT_60)
+                .fontColor($r('app.color.color_text_secondary'))
                 .textAlign(TextAlign.Start)
                 .margin({ right: 24 })
-              TextInput({ text: this.address.region, placeholder: '省市区县、乡镇等' })
+              TextInput({ text: this.address.region, placeholder: $r('app.string.address_placeholder_region') })
                 .layoutWeight(1)
-                .placeholderColor(IColor.BLACK_TRANSPARENT_40)
+                .placeholderColor($r('app.color.color_text_secondary'))
                 .placeholderFont({ size: 14 })
-                .caretColor(IColor.THEME_PRIMARY)
-                .fontColor(IColor.BLACK_TRANSPARENT_90)
+                .caretColor($r('app.color.color_brand_primary'))
+                .fontColor($r('app.color.color_text_primary'))
                 .fontSize(14)
                 .borderRadius(0)
                 .padding(0)
                 .maxLines(1)
-                .backgroundColor(IColor.WHITE)
+                .backgroundColor($r('app.color.color_bg_card'))
                 .onChange((value: string) => {
                   this.address.province = value;
                   this.address.city = '';
@@ -196,22 +197,22 @@ struct AddressEditPage {
 
             Divider()
               .height(IStyle.DIVIDER_HEIGHT)
-              .backgroundColor(IColor.BACKGROUND)
+              .backgroundColor($r('app.color.color_divider'))
             Row() {
-              Text('详细地址')
+              Text($r('app.string.address_field_detail'))
                 .width(56)
                 .height(48)
                 .fontSize(14)
-                .fontColor(IColor.BLACK_TRANSPARENT_60)
+                .fontColor($r('app.color.color_text_secondary'))
                 .textAlign(TextAlign.Start)
                 .margin({ right: 24 })
-              TextArea({ text: this.address.detail, placeholder: '小区、写字楼、门牌号等' })
-                .selectedBackgroundColor($r('app.color.theme_color'))
+              TextArea({ text: this.address.detail, placeholder: $r('app.string.address_placeholder_detail') })
+                .selectedBackgroundColor($r('app.color.color_brand_primary'))
                 .layoutWeight(1)
-                .placeholderColor(IColor.BLACK_TRANSPARENT_40)
+                .placeholderColor($r('app.color.color_text_secondary'))
                 .placeholderFont({ size: 14 })
-                .caretColor(IColor.THEME_PRIMARY)
-                .fontColor(IColor.BLACK_TRANSPARENT_90)
+                .caretColor($r('app.color.color_brand_primary'))
+                .fontColor($r('app.color.color_text_primary'))
                 .fontSize(14)
                 .maxLength(60)
                 .showCounter(true, { thresholdPercentage: 50, highlightBorder: false })
@@ -219,12 +220,12 @@ struct AddressEditPage {
                 .onChange((value: string) => this.address.detail = value)
                 .borderRadius(0)
                 .padding({
-                  top: (48 - this.measureTextHeight('详细地址', 14)) / 2,
+                  top: (48 - this.measureTextHeight(resolveResourceToString($r('app.string.address_field_detail')), 14)) / 2,
                   bottom: 12,
                   left: 0,
                   right: 0,
                 })
-                .backgroundColor(IColor.WHITE)
+                .backgroundColor($r('app.color.color_bg_card'))
                 .height(80)
                 .focusable(this.isFocusable)
             }
@@ -232,18 +233,18 @@ struct AddressEditPage {
             .alignItems(VerticalAlign.Top)
           }
           .width('100%')
-          .backgroundColor(IColor.WHITE)
+          .backgroundColor($r('app.color.color_bg_card'))
           .borderRadius(8)
           .padding({ left: 16, right: 16 })
           .margin({ top: IStyle.CARD_GAP })
 
           // 设为默认地址
           Row() {
-            Text('设为默认地址')
+            Text($r('app.string.address_action_set_default'))
               .fontSize(14)
-              .fontColor(IColor.BLACK_TRANSPARENT_60)
+              .fontColor($r('app.color.color_text_secondary'))
             Toggle({ type: ToggleType.Switch, isOn: this.address.isDefault })
-              .selectedColor('#18A999')
+              .selectedColor($r('app.color.color_brand_secondary'))
               .onChange((isOn: boolean) => {
                 this.address.isDefault = isOn;
               })
@@ -252,7 +253,7 @@ struct AddressEditPage {
           .height(48)
           .alignItems(VerticalAlign.Center)
           .justifyContent(FlexAlign.SpaceBetween)
-          .backgroundColor(IColor.WHITE)
+          .backgroundColor($r('app.color.color_bg_card'))
           .borderRadius(8)
           .padding({ left: 16, right: 16 })
           .margin({ top: IStyle.CARD_GAP })
@@ -276,11 +277,11 @@ struct AddressEditPage {
   private buildSaveButton(): void {
     Column() {
       Row() {
-        Button('保存')
+        Button($r('app.string.action_save'))
           .width('80%')
           .height(40)
           .fontWeight(500)
-          .backgroundColor('#18A999')
+          .backgroundColor($r('app.color.color_brand_secondary'))
           .onClick(() => {
             if (this.verify()) {
               const address: AddressDTO = this.address.toDTO();
@@ -295,7 +296,7 @@ struct AddressEditPage {
       .alignItems(VerticalAlign.Center)
       .justifyContent(FlexAlign.Center)
     }
-    .backgroundColor(IColor.WHITE)
+    .backgroundColor($r('app.color.color_bg_card'))
     .expandSafeArea([SafeAreaType.SYSTEM, SafeAreaType.CUTOUT], [SafeAreaEdge.BOTTOM, SafeAreaEdge.TOP])
   }
 
@@ -350,7 +351,7 @@ struct AddressEditPage {
       .then((info: shippingAddress.AddressInfo) => {
         // 根据官方文档，当前收货地址仅支持中国境内
         this.address.countryCode = 'CN';
-        this.address.country = '中国';
+        this.address.country = resolveResourceToString($r('app.string.country_china'));
         this.address.name = info.userName;
         this.address.phone = this.formatNational.format(info.mobileNumber).replace(/\s+/g, '');
         this.address.detail = info.detailedAddress ?? '';
@@ -358,7 +359,7 @@ struct AddressEditPage {
         this.address.city = info.cityName;
         this.address.district = info.districtName;
         this.address.street = info.streetName ?? '';
-        this.promptAction.showToast({ message: '获取华为账号地址成功' });
+        this.promptAction.showToast({ message: resolveResourceToString($r('app.string.address_toast_get_huawei_success')) });
       })
       .catch((e: BusinessError<void>) => {
         // 用户未完成操作就退出了地址管理服务
@@ -379,7 +380,7 @@ struct AddressEditPage {
           this.clipboardText = text;
         } else if (result !== PasteButtonOnClickResult.SUCCESS) {
           this.getUIContext().getFocusController().clearFocus();
-          this.showErrorToast('Failed to obtain temporary clipboard permission.');
+          this.showErrorToast(resolveResourceToString($r('app.string.toast_clipboard_permission_failed')));
         }
       }
     } catch (e) {
@@ -414,7 +415,7 @@ struct AddressEditPage {
           this.address.detail = result.detail;
           isSuccess = true;
         }
-        this.promptAction.showToast({ message: isSuccess ? '识别成功' : '识别失败' });
+        this.promptAction.showToast({ message: isSuccess ? resolveResourceToString($r('app.string.toast_parse_success')) : resolveResourceToString($r('app.string.toast_parse_failed')) });
       })
       .catch((e: BusinessError<void>) => {
         this.showErrorToast(e);
@@ -437,8 +438,8 @@ struct AddressEditPage {
     this.promptAction.showToast({
       message: message,
       backgroundBlurStyle: BlurStyle.NONE,
-      backgroundColor: IColor.DEV_TOAST_BG_COLOR,
-      textColor: IColor.BLACK_TRANSPARENT_90,
+      backgroundColor: $r('app.color.color_bg_card'),
+      textColor: $r('app.color.color_text_primary'),
     });
   }
 
@@ -450,19 +451,19 @@ struct AddressEditPage {
 
   private verify(): boolean {
     if (!this.address.name) {
-      this.promptAction.showToast({ message: '请输入收货人姓名' });
+      this.promptAction.showToast({ message: resolveResourceToString($r('app.string.address_validate_receiver_required')) });
       return false;
     }
     if (!this.address.phone) {
-      this.promptAction.showToast({ message: '请输入手机号码' });
+      this.promptAction.showToast({ message: resolveResourceToString($r('app.string.address_validate_phone_required')) });
       return false;
     }
     if (!this.address.region) {
-      this.promptAction.showToast({ message: '请选择所在地区' });
+      this.promptAction.showToast({ message: resolveResourceToString($r('app.string.address_validate_region_required')) });
       return false;
     }
     if (!this.address.detail) {
-      this.promptAction.showToast({ message: '请输入详细地址' });
+      this.promptAction.showToast({ message: resolveResourceToString($r('app.string.address_validate_detail_required')) });
       return false;
     }
     return true;

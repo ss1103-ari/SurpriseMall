@@ -1,7 +1,9 @@
+import type { ResourceStr } from 'lib_foundation';
+
 @ComponentV2
 export struct ContainerColumn {
-  @Param title: string = '';
-  @Param subTitle: string = '';
+  @Param title: ResourceStr = '';
+  @Param subTitle: ResourceStr = '';
   @Param bottomGap: boolean = true
   @BuilderParam customBuilderParam: () => void = this.buildEmpty;
 
@@ -17,7 +19,7 @@ export struct ContainerColumn {
 
         Divider()
           .margin({ top: $r('app.float.space_m'), bottom: $r('app.float.space_m') })
-          .color($r('sys.color.comp_divider'))
+          .color($r('app.color.color_divider'))
       }
 
       this.customBuilderParam();
@@ -25,7 +27,7 @@ export struct ContainerColumn {
     .alignItems(HorizontalAlign.Center)
     .justifyContent(FlexAlign.Center)
     .margin({ bottom: this.bottomGap ? $r('app.float.space_m') : 0 })
-    .backgroundColor($r('app.color.background_color_white'))
+  .backgroundColor($r('app.color.color_bg_card'))
     .borderRadius($r('app.float.border_radius_l'))
     .width($r('app.string.size_percent_full'))
     .padding($r('app.float.space_m'))

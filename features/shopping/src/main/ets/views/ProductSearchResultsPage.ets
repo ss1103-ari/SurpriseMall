@@ -31,13 +31,13 @@ struct ProductSearchResultsPage {
         })
         Blank()
         Row() {
-          Text('筛选')
+          Text($r('app.string.action_filter'))
             .fontSize($r('app.float.font_size_14'))
-            .fontColor($r('app.color.font_color_level2'))
+            .fontColor($r('app.color.color_text_secondary'))
             .margin({ right: $r('app.float.space_s') })
           SymbolGlyph($r('sys.symbol.funnel'))
             .fontSize(16)
-            .fontColor([$r('sys.color.icon_secondary')])
+            .fontColor([$r('app.color.color_icon_secondary')])
         }
         .margin({
           right: $r('app.float.space_l'),
@@ -56,7 +56,7 @@ struct ProductSearchResultsPage {
         bottom: $r('app.float.space_m'),
         left: $r('app.float.space_m'),
       })
-      .backgroundColor($r('app.color.background_color_white'))
+      .backgroundColor($r('app.color.color_bg_card'))
 
       Column() {
         ProductWaterFlow({
@@ -82,11 +82,11 @@ struct ProductSearchResultsPage {
         top: $r('app.float.space_l'),
       })
       .layoutWeight(1)
-      .backgroundColor(Style.BACKGROUND_COLOR_GREY)
+      .backgroundColor($r('app.color.color_bg_page'))
       .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.BOTTOM]);
     }
     .hideTitleBar(true)
-    .backgroundColor($r('app.color.background_color_grey'))
+    .backgroundColor($r('app.color.color_bg_page'))
     .expandSafeArea([SafeAreaType.SYSTEM, SafeAreaType.CUTOUT], [SafeAreaEdge.BOTTOM, SafeAreaEdge.TOP])
     .onReady((context) => {
       const param = context.pathInfo.param as PixelMap | undefined
@@ -101,22 +101,22 @@ struct ProductSearchResultsPage {
   @Builder
   buildHeader() {
     if (this.searchImg) {
-      NavTitleBar({ title: '相关商品', bgColor: $r('app.color.background_color_white') })
+      NavTitleBar({ title: $r('app.string.search_related_products_title'), bgColor: $r('app.color.color_bg_card') })
       Row() {
         Image(this.searchImg)
           .width(40)
           .height(40)
           .borderRadius($r('app.float.border_radius_s'))
           .margin({ right: $r('app.float.space_m') })
-          .backgroundColor($r('app.color.background_color_grey'))
-        Text('以下是扫描实物识别出的相关商品')
+          .backgroundColor($r('app.color.color_bg_page'))
+        Text($r('app.string.search_scan_related_products_desc'))
           .fontSize($r('app.float.font_size_14'))
-          .fontColor($r('app.color.font_color_level2'))
+          .fontColor($r('app.color.color_text_secondary'))
       }
       .width($r('app.string.size_percent_full'))
       .justifyContent(FlexAlign.Start)
       .alignItems(VerticalAlign.Center)
-      .backgroundColor($r('app.color.background_color_white'))
+  .backgroundColor($r('app.color.color_bg_card'))
       .padding($r('app.float.space_l'))
     } else {
       Row() {

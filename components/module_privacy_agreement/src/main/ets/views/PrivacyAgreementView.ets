@@ -17,9 +17,9 @@ export struct PrivacyAgreementView {
   @Param
   themeColor: ResourceColor = $r('app.color.theme_color')
   @Param
-  privacySummary: ResourceStr = '本应用需联网，调用XX、XX权限，获取XX信息，以为您提供XX服务。我们仅在您使用具体功能业务时，才会触发上述行为收集使用相关的个人信息。详情请参阅'
+  privacySummary: ResourceStr = $r('app.string.privacy_summary_default')
   @Param
-  privacyLinkDesc: ResourceStr = 'XX业务与隐私的声明、权限使用说明'
+  privacyLinkDesc: ResourceStr = $r('app.string.privacy_link_desc_default')
   @Param
   privacyLink: ResourceStr = $rawfile('privacy-statement.html')
   @Event
@@ -55,7 +55,7 @@ export struct PrivacyAgreementView {
                 })
               Text(this.appDesc)
                 .fontSize($r('sys.float.Body_M'))
-                .fontColor($r('sys.color.font_secondary'))
+                .fontColor($r('app.color.color_text_secondary'))
             }
           }
           .align(Alignment.Top)
@@ -68,15 +68,15 @@ export struct PrivacyAgreementView {
               .draggable(false)
             this.confirmContentBuilder()
             Row({ space: 16 }) {
-              Button('取消')
+              Button($r('app.string.action_cancel'))
                 .fontColor(this.themeColor)
-                .backgroundColor($r('sys.color.comp_background_tertiary'))
+                .backgroundColor($r('app.color.color_bg_surface_secondary'))
                 .height(40)
                 .layoutWeight(1)
                 .onClick(() => {
                   this.openSheet = true
                 })
-              Button('同意')
+              Button($r('app.string.action_agree'))
                 .height(40)
                 .backgroundColor(this.themeColor)
                 .layoutWeight(1)
@@ -115,15 +115,15 @@ export struct PrivacyAgreementView {
   doubleCheckDialog() {
     Column() {
       Column() {
-        Text(`您需要同意协议才能体验${this.appName}`)
+        Text(`${$r('app.string.privacy_need_agree_prefix')}${this.appName}`)
           .fontWeight(FontWeight.Bold)
           .fontSize(20)
           .margin({ top: $r('app.string.space_l') })
         this.confirmContentBuilder()
         Row({ space: 16 }) {
-          Button('退出应用')
+          Button($r('app.string.action_exit_app'))
             .fontColor(this.themeColor)
-            .backgroundColor($r('sys.color.comp_background_tertiary'))
+            .backgroundColor($r('app.color.color_bg_surface_secondary'))
             .height(40)
             .layoutWeight(1)
             .onClick(() => {
@@ -134,7 +134,7 @@ export struct PrivacyAgreementView {
               }
 
             })
-          Button('同意并继续')
+          Button($r('app.string.action_agree_and_continue'))
             .height(40)
             .backgroundColor(this.themeColor)
             .layoutWeight(1)
@@ -150,12 +150,12 @@ export struct PrivacyAgreementView {
         })
       }
       .padding($r('app.string.space_m'))
-      .backgroundColor($r('app.color.background_color_white'))
+      .backgroundColor($r('app.color.color_bg_card'))
       .borderRadius($r('app.string.border_radius_32'))
     }
     .height($r('app.string.size_percent_full'))
     .width($r('app.string.size_percent_full'))
-    .backgroundColor($r('sys.color.mask_fourth'))
+    .backgroundColor($r('app.color.color_mask_50'))
     .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.TOP, SafeAreaEdge.BOTTOM])
     .padding({
       left: $r('app.string.space_l'),
@@ -170,14 +170,14 @@ export struct PrivacyAgreementView {
     Column() {
       Text() {
         Span(this.privacySummary)
-          .fontColor($r('sys.color.font_secondary'))
+          .fontColor($r('app.color.color_text_secondary'))
         Span(this.privacyLinkDesc)
           .fontColor(this.themeColor)
           .onClick(() => {
             this.stack.pushPath({ name: PrivacyAgreementRouterMap.PRIVACY_PREVIEW, param: this.privacyLink })
           })
-        Span('。')
-          .fontColor($r('sys.color.font_secondary'))
+        Span($r('app.string.symbol_full_stop_zh'))
+          .fontColor($r('app.color.color_text_secondary'))
       }
       .fontSize($r('sys.float.Caption_M'))
       .margin({
@@ -185,9 +185,9 @@ export struct PrivacyAgreementView {
         bottom: $r('app.string.space_s'),
       })
 
-      Text('请您仔细阅读上述声明，点击“同意”，即表示您知悉并同意我们向您提供本应用服务。')
+      Text($r('app.string.privacy_agree_tip'))
         .fontSize($r('sys.float.Caption_M'))
-        .fontColor($r('sys.color.font_secondary'))
+        .fontColor($r('app.color.color_text_secondary'))
     }
     .width('100%')
     .constraintSize({ maxWidth: 480 })

@@ -97,7 +97,7 @@ export struct NumberStepper {
         .padding(0)
         .borderRadius(0)
         .textAlign(TextAlign.Center)
-        .backgroundColor(Color.Transparent)
+  .backgroundColor($r('app.color.color_overlay_transparent'))
         .onChange((val) => {
           if (val) {
             this.inputNum = parseFloat(val) < this.max ? val : this.max.toString();
@@ -113,7 +113,7 @@ export struct NumberStepper {
     }
     .border({
       width: 1,
-      color: '#E6E6E6',
+      color: $r('app.color.color_divider'),
       style: BorderStyle.Solid,
       radius: this.buttonSize,
     })
@@ -124,12 +124,12 @@ export struct NumberStepper {
     Button() {
       Image(type === 'decrease' ? $r('app.media.ic_minus') : $r('app.media.ic_plus'))
         .scale({ x: 0.6, y: 0.6 })
-        .fillColor(this.getBtnDisabled(type) ? '#838485' : '#191919')
+        .fillColor(this.getBtnDisabled(type) ? $r('app.color.color_text_disabled') : $r('app.color.color_text_primary'))
     }
     .type(this.buttonType)
     .width(this.buttonSize)
     .height(this.buttonSize)
-    .backgroundColor(this.disabled ? '#f7f8fa' : '#0d000000')
+    .backgroundColor(this.disabled ? $r('app.color.color_bg_surface_secondary') : $r('app.color.color_overlay_04'))
     .opacity(this.getBtnDisabled(type) ? 0.6 : 1)
     .onClick(() => {
       this.handleClickStepperBtn(type);

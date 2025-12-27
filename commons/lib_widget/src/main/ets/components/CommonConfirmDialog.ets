@@ -17,10 +17,10 @@ class ConfirmDialogParams implements IConfirmDialogParams {
   primaryTitle: ResourceStr = '';
   secondaryTitle: ResourceStr = '';
   content: ResourceStr = '';
-  priBtnV: ResourceStr = '取消';
-  secBtnV: ResourceStr = '确定';
-  priBtnFg: ResourceColor = $r('app.color.font_color_level2');
-  secBtnFg: ResourceColor = $r('app.color.theme_color');
+  priBtnV: ResourceStr = $r('app.string.action_cancel');
+  secBtnV: ResourceStr = $r('app.string.action_confirm');
+  priBtnFg: ResourceColor = $r('app.color.color_text_secondary');
+  secBtnFg: ResourceColor = $r('app.color.color_route_primary');
   confirm: () => void = () => {
   };
   cancel: () => void = () => {
@@ -65,7 +65,7 @@ function confirmDialogView(params: ConfirmDialogParams) {
         content: params.content,
         primaryButton: {
           value: params.priBtnV,
-          fontColor: params.priBtnFg || $r('app.color.theme_color'),
+          fontColor: params.priBtnFg || $r('app.color.color_route_primary'),
           background: Color.Transparent,
           action: () => {
             PopViewUtil.closeDialog();
@@ -74,7 +74,7 @@ function confirmDialogView(params: ConfirmDialogParams) {
         },
         secondaryButton: {
           value: params.secBtnV,
-          fontColor: params.secBtnFg || $r('app.color.font_color_level2'),
+          fontColor: params.secBtnFg || $r('app.color.color_text_secondary'),
           background: Color.Transparent,
           action: () => {
             PopViewUtil.closeDialog();
@@ -85,7 +85,7 @@ function confirmDialogView(params: ConfirmDialogParams) {
     }
     .width($r('app.string.size_percent_full'))
     .borderRadius($r('app.float.border_radius_xl'))
-    .backgroundColor($r('sys.color.comp_background_primary'))
+    .backgroundColor($r('app.color.color_bg_card'))
     .constraintSize({ maxWidth: 400})
   }
   .width($r('app.string.size_percent_full'))

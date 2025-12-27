@@ -1,6 +1,7 @@
 import { Product } from '../commons/Model';
 import { NumberStepper } from './basic/NumberStepper';
 import { promptAction } from '@kit.ArkUI';
+import { resolveResourceToString } from 'lib_foundation';
 
 @ComponentV2
 export struct CartCard {
@@ -25,7 +26,7 @@ export struct CartCard {
       this.cardInfoBuilder();
     }
     .alignItems(VerticalAlign.Top)
-    .backgroundColor(Color.White)
+    .backgroundColor($r('app.color.color_bg_card'))
     .width('100%')
     .padding({
       left: 12,
@@ -43,7 +44,7 @@ export struct CartCard {
   checkboxBuilder() {
     Row() {
       Checkbox({ group: 'checkboxGroup', name: this.data.skuCode })
-        .selectedColor('#18A999')
+        .selectedColor($r('app.color.color_brand_secondary'))
         .shape(CheckBoxShape.CIRCLE)
         .select(this.data.isSelected)
         .onChange((value: boolean) => {
@@ -72,22 +73,22 @@ export struct CartCard {
         .maxLines(1)
         .textOverflow({ overflow: TextOverflow.Ellipsis })
         .fontSize(14)
-        .fontColor('#E6000000')
+        .fontColor($r('app.color.color_text_primary'))
 
       Text(this.data.serviceDesc)
-        .fontColor($r('sys.color.mask_tertiary'))
+        .fontColor($r('app.color.color_text_tertiary'))
         .fontSize(12)
         .margin({ top: 2 })
 
       Row({ space: 4 }) {
         Text(this.data.skuDesc)
-          .fontColor($r('sys.color.mask_tertiary'))
+          .fontColor($r('app.color.color_text_tertiary'))
           .fontSize(10)
         Image($r('app.media.ic_left_arrow'))
           .height(11)
           .objectFit(ImageFit.Contain)
           .rotate({ angle: -90 })
-          .fillColor($r('sys.color.mask_tertiary'))
+          .fillColor($r('app.color.color_text_tertiary'))
           .draggable(false)
       }
       .borderRadius(4)
@@ -98,36 +99,36 @@ export struct CartCard {
         left: 8,
         right: 8,
       })
-      .backgroundColor('#0D000000')
+      .backgroundColor($r('app.color.color_overlay_04'))
 
       Row() {
         Text() {
-          Span('¥').fontSize(10).fontColor('#18A999')
-          Span(this.data.price.toString()).fontSize(16).fontColor('#18A999')
+          Span($r('app.string.symbol_yuan')).fontSize(10).fontColor($r('app.color.color_brand_secondary'))
+          Span(this.data.price.toString()).fontSize(16).fontColor($r('app.color.color_brand_secondary'))
 
           if (this.data.dashPrice) {
-            Span(' ').letterSpacing(2)
-            Span('¥')
+            Span($r('app.string.symbol_space')).letterSpacing(2)
+            Span($r('app.string.symbol_yuan'))
               .decoration({
                 type: TextDecorationType.LineThrough,
-                color: '#66000000',
+                color: $r('app.color.color_text_tertiary'),
               })
             Span(this.data.dashPrice.toString())
               .decoration({
                 type: TextDecorationType.LineThrough,
-                color: '#66000000',
+                color: $r('app.color.color_text_tertiary'),
               })
           }
         }
         .fontSize(10)
-        .fontColor('#66000000')
+        .fontColor($r('app.color.color_text_tertiary'))
 
         if (this.isEdit) {
           Button({ type: ButtonType.Normal, stateEffect: true }) {
-            Image($r('app.media.ic_delete')).fillColor(Color.White).width(14).height(14)
+            Image($r('app.media.ic_delete')).fillColor($r('app.color.color_on_brand_secondary')).width(14).height(14)
           }
           .padding(4)
-          .backgroundColor('#18A999')
+          .backgroundColor($r('app.color.color_brand_secondary'))
           .borderRadius(4)
           .onClick(() => {
             this.onDelete && this.onDelete(this.data.skuCode);
@@ -140,14 +141,14 @@ export struct CartCard {
             onChange: (value) => {
               if (value <= 0) {
                 promptAction.showToast({
-                  message: '宝贝数量不能再减少了~',
+                  message: resolveResourceToString($r('app.string.cart_toast_min_quantity')),
                   alignment: Alignment.Center,
                 });
                 return;
               }
               if (value > this.data.stock) {
                 promptAction.showToast({
-                  message: '数量不能再增加了，超出库存限制！',
+                  message: resolveResourceToString($r('app.string.cart_toast_max_stock')),
                   alignment: Alignment.Center,
                 });
                 return;

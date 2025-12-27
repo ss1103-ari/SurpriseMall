@@ -1,3 +1,5 @@
+import type { ResourceStr } from 'lib_foundation'
+
 export interface PriceRange {
   min: number;
   max: number;
@@ -14,37 +16,37 @@ export struct PriceFilter {
   build() {
     Column({ space: 16 }) {
       // 标题
-      Text('选择价格区间')
+      Text($r('app.string.price_filter_title'))
         .fontSize(18)
         .fontWeight(FontWeight.Bold)
         .width('100%')
 
       // 快速选择区域
       Column({ space: 12 }) {
-        Text('快速选择')
+        Text($r('app.string.price_filter_quick_select'))
           .fontSize(14)
-          .fontColor($r('app.color.font_color_level2'))
+          .fontColor($r('app.color.color_text_secondary'))
           .alignSelf(ItemAlign.Start)
 
         Flex({ wrap: FlexWrap.Wrap, justifyContent: FlexAlign.SpaceBetween }) {
-          this.quickSelectButton('0-100', 0, 100)
-          this.quickSelectButton('100-300', 100, 300)
-          this.quickSelectButton('300-500', 300, 500)
-          this.quickSelectButton('500-1000', 500, 1000)
-          this.quickSelectButton('1000以上', 1000, 999999)
+          this.quickSelectButton($r('app.string.price_filter_range_0_100'), 0, 100)
+          this.quickSelectButton($r('app.string.price_filter_range_100_300'), 100, 300)
+          this.quickSelectButton($r('app.string.price_filter_range_300_500'), 300, 500)
+          this.quickSelectButton($r('app.string.price_filter_range_500_1000'), 500, 1000)
+          this.quickSelectButton($r('app.string.price_filter_range_1000_plus'), 1000, 999999)
         }
       }
       .width('100%')
 
       // 自定义输入区域
       Column({ space: 12 }) {
-        Text('自定义区间')
+        Text($r('app.string.price_filter_custom_range'))
           .fontSize(14)
-          .fontColor($r('app.color.font_color_level2'))
+          .fontColor($r('app.color.color_text_secondary'))
           .alignSelf(ItemAlign.Start)
 
         Row({ space: 8 }) {
-          TextInput({ placeholder: '最低价', text: this.customMinInput })
+          TextInput({ placeholder: $r('app.string.price_filter_min_price_placeholder'), text: this.customMinInput })
             .layoutWeight(1)
             .type(InputType.Number)
             .onChange((value: string) => {
@@ -52,11 +54,11 @@ export struct PriceFilter {
               this.tempMin = value ? parseInt(value) : 0;
             })
 
-          Text('—')
+          Text($r('app.string.symbol_minus'))
             .fontSize(16)
-            .fontColor($r('app.color.font_color_level2'))
+            .fontColor($r('app.color.color_text_secondary'))
 
-          TextInput({ placeholder: '最高价', text: this.customMaxInput })
+          TextInput({ placeholder: $r('app.string.price_filter_max_price_placeholder'), text: this.customMaxInput })
             .layoutWeight(1)
             .type(InputType.Number)
             .onChange((value: string) => {
@@ -70,18 +72,18 @@ export struct PriceFilter {
 
       // 操作按钮
       Row({ space: 12 }) {
-        Button('重置')
+        Button($r('app.string.action_reset'))
           .layoutWeight(1)
-          .backgroundColor($r('app.color.background_color_grey'))
-          .fontColor($r('app.color.font_color_level1'))
+          .backgroundColor($r('app.color.color_bg_page'))
+          .fontColor($r('app.color.color_text_primary'))
           .onClick(() => {
             this.resetFilter();
           })
 
-        Button('确定')
+        Button($r('app.string.action_confirm'))
           .layoutWeight(1)
-          .backgroundColor($r('app.color.theme_color'))
-          .fontColor($r('sys.color.ohos_id_color_text_primary_contrary'))
+          .backgroundColor($r('app.color.color_route_primary'))
+          .fontColor($r('app.color.color_on_brand_primary'))
           .onClick(() => {
             this.applyFilter();
           })
@@ -90,23 +92,23 @@ export struct PriceFilter {
     }
     .padding(16)
     .width('100%')
-    .backgroundColor($r('app.color.background_color_white'))
+    .backgroundColor($r('app.color.color_bg_card'))
   }
 
   @Builder
-  quickSelectButton(label: string, min: number, max: number) {
+  quickSelectButton(label: ResourceStr, min: number, max: number) {
     Button(label)
       .fontSize(14)
       .height(36)
       .backgroundColor(
         (this.tempMin === min && this.tempMax === max) ?
-        $r('app.color.theme_color') :
-        $r('app.color.background_color_grey')
+        $r('app.color.color_route_primary') :
+        $r('app.color.color_bg_page')
       )
       .fontColor(
         (this.tempMin === min && this.tempMax === max) ?
-        $r('sys.color.ohos_id_color_text_primary_contrary') :
-        $r('app.color.font_color_level1')
+        $r('app.color.color_on_brand_primary') :
+        $r('app.color.color_text_primary')
       )
       .onClick(() => {
         this.tempMin = min;

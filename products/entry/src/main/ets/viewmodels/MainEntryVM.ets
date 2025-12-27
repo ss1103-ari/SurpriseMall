@@ -21,7 +21,7 @@ export class MainEntryVM {
       return false;
     } else {
       this.firstBackTime = nowTime;
-      promptAction.showToast({ message: '再按一次退出' });
+      promptAction.showToast({ message: $r('app.string.toast_press_again_to_exit') });
       return true;
     }
   }

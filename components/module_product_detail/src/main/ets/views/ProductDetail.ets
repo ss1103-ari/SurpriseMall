@@ -70,7 +70,7 @@ export struct ProductDetail {
           Image($r('app.media.ic_search_empty'))
             .width(120)
             .height(120);
-          Text('暂无搜索结果')
+          Text($r('app.string.search_empty_result'))
             .fontSize(14)
             .fontColor($r('app.color.font_color_level2'));
         }
@@ -93,7 +93,7 @@ export struct ProductDetail {
                   .objectFit(ImageFit.Cover)
                   .borderRadius($r('sys.float.corner_radius_level11'))
                   .backgroundColor($r('app.color.background_color_white'))
-                  .shadow({ radius: 10, color: '#22000000', offsetX: 0, offsetY: 4 });
+                  .shadow({ radius: 10, color: $r('app.color.color_shadow_soft'), offsetX: 0, offsetY: 4 });
               }
               .layoutWeight(1)
               .padding(12)
@@ -123,7 +123,7 @@ export struct ProductDetail {
               .layoutWeight(1);
             }
           }
-          .backgroundColor($r('app.color.background_color_grey'))
+          .backgroundColor($r('app.color.color_bg_page'))
           .layoutWeight(1);
         } else {
           Scroll() {
@@ -135,7 +135,7 @@ export struct ProductDetail {
                 .objectFit(ImageFit.Cover)
                 .borderRadius($r('sys.float.corner_radius_level11'))
                 .backgroundColor($r('app.color.background_color_white'))
-                .shadow({ radius: 10, color: '#22000000', offsetX: 0, offsetY: 4 })
+                .shadow({ radius: 10, color: $r('app.color.color_shadow_soft'), offsetX: 0, offsetY: 4 })
                 .margin({ left: 16, right: 16, top: 16, bottom: 8 });
               
               // 顶部信息卡（仅价格 / 标题；隐藏两行小字）
@@ -167,14 +167,14 @@ export struct ProductDetail {
     .width('100%')
     .alignItems(HorizontalAlign.Center)
     .justifyContent(FlexAlign.Center)
-    .backgroundColor(Constants.BACKGROUND_COLOR_GREY)
+    .backgroundColor($r('app.color.color_bg_page'))
     .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.BOTTOM]);
   }
 
   @Builder
   productDescBuilder() {
     Column() {
-      Text('商品详情').chapterTitleStyle();
+      Text($r('app.string.product_detail_section_title')).chapterTitleStyle();
       if (this.util.options.productInfo?.pictures) {
         ForEach(this.util.options.productInfo.pictures, (item: ResourceStr) => {
           Image(item)
@@ -191,7 +191,7 @@ export struct ProductDetail {
     .borderRadius($r('sys.float.corner_radius_level10'))
     .shadow({
       radius: 8,
-      color: '#22000000',
+      color: $r('app.color.color_shadow_soft'),
       offsetX: 0,
       offsetY: 2,
     });
@@ -201,11 +201,15 @@ export struct ProductDetail {
   productReviewBuilder() {
     Column({ space: 16 }) {
       Row() {
-        Text(`商品评价 · ${this.reviewNum}`)
+        Text() {
+          Span($r('app.string.product_review_title'))
+          Span(' · ')
+          Span(this.reviewNum.toString())
+        }
         .fontWeight(FontWeight.Bold)
         .layoutWeight(1)
 
-        Text('更多')
+        Text($r('app.string.action_more'))
           .fontSize($r('app.string.font_size_12'))
           .fontColor(Constants.FONT_COLOR_LEVEL3)
           .margin({ right: $r('app.string.space_xs') })
@@ -223,7 +227,7 @@ export struct ProductDetail {
           }, (item: ProductReviewItem, index: number) => index + '_' + item.date)
         }
       } else {
-        Text('暂无商品评价')
+        Text($r('app.string.product_review_empty'))
           .fontSize($r('app.string.font_size_14'))
           .fontColor(Constants.FONT_COLOR_LEVEL2)
           .height(36)
@@ -235,7 +239,7 @@ export struct ProductDetail {
     .borderRadius($r('sys.float.corner_radius_level10'))
     .shadow({
       radius: 8,
-      color: '#22000000',
+      color: $r('app.color.color_shadow_soft'),
       offsetX: 0,
       offsetY: 2,
     })
@@ -264,9 +268,9 @@ export struct ProductDetail {
         Column() {
           SymbolGlyph($r('sys.symbol.cart'))
             .fontSize(24)
-            .fontColor([$r('sys.color.icon_primary')])
+            .fontColor([$r('app.color.color_icon_primary')])
             .margin({ bottom: 2 });
-          Text('购物车')
+          Text($r('app.string.cart_title'))
             .fontSize(12)
             .fontColor(Constants.FONT_COLOR_LEVEL1);
         }
@@ -278,7 +282,7 @@ export struct ProductDetail {
 
       Blank();
 
-      Button('加入购物袋')
+      Button($r('app.string.action_add_to_cart'))
         .bottomButtonStyle(BreakpointSystem.isTablet)
         .borderColor(Constants.BACKGROUND_COLOR_GREY_2)
         .fontColor(Constants.THEME_COLOR)
@@ -293,7 +297,7 @@ export struct ProductDetail {
           this.util.handleButtonClick(ProductOperationType.ADD_TO_CART);
         });
 
-      Button('立即购买')
+      Button($r('app.string.action_buy_now'))
         .bottomButtonStyle(BreakpointSystem.isTablet)
         .borderColor(Constants.THEME_COLOR)
         .backgroundColor(Constants.THEME_COLOR)

@@ -67,7 +67,7 @@ export const getCouponsMock1: BaseSuccessResponse<GetCouponsResp> = {
       // 生效-待使用-活动期间-满减-低
       new CouponModel(
         '1',
-        '优惠券名称',
+        '新人专享券',
         '0',
         '2025-1-1',
         '2035-1-1',
@@ -88,7 +88,7 @@ export const getCouponsMock1: BaseSuccessResponse<GetCouponsResp> = {
       // 生效-待使用-活动期间-满减-高
       new CouponModel(
         '100',
-        '优惠券名称',
+        '限时满减券',
         '0',
         '2025-1-1',
         '2035-1-1',
@@ -109,7 +109,7 @@ export const getCouponsMock1: BaseSuccessResponse<GetCouponsResp> = {
       // 生效-待使用-活动期间-立减
       new CouponModel(
         '2',
-        '优惠券名称',
+        '无门槛立减券',
         '0',
         '2025-1-1',
         '2035-1-1',
@@ -130,7 +130,7 @@ export const getCouponsMock1: BaseSuccessResponse<GetCouponsResp> = {
       // 生效-待使用-活动期间-折扣
       new CouponModel(
         '3',
-        '优惠券名称',
+        '全场折扣券',
         '0',
         '2025-1-1',
         '2035-1-1',
@@ -151,7 +151,7 @@ export const getCouponsMock1: BaseSuccessResponse<GetCouponsResp> = {
       // 生效-待使用-活动期前-满减
       new CouponModel(
         '4',
-        '优惠券名称',
+        '生活用品券',
         '0',
         '2030-1-1',
         '2035-1-1',
@@ -172,7 +172,7 @@ export const getCouponsMock1: BaseSuccessResponse<GetCouponsResp> = {
       // 生效-待使用-活动期前-立减
       new CouponModel(
         '5',
-        '优惠券名称',
+        '数码产品券',
         '0',
         '2030-1-1',
         '2035-1-1',
@@ -193,7 +193,7 @@ export const getCouponsMock1: BaseSuccessResponse<GetCouponsResp> = {
       // 生效-待使用-活动期前-折扣
       new CouponModel(
         '6',
-        '优惠券名称',
+        '服饰美妆券',
         '0',
         '2030-1-1',
         '2035-1-1',
@@ -214,7 +214,7 @@ export const getCouponsMock1: BaseSuccessResponse<GetCouponsResp> = {
       // 生效-已使用-满减
       new CouponModel(
         '7',
-        '优惠券名称',
+        '新人专享券',
         '0',
         '2025-1-1',
         '2035-1-1',
@@ -236,7 +236,7 @@ export const getCouponsMock1: BaseSuccessResponse<GetCouponsResp> = {
       // 生效-已使用-立减
       new CouponModel(
         '8',
-        '优惠券名称',
+        '无门槛立减券',
         '0',
         '2025-1-1',
         '2035-1-1',
@@ -258,7 +258,7 @@ export const getCouponsMock1: BaseSuccessResponse<GetCouponsResp> = {
       // 生效-已使用-折扣
       new CouponModel(
         '9',
-        '优惠券名称',
+        '全场折扣券',
         '0',
         '2025-1-1',
         '2035-1-1',
@@ -280,7 +280,7 @@ export const getCouponsMock1: BaseSuccessResponse<GetCouponsResp> = {
       // 生效-已过期-满减
       new CouponModel(
         '10',
-        '优惠券名称',
+        '限时满减券',
         '0',
         '2025-1-1',
         '2025-2-1',
@@ -301,7 +301,7 @@ export const getCouponsMock1: BaseSuccessResponse<GetCouponsResp> = {
       // 生效-已过期-立减
       new CouponModel(
         '11',
-        '优惠券名称',
+        '生活用品券',
         '0',
         '2025-1-1',
         '2025-2-1',
@@ -322,7 +322,7 @@ export const getCouponsMock1: BaseSuccessResponse<GetCouponsResp> = {
       // 生效-已过期-折扣
       new CouponModel(
         '12',
-        '优惠券名称',
+        '数码产品券',
         '0',
         '2025-1-1',
         '2025-2-1',
@@ -353,7 +353,7 @@ export const getCouponsMock2: BaseSuccessResponse<GetCouponsResp> = {
       // 失效-已使用-满减
       new CouponModel(
         '13',
-        '优惠券名称',
+        '服饰美妆券',
         '0',
         '2025-1-1',
         '2025-2-1',
@@ -375,7 +375,7 @@ export const getCouponsMock2: BaseSuccessResponse<GetCouponsResp> = {
       // 失效-已使用-立减
       new CouponModel(
         '14',
-        '优惠券名称',
+        '食品生鲜券',
         '0',
         '2025-1-1',
         '2025-2-1',
@@ -397,7 +397,7 @@ export const getCouponsMock2: BaseSuccessResponse<GetCouponsResp> = {
       // 失效-已使用-折扣
       new CouponModel(
         '15',
-        '优惠券名称',
+        '家居家纺券',
         '0',
         '2025-1-1',
         '2025-2-1',

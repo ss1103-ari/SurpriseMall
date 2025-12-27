@@ -6,9 +6,9 @@ import { ShippingOption } from '../commons/Enums';
 export struct ShippingInfoButton {
   @State
   shippingOptions: SegmentButtonOptions = SegmentButtonOptions.tab({
-    buttons: [{ text: '快递发货' }, { text: '到店自提' }] as ItemRestriction<SegmentButtonTextItem>,
+    buttons: [{ text: $r('app.string.shipping_express') }, { text: $r('app.string.shipping_self_pickup') }] as ItemRestriction<SegmentButtonTextItem>,
     backgroundBlurStyle: BlurStyle.BACKGROUND_THICK,
-    backgroundColor: $r('sys.color.comp_background_tertiary'),
+    backgroundColor: $r('app.color.color_bg_page'),
     textPadding: 8,
   });
   @State

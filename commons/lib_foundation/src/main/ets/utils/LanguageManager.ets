@@ -1,10 +1,12 @@
 import { preferences } from '@kit.ArkData'
+import i18n from '@ohos.i18n'
+import type { ResourceStr } from './ResourceUtil'
 
 /**
  * 支持的语言类型
  */
 export enum LanguageType {
-  ZH_CN = 'zh_CN',      // 中文
+  ZH_CN = 'zh_CN',      // 简体中文
   EN_US = 'en_US',      // 英文
   ZH_TW = 'zh_TW',      // 繁体中文
   JA_JP = 'ja_JP'       // 日文
@@ -16,7 +18,7 @@ export enum LanguageType {
 export interface LanguageConfig {
   code: LanguageType
   name: string
-  label: string
+  label: ResourceStr
 }
 
 /**
@@ -48,10 +50,10 @@ export class LanguageManager {
    */
   getLanguages(): LanguageConfig[] {
     return [
-      { code: LanguageType.ZH_CN, name: 'Chinese', label: '中文' },
-      { code: LanguageType.EN_US, name: 'English', label: 'English' },
-      { code: LanguageType.ZH_TW, name: 'Traditional', label: '繁體中文' },
-      { code: LanguageType.JA_JP, name: 'Japanese', label: '日本語' }
+      { code: LanguageType.ZH_CN, name: '简体中文', label: $r('app.string.lang_zh_cn') },
+      { code: LanguageType.EN_US, name: 'English', label: $r('app.string.lang_en_us') },
+      { code: LanguageType.ZH_TW, name: '繁體中文', label: $r('app.string.lang_zh_tw') },
+      { code: LanguageType.JA_JP, name: '日本語', label: $r('app.string.lang_ja_jp') }
     ]
   }
 
@@ -61,6 +63,13 @@ export class LanguageManager {
   setLanguage(language: LanguageType): void {
     if (this.currentLanguage !== language) {
       this.currentLanguage = language
+      // 同步到系统 i18n 偏好语言（常见做法：冷启动/重建后完全生效）
+      try {
+        const localeTag = this.resolveLocaleTag(language)
+        i18n.System.setAppPreferredLanguage(localeTag ?? 'default')
+      } catch (err) {
+        console.error('[LanguageManager] setAppPreferredLanguage failed:', err)
+      }
       // 保存到本地存储
       if (this.preferencesHelper) {
         this.preferencesHelper.putString('app_language', language)
@@ -80,10 +89,18 @@ export class LanguageManager {
   /**
    * 获取语言标签
    */
-  getLanguageLabel(): string {
+  getLanguageLabel(): ResourceStr {
     const languages = this.getLanguages()
     const config = languages.find(lang => lang.code === this.currentLanguage)
-    return config?.label ?? '中文'
+    return config?.label ?? $r('app.string.lang_zh_cn')
+  }
+
+  /**
+   * 获取当前语言对应的 BCP47 locale，用于 Intl / 日期格式化等需要明确 locale 的场景。
+   * FOLLOW_SYSTEM 时返回 undefined，交由系统决定。
+   */
+  getLocaleTag(): string | undefined {
+    return this.resolveLocaleTag(this.currentLanguage)
   }
 
   /**
@@ -133,8 +150,7 @@ export class LanguageManager {
    * 检查是否为中文
    */
   isChinese(): boolean {
-    return this.currentLanguage === LanguageType.ZH_CN || 
-           this.currentLanguage === LanguageType.ZH_TW
+    return this.currentLanguage === LanguageType.ZH_CN
   }
 
   /**
@@ -142,6 +158,21 @@ export class LanguageManager {
    */
   isEnglish(): boolean {
     return this.currentLanguage === LanguageType.EN_US
+  }
+
+  private resolveLocaleTag(language: LanguageType): string | undefined {
+    switch (language) {
+      case LanguageType.ZH_CN:
+        return 'zh-CN'
+      case LanguageType.ZH_TW:
+        return 'zh-TW'
+      case LanguageType.EN_US:
+        return 'en-US'
+      case LanguageType.JA_JP:
+        return 'ja-JP'
+      default:
+        return 'zh-CN' // 默认使用简体中文
+    }
   }
 }
 

@@ -53,7 +53,7 @@ export struct SelectableProductCard {
 
         Text(this.product.title)
           .fontSize(14)
-          .fontColor($r('app.color.font_color_level1'))
+          .fontColor($r('app.color.color_text_primary'))
           .margin({ top: 4 })
           .maxLines(2)
           .textOverflow({ overflow: TextOverflow.Ellipsis })
@@ -79,11 +79,11 @@ export struct SelectableProductCard {
             Blank();
             Stack() {
               Circle({ width: 24, height: 24 })
-                .fill($r('app.color.theme_color'));
+                .fill($r('app.color.color_brand_primary'));
 
-              Text('✓')
+              Text($r('app.string.symbol_check'))
                 .fontSize(16)
-                .fontColor($r('sys.color.ohos_id_color_text_primary_contrary'))
+                .fontColor($r('app.color.color_text_on_primary'))
                 .fontWeight(FontWeight.Bold);
             }
             .alignContent(Alignment.Center);
@@ -95,7 +95,7 @@ export struct SelectableProductCard {
         }
         .height('100%')
         .width('100%')
-        .backgroundColor('rgba(0,0,0,0.1)')
+        .backgroundColor($r('app.color.color_overlay_08'))
         .borderRadius(8);
       }
     }

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>個人信息收集清單</title>
+    <style>
+        
+    :root {
+        color-scheme: light dark;
+        --bg: #ffffff;
+        --text: #333333;
+        --card: #f5f5f5;
+        --border: #e0e0e0;
+        --primary: #007aff;
+        --header-bg: #ffffff;
+        --header-text: #000000;
+    }
+    @media (prefers-color-scheme: dark) {
+        :root {
+            --bg: #000000;
+            --text: #e0e0e0;
+            --card: #1c1c1e;
+            --border: #333333;
+            --primary: #0a84ff;
+            --header-bg: #000000;
+            --header-text: #ffffff;
+        }
+    }
+    body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        background-color: var(--bg);
+        color: var(--text);
+        line-height: 1.6;
+        margin: 0;
+        padding: 20px;
+        transition: background-color 0.3s, color 0.3s;
+    }
+    h1 {
+        font-size: 24px;
+        margin-bottom: 20px;
+        text-align: center;
+    }
+    h2 {
+        font-size: 18px;
+        margin-top: 20px;
+        margin-bottom: 10px;
+        color: var(--primary);
+    }
+    p {
+        margin-bottom: 15px;
+        text-align: justify;
+    }
+    ul {
+        margin-bottom: 15px;
+        padding-left: 20px;
+    }
+    li {
+        margin-bottom: 5px;
+    }
+    .container {
+        max-width: 800px;
+        margin: 0 auto;
+    }
+    .header {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        height: 44px;
+        margin-bottom: 20px;
+        background-color: var(--header-bg);
+        color: var(--header-text);
+    }
+    .header-title {
+        font-size: 18px;
+        font-weight: bold;
+    }
+
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="header-title">個人信息收集清單</div>
+        </div>
+        
+        <p>我們會遵循正當、合法、必要的原則，出於本清單所述目的收集和使用您的個人信息。</p>
+        <ul>
+            <li>
+                <strong>賬號註冊</strong>
+                <p>收集信息：手機號碼、密碼</p>
+                <p>使用場景：用戶註冊、登錄</p>
+            </li>
+            <li>
+                <strong>商品購買</strong>
+                <p>收集信息：收貨人姓名、手機號碼、收貨地址</p>
+                <p>使用場景：商品配送</p>
+            </li>
+            <li>
+                <strong>客戶服務</strong>
+                <p>收集信息：聯繫方式、溝通記錄</p>
+                <p>使用場景：處理用戶諮詢、投訴</p>
+            </li>
+        </ul>
+
+    </div>
+</body>
+</html>

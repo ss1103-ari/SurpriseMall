@@ -17,8 +17,8 @@ struct RedemptionSubmitPage {
   build() {
     NavDestination() {
       NavTitleBar({
-        title: '确认订单',
-        titleColor: $r('app.color.font_color_level1_invert'),
+        title: $r('app.string.page_redemption_submit_title'),
+        titleColor: $r('app.color.color_text_on_primary'),
       })
       Scroll() {
         Column() {
@@ -38,7 +38,7 @@ struct RedemptionSubmitPage {
     }
     .hideTitleBar(true)
     .linearGradient({
-      colors: [[0xFFE64566, 0.1], [0x00f1f3f5, 0.5]],
+      colors: [[$r('app.color.color_member_gradient_0'), 0.1], [$r('app.color.color_member_gradient_1'), 0.5]],
     })
     .onReady((context) => {
       this.vm.product = context.pathInfo.param as UserPointRedemptionSku | undefined;
@@ -65,13 +65,13 @@ struct RedemptionSubmitPage {
           Row() {
             Column() {
               Text(this.vm.displayAddress)
-                .fontColor($r('app.color.font_color_level1'))
+                .fontColor($r('app.color.color_text_primary'))
                 .fontWeight(FontWeight.Medium)
                 .maxLines(1)
                 .textOverflow({ overflow: TextOverflow.Ellipsis })
                 .margin({ bottom: 2 });
               Text(this.vm.displayCustomerInfo)
-                .fontColor($r('app.color.font_color_level3'))
+                .fontColor($r('app.color.color_text_tertiary'))
                 .fontSize($r('app.float.font_size_14'))
                 .maxLines(1)
                 .textOverflow({ overflow: TextOverflow.Ellipsis });
@@ -100,27 +100,27 @@ struct RedemptionSubmitPage {
           .borderRadius($r('app.float.border_radius_s'))
         Column({ space: 8 }) {
           Text(product.title)
-            .fontColor($r('app.color.font_color_level1'))
+            .fontColor($r('app.color.color_text_primary'))
             .fontSize(14)
             .maxLines(2)
             .textOverflow({ overflow: TextOverflow.Ellipsis })
-          Text('数量: 1')
+          Text($r('app.string.label_quantity_fixed'))
             .fontSize(12)
-            .fontColor($r('app.color.font_color_level2'))
+            .fontColor($r('app.color.color_text_secondary'))
         }
         .layoutWeight(1)
         .alignItems(HorizontalAlign.Start)
 
         Text() {
-          Span('积分').fontSize(12)
+          Span($r('app.string.label_points')).fontSize(12)
           Span(product.price.toString()).fontSize(18).fontWeight(FontWeight.Medium)
         }
-        .fontColor($r('app.color.theme_color'))
+        .fontColor($r('app.color.color_brand_primary'))
       }
       .alignItems(VerticalAlign.Top)
 
-      this.buildInfoItem('配送服务', '快递发货')
-      this.buildInfoItem('订单金额', product.price + '积分')
+      this.buildInfoItem($r('app.string.label_delivery_service'), $r('app.string.label_shipping_method_express'))
+      this.buildInfoItem($r('app.string.label_order_amount'), $r('app.string.label_points_with_value', product.price))
     }
   }
 
@@ -129,27 +129,27 @@ struct RedemptionSubmitPage {
     Row() {
       Column() {
         Text() {
-          Span('合计: ').fontSize(12)
-          Span('¥0 +').fontWeight(FontWeight.Medium)
-            .fontColor($r('app.color.theme_color'))
-          Span((this.vm.product?.price ?? 0) + '积分')
+          Span($r('app.string.label_total_prefix')).fontSize(12)
+          Span($r('app.string.label_yuan_0_plus')).fontWeight(FontWeight.Medium)
+            .fontColor($r('app.color.color_brand_primary'))
+          Span($r('app.string.label_points_with_value', (this.vm.product?.price ?? 0)))
             .fontWeight(FontWeight.Medium)
-            .fontColor($r('app.color.theme_color'))
+            .fontColor($r('app.color.color_brand_primary'))
         }
-        .fontColor($r('app.color.font_color_level1'))
+        .fontColor($r('app.color.color_text_primary'))
       }
       .margin({ right: 16 })
       .alignItems(HorizontalAlign.End);
 
-      Button('提交订单')
-        .backgroundColor($r('app.color.theme_color'))
+      Button($r('app.string.action_submit_order'))
+        .backgroundColor($r('app.color.color_brand_primary'))
         .onClick(() => {
           this.vm.onSubmit();
         });
     }
     .width('100%')
     .justifyContent(FlexAlign.End)
-    .backgroundColor($r('app.color.background_color_white'))
+    .backgroundColor($r('app.color.color_bg_card'))
     .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.BOTTOM])
     .padding({
       top: 12,
@@ -160,16 +160,16 @@ struct RedemptionSubmitPage {
   }
 
   @Builder
-  buildInfoItem(label: string, content: string) {
+  buildInfoItem(label: ResourceStr, content: ResourceStr) {
     Row() {
       Text(label)
-        .fontColor($r('app.color.font_color_level2'))
+        .fontColor($r('app.color.color_text_secondary'))
         .fontSize(14)
 
       Blank().constraintSize({ minWidth: 48 })
 
       Text(content)
-        .fontColor($r('app.color.font_color_level1'))
+        .fontColor($r('app.color.color_text_primary'))
         .fontSize(14)
         .fontWeight(FontWeight.Medium)
         .lineHeight(20)
@@ -184,5 +184,5 @@ struct RedemptionSubmitPage {
 function arrowStyle() {
   .height(20)
   .width(20)
-  .fillColor($r('app.color.font_color_level2'));
+  .fillColor($r('app.color.color_text_secondary'));
 }

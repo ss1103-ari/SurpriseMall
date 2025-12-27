@@ -1,13 +1,15 @@
+import type { ResourceStr } from 'lib_foundation'
+
 @ComponentV2
 export struct OrderFormItem {
   @BuilderParam
   customContent: () => void = this.buildDefault
   @Param
-  label: string = ''
+  label: ResourceStr = ''
   @Param
   labelColor: ResourceColor = $r('app.color.font_color_level2')
   @Param
-  content: string = ''
+  content: ResourceStr = ''
 
   build() {
     Row() {

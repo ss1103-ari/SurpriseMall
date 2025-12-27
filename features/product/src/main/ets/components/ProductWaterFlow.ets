@@ -6,6 +6,7 @@ import {
   RouterMap,
   routerStack,
 } from 'lib_foundation';
+import type { ResourceStr } from 'lib_foundation';
 import { FilterSelectionItem, ProductApis } from 'lib_network';
 import { ProductCardItem, LabelItem } from 'lib_network/src/main/ets/types/responses/ProductResponse';
 import { LoneTakeAnimationsTransition, LongTakeTransitionParam } from 'module_transition';
@@ -110,7 +111,7 @@ export struct ProductWaterFlow {
             Image($r('app.media.ic_search_empty'))
               .width(120)
               .height(120);
-            Text('暂无搜索结果')
+            Text($r('app.string.search_empty_no_results'))
               .fontSize(14)
               .fontColor($r('app.color.font_color_level2'));
           };
@@ -261,7 +262,7 @@ export struct ProductWaterFlow {
   }
 
   @Builder
-  titleBuilder(title: string) {
+  titleBuilder(title: ResourceStr) {
     Text(title)
       .fontColor($r('app.color.font_color_level1'))
       .fontWeight(FontWeight.Medium)
@@ -281,9 +282,9 @@ export struct ProductWaterFlow {
             Span(label.data).fontColor($r('app.color.label_color_secondary'));
           }
           if (index < labels.length - 1) {
-            Span(' | ').fontColor($r('app.color.font_color_level3'));
+            Span($r('app.string.symbol_pipe_with_spaces')).fontColor($r('app.color.font_color_level3'));
           }
-        }, (label: LabelItem, index: number) => index + label.data);
+        }, (label: LabelItem, index: number) => index + '_' + label.data);
       }
       .fontSize(12)
       .maxLines(1)
@@ -292,10 +293,10 @@ export struct ProductWaterFlow {
   }
 
   @Builder
-  promotionBuilder(promotions: string[]) {
+  promotionBuilder(promotions: ResourceStr[]) {
     if (promotions.length) {
       Flex() {
-        ForEach(promotions, (promotion: string) => {
+        ForEach(promotions, (promotion: ResourceStr) => {
           Row() {
             Text(promotion)
               .fontSize(8)
@@ -316,11 +317,13 @@ export struct ProductWaterFlow {
   @Builder
   priceBuilder(price: number, dashPrice?: number) {
     Text() {
-      Span('¥');
+      Span($r('app.string.symbol_yuan'));
       Span(price.toString()).fontSize(16);
       if (dashPrice) {
-        Span(' ').letterSpacing(2);
-        Span('¥' + dashPrice)
+        Span($r('app.string.symbol_space')).letterSpacing(2);
+        Span($r('app.string.symbol_yuan'))
+          .fontColor($r('app.color.font_color_level3'));
+        Span(dashPrice.toString())
           .fontColor($r('app.color.font_color_level3'))
           .decoration({ type: TextDecorationType.LineThrough, color: $r('app.color.font_color_level3') });
       }

@@ -1,0 +1,2560 @@
+{
+  "string": [
+    {
+      "name": "page_my_coupons_title",
+      "value": "我的優惠券"
+    },
+    {
+      "name": "coupons_tab_all",
+      "value": "全部"
+    },
+    {
+      "name": "review_label_product",
+      "value": "商品評價"
+    },
+    {
+      "name": "review_label_logistics",
+      "value": "物流服務"
+    },
+    {
+      "name": "review_label_customer_service",
+      "value": "客服服務"
+    },
+    {
+      "name": "review_placeholder_leave_feedback",
+      "value": "請在此留下您的寶貴意見"
+    },
+    {
+      "name": "cart_toast_no_item_selected",
+      "value": "未選擇商品"
+    },
+    {
+      "name": "cart_toast_min_quantity",
+      "value": "數量不能再減少了"
+    },
+    {
+      "name": "cart_toast_max_stock",
+      "value": "數量不能再增加了，超出庫存限制！"
+    },
+    {
+      "name": "cart_recommend_title",
+      "value": "推薦商品"
+    },
+    {
+      "name": "symbol_space",
+      "value": " "
+    },
+    {
+      "name": "symbol_semicolon_with_space",
+      "value": "; "
+    },
+    {
+      "name": "preview_image_title",
+      "value": "圖片預覽"
+    },
+    {
+      "name": "preview_video_title",
+      "value": "影片預覽"
+    },
+    {
+      "name": "search_empty_no_results",
+      "value": "無搜尋結果"
+    },
+    {
+      "name": "common_empty_no_data",
+      "value": "暫無數據"
+    },
+    {
+      "name": "symbol_pipe_with_spaces",
+      "value": " | "
+    },
+    {
+      "name": "sort_default",
+      "value": "預設"
+    },
+    {
+      "name": "sort_price",
+      "value": "價格"
+    },
+    {
+      "name": "sort_sales",
+      "value": "銷量"
+    },
+    {
+      "name": "action_search",
+      "value": "搜尋"
+    },
+    {
+      "name": "action_done",
+      "value": "完成"
+    },
+    {
+      "name": "action_view_all",
+      "value": "查看全部"
+    },
+    {
+      "name": "search_input_placeholder",
+      "value": "請輸入搜尋內容"
+    },
+    {
+      "name": "search_guess_like_title",
+      "value": "猜你喜歡"
+    },
+    {
+      "name": "search_hot_list_title",
+      "value": "熱門排行"
+    },
+    {
+      "name": "search_hot_rate_prefix",
+      "value": "熱度 "
+    },
+    {
+      "name": "search_history_title",
+      "value": "搜尋歷史"
+    },
+    {
+      "name": "search_history_delete_all",
+      "value": "全部刪除"
+    },
+    {
+      "name": "search_history_clear_confirm_message",
+      "value": "確定要清除所有搜尋歷史嗎？"
+    },
+    {
+      "name": "search_keyword_shirt",
+      "value": "襯衫"
+    },
+    {
+      "name": "search_keyword_base_layer",
+      "value": "打底衫"
+    },
+    {
+      "name": "search_keyword_summer_cardigan",
+      "value": "夏季罩衫"
+    },
+    {
+      "name": "search_keyword_summer_plus_size",
+      "value": "夏季加大碼"
+    },
+    {
+      "name": "search_keyword_xinjiang_cotton",
+      "value": "新疆棉"
+    },
+    {
+      "name": "search_keyword_cotton_linen_shirt",
+      "value": "棉麻襯衫"
+    },
+    {
+      "name": "search_keyword_office_commute",
+      "value": "辦公通勤"
+    },
+    {
+      "name": "search_keyword_business",
+      "value": "商務"
+    },
+    {
+      "name": "search_keyword_trending_item",
+      "value": "熱門商品"
+    },
+    {
+      "name": "search_keyword_inner_tshirt",
+      "value": "內搭T恤"
+    },
+    {
+      "name": "search_keyword_knit_base",
+      "value": "針織打底"
+    },
+    {
+      "name": "search_hot_business_series",
+      "value": "商務系列"
+    },
+    {
+      "name": "search_hot_pure_wool",
+      "value": "純羊毛內衣"
+    },
+    {
+      "name": "search_hot_summer_trending",
+      "value": "夏季熱銷"
+    },
+    {
+      "name": "search_hot_travel_outfit",
+      "value": "旅行套裝"
+    },
+    {
+      "name": "search_hot_huawei_laptop",
+      "value": "華為鴻蒙筆記本"
+    },
+    {
+      "name": "search_hot_cosmetics",
+      "value": "Vitality MAX化妝品"
+    },
+    {
+      "name": "search_hot_fashion_item",
+      "value": "時尚單品"
+    },
+    {
+      "name": "search_hot_knit_base",
+      "value": "針織打底"
+    },
+    {
+      "name": "search_hot_air_conditioner",
+      "value": "1.5匹冷氣機"
+    },
+    {
+      "name": "search_hot_summer_slimming",
+      "value": "夏季瘦身服飾"
+    },
+    {
+      "name": "product_share_title",
+      "value": "分享"
+    },
+    {
+      "name": "product_share_system_share",
+      "value": "系統分享"
+    },
+    {
+      "name": "product_share_poster_save_success",
+      "value": "海報已儲存，立即分享吧"
+    },
+    {
+      "name": "product_share_scan_qr_to_view_product",
+      "value": "掃描二維碼查看商品"
+    },
+    {
+      "name": "action_success",
+      "value": "成功"
+    },
+    {
+      "name": "notice_center_title",
+      "value": "通知中心"
+    },
+    {
+      "name": "notice_center_inbox_overview",
+      "value": "收件箱總覽"
+    },
+    {
+      "name": "notice_center_unread_messages",
+      "value": "未讀"
+    },
+    {
+      "name": "notice_center_all_groups",
+      "value": "所有分組"
+    },
+    {
+      "name": "notice_list_empty_title",
+      "value": "暫無通知"
+    },
+    {
+      "name": "notice_list_empty_desc",
+      "value": "請保持關注，一旦有重要更新我們將立即通知您"
+    },
+    {
+      "name": "notice_list_unread_label",
+      "value": "未讀"
+    },
+    {
+      "name": "notice_delete_confirm",
+      "value": "確定要刪除此訊息嗎？"
+    },
+    {
+      "name": "notice_delete_success",
+      "value": "訊息已刪除"
+    },
+    {
+      "name": "product_meta_material",
+      "value": "材質"
+    },
+    {
+      "name": "product_meta_material_value_knit",
+      "value": "針織"
+    },
+    {
+      "name": "product_meta_type",
+      "value": "類型"
+    },
+    {
+      "name": "product_meta_type_value_womenswear",
+      "value": "女裝"
+    },
+    {
+      "name": "product_meta_origin",
+      "value": "產地"
+    },
+    {
+      "name": "product_meta_origin_value_guangdong",
+      "value": "廣東"
+    },
+    {
+      "name": "search_empty_result",
+      "value": "無搜尋結果"
+    },
+    {
+      "name": "product_detail_section_title",
+      "value": "商品詳情"
+    },
+    {
+      "name": "product_review_title",
+      "value": "商品評價"
+    },
+    {
+      "name": "product_review_empty",
+      "value": "暫無評價"
+    },
+    {
+      "name": "action_more",
+      "value": "更多"
+    },
+    {
+      "name": "cart_title",
+      "value": "購物車"
+    },
+    {
+      "name": "product_review_page_title",
+      "value": "所有評價"
+    },
+    {
+      "name": "product_review_loading",
+      "value": "載入中"
+    },
+    {
+      "name": "product_review_reach_end",
+      "value": "沒有更多了"
+    },
+    {
+      "name": "mock_product_place_china",
+      "value": "中國"
+    },
+    {
+      "name": "product_selector_out_of_stock_suffix",
+      "value": "(已售罄)"
+    },
+    {
+      "name": "product_selector_title",
+      "value": "選擇商品規格"
+    },
+    {
+      "name": "product_spec_color",
+      "value": "顏色"
+    },
+    {
+      "name": "product_spec_size",
+      "value": "尺寸"
+    },
+    {
+      "name": "action_agree",
+      "value": "同意"
+    },
+    {
+      "name": "action_agree_and_continue",
+      "value": "同意並繼續"
+    },
+    {
+      "name": "action_exit_app",
+      "value": "退出應用程式"
+    },
+    {
+      "name": "privacy_need_agree_prefix",
+      "value": "您需要同意才能繼續使用 "
+    },
+    {
+      "name": "privacy_agree_tip",
+      "value": "請仔細閱讀聲明。點擊「同意」即表示您確認並同意讓我們為您提供本應用程式服務。"
+    },
+    {
+      "name": "privacy_summary_default",
+      "value": "本應用程式需要網路訪問，並可能請求權限以提供服務。我們僅在您使用特定功能時收集和使用相關個人資訊。詳情請參閱"
+    },
+    {
+      "name": "privacy_link_desc_default",
+      "value": "業務與隱私聲明及權限使用指南"
+    },
+    {
+      "name": "symbol_full_stop_zh",
+      "value": "。"
+    },
+    {
+      "name": "mock_product_title_1",
+      "value": "時尚輕商務系列針織打底純羊毛內搭"
+    },
+    {
+      "name": "mock_product_title_2",
+      "value": "休閒簡約經典商務襯衫T恤日系風高階感"
+    },
+    {
+      "name": "mock_service_desc_free_return_7days",
+      "value": "運費險｜7天無理由"
+    },
+    {
+      "name": "mock_promotion_buy2_buy3_discount",
+      "value": "任選2件7.5折,任選3件7折"
+    },
+    {
+      "name": "mock_promotion_discount_85",
+      "value": "8.5折"
+    },
+    {
+      "name": "mock_promotion_free_shipping_single",
+      "value": "單件包郵"
+    },
+    {
+      "name": "mock_label_new_discount",
+      "value": "上新折扣"
+    },
+    {
+      "name": "mock_label_hot_sale",
+      "value": "熱銷爆款"
+    },
+    {
+      "name": "symbol_semicolon",
+      "value": ";"
+    },
+    {
+      "name": "action_filter",
+      "value": "篩選"
+    },
+    {
+      "name": "action_back",
+      "value": "返回"
+    },
+    {
+      "name": "search_related_products_title",
+      "value": "相關商品"
+    },
+    {
+      "name": "search_scan_related_products_desc",
+      "value": "以下是掃描實物識別出的相關商品"
+    },
+    {
+      "name": "product_detail_title",
+      "value": "商品詳情"
+    },
+    {
+      "name": "cart_add_success",
+      "value": "成功加入購物車"
+    },
+    {
+      "name": "product_collect_success",
+      "value": "收藏商品成功！"
+    },
+    {
+      "name": "product_cancel_collect_confirm",
+      "value": "是否確認取消收藏該商品？"
+    },
+    {
+      "name": "product_cancel_collect_success",
+      "value": "取消收藏成功！"
+    },
+    {
+      "name": "shipping_express",
+      "value": "快遞發貨"
+    },
+    {
+      "name": "shipping_self_pickup",
+      "value": "到店自提"
+    },
+    {
+      "name": "custom_service_contact_title",
+      "value": "聯絡客服"
+    },
+    {
+      "name": "custom_service_phone",
+      "value": "電話客服"
+    },
+    {
+      "name": "custom_service_online",
+      "value": "線上客服"
+    },
+    {
+      "name": "custom_service_phone_masked",
+      "value": "012****7890"
+    },
+    {
+      "name": "custom_service_call_now",
+      "value": "一鍵撥號"
+    },
+    {
+      "name": "setting_about_title",
+      "value": "關於"
+    },
+    {
+      "name": "setting_about_version_info",
+      "value": "版本資訊"
+    },
+    {
+      "name": "setting_about_hotline",
+      "value": "客服電話"
+    },
+    {
+      "name": "setting_privacy_title",
+      "value": "隱私設定"
+    },
+    {
+      "name": "logout_action",
+      "value": "退出登入"
+    },
+    {
+      "name": "logout_loading",
+      "value": "正在退出登入..."
+    },
+    {
+      "name": "logout_confirm_content",
+      "value": "確定退出登入嗎？"
+    },
+    {
+      "name": "logout_toast_success",
+      "value": "已退出登入"
+    },
+    {
+      "name": "logout_toast_failed",
+      "value": "未正常退出登入"
+    },
+    {
+      "name": "symbol_letter_a",
+      "value": "A"
+    },
+    {
+      "name": "setting_title",
+      "value": "設定"
+    },
+    {
+      "name": "setting_group_account_security",
+      "value": "賬戶與安全"
+    },
+    {
+      "name": "setting_group_notifications_display",
+      "value": "通知與顯示"
+    },
+    {
+      "name": "setting_group_storage_cache",
+      "value": "儲存與快取"
+    },
+    {
+      "name": "setting_group_about_app",
+      "value": "關於應用"
+    },
+    {
+      "name": "setting_item_profile",
+      "value": "個人資訊"
+    },
+    {
+      "name": "setting_item_language_select",
+      "value": "語言選擇"
+    },
+    {
+      "name": "setting_item_push_notifications",
+      "value": "推送通知"
+    },
+    {
+      "name": "setting_item_clear_cache",
+      "value": "清除快取"
+    },
+    {
+      "name": "setting_item_clear_data",
+      "value": "清除資料"
+    },
+    {
+      "name": "setting_item_about_us",
+      "value": "關於我們"
+    },
+    {
+      "name": "setting_item_privacy_policy",
+      "value": "隱私政策"
+    },
+    {
+      "name": "setting_item_user_agreement",
+      "value": "使用者協議"
+    },
+    {
+      "name": "setting_item_version",
+      "value": "版本號"
+    },
+    {
+      "name": "app_version_v1_0_0",
+      "value": "v1.0.0"
+    },
+    {
+      "name": "setting_clear_cache_title",
+      "value": "清除快取"
+    },
+    {
+      "name": "setting_clear_cache_confirm",
+      "value": "確定要清除應用快取嗎？"
+    },
+    {
+      "name": "setting_clear_cache_toast_success",
+      "value": "快取已清除"
+    },
+    {
+      "name": "setting_clear_cache_toast_failed",
+      "value": "清除快取失敗"
+    },
+    {
+      "name": "setting_clear_data_title",
+      "value": "清除資料"
+    },
+    {
+      "name": "setting_clear_data_confirm",
+      "value": "清除後將無法恢復，確認繼續？"
+    },
+    {
+      "name": "setting_clear_data_toast_success",
+      "value": "資料已清除"
+    },
+    {
+      "name": "setting_clear_data_toast_failed",
+      "value": "清除資料失敗"
+    },
+    {
+      "name": "action_exit_edit",
+      "value": "退出編輯"
+    },
+    {
+      "name": "action_delete_success",
+      "value": "刪除成功！"
+    },
+    {
+      "name": "view_history_title",
+      "value": "瀏覽歷史"
+    },
+    {
+      "name": "view_history_delete_confirm",
+      "value": "是否確認刪除瀏覽歷史記錄？"
+    },
+    {
+      "name": "my_collection_title",
+      "value": "我的收藏"
+    },
+    {
+      "name": "my_collection_cancel_confirm",
+      "value": "是否確認取消收藏？"
+    },
+    {
+      "name": "my_collection_cancel_success",
+      "value": "取消收藏成功！"
+    },
+    {
+      "name": "action_save",
+      "value": "儲存"
+    },
+    {
+      "name": "profile_edit_back_confirm",
+      "value": "當前編輯內容未儲存，是否確認返回？"
+    },
+    {
+      "name": "profile_field_avatar",
+      "value": "頭像"
+    },
+    {
+      "name": "profile_field_nickname",
+      "value": "暱稱"
+    },
+    {
+      "name": "profile_field_phone",
+      "value": "手機號"
+    },
+    {
+      "name": "profile_nickname_placeholder",
+      "value": "請輸入暱稱"
+    },
+    {
+      "name": "profile_set_nickname_title",
+      "value": "設定暱稱"
+    },
+    {
+      "name": "privacy_setting_personalized_recommendation",
+      "value": "個性化推薦"
+    },
+    {
+      "name": "privacy_setting_notifications_toggle",
+      "value": "通知開關"
+    },
+    {
+      "name": "privacy_setting_third_party_info_sharing_list",
+      "value": "第三方資訊共享清單"
+    },
+    {
+      "name": "privacy_setting_personal_info_collection_list",
+      "value": "個人資訊收集清單"
+    },
+    {
+      "name": "setting_font_size_title",
+      "value": "字型大小"
+    },
+    {
+      "name": "sample_hello_world",
+      "value": "Hello World"
+    },
+    {
+      "name": "setting_font_preview_desc",
+      "value": "預覽字型效果"
+    },
+    {
+      "name": "setting_font_follow_system",
+      "value": "跟隨系統"
+    },
+    {
+      "name": "dialog_language_select_title",
+      "value": "語言選擇"
+    },
+    {
+      "name": "price_filter_title",
+      "value": "選擇價格區間"
+    },
+    {
+      "name": "price_filter_quick_select",
+      "value": "快速選擇"
+    },
+    {
+      "name": "price_filter_custom_range",
+      "value": "自定義區間"
+    },
+    {
+      "name": "price_filter_min_price_placeholder",
+      "value": "最低價"
+    },
+    {
+      "name": "price_filter_max_price_placeholder",
+      "value": "最高價"
+    },
+    {
+      "name": "price_filter_range_0_100",
+      "value": "0-100"
+    },
+    {
+      "name": "price_filter_range_100_300",
+      "value": "100-300"
+    },
+    {
+      "name": "price_filter_range_300_500",
+      "value": "300-500"
+    },
+    {
+      "name": "price_filter_range_500_1000",
+      "value": "500-1000"
+    },
+    {
+      "name": "price_filter_range_1000_plus",
+      "value": "1000以上"
+    },
+    {
+      "name": "home_title",
+      "value": "驚喜好物"
+    },
+    {
+      "name": "home_load_failed",
+      "value": "頁面開小差了，點下面再試一次～"
+    },
+    {
+      "name": "home_retry",
+      "value": "再試一次"
+    },
+    {
+      "name": "home_search_placeholder",
+      "value": "搜一搜今日驚喜好物"
+    },
+    {
+      "name": "home_refresh_release",
+      "value": "鬆手重新整理好物"
+    },
+    {
+      "name": "home_refresh_pull",
+      "value": "下拉發現驚喜"
+    },
+    {
+      "name": "widget_mall_title",
+      "value": "綜合商城"
+    },
+    {
+      "name": "tab_home",
+      "value": "首頁"
+    },
+    {
+      "name": "tab_category",
+      "value": "分類"
+    },
+    {
+      "name": "tab_cart",
+      "value": "購物車"
+    },
+    {
+      "name": "tab_profile",
+      "value": "我的"
+    },
+    {
+      "name": "profile_menu_collection",
+      "value": "我的收藏"
+    },
+    {
+      "name": "profile_menu_message",
+      "value": "我的訊息"
+    },
+    {
+      "name": "profile_menu_address",
+      "value": "地址管理"
+    },
+    {
+      "name": "profile_menu_view_history",
+      "value": "瀏覽歷史"
+    },
+    {
+      "name": "profile_menu_feedback",
+      "value": "意見反饋"
+    },
+    {
+      "name": "profile_menu_contact_service",
+      "value": "聯絡客服"
+    },
+    {
+      "name": "mock_category_women_classic",
+      "value": "女士經典"
+    },
+    {
+      "name": "mock_category_men_classic",
+      "value": "男士經典"
+    },
+    {
+      "name": "mock_category_children",
+      "value": "兒童"
+    },
+    {
+      "name": "mock_category_featured",
+      "value": "精選"
+    },
+    {
+      "name": "mock_category_cleaning",
+      "value": "清潔用品"
+    },
+    {
+      "name": "mock_category_cotton",
+      "value": "全棉用品"
+    },
+    {
+      "name": "mock_category_sports_leisure",
+      "value": "運動休閒"
+    },
+    {
+      "name": "mock_category_adult_clothing",
+      "value": "成人服裝"
+    },
+    {
+      "name": "mock_category_beauty_makeup",
+      "value": "美妝彩妝"
+    },
+    {
+      "name": "mock_category_accessories_jewelry",
+      "value": "飾品首飾"
+    },
+    {
+      "name": "mock_category_electronics",
+      "value": "電子數碼"
+    },
+    {
+      "name": "mock_home_title_casual_tshirt_classic",
+      "value": "經典休閒短袖"
+    },
+    {
+      "name": "mock_home_title_comfort_tshirt_classic",
+      "value": "經典舒適短袖"
+    },
+    {
+      "name": "mock_home_title_casual_shirt_classic",
+      "value": "經典休閒襯衫"
+    },
+    {
+      "name": "mock_home_title_business_shirt_classic",
+      "value": "經典商務襯衫"
+    },
+    {
+      "name": "mock_home_title_knit_base_classic",
+      "value": "經典針織打底"
+    },
+    {
+      "name": "mock_home_title_knit_base_fashion",
+      "value": "時尚針織打底"
+    },
+    {
+      "name": "mock_home_title_wool_inner",
+      "value": "純羊毛內搭"
+    },
+    {
+      "name": "mock_home_title_light_business",
+      "value": "輕商務系列"
+    },
+    {
+      "name": "mock_search_keyword_light_business",
+      "value": "時尚輕商務系列"
+    },
+    {
+      "name": "mock_search_keyword_fall_outfit",
+      "value": "秋季穿搭"
+    },
+    {
+      "name": "mock_search_keyword_knit",
+      "value": "針織"
+    },
+    {
+      "name": "mock_search_keyword_shirt",
+      "value": "襯衫"
+    },
+    {
+      "name": "mock_points_label_redemption",
+      "value": "積分兌換"
+    },
+    {
+      "name": "mock_points_label_check_in",
+      "value": "簽到"
+    },
+    {
+      "name": "mock_redemption_title_1",
+      "value": "莫蘭迪水杯馬克杯可泡茶， 陶瓷磨砂質感"
+    },
+    {
+      "name": "mock_redemption_title_2",
+      "value": "玻璃高腳杯紅酒水晶材質耐磨光滑"
+    },
+    {
+      "name": "mock_redemption_title_3",
+      "value": "吸水能力強可擦車可洗澡加大加厚毛巾"
+    },
+    {
+      "name": "mock_redemption_title_4",
+      "value": "簡約純色咖啡杯"
+    },
+    {
+      "name": "mock_address_name_zhangsan",
+      "value": "張三"
+    },
+    {
+      "name": "mock_address_city_beijing",
+      "value": "北京市"
+    },
+    {
+      "name": "mock_address_detail_haidian",
+      "value": "北京市海淀區某小區"
+    },
+    {
+      "name": "mock_logistics_desc_order_submitted",
+      "value": "您提交了訂單，請等待商家確認"
+    },
+    {
+      "name": "mock_logistics_desc_courier_pickup",
+      "value": "快遞員已取包裹，即將開始運輸"
+    },
+    {
+      "name": "mock_logistics_desc_in_transit",
+      "value": "您的包裹正在快馬加鞭運輸中"
+    },
+    {
+      "name": "mock_logistics_desc_out_for_delivery",
+      "value": "派件交給【華為快遞員，聯絡電話：10000000000】，正在派送途中（如 有任何問題可優先聯絡我！）"
+    },
+    {
+      "name": "mock_logistics_desc_signed",
+      "value": "您的商品已簽收，如有疑問請電話聯絡快遞員。"
+    },
+    {
+      "name": "mock_logistics_desc_self_pickup",
+      "value": "您的商品已由本人到店領取。"
+    },
+    {
+      "name": "mock_express_name_xx",
+      "value": "XX快遞"
+    },
+    {
+      "name": "mock_city_nanjing",
+      "value": "南京市"
+    },
+    {
+      "name": "mock_remark_ship_soon",
+      "value": "儘快發貨"
+    },
+    {
+      "name": "mock_sku_desc_pink_160_80a",
+      "value": "粉色;160/80A"
+    },
+    {
+      "name": "mock_sku_desc_white_160_80a",
+      "value": "白色;160/80A"
+    },
+    {
+      "name": "mock_product_sales_3000_plus",
+      "value": "已售 3000+"
+    },
+    {
+      "name": "mock_product_sales_5000_plus",
+      "value": "已售 5000+"
+    },
+    {
+      "name": "mock_product_detail_title_1",
+      "value": "時尚輕商務系列針織打底純羊毛內搭"
+    },
+    {
+      "name": "mock_product_detail_title_2",
+      "value": "休閒簡約經典商務襯衫T恤日系風高階感"
+    },
+    {
+      "name": "mock_product_detail_tag_return_shipping_discount_5",
+      "value": "退貨包郵費最高減￥5"
+    },
+    {
+      "name": "mock_product_detail_tag_7days_no_reason",
+      "value": "7天無理由"
+    },
+    {
+      "name": "mock_product_detail_logistics_48h_free_shipping",
+      "value": "48小時內發貨 | 免運費"
+    },
+    {
+      "name": "mock_product_detail_logistics_24h_ship",
+      "value": "24小時發貨"
+    },
+    {
+      "name": "mock_product_detail_logistics_48h_ship",
+      "value": "48小時內發貨"
+    },
+    {
+      "name": "mock_product_detail_service_freight_insurance_7days",
+      "value": "運費險｜7天無理由"
+    },
+    {
+      "name": "mock_product_detail_price_remark_paid",
+      "value": "實付"
+    },
+    {
+      "name": "mock_product_detail_total_price_remark_paid",
+      "value": "共實付"
+    },
+    {
+      "name": "mock_product_detail_spec_label_size",
+      "value": "尺碼"
+    },
+    {
+      "name": "mock_product_detail_spec_label_color",
+      "value": "顏色"
+    },
+    {
+      "name": "mock_product_color_pink",
+      "value": "粉色"
+    },
+    {
+      "name": "mock_product_color_white",
+      "value": "白色"
+    },
+    {
+      "name": "mock_product_color_yellow",
+      "value": "黃色"
+    },
+    {
+      "name": "mock_product_color_green",
+      "value": "綠色"
+    },
+    {
+      "name": "mock_product_color_black",
+      "value": "黑色"
+    },
+    {
+      "name": "mock_product_color_light_blue_long_sleeve",
+      "value": "淺藍色長袖"
+    },
+    {
+      "name": "mock_product_color_dark_blue_long_sleeve",
+      "value": "深藍色長袖"
+    },
+    {
+      "name": "mock_review_user_zhang",
+      "value": "張**"
+    },
+    {
+      "name": "mock_review_user_li",
+      "value": "李**"
+    },
+    {
+      "name": "mock_review_user_xiao",
+      "value": "小**"
+    },
+    {
+      "name": "mock_review_content_1",
+      "value": "這款針織打底衫質量非常棒，純羊毛材質，穿著舒適，保暖性很好。適合商務場合，搭配西裝外套也很合適。"
+    },
+    {
+      "name": "mock_review_content_2",
+      "value": "顏色很百搭，顏色看起來很高階。版型修身，穿上顯得很精神。不過稍微有點緊身，建議選大一碼。"
+    },
+    {
+      "name": "mock_review_content_3",
+      "value": "深藍色非常顯氣質，適合秋冬季節。羊毛材質柔軟，洗滌後不易起球，質量上乘。"
+    },
+    {
+      "name": "mock_remark_deliver_soon",
+      "value": "請儘快配送"
+    },
+    {
+      "name": "mock_remark_item_problem_refund",
+      "value": "商品有問題，申請退款"
+    },
+    {
+      "name": "mock_notice_group_system",
+      "value": "系統訊息"
+    },
+    {
+      "name": "mock_notice_group_logistics",
+      "value": "物流訊息"
+    },
+    {
+      "name": "mock_notice_group_activity",
+      "value": "活動推送"
+    },
+    {
+      "name": "mock_notice_group_customer_service",
+      "value": "客服訊息"
+    },
+    {
+      "name": "mock_notice_latest_double11",
+      "value": "雙十一熱門活動來啦！"
+    },
+    {
+      "name": "mock_notice_latest_shipped_3days",
+      "value": "您的訂單已成功發貨，預計3天內送達。"
+    },
+    {
+      "name": "mock_notice_latest_welcome_coupon",
+      "value": "歡迎加入我們的商城，贈送您一張滿100減50的新人券。"
+    },
+    {
+      "name": "mock_notice_latest_refund_processing",
+      "value": "您的退貨申請已受理，請耐心等待~"
+    },
+    {
+      "name": "mock_message_title_system_notice",
+      "value": "系統通知"
+    },
+    {
+      "name": "mock_message_content_double11_full",
+      "value": "雙十一熱門活動來啦！百萬商品限時特惠，快來參與吧！"
+    },
+    {
+      "name": "mock_message_title_system_maintenance",
+      "value": "系統維護通知"
+    },
+    {
+      "name": "mock_message_content_system_maintenance",
+      "value": "系統將於今晚凌晨2:00-4:00進行維護升級，期間可能無法正常訪問，敬請諒解。"
+    },
+    {
+      "name": "mock_message_title_version_update",
+      "value": "版本更新"
+    },
+    {
+      "name": "mock_message_content_version_update",
+      "value": "新版本v2.1.0已釋出，修復了已知問題並最佳化了使用者體驗。"
+    },
+    {
+      "name": "mock_message_title_shipping_notice",
+      "value": "發貨通知"
+    },
+    {
+      "name": "mock_message_content_shipping_notice",
+      "value": "您的訂單已成功發貨，預計3天內送達。快遞單號：SF1234567890"
+    },
+    {
+      "name": "mock_message_title_delivering",
+      "value": "配送中"
+    },
+    {
+      "name": "mock_message_content_delivering",
+      "value": "您的包裹正在派送中，快遞員：張三，電話：138****1234"
+    },
+    {
+      "name": "mock_message_title_signed_success",
+      "value": "簽收成功"
+    },
+    {
+      "name": "mock_message_content_signed_success",
+      "value": "您的包裹已簽收，如有問題請聯絡客服。感謝您的購買！"
+    },
+    {
+      "name": "mock_message_title_new_user",
+      "value": "新人專享"
+    },
+    {
+      "name": "mock_message_content_new_user",
+      "value": "歡迎加入我們的商城，贈送您一張滿100減50的新人券，有效期7天。"
+    },
+    {
+      "name": "mock_message_title_flash_sale",
+      "value": "限時秒殺"
+    },
+    {
+      "name": "mock_message_content_flash_sale",
+      "value": "今日10:00-12:00限時秒殺，熱門商品低至5折，不容錯過！"
+    },
+    {
+      "name": "mock_message_title_member_only",
+      "value": "會員專享"
+    },
+    {
+      "name": "mock_message_content_member_only",
+      "value": "會員專享福利：全場包郵+專屬折扣+積分加倍，立即開通享受權益！"
+    },
+    {
+      "name": "mock_message_title_holiday_sale",
+      "value": "節日特惠"
+    },
+    {
+      "name": "mock_message_content_holiday_sale",
+      "value": "國慶大促來襲，全場滿199減50，多買多優惠！"
+    },
+    {
+      "name": "mock_message_title_return_processing",
+      "value": "退貨處理"
+    },
+    {
+      "name": "mock_message_content_return_processing",
+      "value": "您的退貨申請已受理，請耐心等待稽核結果，我們將在1-3個工作日內處理。"
+    },
+    {
+      "name": "mock_message_title_question_consult",
+      "value": "問題諮詢"
+    },
+    {
+      "name": "mock_message_content_question_consult",
+      "value": "關於您諮詢的商品尺寸問題，我們已經為您提交給商家，請等待商家回覆。"
+    },
+    {
+      "name": "mock_message_title_complaint_feedback",
+      "value": "投訴反饋"
+    },
+    {
+      "name": "mock_message_content_complaint_feedback",
+      "value": "對於您反映的物流延遲問題，我們深表歉意，已為您申請10元優惠券作為補償。"
+    },
+    {
+      "name": "tab_all",
+      "value": "全部"
+    },
+    {
+      "name": "tab_pending_payment",
+      "value": "待付款"
+    },
+    {
+      "name": "tab_pending_shipment",
+      "value": "待發貨"
+    },
+    {
+      "name": "tab_pending_receipt",
+      "value": "待收貨"
+    },
+    {
+      "name": "tab_refund_after_sale",
+      "value": "退款/售後"
+    },
+    {
+      "name": "page_order_search_title",
+      "value": "訂單搜尋"
+    },
+    {
+      "name": "placeholder_search_product_name",
+      "value": "輸入商品名稱"
+    },
+    {
+      "name": "action_delete_order",
+      "value": "刪除訂單"
+    },
+    {
+      "name": "action_reorder",
+      "value": "再買一單"
+    },
+    {
+      "name": "action_cancel_order",
+      "value": "取消訂單"
+    },
+    {
+      "name": "action_update_address",
+      "value": "修改地址"
+    },
+    {
+      "name": "action_pay_now",
+      "value": "立即支付"
+    },
+    {
+      "name": "action_refund",
+      "value": "退款"
+    },
+    {
+      "name": "action_urge_shipment",
+      "value": "催發貨"
+    },
+    {
+      "name": "action_request_refund",
+      "value": "申請退款"
+    },
+    {
+      "name": "action_confirm_receipt",
+      "value": "確認收貨"
+    },
+    {
+      "name": "action_review",
+      "value": "評價"
+    },
+    {
+      "name": "action_view_review",
+      "value": "檢視評價"
+    },
+    {
+      "name": "action_edit",
+      "value": "修改"
+    },
+    {
+      "name": "order_empty_title",
+      "value": "還沒有相關的訂單喲"
+    },
+    {
+      "name": "order_empty_desc",
+      "value": "快去商城選購心儀的商品吧~"
+    },
+    {
+      "name": "action_go_to_mall",
+      "value": "去商城"
+    },
+    {
+      "name": "action_cancel_refund",
+      "value": "取消退款"
+    },
+    {
+      "name": "coupons_tab_can_use",
+      "value": "待使用"
+    },
+    {
+      "name": "coupons_tab_used",
+      "value": "已使用"
+    },
+    {
+      "name": "coupons_tab_expired",
+      "value": "已過期"
+    },
+    {
+      "name": "coupons_total_in_record",
+      "value": "%d 張在冊"
+    },
+    {
+      "name": "coupons_empty_title",
+      "value": "這裡暫時沒有優惠券"
+    },
+    {
+      "name": "coupons_empty_desc",
+      "value": "去活動頁看看有沒有新的福利吧"
+    },
+    {
+      "name": "coupon_status_can_use",
+      "value": "可使用"
+    },
+    {
+      "name": "coupon_status_not_started",
+      "value": "待開始"
+    },
+    {
+      "name": "coupon_status_below_threshold",
+      "value": "未達門檻"
+    },
+    {
+      "name": "coupon_status_used",
+      "value": "已使用"
+    },
+    {
+      "name": "coupon_status_expired",
+      "value": "已過期"
+    },
+    {
+      "name": "coupon_rule_full_reduction",
+      "value": "滿減"
+    },
+    {
+      "name": "coupon_rule_discount",
+      "value": "折扣"
+    },
+    {
+      "name": "coupon_rule_no_threshold",
+      "value": "無門檻"
+    },
+    {
+      "name": "coupon_usage_instructions",
+      "value": "使用說明"
+    },
+    {
+      "name": "coupon_threshold_full_amount",
+      "value": "滿%d元可用"
+    },
+    {
+      "name": "coupon_threshold_discount_designated",
+      "value": "指定商品折扣券"
+    },
+    {
+      "name": "coupon_threshold_no_threshold",
+      "value": "無門檻立減"
+    },
+    {
+      "name": "coupon_hint_can_use",
+      "value": "當前滿足使用條件，可直接抵扣。"
+    },
+    {
+      "name": "coupon_hint_not_started",
+      "value": "未到生效時間，生效後即可使用。"
+    },
+    {
+      "name": "coupon_hint_below_threshold",
+      "value": "訂單金額尚未滿足門檻，湊單後可使用。"
+    },
+    {
+      "name": "coupon_hint_used",
+      "value": "該券已使用，感謝惠顧。"
+    },
+    {
+      "name": "coupon_hint_expired",
+      "value": "已過期，關注新的優惠券。"
+    },
+    {
+      "name": "coupon_unit_discount",
+      "value": "折"
+    },
+    {
+      "name": "coupons_tab_content_default",
+      "value": "TabContent%d"
+    },
+    {
+      "name": "coupons_select_sheet_title",
+      "value": "選擇優惠券"
+    },
+    {
+      "name": "action_compare_with_count",
+      "value": "對比(%d)"
+    },
+    {
+      "name": "section_price_distribution",
+      "value": "價格分佈"
+    },
+    {
+      "name": "price_distribution_summary",
+      "value": "共%d件，均價¥%g"
+    },
+    {
+      "name": "action_reset",
+      "value": "重置"
+    },
+    {
+      "name": "label_rating_with_value",
+      "value": "評分%g"
+    },
+    {
+      "name": "label_sold_with_value",
+      "value": "已售%d"
+    },
+    {
+      "name": "member_select_month_sheet_title",
+      "value": "選擇月份"
+    },
+    {
+      "name": "member_checkin_title",
+      "value": "簽到7天 賺積分"
+    },
+    {
+      "name": "member_checked_prefix",
+      "value": "已打卡"
+    },
+    {
+      "name": "member_checked_suffix",
+      "value": "/7天"
+    },
+    {
+      "name": "member_day_with_index",
+      "value": "第%d天"
+    },
+    {
+      "name": "status_checked_in",
+      "value": "已簽到"
+    },
+    {
+      "name": "action_check_in",
+      "value": "簽到"
+    },
+    {
+      "name": "label_points_balance",
+      "value": "積分餘額"
+    },
+    {
+      "name": "page_points_record_title",
+      "value": "積分記錄"
+    },
+    {
+      "name": "label_income",
+      "value": "收入"
+    },
+    {
+      "name": "label_expense",
+      "value": "支出"
+    },
+    {
+      "name": "points_record_disclaimer",
+      "value": "積分明細僅供參考，實際累計積分以賬戶積分餘額為準"
+    },
+    {
+      "name": "page_redemption_submit_title",
+      "value": "確認訂單"
+    },
+    {
+      "name": "label_quantity_fixed",
+      "value": "數量: 1"
+    },
+    {
+      "name": "label_points",
+      "value": "積分"
+    },
+    {
+      "name": "label_points_with_value",
+      "value": "%d積分"
+    },
+    {
+      "name": "label_delivery_service",
+      "value": "配送服務"
+    },
+    {
+      "name": "label_shipping_method_express",
+      "value": "快遞發貨"
+    },
+    {
+      "name": "label_order_amount",
+      "value": "訂單金額"
+    },
+    {
+      "name": "label_total_prefix",
+      "value": "合計: "
+    },
+    {
+      "name": "label_yuan_0_plus",
+      "value": "¥0 +"
+    },
+    {
+      "name": "action_submit_order",
+      "value": "提交訂單"
+    },
+    {
+      "name": "page_order_submit_title",
+      "value": "確認訂單"
+    },
+    {
+      "name": "sheet_amount_detail_title",
+      "value": "金額明細"
+    },
+    {
+      "name": "label_reserved_phone",
+      "value": "預留電話"
+    },
+    {
+      "name": "label_coupon",
+      "value": "優惠券"
+    },
+    {
+      "name": "label_order_total_amount",
+      "value": "訂單總金額"
+    },
+    {
+      "name": "label_remark",
+      "value": "備註"
+    },
+    {
+      "name": "payment_huawei_pay",
+      "value": "華為支付"
+    },
+    {
+      "name": "sheet_order_remark_title",
+      "value": "訂單備註"
+    },
+    {
+      "name": "symbol_yuan",
+      "value": "¥"
+    },
+    {
+      "name": "symbol_minus",
+      "value": "-"
+    },
+    {
+      "name": "label_paid_prefix",
+      "value": "實付"
+    },
+    {
+      "name": "label_from",
+      "value": "起"
+    },
+    {
+      "name": "label_quantity",
+      "value": "數量"
+    },
+    {
+      "name": "action_confirm",
+      "value": "確定"
+    },
+    {
+      "name": "label_temp_out_of_stock",
+      "value": "暫時缺貨"
+    },
+    {
+      "name": "toast_spec_not_selected",
+      "value": "還有規格沒有選擇"
+    },
+    {
+      "name": "page_my_orders_title",
+      "value": "我的訂單"
+    },
+    {
+      "name": "placeholder_search_order",
+      "value": "搜尋訂單"
+    },
+    {
+      "name": "tab_pending_review",
+      "value": "待評價"
+    },
+    {
+      "name": "tab_reviewed",
+      "value": "已評價"
+    },
+    {
+      "name": "page_logistics_detail_title",
+      "value": "物流詳情"
+    },
+    {
+      "name": "page_review_detail_title",
+      "value": "評價詳情"
+    },
+    {
+      "name": "sheet_update_address_title",
+      "value": "修改地址"
+    },
+    {
+      "name": "label_original_address",
+      "value": "原地址"
+    },
+    {
+      "name": "label_new_address",
+      "value": "新地址"
+    },
+    {
+      "name": "label_total_price",
+      "value": "總價"
+    },
+    {
+      "name": "label_amount_paid",
+      "value": "實付"
+    },
+    {
+      "name": "symbol_multiply",
+      "value": "x"
+    },
+    {
+      "name": "action_select_address",
+      "value": "選擇地址"
+    },
+    {
+      "name": "action_submit_update",
+      "value": "提交修改"
+    },
+    {
+      "name": "page_order_detail_title",
+      "value": "訂單詳情"
+    },
+    {
+      "name": "order_auto_cancel_prefix",
+      "value": "訂單將在 "
+    },
+    {
+      "name": "order_auto_cancel_suffix",
+      "value": " 後取消，請儘快支付"
+    },
+    {
+      "name": "order_refund_to_huawei_pay",
+      "value": "退回華為支付"
+    },
+    {
+      "name": "order_refund_to_coupon_pack",
+      "value": "退回優惠券包"
+    },
+    {
+      "name": "label_discount",
+      "value": "優惠"
+    },
+    {
+      "name": "label_paid_amount",
+      "value": "實付金額"
+    },
+    {
+      "name": "section_order_info_title",
+      "value": "訂單資訊"
+    },
+    {
+      "name": "label_order_no",
+      "value": "訂單號碼"
+    },
+    {
+      "name": "action_copy",
+      "value": "複製"
+    },
+    {
+      "name": "label_order_time",
+      "value": "下單時間"
+    },
+    {
+      "name": "label_shipping_method",
+      "value": "配送方式"
+    },
+    {
+      "name": "label_user_remark",
+      "value": "使用者備註"
+    },
+    {
+      "name": "label_total_count_prefix",
+      "value": "共"
+    },
+    {
+      "name": "label_total_count_suffix",
+      "value": "件"
+    },
+    {
+      "name": "label_total_inline",
+      "value": "合計 "
+    },
+    {
+      "name": "action_view_detail",
+      "value": "明細"
+    },
+    {
+      "name": "label_goods_amount",
+      "value": "商品金額"
+    },
+    {
+      "name": "label_promo_discount",
+      "value": "活動優惠"
+    },
+    {
+      "name": "label_total",
+      "value": "合計"
+    },
+    {
+      "name": "remark_placeholder",
+      "value": "選填，建議先與商家溝通後再填寫"
+    },
+    {
+      "name": "action_select_all",
+      "value": "全選"
+    },
+    {
+      "name": "action_delete",
+      "value": "刪除"
+    },
+    {
+      "name": "cart_delete_confirm",
+      "value": "確認刪除選中的商品嗎？"
+    },
+    {
+      "name": "cart_selected_count_with_quantity",
+      "value": "已選%d件, "
+    },
+    {
+      "name": "label_total_discount_prefix",
+      "value": "共減 ¥"
+    },
+    {
+      "name": "action_checkout",
+      "value": "結算"
+    },
+    {
+      "name": "page_cart_title",
+      "value": "購物車"
+    },
+    {
+      "name": "action_manage",
+      "value": "管理"
+    },
+    {
+      "name": "action_exit_manage",
+      "value": "退出管理"
+    },
+    {
+      "name": "cart_login_tip",
+      "value": "登入後可同步購物車中的商品"
+    },
+    {
+      "name": "action_login",
+      "value": "登入"
+    },
+    {
+      "name": "refresh_release_to_refresh",
+      "value": "釋放可重新整理頁面"
+    },
+    {
+      "name": "refresh_pull_down_to_refresh",
+      "value": "下拉重新整理"
+    },
+    {
+      "name": "cart_empty_tip",
+      "value": "購物車空空如也，逛逛有驚喜喔~"
+    },
+    {
+      "name": "page_member_benefits_title",
+      "value": "會員福利"
+    },
+    {
+      "name": "member_benefits_checked_tip",
+      "value": "今日積分已領取，堅持領取積分可兌換更多好物"
+    },
+    {
+      "name": "member_benefits_unchecked_tip",
+      "value": "今天還沒有簽到，快點選簽到領取積分吧~"
+    },
+    {
+      "name": "action_redeem_now",
+      "value": "立即兌換"
+    },
+    {
+      "name": "member_points_not_enough",
+      "value": "積分不足"
+    },
+    {
+      "name": "page_address_edit_title_edit",
+      "value": "編輯地址"
+    },
+    {
+      "name": "page_address_edit_title_create",
+      "value": "新增地址"
+    },
+    {
+      "name": "address_edit_confirm_discard",
+      "value": "當前編輯內容未儲存，是否確認返回？"
+    },
+    {
+      "name": "address_field_receiver",
+      "value": "收貨人"
+    },
+    {
+      "name": "address_placeholder_receiver",
+      "value": "請填寫收貨人姓名"
+    },
+    {
+      "name": "address_field_phone",
+      "value": "手機號碼"
+    },
+    {
+      "name": "address_placeholder_phone",
+      "value": "請填寫收貨人手機號"
+    },
+    {
+      "name": "address_field_region",
+      "value": "所在區域"
+    },
+    {
+      "name": "address_placeholder_region",
+      "value": "省市區縣、鄉鎮等"
+    },
+    {
+      "name": "address_field_detail",
+      "value": "詳細地址"
+    },
+    {
+      "name": "address_placeholder_detail",
+      "value": "小區、寫字樓、門牌號等"
+    },
+    {
+      "name": "address_action_set_default",
+      "value": "設為預設地址"
+    },
+    {
+      "name": "address_toast_get_huawei_success",
+      "value": "獲取華為賬號地址成功"
+    },
+    {
+      "name": "toast_parse_success",
+      "value": "識別成功"
+    },
+    {
+      "name": "toast_parse_failed",
+      "value": "識別失敗"
+    },
+    {
+      "name": "toast_clipboard_permission_failed",
+      "value": "獲取剪貼簿臨時許可權失敗"
+    },
+    {
+      "name": "address_validate_receiver_required",
+      "value": "請輸入收貨人姓名"
+    },
+    {
+      "name": "address_validate_phone_required",
+      "value": "請輸入手機號碼"
+    },
+    {
+      "name": "address_validate_region_required",
+      "value": "請選擇所在地區"
+    },
+    {
+      "name": "address_validate_detail_required",
+      "value": "請輸入詳細地址"
+    },
+    {
+      "name": "country_china",
+      "value": "中國"
+    },
+    {
+      "name": "page_address_manage_title",
+      "value": "收貨地址"
+    },
+    {
+      "name": "address_empty_title",
+      "value": "暫無收貨地址"
+    },
+    {
+      "name": "address_empty_desc",
+      "value": "新增一個常用地址，結算時即可一鍵選擇"
+    },
+    {
+      "name": "label_default",
+      "value": "預設"
+    },
+    {
+      "name": "address_default_set",
+      "value": "已設為預設"
+    },
+    {
+      "name": "address_default_set_action",
+      "value": "設為預設"
+    },
+    {
+      "name": "address_action_add_new",
+      "value": "新增新地址"
+    },
+    {
+      "name": "address_manage_subtitle",
+      "value": "常用地址一目瞭然"
+    },
+    {
+      "name": "address_total_label",
+      "value": "地址數"
+    },
+    {
+      "name": "address_default_label",
+      "value": "預設地址"
+    },
+    {
+      "name": "address_delete_confirm_title",
+      "value": "確定要刪除地址嗎？"
+    },
+    {
+      "name": "page_product_swiper_title",
+      "value": "推薦商品"
+    },
+    {
+      "name": "action_detail",
+      "value": "詳情"
+    },
+    {
+      "name": "symbol_currency_yuan",
+      "value": "¥"
+    },
+    {
+      "name": "product_service_free_shipping",
+      "value": "全場包郵"
+    },
+    {
+      "name": "product_service_return_shipping",
+      "value": "退貨包運費"
+    },
+    {
+      "name": "product_service_seven_day_return",
+      "value": "7天無理由"
+    },
+    {
+      "name": "action_buy_now",
+      "value": "立即購買"
+    },
+    {
+      "name": "toast_add_to_cart_success",
+      "value": "成功加入購物車"
+    },
+    {
+      "name": "dialog_title_tips",
+      "value": "提示"
+    },
+    {
+      "name": "dialog_confirm_receipt_content",
+      "value": "為了保證您的售後權益，請收到商品確認無誤後再確認收貨"
+    },
+    {
+      "name": "dialog_cancel_order_content",
+      "value": "取消後無法恢復，是否確認取消訂單"
+    },
+    {
+      "name": "dialog_request_refund_content",
+      "value": "是否確認申請退款？"
+    },
+    {
+      "name": "dialog_cancel_refund_content",
+      "value": "是否確認取消退款申請？"
+    },
+    {
+      "name": "dialog_delete_order_content",
+      "value": "是否確認刪除訂單，刪除後不可恢復"
+    },
+    {
+      "name": "toast_urge_shipment_submitted",
+      "value": "已提交催發貨申請，請耐心等待~"
+    },
+    {
+      "name": "toast_confirm_receipt_success",
+      "value": "訂單確認收貨成功"
+    },
+    {
+      "name": "toast_cancel_order_success",
+      "value": "訂單取消成功"
+    },
+    {
+      "name": "toast_update_address_success",
+      "value": "地址更新成功！"
+    },
+    {
+      "name": "toast_add_review_success",
+      "value": "新增評論成功！"
+    },
+    {
+      "name": "toast_request_refund_success",
+      "value": "訂單申請退款成功，請等待商家確認"
+    },
+    {
+      "name": "toast_cancel_refund_success",
+      "value": "訂單取消退款成功，請在收到商品確認無誤後確認收貨"
+    },
+    {
+      "name": "toast_delete_order_success",
+      "value": "訂單刪除成功！"
+    },
+    {
+      "name": "toast_copy_success",
+      "value": "複製成功!"
+    },
+    {
+      "name": "toast_copy_failed",
+      "value": "複製失敗!"
+    },
+    {
+      "name": "page_feedback_title",
+      "value": "意見反饋"
+    },
+    {
+      "name": "feedback_label_problem_desc",
+      "value": "問題描述"
+    },
+    {
+      "name": "feedback_placeholder_problem_desc_required",
+      "value": "請詳細描述您的問題（必填）"
+    },
+    {
+      "name": "feedback_label_upload_images",
+      "value": "上傳圖片"
+    },
+    {
+      "name": "feedback_label_contact",
+      "value": "您的聯絡方式"
+    },
+    {
+      "name": "feedback_placeholder_contact_optional",
+      "value": "手機號或郵箱（選填）"
+    },
+    {
+      "name": "feedback_action_submit",
+      "value": "提交"
+    },
+    {
+      "name": "feedback_action_submitting",
+      "value": "提交中..."
+    },
+    {
+      "name": "feedback_toast_submit_success",
+      "value": "提交成功"
+    },
+    {
+      "name": "feedback_toast_submit_failed",
+      "value": "提交失敗，請稍後重試"
+    },
+    {
+      "name": "common_loading",
+      "value": "載入中..."
+    },
+    {
+      "name": "feedback_history_title",
+      "value": "反饋記錄"
+    },
+    {
+      "name": "feedback_history_empty",
+      "value": "暫無反饋記錄"
+    },
+    {
+      "name": "feedback_problem_desc_label",
+      "value": "問題描述"
+    },
+    {
+      "name": "login_privacy_prefix",
+      "value": "我已閱讀並同意"
+    },
+    {
+      "name": "login_privacy_conjunction",
+      "value": "及"
+    },
+    {
+      "name": "login_user_agreement_title",
+      "value": "使用者協議"
+    },
+    {
+      "name": "login_user_agreement_label",
+      "value": "使用者協議"
+    },
+    {
+      "name": "login_privacy_policy_title",
+      "value": "隱私政策"
+    },
+    {
+      "name": "login_privacy_policy_label",
+      "value": "隱私政策"
+    },
+    {
+      "name": "login_huawei_auth_terms_title",
+      "value": "華為賬號使用者認證協議"
+    },
+    {
+      "name": "login_huawei_auth_terms_label",
+      "value": "華為賬號使用者認證協議"
+    },
+    {
+      "name": "login_huawei_bound_phone_desc",
+      "value": "華為賬號綁定的手機號碼"
+    },
+    {
+      "name": "login_phone_placeholder",
+      "value": "請輸入手機號碼"
+    },
+    {
+      "name": "login_sms_code_placeholder",
+      "value": "請輸入驗證碼"
+    },
+    {
+      "name": "login_get_sms_code",
+      "value": "取得驗證碼"
+    },
+    {
+      "name": "login_sms_code_resend_suffix",
+      "value": "秒後重新傳送"
+    },
+    {
+      "name": "login_action_login",
+      "value": "登入"
+    },
+    {
+      "name": "login_other_methods",
+      "value": "其他登入方式"
+    },
+    {
+      "name": "login_huawei_quick_login",
+      "value": "華為賬號快速登入"
+    },
+    {
+      "name": "login_sms_code_mock_tip",
+      "value": "這是一個模擬簡訊驗證碼流程。請在您的業務邏輯中實現真實簡訊。"
+    },
+    {
+      "name": "login_toast_mock_success",
+      "value": "模擬登入成功"
+    },
+    {
+      "name": "login_toast_need_accept_privacy",
+      "value": "請先閱讀並同意協議"
+    },
+    {
+      "name": "login_toast_phone_or_code_empty",
+      "value": "手機號或驗證碼不能為空"
+    },
+    {
+      "name": "login_toast_sms_code_invalid",
+      "value": "驗證碼無效"
+    },
+    {
+      "name": "login_toast_phone_invalid",
+      "value": "手機號碼無效"
+    },
+    {
+      "name": "symbol_required",
+      "value": " *"
+    },
+    {
+      "name": "app_name",
+      "value": "驚喜商城"
+    },
+    {
+      "name": "agcitkid_huawei_comprehensive_mall",
+      "value": "agcit_huawei_comprehensive_mall_module_product_detail/1.0.3,agcit_huawei_comprehensive_mall_module_address_manage/1.0.4,agcit_huawei_comprehensive_mall_module_shopping_cart/1.0.2,agcit_huawei_comprehensive_mall_module_product_share/1.0.1,agcit_huawei_comprehensive_mall_module_product_search/1.0.1,agcit_huawei_comprehensive_mall_module_coupons/1.0.1,agcit_huawei_comprehensive_mall_module_product_review/1.0.0,agcit_huawei_comprehensive_mall_module_custom_service_chat/1.0.0,agcit_huawei_comprehensive_mall_module_product_filter/1.0.0,agcit_huawei_comprehensive_mall_module_product_scan/1.0.0"
+    },
+    {
+      "name": "page_setting_title",
+      "value": "設定"
+    },
+    {
+      "name": "section_account_security",
+      "value": "賬戶與安全"
+    },
+    {
+      "name": "section_notification_display",
+      "value": "通知與顯示"
+    },
+    {
+      "name": "section_storage_cache",
+      "value": "儲存與快取"
+    },
+    {
+      "name": "item_profile",
+      "value": "個人資訊"
+    },
+    {
+      "name": "item_privacy",
+      "value": "隱私設定"
+    },
+    {
+      "name": "item_language",
+      "value": "語言選擇"
+    },
+    {
+      "name": "item_theme",
+      "value": "主題設定"
+    },
+    {
+      "name": "item_push",
+      "value": "推送通知"
+    },
+    {
+      "name": "item_clear_cache",
+      "value": "清除快取"
+    },
+    {
+      "name": "item_clear_data",
+      "value": "清除資料"
+    },
+    {
+      "name": "common_confirm",
+      "value": "確認"
+    },
+    {
+      "name": "common_cancel",
+      "value": "取消"
+    },
+    {
+      "name": "action_cancel",
+      "value": "取消"
+    },
+    {
+      "name": "action_multi_select_compare",
+      "value": "多選對比"
+    },
+    {
+      "name": "empty_product_list",
+      "value": "暫無商品"
+    },
+    {
+      "name": "filter_price",
+      "value": "價格"
+    },
+    {
+      "name": "symbol_check",
+      "value": "✓"
+    },
+    {
+      "name": "label_selected",
+      "value": "已選"
+    },
+    {
+      "name": "action_compare",
+      "value": "對比"
+    },
+    {
+      "name": "page_product_compare_title",
+      "value": "商品對比"
+    },
+    {
+      "name": "symbol_close",
+      "value": "✕"
+    },
+    {
+      "name": "empty_compare_selection",
+      "value": "暫未選擇商品"
+    },
+    {
+      "name": "empty_data",
+      "value": "暫無資料"
+    },
+    {
+      "name": "action_remove",
+      "value": "移除"
+    },
+    {
+      "name": "action_clear",
+      "value": "清空"
+    },
+    {
+      "name": "action_add_to_cart",
+      "value": "加入購物車"
+    },
+    {
+      "name": "section_about_app",
+      "value": "關於應用"
+    },
+    {
+      "name": "item_about_us",
+      "value": "關於我們"
+    },
+    {
+      "name": "item_user_agreement",
+      "value": "使用者協議"
+    },
+    {
+      "name": "item_version",
+      "value": "版本號"
+    },
+    {
+      "name": "app_version_value",
+      "value": "v1.0.0"
+    },
+    {
+      "name": "action_logout",
+      "value": "退出登入"
+    },
+    {
+      "name": "unit_score",
+      "value": "分"
+    },
+    {
+      "name": "label_sold_prefix",
+      "value": "已售"
+    },
+    {
+      "name": "section_compare_params",
+      "value": "對比引數"
+    },
+    {
+      "name": "page_profile_title",
+      "value": "我的"
+    },
+    {
+      "name": "label_vip",
+      "value": "VIP"
+    },
+    {
+      "name": "label_member_level_gold",
+      "value": "會員等級：黃金會員"
+    },
+    {
+      "name": "title_login_account",
+      "value": "登入賬戶"
+    },
+    {
+      "name": "desc_login_benefits",
+      "value": "享受專屬優惠和福利"
+    },
+    {
+      "name": "action_login_now",
+      "value": "立即登入"
+    },
+    {
+      "name": "menu_coupon",
+      "value": "優惠券"
+    },
+    {
+      "name": "menu_collection",
+      "value": "我的收藏"
+    },
+    {
+      "name": "menu_message",
+      "value": "我的訊息"
+    },
+    {
+      "name": "menu_address_manage",
+      "value": "地址管理"
+    },
+    {
+      "name": "section_my_orders",
+      "value": "我的訂單"
+    },
+    {
+      "name": "action_all_orders",
+      "value": "全部訂單"
+    },
+    {
+      "name": "order_status_pending_payment",
+      "value": "待付款"
+    },
+    {
+      "name": "order_status_pending_shipment",
+      "value": "待發貨"
+    },
+    {
+      "name": "order_status_pending_receipt",
+      "value": "待收貨"
+    },
+    {
+      "name": "order_status_pending_review",
+      "value": "待評價"
+    },
+    {
+      "name": "order_status_canceled",
+      "value": "已取消"
+    },
+    {
+      "name": "order_status_reviewed",
+      "value": "已完成"
+    },
+    {
+      "name": "order_status_refund_in_progress",
+      "value": "退款中"
+    },
+    {
+      "name": "order_status_refunded",
+      "value": "退款成功"
+    },
+    {
+      "name": "order_receive_method_express",
+      "value": "快遞到家"
+    },
+    {
+      "name": "order_receive_method_self_pick_up",
+      "value": "到店自取"
+    },
+    {
+      "name": "order_logistic_status_pending_confirm",
+      "value": "待確認"
+    },
+    {
+      "name": "order_logistic_status_shipped",
+      "value": "已發貨"
+    },
+    {
+      "name": "order_logistic_status_in_transit",
+      "value": "運輸中"
+    },
+    {
+      "name": "order_logistic_status_delivered",
+      "value": "已簽收"
+    },
+    {
+      "name": "error_invalid_action_type",
+      "value": "無效的操作型別："
+    },
+    {
+      "name": "order_status_after_sale",
+      "value": "售後"
+    },
+    {
+      "name": "dialog_language_title",
+      "value": "選擇語言"
+    },
+    {
+      "name": "lang_zh_cn",
+      "value": "簡體中文"
+    },
+    {
+      "name": "lang_en_us",
+      "value": "English"
+    },
+    {
+      "name": "lang_zh_tw",
+      "value": "繁體中文"
+    },
+    {
+      "name": "lang_ja_jp",
+      "value": "日本語"
+    },
+    {
+      "name": "toast_language_changed_restart",
+      "value": "語言已切換，部分頁面需要重啟後完全生效"
+    },
+    {
+      "name": "dialog_theme_title",
+      "value": "選擇主題"
+    },
+    {
+      "name": "theme_light",
+      "value": "淺色"
+    },
+    {
+      "name": "theme_dark",
+      "value": "深色"
+    },
+    {
+      "name": "toast_press_again_to_exit",
+      "value": "再按一次退出"
+    },
+    {
+      "name": "toast_no_item_selected",
+      "value": "您還沒有選擇商品"
+    },
+    {
+      "name": "toast_add_to_cart_failed",
+      "value": "加入購物車失敗，請重試"
+    },
+    {
+      "name": "toast_select_address",
+      "value": "請選擇地址"
+    },
+    {
+      "name": "toast_logout_success",
+      "value": "已退出登入"
+    },
+    {
+      "name": "toast_logout_failed",
+      "value": "未正常退出登入"
+    },
+    {
+      "name": "dialog_logout_confirm",
+      "value": "確認退出賬號登入嗎？"
+    },
+    {
+      "name": "dialog_clear_cache_confirm",
+      "value": "確定要清除應用快取嗎？"
+    },
+    {
+      "name": "toast_cache_cleared",
+      "value": "快取已清除"
+    },
+    {
+      "name": "toast_clear_cache_failed",
+      "value": "清除快取失敗"
+    },
+    {
+      "name": "dialog_clear_data_confirm",
+      "value": "清除後將無法恢復，確認繼續？"
+    },
+    {
+      "name": "toast_data_cleared",
+      "value": "資料已清除"
+    },
+    {
+      "name": "toast_clear_data_failed",
+      "value": "清除資料失敗"
+    },
+    {
+      "name": "search_toast_input_empty",
+      "value": "請輸入搜尋內容~"
+    },
+    {
+      "name": "action_check_update",
+      "value": "檢查更新"
+    },
+    {
+      "name": "toast_has_new_version",
+      "value": "存在新版本"
+    },
+    {
+      "name": "toast_already_latest_version",
+      "value": "已是最新版本"
+    }
+  ]
+}

@@ -2,6 +2,8 @@ import { ReductionTypes, ScenarioStatus } from '../types/Types';
 import { getReduceDays, getReduceDesc, getScenarioStatus } from '../utils/Service';
 import { CommonConstants } from '../constants/Contants';
 import { CouponItem } from '../network/types/responseTypes/GetCouponsResp';
+import type { ResourceStr } from 'lib_foundation';
+import { resolveResourceToString } from 'lib_foundation';
 
 @ComponentV2
 export struct CouponCardComp {
@@ -17,6 +19,32 @@ export struct CouponCardComp {
   // 选中优惠券回调
   @Event clickCoupon: (coupon: CouponItem) => void;
   /** 本地参数 **/
+  
+  // 获取优惠券名称的国际化文本
+  getCouponNameText(): ResourceStr {
+    switch (this.coupon.couponName) {
+      case '限时满减券':
+        return $r('app.string.coupon_name_limited_time_discount');
+      case '全场折扣券':
+        return $r('app.string.coupon_name_store_wide_discount');
+      case '新人专享券':
+        return $r('app.string.coupon_name_new_user_exclusive');
+      case '无门槛立减券':
+        return $r('app.string.coupon_name_no_threshold_instant');
+      case '生活用品券':
+        return $r('app.string.coupon_name_daily_necessities');
+      case '数码产品券':
+        return $r('app.string.coupon_name_digital_products');
+      case '服饰美妆券':
+        return $r('app.string.coupon_name_fashion_beauty');
+      case '食品生鲜券':
+        return $r('app.string.coupon_name_food_fresh');
+      case '家居家纺券':
+        return $r('app.string.coupon_name_home_textiles');
+      default:
+        return this.coupon.couponName;
+    }
+  }
   @Local showInstruction: boolean = false;
   private _status: ScenarioStatus = ScenarioStatus.NOW_USE;
 
@@ -34,48 +62,48 @@ export struct CouponCardComp {
     return 0.55;
   }
 
-  private get statusText(): string {
+  private get statusText(): ResourceStr {
     switch (this._status) {
       case ScenarioStatus.NOW_USE:
-        return '可使用';
+        return $r('app.string.coupon_status_can_use');
       case ScenarioStatus.FUTURE_USE:
-        return '待开始';
+        return $r('app.string.coupon_status_not_started');
       case ScenarioStatus.LESS_FULL:
-        return '未达门槛';
+        return $r('app.string.coupon_status_below_threshold');
       case ScenarioStatus.HAS_USED:
-        return '已使用';
+        return $r('app.string.coupon_status_used');
       default:
-        return '已过期';
+        return $r('app.string.coupon_status_expired');
     }
   }
 
-  private get statusColor(): string {
+  private get statusColor(): ResourceColor {
     switch (this._status) {
       case ScenarioStatus.NOW_USE:
-        return '#FF4D8E';
+        return $r('app.color.color_brand_primary');
       case ScenarioStatus.FUTURE_USE:
-        return '#FFA96A';
+        return $r('app.color.color_warning');
       case ScenarioStatus.LESS_FULL:
-        return '#FF9E4D';
+        return $r('app.color.color_warning');
       case ScenarioStatus.HAS_USED:
-        return '#A7ABB9';
+        return $r('app.color.color_text_tertiary');
       default:
-        return '#C4C6D1';
+        return $r('app.color.color_text_tertiary');
     }
   }
 
-  private get toneSurface(): string {
-    return this.isAvailable ? '#FFF1F6' : '#F5F6FA';
+  private get toneSurface(): ResourceColor {
+    return this.isAvailable ? $r('app.color.color_bg_surface_secondary') : $r('app.color.color_bg_page');
   }
 
-  private get ruleLabel(): string {
+  private get ruleLabel(): ResourceStr {
     if (this.coupon.amountRule.discountType === ReductionTypes.FULL_REDUCTION) {
-      return '满减';
+      return $r('app.string.coupon_rule_full_reduction');
     }
     if (this.coupon.amountRule.discountType === ReductionTypes.DISCOUNT_REDUCTION) {
-      return '折扣';
+      return $r('app.string.coupon_rule_discount');
     }
-    return '无门槛';
+    return $r('app.string.coupon_rule_no_threshold');
   }
 
   aboutToAppear() {
@@ -90,35 +118,39 @@ export struct CouponCardComp {
 
           Column({ space: 6 }) {
             Row({ space: 8 }) {
-              Text(this.coupon.couponName)
+              Text(this.getCouponNameText())
                 .maxLines(1)
-                .fontColor($r('sys.color.font_primary'))
+                .fontColor($r('app.color.color_text_primary'))
                 .fontWeight(FontWeight.Medium)
                 .textOverflow({ overflow: TextOverflow.Ellipsis })
 
               this.statusChip();
-            }.alignItems(VerticalAlign.Center)
+            }
+            .alignItems(VerticalAlign.Center)
+            .width('100%')
 
             Row({ space: 6 }) {
               this.ruleTag();
               Text(this.thresholdLabel())
-                .fontColor('#8A8A9E')
+                .fontColor($r('app.color.color_text_secondary'))
                 .fontSize(12)
             }
+            .width('100%')
 
             Row({ space: 4 }) {
               Text(`${this.coupon.startTime} 00:00 - ${this.coupon.endTime} 23:59`)
-                .fontColor('#A7ABB9')
+                .fontColor($r('app.color.color_text_tertiary'))
                 .fontSize(11)
                 .textOverflow({ overflow: TextOverflow.Ellipsis })
             }
+            .width('100%')
 
             if (this.isOrder && (this._status === ScenarioStatus.FUTURE_USE || this._status === ScenarioStatus.LESS_FULL)) {
               Row({ space: 4 }) {
                 Image($r('app.media.ic_icon_error')).width(14).height(14)
                 Text(this._status === ScenarioStatus.LESS_FULL
                   ? $r('app.string.below_threshold', (Number(this.coupon.amountRule.fullAmount) - this.totalMoney).toFixed(2))
-                  : $r('app.string.below_startTime', getReduceDays(this.coupon)))
+                  : $r('app.string.below_startTime', resolveResourceToString(getReduceDays(this.coupon))))
                   .rightReminderStyle()
               }
               .margin({ top: 2 })
@@ -129,7 +161,7 @@ export struct CouponCardComp {
         Row({ space: 10 }) {
           Text(getReduceDesc(this.coupon))
             .fontSize(12)
-            .fontColor('#6F7380')
+            .fontColor($r('app.color.color_text_secondary'))
             .maxLines(1)
             .textOverflow({ overflow: TextOverflow.Ellipsis })
             .layoutWeight(1)
@@ -139,12 +171,12 @@ export struct CouponCardComp {
         .alignItems(VerticalAlign.Center)
         .justifyContent(FlexAlign.SpaceBetween)
 
-        Divider().color('rgba(0,0,0,0.06)')
+  Divider().color($r('app.color.color_divider'))
 
         Row({ space: 6 }) {
-          Text('使用说明')
+          Text($r('app.string.coupon_usage_instructions'))
             .fontSize(12)
-            .fontColor('#6F7380')
+            .fontColor($r('app.color.color_text_secondary'))
           Image(this.showInstruction ? $r('app.media.ic_up') : $r('app.media.ic_down'))
             .width(18)
             .height(18)
@@ -157,8 +189,8 @@ export struct CouponCardComp {
 
         if (this.showInstruction) {
           Column({ space: 6 }) {
-            Text(`优惠时间: ${this.coupon.startTime} 00:00 至 ${this.coupon.endTime} 23:59`).descTextStyle()
-            Text(`优惠方式: ${getReduceDesc(this.coupon)}`).descTextStyle()
+            Text(`${resolveResourceToString($r('app.string.coupon_instruction_time_label'))}: ${this.coupon.startTime} 00:00 - ${this.coupon.endTime} 23:59`).descTextStyle()
+            Text(`${resolveResourceToString($r('app.string.coupon_instruction_method_label'))}: ${resolveResourceToString(getReduceDesc(this.coupon))}`).descTextStyle()
             Text(this.scenarioHint()).descTextStyle()
           }
           .padding({ left: 4, right: 4, top: 2 })
@@ -169,7 +201,7 @@ export struct CouponCardComp {
       .borderRadius(18)
       .backgroundColor($r('app.color.sys_background_white'))
       .padding({ left: 14, right: 14, top: 16, bottom: 12 })
-      .shadow({ radius: 14, color: 'rgba(19,18,63,0.08)', offsetX: 0, offsetY: 6 })
+  .shadow({ radius: 14, color: $r('app.color.color_shadow_medium'), offsetX: 0, offsetY: 6 })
       .opacity(this.cardOpacity)
 
       this.cornerStamp();
@@ -183,7 +215,7 @@ export struct CouponCardComp {
       Row({ space: 4 }) {
         if (this.coupon.amountRule.discountType === ReductionTypes.DISCOUNT_REDUCTION) {
           Text((Number(this.coupon.amountRule.discountCoefficient) * 10).toFixed(1)).leftMainNumberStyle()
-          Text('折').leftMainUnitStyle().margin({ top: 6 })
+          Text($r('app.string.coupon_unit_discount')).leftMainUnitStyle().margin({ top: 6 })
         } else {
           Text($r('app.string.currency_symbol')).leftMainUnitStyle().margin({ top: 6 })
           Text(this.coupon.amountRule.discountAmount).leftMainNumberStyle()
@@ -262,28 +294,29 @@ export struct CouponCardComp {
     }
   }
 
-  private thresholdLabel(): string {
+  private thresholdLabel(): ResourceStr {
     if (this.coupon.amountRule.discountType === ReductionTypes.FULL_REDUCTION) {
-      return `满${Number(this.coupon.amountRule.fullAmount)}可用`;
+      const fullAmountYuan = Number(this.coupon.amountRule.fullAmount) / 100;
+      return $r('app.string.coupon_threshold_full_amount', fullAmountYuan);
     }
     if (this.coupon.amountRule.discountType === ReductionTypes.DISCOUNT_REDUCTION) {
-      return '指定商品折扣券';
+      return $r('app.string.coupon_threshold_discount_designated');
     }
-    return '无门槛立减';
+    return $r('app.string.coupon_threshold_no_threshold');
   }
 
-  private scenarioHint(): string {
+  private scenarioHint(): ResourceStr {
     switch (this._status) {
       case ScenarioStatus.NOW_USE:
-        return '当前满足使用条件，可直接抵扣。';
+        return $r('app.string.coupon_hint_can_use');
       case ScenarioStatus.FUTURE_USE:
-        return '未到生效时间，生效后即可使用。';
+        return $r('app.string.coupon_hint_not_started');
       case ScenarioStatus.LESS_FULL:
-        return '订单金额尚未满足门槛，凑单后可使用。';
+        return $r('app.string.coupon_hint_below_threshold');
       case ScenarioStatus.HAS_USED:
-        return '该券已使用，感谢惠顾。';
+        return $r('app.string.coupon_hint_used');
       default:
-        return '已过期，关注新的优惠券。';
+        return $r('app.string.coupon_hint_expired');
     }
   }
 }
@@ -325,5 +358,5 @@ function rightReminderStyle() {
 @Extend(Text)
 function descTextStyle() {
   .fontSize(11)
-  .fontColor($r('sys.color.font_secondary'));
+  .fontColor($r('app.color.color_text_secondary'));
 }

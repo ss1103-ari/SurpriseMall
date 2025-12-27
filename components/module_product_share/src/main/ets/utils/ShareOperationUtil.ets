@@ -36,13 +36,13 @@ class ShareOperationUtil {
     systemPasteboard
       .setData(pasteData)
       .then(() => {
-        uiContext.getPromptAction().showToast({ message: '商品链接复制成功~' });
+        uiContext.getPromptAction().showToast({ message: $r('app.string.toast_link_copied') });
       })
       .catch((err: BusinessError) => {
         Logger.error(TAG, 'set pasteboard failed.error:' + JSON.stringify(err));
         uiContext
           .getPromptAction()
-          .showToast({ message: '商品链接复制失败，请稍后重试' });
+          .showToast({ message: $r('app.string.toast_link_copy_failed') });
       });
   }
 
@@ -186,7 +186,7 @@ class ShareOperationUtil {
       thumbnailUri: fileUri.getUriFromPath(this._fileUri),
       title: this.productResource?.title ?? '',
       description: this.productResource?.price
-        ? `¥${this.productResource.price}`
+        ? `${$r('app.string.symbol_yuan')}${this.productResource.price}`
         : '',
     });
     sharableTarget.share(shareData);

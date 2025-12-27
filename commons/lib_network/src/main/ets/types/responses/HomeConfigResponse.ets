@@ -1,8 +1,9 @@
 import { BaseResponse } from './BaseResponse';
+import type { ResourceStr } from 'lib_foundation';
 
 export interface HomeConfigResp extends BaseResponse {
   categoryList: CategoryItem[];
-  searchList: string[];
+  searchList: ResourceStr[];
 }
 
 export interface CategoryProductListResp extends BaseResponse {
@@ -11,19 +12,19 @@ export interface CategoryProductListResp extends BaseResponse {
 
 export interface CategoryItem {
   id: string;
-  label: string;
+  label: ResourceStr;
   iconUrl: ResourceStr;
   subCategory?: SubCategoryItem[];
 }
 
 export interface SubCategoryItem {
   id: string;
-  label: string;
+  label: ResourceStr;
 }
 
 export interface ProductSummaryItem {
   banner: ResourceStr;
-  title: string;
+  title: ResourceStr;
   subCategoryId: string;
   id: string;
 }

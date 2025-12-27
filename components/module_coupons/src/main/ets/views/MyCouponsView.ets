@@ -1,6 +1,6 @@
 import { CouponCardComp } from '../components/CouponCardComp';
 import { TabComp } from '../components/TabComp';
-import { CommonConstants, MY_TAB_BAR } from '../constants/Contants';
+import { CommonConstants } from '../constants/Contants';
 import { CouponItem } from '../network/types/responseTypes/GetCouponsResp';
 import { ScenarioStatus } from '../types/Types';
 import { getCouponList, getScenarioStatus } from '../utils/Service';
@@ -8,6 +8,8 @@ import { Coupons } from './SelectCouponsView';
 import { window } from '@kit.ArkUI';
 import { FullLoading } from '../utils/FullLoading';
 import { WindowUtil } from '../utils/WindowUtil';
+import type { ResourceStr } from 'lib_foundation'
+import { resolveResourceToString } from 'lib_foundation'
 
 interface CouponStats {
   total: number;
@@ -54,10 +56,10 @@ export struct MyCouponsView {
   get tabBarWithCounts(): string[] {
     // 按顺序: 全部 / 待使用 / 已使用 / 已过期
     return [
-      `全部 (${this.stats.total})`,
-      `待使用 (${this.stats.canUse})`,
-      `已使用 (${this.stats.used})`,
-      `已过期 (${this.stats.expired})`,
+      `${resolveResourceToString($r('app.string.coupons_tab_all'))} (${this.stats.total})`,
+      `${resolveResourceToString($r('app.string.coupons_tab_can_use'))} (${this.stats.canUse})`,
+      `${resolveResourceToString($r('app.string.coupons_tab_used'))} (${this.stats.used})`,
+      `${resolveResourceToString($r('app.string.coupons_tab_expired'))} (${this.stats.expired})`,
     ];
   }
 
@@ -82,9 +84,9 @@ export struct MyCouponsView {
         space: 28,
         index: this._currentIndex,
         activeColor: $r('app.color.sys_brand_fuchsia'),
-        frozenColor: '#8A8A9E',
-        tabBarBgColor: '#F7F8FB',
-        tabContentBgColor: '#F7F8FB',
+        frozenColor: $r('app.color.color_text_secondary'),
+        tabBarBgColor: $r('app.color.color_bg_page'),
+        tabContentBgColor: $r('app.color.color_bg_page'),
         contentUi: (index: number) => {
           this.tabContentBuilder(index);
         },
@@ -92,7 +94,7 @@ export struct MyCouponsView {
     }
     .width(CommonConstants.FULL_WIDTH)
     .height(CommonConstants.FULL_HEIGHT)
-    .backgroundColor('#F7F8FB')
+    .backgroundColor($r('app.color.color_bg_page'))
     .padding({ top: 12, bottom: 12 })
   }
 
@@ -125,57 +127,57 @@ export struct MyCouponsView {
   heroSection() {
     Column({ space: 10 }) {
       Row({ space: 8 }) {
-        Text('我的优惠券')
+        Text($r('app.string.page_my_coupons_title'))
           .fontSize(20)
           .fontWeight(FontWeight.Bold)
           .fontColor($r('app.color.sys_brand_fuchsia'))
 
         if (this.stats.total > 0) {
-          Text(`${this.stats.total} 张在册`)
+          Text($r('app.string.coupons_total_in_record', this.stats.total))
             .fontSize(12)
-            .fontColor('#8A8A9E')
+            .fontColor($r('app.color.color_text_secondary'))
             .margin({ top: 6 })
         }
       }
 
       Row({ space: 10 }) {
-        this.statBadge('待使用', this.stats.canUse, '#FF4D8E');
-        this.statBadge('已使用', this.stats.used, '#8A8A9E');
-        this.statBadge('已过期', this.stats.expired, '#C4C6D1');
+        this.statBadge($r('app.string.coupons_tab_can_use'), this.stats.canUse, $r('app.color.color_brand_primary'));
+        this.statBadge($r('app.string.coupons_tab_used'), this.stats.used, $r('app.color.color_text_secondary'));
+        this.statBadge($r('app.string.coupons_tab_expired'), this.stats.expired, $r('app.color.color_text_tertiary'));
       }
     }
     .padding({ left: 16, right: 16, top: 16, bottom: 16 })
     .margin({ left: 12, right: 12 })
-    .backgroundColor('#FFF1F6')
+    .backgroundColor($r('app.color.color_bg_surface_secondary'))
     .borderRadius(16)
-    .shadow({ radius: 12, color: 'rgba(255,77,142,0.14)', offsetX: 0, offsetY: 6 })
+    .shadow({ radius: 12, color: $r('app.color.color_shadow_medium'), offsetX: 0, offsetY: 6 })
   }
 
   @Builder
-  statBadge(label: string, value: number, color: ResourceColor) {
+  statBadge(label: ResourceStr, value: number, color: ResourceColor) {
     Column({ space: 4 }) {
       Text(label)
         .fontSize(12)
-        .fontColor('#8A8A9E')
+        .fontColor($r('app.color.color_text_secondary'))
       Text(`${value}`)
         .fontSize(20)
         .fontWeight(FontWeight.Medium)
         .fontColor(color)
     }
     .padding({ left: 12, right: 12, top: 10, bottom: 10 })
-    .backgroundColor('#FFFFFF')
+    .backgroundColor($r('app.color.color_bg_card'))
     .borderRadius(12)
-    .shadow({ radius: 10, color: 'rgba(0,0,0,0.04)', offsetX: 0, offsetY: 4 })
+    .shadow({ radius: 10, color: $r('app.color.color_shadow_soft'), offsetX: 0, offsetY: 4 })
   }
 
   @Builder
   emptyStateBuilder() {
     Column({ space: 8 }) {
-      Text('这里暂时没有优惠券')
-        .fontColor('#8A8A9E')
+      Text($r('app.string.coupons_empty_title'))
+        .fontColor($r('app.color.color_text_secondary'))
         .fontSize(14)
-      Text('去活动页看看有没有新的福利吧')
-        .fontColor('#C4C6D1')
+      Text($r('app.string.coupons_empty_desc'))
+        .fontColor($r('app.color.color_text_tertiary'))
         .fontSize(12)
     }
     .width(CommonConstants.FULL_WIDTH)

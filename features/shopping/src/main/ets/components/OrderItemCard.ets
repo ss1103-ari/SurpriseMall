@@ -15,30 +15,33 @@ export struct OrderItemCard {
           .objectFit(ImageFit.Cover)
           .borderRadius(12)
           .margin({ right: 14 })
-          .backgroundColor('#F5F5F5')
-          .shadow({ radius: 8, color: 'rgba(0,0,0,0.06)', offsetX: 0, offsetY: 2 });
+          .backgroundColor($r('app.color.color_bg_grey_light'))
+          .shadow({ radius: 8, color: $r('app.color.color_overlay_04'), offsetX: 0, offsetY: 2 });
         Column() {
           Text(this.sku.title)
             .maxLines(2)
             .textOverflow({ overflow: TextOverflow.Ellipsis })
             .fontSize(15)
-            .fontColor('#333333')
+            .fontColor($r('app.color.color_text_primary'))
             .fontWeight(FontWeight.Medium)
             .lineHeight(22);
           
           Row() {
             Text(this.sku.skuDesc)
               .fontSize(12)
-              .fontColor('#999999')
-              .backgroundColor('#F5F5F5')
+              .fontColor($r('app.color.color_text_secondary'))
+              .backgroundColor($r('app.color.color_bg_grey_light'))
               .padding({ left: 8, right: 8, top: 4, bottom: 4 })
               .borderRadius(4)
               .maxLines(1)
               .textOverflow({ overflow: TextOverflow.Ellipsis });
-            Text('x' + this.sku.count)
-              .fontSize(13)
-              .fontColor('#666666')
-              .margin({ left: 8 });
+            Text() {
+              Span($r('app.string.symbol_multiply'))
+              Span(this.sku.count.toString())
+            }
+            .fontSize(13)
+            .fontColor($r('app.color.color_text_tertiary'))
+            .margin({ left: 8 });
           }
           .margin({ top: 8 });
           
@@ -47,8 +50,8 @@ export struct OrderItemCard {
           Row() {
             Text(this.sku.serviceDesc)
               .fontSize(11)
-              .fontColor('#4CAF50')
-              .backgroundColor('#E8F5E9')
+              .fontColor($r('app.color.color_success'))
+              .backgroundColor($r('app.color.color_success_bg'))
               .padding({ left: 6, right: 6, top: 2, bottom: 2 })
               .borderRadius(3);
           };
@@ -61,21 +64,21 @@ export struct OrderItemCard {
 
         Column() {
           Text() {
-            Span('¥').fontSize(13).fontWeight(FontWeight.Medium);
+            Span($r('app.string.symbol_yuan')).fontSize(13).fontWeight(FontWeight.Medium);
             Span(this.sku.price.toString()).fontSize(18).fontWeight(FontWeight.Bold);
           }
-          .fontColor('#18A999')
+          .fontColor($r('app.color.color_brand_secondary'))
           .margin({ bottom: 6 });
 
           Text() {
-            Span('¥').fontSize(11);
+            Span($r('app.string.symbol_yuan')).fontSize(11);
             Span(this.sku.dashPrice.toString()).fontSize(11);
           }
           .decoration({
             type: TextDecorationType.LineThrough,
-            color: '#BDBDBD',
+            color: $r('app.color.color_text_disabled'),
           })
-          .fontColor('#BDBDBD');
+          .fontColor($r('app.color.color_text_disabled'));
         }
         .height('100%')
         .justifyContent(FlexAlign.SpaceBetween)
@@ -84,9 +87,9 @@ export struct OrderItemCard {
       .width('100%')
       .height(100)
       .padding(14)
-      .backgroundColor('#FFFFFF')
+  .backgroundColor($r('app.color.color_bg_card'))
       .borderRadius(12)
-      .shadow({ radius: 12, color: 'rgba(0,0,0,0.04)', offsetX: 0, offsetY: 2 })
+  .shadow({ radius: 12, color: $r('app.color.color_overlay_04'), offsetX: 0, offsetY: 2 })
       .margin({ bottom: 12 });
     }
 

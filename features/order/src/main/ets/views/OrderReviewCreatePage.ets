@@ -40,7 +40,7 @@ struct OrderReviewCreatePage {
         },
       })
     }
-    .title('发表评价', { backgroundColor: $r('app.color.background_color_grey') })
+    .title($r('app.string.page_review_create_title'), { backgroundColor: $r('app.color.background_color_grey') })
     .backgroundColor($r('app.color.background_color_grey'))
     .onReady((context) => {
       const param = context.pathInfo.param as OrderItem | undefined

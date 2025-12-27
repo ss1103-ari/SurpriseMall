@@ -28,7 +28,7 @@ export struct SettingCard {
       Row() {
         Text(this.title)
           .fontSize(this.fontModel.getFg(this.titleSize))
-          .fontColor($r('sys.color.font_secondary'))
+          .fontColor($r('app.color.color_text_secondary'))
           .fontWeight(FontWeight.Medium)
       }
       .width(CommonConstants.FULL_PERCENT)
@@ -47,12 +47,12 @@ export struct SettingCard {
               Column({ space: CommonConstants.SPACE_XXS }) {
                 Text(v.label)
                   .fontSize(this.fontModel.getFg(this.labelSize))
-                  .fontColor($r('sys.color.font_primary'))
+                  .fontColor($r('app.color.color_text_primary'))
                   .fontWeight(FontWeight.Medium)
                   .textAlign(TextAlign.Start)
                 Text(v.subLabel)
                   .fontSize(this.fontModel.getFg(this.subLabelSize))
-                  .fontColor($r('sys.color.font_secondary'))
+                  .fontColor($r('app.color.color_text_secondary'))
                   .visibility(v.subLabel ? Visibility.Visible : Visibility.None)
               }
               .layoutWeight(1)
@@ -110,11 +110,11 @@ export struct SettingCard {
       .height('auto')
       .lanes(this.listLanes)
       .borderRadius($r('app.float.xl_radius'))
-      .backgroundColor($r('sys.color.comp_background_list_card'))
+      .backgroundColor($r('app.color.color_bg_card'))
       .padding(CommonConstants.PADDING_XS)
       .divider({
         strokeWidth: '1px',
-        color: $r('sys.color.comp_divider'),
+        color: $r('app.color.color_divider'),
         startMargin: CommonConstants.PADDING_M,
         endMargin: CommonConstants.PADDING_M,
       })
@@ -139,30 +139,23 @@ export struct SettingCard {
     Row() {
       Text(this.getSelectLabel(v))
         .fontSize(this.fontModel.getFg(this.textSize))
-        .fontColor($r('sys.color.font_secondary'))
+        .fontColor($r('app.color.color_text_secondary'))
         .maxFontScale(1.3)
         .constraintSize({ maxWidth: CommonConstants.HALF_PERCENT })
       SymbolGlyph($r('sys.symbol.arrowtriangle_down_fill'))
         .fontSize($r('app.float.small_img_size'))
-        .fontColor([$r('sys.color.font_fourth')])
+        .fontColor([$r('app.color.color_icon_tertiary')])
         .margin({ left: CommonConstants.SPACE_XS })
     }
     .onClick(() => {
       v.setShowPop(true);
     })
-    .bindPopup(v.showPop, {
-      builder: this.selectDialog(v),
-      enableArrow: false,
-      autoCancel: true,
-      placement: Placement.BottomRight,
-      width: 224,
-      offset: {
-        x: 12,
-        y: 8,
-      },
+    .bindContentCover(v.showPop, this.selectDialog(v), {
+      modalTransition: ModalTransition.NONE,
+      backgroundColor: Color.Transparent,
       onWillDismiss: () => {
         v.setShowPop(false);
-      },
+      }
     })
   }
 
@@ -177,13 +170,13 @@ export struct SettingCard {
   normalScene(v: SettingItem) {
     Text(v.normalText)
       .fontSize(this.fontModel.getFg(this.textSize))
-      .fontColor($r('sys.color.font_secondary'))
+      .fontColor($r('app.color.color_text_secondary'))
       .maxFontScale(1.3)
       .constraintSize({ maxWidth: CommonConstants.HALF_PERCENT })
       .visibility(v.normalText ? Visibility.Visible : Visibility.None)
     SymbolGlyph($r('sys.symbol.chevron_right'))
       .fontSize($r('app.float.normal_img_size'))
-      .fontColor([$r('sys.color.font_fourth')])
+      .fontColor([$r('app.color.color_icon_tertiary')])
       .margin({ left: CommonConstants.SPACE_XS })
   }
 

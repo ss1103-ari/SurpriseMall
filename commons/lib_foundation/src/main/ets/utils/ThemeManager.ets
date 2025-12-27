@@ -1,34 +1,30 @@
 import { preferences } from '@kit.ArkData'
-import { window } from '@kit.ArkUI'
+import { ConfigurationConstant } from '@kit.AbilityKit'
+import { common } from '@kit.AbilityKit'
 import { Logger } from './Logger'
+import type { ResourceStr } from './ResourceUtil'
 
 export enum ThemeType {
   LIGHT = 'light',
-  DARK = 'dark',
-  AUTO = 'auto'
+  DARK = 'dark'
 }
 
 export interface ThemeConfig {
   code: ThemeType
-  label: string
+  label: ResourceStr
   icon: string
 }
 
 export const THEME_CONFIGS: ThemeConfig[] = [
   {
     code: ThemeType.LIGHT,
-    label: '浅色',
+    label: $r('app.string.theme_light'),
     icon: 'ic_theme_light'
   },
   {
     code: ThemeType.DARK,
-    label: '深色',
+    label: $r('app.string.theme_dark'),
     icon: 'ic_theme_dark'
-  },
-  {
-    code: ThemeType.AUTO,
-    label: '自动',
-    icon: 'ic_theme_auto'
   }
 ]
 
@@ -46,6 +42,8 @@ export class ThemeManager {
   private constructor() {
     this.initializePreferences()
     this.loadTheme()
+    // 立即应用加载的主题
+    this.applyTheme()
   }
 
   /**
@@ -125,9 +123,9 @@ export class ThemeManager {
   /**
    * 获取主题标签
    */
-  public getThemeLabel(): string {
+  public getThemeLabel(): ResourceStr {
     const config = THEME_CONFIGS.find(c => c.code === this.currentTheme)
-    return config?.label || '浅色'
+    return config?.label || $r('app.string.theme_light')
   }
 
   /**
@@ -170,27 +168,38 @@ export class ThemeManager {
    */
   private applyTheme(): void {
     try {
-      // 获取根窗口
-      const mainWindow: window.Window | undefined = globalThis.windowStage?.getMainWindowSync()
-      if (!mainWindow) {
+      // 获取应用上下文
+      let context: common.Context | undefined = globalThis.context as common.Context;
+      if (!context) {
+        try {
+          context = getContext() as common.Context;
+        } catch (e) {
+          Logger.error('ThemeManager', '无法通过 getContext() 获取上下文')
+        }
+      }
+      
+      if (!context) {
+        Logger.error('ThemeManager', '无法获取应用上下文')
         return
       }
 
-      // 根据主题设置窗口属性
+      // 根据主题设置应用的颜色模式
+      const appContext = context.getApplicationContext();
       switch (this.currentTheme) {
         case ThemeType.DARK:
-          // 应用深色主题
-          mainWindow.setWindowColorSpace(2) // 2 表示深色模式
+          // 强制设置为深色模式
+          appContext.setColorMode(ConfigurationConstant.ColorMode.COLOR_MODE_DARK)
+          Logger.info('ThemeManager', '已切换为深色模式')
           break
         case ThemeType.LIGHT:
-        case ThemeType.AUTO:
         default:
-          // 应用浅色或自动主题
-          mainWindow.setWindowColorSpace(1) // 1 表示浅色模式
+          // 强制设置为浅色模式
+          appContext.setColorMode(ConfigurationConstant.ColorMode.COLOR_MODE_LIGHT)
+          Logger.info('ThemeManager', '已切换为浅色模式')
           break
       }
     } catch (err) {
-      Logger.error('ThemeManager', `应用主题失败: ${err}`)
+      Logger.error('ThemeManager', `应用主题失败: ${JSON.stringify(err)}`)
     }
   }
 
@@ -201,34 +210,5 @@ export class ThemeManager {
     return this.currentTheme === ThemeType.DARK
   }
 
-  /**
-   * 获取主题对应的颜色
-   */
-  public getThemeColor(lightColor: string, darkColor: string): string {
-    return this.isDarkTheme() ? darkColor : lightColor
-  }
-
-  /**
-   * 获取文本颜色
-   */
-  public getTextColor(isDark: boolean = false): string {
-    if (this.isDarkTheme()) {
-      return isDark ? '#999999' : '#E0E0E0'
-    }
-    return isDark ? '#999999' : '#333333'
-  }
-
-  /**
-   * 获取背景颜色
-   */
-  public getBackgroundColor(): string {
-    return this.isDarkTheme() ? '#1A1A1A' : '#FFFFFF'
-  }
-
-  /**
-   * 获取卡片背景颜色
-   */
-  public getCardBackgroundColor(): string {
-    return this.isDarkTheme() ? '#2A2A2A' : '#F5F5F5'
-  }
+  // 颜色请统一走资源：$r('app.color.xxx')，由 base/dark 限定词目录自动适配
 }

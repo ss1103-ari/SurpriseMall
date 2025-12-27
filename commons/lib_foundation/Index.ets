@@ -31,3 +31,5 @@ export { Formatter } from './src/main/ets/utils/Formatter';
 export { LanguageManager, LanguageType, type LanguageConfig } from './src/main/ets/utils/LanguageManager'
 
 export { ThemeManager, ThemeType, type ThemeConfig, THEME_CONFIGS } from './src/main/ets/utils/ThemeManager'
+
+export { resolveResourceToString, type ResourceStr } from './src/main/ets/utils/ResourceUtil'

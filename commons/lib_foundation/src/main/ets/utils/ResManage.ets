@@ -1,4 +1,5 @@
 import util from '@ohos.util';
+import type { ResourceStr } from './ResourceUtil'
 
 class IResourceMgr {
   public resolveUri(uri: ResourceStr | undefined | null): ResourceStr {

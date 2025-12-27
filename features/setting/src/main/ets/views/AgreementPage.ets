@@ -18,6 +18,7 @@ export struct AgreementPage {
           src: this.url,
           controller: this.controller,
         })
+          .darkMode(WebDarkMode.Auto)
           .width('100%')
           .layoutWeight(1)
           .fileAccess(false)
@@ -28,7 +29,7 @@ export struct AgreementPage {
       .alignItems(HorizontalAlign.Start)
       .justifyContent(FlexAlign.Start)
       .expandSafeArea([SafeAreaType.SYSTEM, SafeAreaType.CUTOUT], [SafeAreaEdge.TOP, SafeAreaEdge.BOTTOM])
-      .backgroundColor(Color.White)
+      .backgroundColor($r('app.color.color_bg_page'))
     }
     .title(this.label)
     .onReady((ctx: NavDestinationContext) => {

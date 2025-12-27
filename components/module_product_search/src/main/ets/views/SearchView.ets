@@ -4,11 +4,12 @@ import { SearchVM } from '../viewmodels/SearchVM';
 import { curves, LengthMetrics } from '@kit.ArkUI';
 import { HotSearchItem } from '../commons/Types';
 import { SearchBar } from '../components/SearchBar';
+import type { ResourceStr } from 'lib_foundation';
 
 @ComponentV2
 export struct SearchView {
   @Param
-  defaultSearch: string = '';
+  defaultSearch: ResourceStr | string = '';
   @Param
   routerStack: NavPathStack = new NavPathStack();
   @Event
@@ -47,7 +48,7 @@ export struct SearchView {
         },
       })
         .padding({ bottom: 8, right: 8 })
-        .backgroundColor($r('sys.color.background_primary'))
+        .backgroundColor($r('app.color.color_bg_page'))
       Scroll() {
         if (this.vm.isLoading) {
           LoadingProgress().width(32).height(32);
@@ -75,14 +76,14 @@ export struct SearchView {
       .padding(Constants.SPACE_L);
     }
     .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.BOTTOM])
-    .backgroundColor(Constants.BACKGROUND_COLOR_GREY);
+    .backgroundColor($r('app.color.color_bg_page'));
   }
 
   @Builder
   guessLikeBuilder() {
     Column() {
       Row() {
-        Text('猜你想搜')
+        Text($r('app.string.search_guess_like_title'))
           .fontSize(14)
           .fontColor(Constants.FONT_COLOR_LEVEL2);
 
@@ -103,7 +104,7 @@ export struct SearchView {
       .margin({ bottom: Constants.SPACE_L });
 
       Flex({ wrap: FlexWrap.Wrap, space: { main: LengthMetrics.vp(8), cross: LengthMetrics.vp(8) } }) {
-        ForEach(this.vm.guessLikeList, (item: string) => {
+        ForEach(this.vm.guessLikeList, (item: ResourceStr) => {
           Text(item)
             .fontColor(Constants.FONT_COLOR_LEVEL1)
             .fontSize(14)
@@ -130,7 +131,7 @@ export struct SearchView {
           .width(24)
           .height(24)
           .margin({ right: Constants.SPACE_XS });
-        Text('热搜榜')
+        Text($r('app.string.search_hot_list_title'))
           .fontSize(18)
           .fontColor(Constants.FONT_COLOR_LEVEL1)
           .fontWeight(FontWeight.Bold);
@@ -149,9 +150,12 @@ export struct SearchView {
           .maxLines(1)
           .textOverflow({ overflow: TextOverflow.Ellipsis });
 
-          Text('热度 ' + item.hotRate)
-            .fontSize(14)
-            .fontColor(Constants.FONT_COLOR_LEVEL2);
+          Text() {
+            Span($r('app.string.search_hot_rate_prefix'))
+            Span(item.hotRate.toString())
+          }
+          .fontSize(14)
+          .fontColor(Constants.FONT_COLOR_LEVEL2);
         }
         .width('100%')
         .justifyContent(FlexAlign.SpaceBetween)

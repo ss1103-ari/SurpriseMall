@@ -1,0 +1,2740 @@
+{
+    "string": [
+        {
+            "name": "page_my_coupons_title",
+            "value": "我的优惠券"
+        },
+        {
+            "name": "coupons_tab_all",
+            "value": "全部"
+        },
+        {
+            "name": "review_label_product",
+            "value": "商品评价"
+        },
+        {
+            "name": "review_label_logistics",
+            "value": "物流服务"
+        },
+        {
+            "name": "review_label_customer_service",
+            "value": "客服服务"
+        },
+        {
+            "name": "review_placeholder_leave_feedback",
+            "value": "请在此留下您的宝贵意见"
+        },
+        {
+            "name": "cart_toast_no_item_selected",
+            "value": "您还没有选择商品"
+        },
+        {
+            "name": "cart_recommend_title",
+            "value": "猜你喜欢"
+        },
+        {
+            "name": "symbol_space",
+            "value": " "
+        },
+        {
+            "name": "symbol_semicolon_with_space",
+            "value": "; "
+        },
+        {
+            "name": "preview_image_title",
+            "value": "图片预览"
+        },
+        {
+            "name": "preview_video_title",
+            "value": "视频预览"
+        },
+        {
+            "name": "search_empty_no_results",
+            "value": "暂无搜索结果"
+        },
+        {
+            "name": "common_empty_no_data",
+            "value": "暂无数据"
+        },
+        {
+            "name": "symbol_pipe_with_spaces",
+            "value": " | "
+        },
+        {
+            "name": "sort_default",
+            "value": "默认"
+        },
+        {
+            "name": "sort_price",
+            "value": "价格"
+        },
+        {
+            "name": "sort_sales",
+            "value": "销量"
+        },
+        {
+            "name": "action_search",
+            "value": "搜索"
+        },
+        {
+            "name": "action_done",
+            "value": "完成"
+        },
+        {
+            "name": "action_view_all",
+            "value": "查看全部"
+        },
+        {
+            "name": "search_input_placeholder",
+            "value": "请输入搜索内容"
+        },
+        {
+            "name": "search_guess_like_title",
+            "value": "猜你想搜"
+        },
+        {
+            "name": "search_hot_list_title",
+            "value": "热搜榜"
+        },
+        {
+            "name": "search_hot_rate_prefix",
+            "value": "热度 "
+        },
+        {
+            "name": "search_history_title",
+            "value": "历史搜索"
+        },
+        {
+            "name": "search_history_delete_all",
+            "value": "全部删除"
+        },
+        {
+            "name": "search_history_clear_confirm_message",
+            "value": "确定要清空所有搜索历史吗？"
+        },
+        {
+            "name": "search_keyword_shirt",
+            "value": "衬衫"
+        },
+        {
+            "name": "search_keyword_base_layer",
+            "value": "打底"
+        },
+        {
+            "name": "search_keyword_summer_cardigan",
+            "value": "夏季开衫"
+        },
+        {
+            "name": "search_keyword_summer_plus_size",
+            "value": "夏季大码"
+        },
+        {
+            "name": "search_keyword_xinjiang_cotton",
+            "value": "新疆棉"
+        },
+        {
+            "name": "search_keyword_cotton_linen_shirt",
+            "value": "棉麻衬衣"
+        },
+        {
+            "name": "search_keyword_office_commute",
+            "value": "上班族通勤"
+        },
+        {
+            "name": "search_keyword_business",
+            "value": "商务"
+        },
+        {
+            "name": "search_keyword_trending_item",
+            "value": "流行单品"
+        },
+        {
+            "name": "search_keyword_inner_tshirt",
+            "value": "内搭T恤"
+        },
+        {
+            "name": "search_keyword_knit_base",
+            "value": "针织打底"
+        },
+        {
+            "name": "search_hot_business_series",
+            "value": "商务系列"
+        },
+        {
+            "name": "search_hot_pure_wool",
+            "value": "纯羊毛内搭"
+        },
+        {
+            "name": "search_hot_summer_trending",
+            "value": "暑期流行单品"
+        },
+        {
+            "name": "search_hot_travel_outfit",
+            "value": "旅行出片装扮"
+        },
+        {
+            "name": "search_hot_huawei_laptop",
+            "value": "华为首款鸿蒙电脑"
+        },
+        {
+            "name": "search_hot_cosmetics",
+            "value": "元气满满MAX化妆品"
+        },
+        {
+            "name": "search_hot_fashion_item",
+            "value": "时尚单品"
+        },
+        {
+            "name": "search_hot_knit_base",
+            "value": "针织打底"
+        },
+        {
+            "name": "search_hot_air_conditioner",
+            "value": "空调1.5匹"
+        },
+        {
+            "name": "search_hot_summer_slimming",
+            "value": "夏季遮肉衣物"
+        },
+        {
+            "name": "product_share_title",
+            "value": "分享"
+        },
+        {
+            "name": "product_share_system_share",
+            "value": "系统分享"
+        },
+        {
+            "name": "product_share_poster_save_success",
+            "value": "海报保存成功，快去分享吧~"
+        },
+        {
+            "name": "product_share_scan_qr_to_view_product",
+            "value": "扫描二维码查看商品"
+        },
+        {
+            "name": "action_success",
+            "value": "操作成功"
+        },
+        {
+            "name": "notice_center_title",
+            "value": "消息通知"
+        },
+        {
+            "name": "notice_center_inbox_overview",
+            "value": "收件箱概览"
+        },
+        {
+            "name": "notice_center_unread_messages",
+            "value": "未读消息"
+        },
+        {
+            "name": "notice_center_all_groups",
+            "value": "全部分组"
+        },
+        {
+            "name": "notice_list_empty_title",
+            "value": "暂无消息通知"
+        },
+        {
+            "name": "notice_list_empty_desc",
+            "value": "保持关注，当消息与通知送达时，我们会及时提醒你。"
+        },
+        {
+            "name": "notice_list_unread_label",
+            "value": "未读"
+        },
+        {
+            "name": "notice_delete_confirm",
+            "value": "是否确认删除此条消息？"
+        },
+        {
+            "name": "notice_delete_success",
+            "value": "消息删除成功！"
+        },
+        {
+            "name": "product_meta_material",
+            "value": "材质"
+        },
+        {
+            "name": "product_meta_material_value_knit",
+            "value": "针织"
+        },
+        {
+            "name": "product_meta_type",
+            "value": "类型"
+        },
+        {
+            "name": "product_meta_type_value_womenswear",
+            "value": "女装"
+        },
+        {
+            "name": "product_meta_origin",
+            "value": "产地"
+        },
+        {
+            "name": "product_meta_origin_value_guangdong",
+            "value": "广东"
+        },
+        {
+            "name": "search_empty_result",
+            "value": "暂无搜索结果"
+        },
+        {
+            "name": "product_detail_section_title",
+            "value": "商品详情"
+        },
+        {
+            "name": "product_review_title",
+            "value": "商品评价"
+        },
+        {
+            "name": "product_review_empty",
+            "value": "暂无商品评价"
+        },
+        {
+            "name": "action_more",
+            "value": "更多"
+        },
+        {
+            "name": "cart_title",
+            "value": "购物车"
+        },
+        {
+            "name": "product_review_page_title",
+            "value": "全部评价"
+        },
+        {
+            "name": "product_review_loading",
+            "value": "加载中"
+        },
+        {
+            "name": "product_review_reach_end",
+            "value": "已经到达底部"
+        },
+        {
+            "name": "mock_product_place_china",
+            "value": "中国"
+        },
+        {
+            "name": "product_selector_out_of_stock_suffix",
+            "value": "(缺货)"
+        },
+        {
+            "name": "product_selector_title",
+            "value": "商品规格选择"
+        },
+        {
+            "name": "product_spec_color",
+            "value": "颜色"
+        },
+        {
+            "name": "product_spec_size",
+            "value": "尺码"
+        },
+        {
+            "name": "action_agree",
+            "value": "同意"
+        },
+        {
+            "name": "action_agree_and_continue",
+            "value": "同意并继续"
+        },
+        {
+            "name": "action_exit_app",
+            "value": "退出应用"
+        },
+        {
+            "name": "privacy_need_agree_prefix",
+            "value": "您需要同意协议才能体验"
+        },
+        {
+            "name": "privacy_agree_tip",
+            "value": "请您仔细阅读上述声明，点击“同意”，即表示您知悉并同意我们向您提供本应用服务。"
+        },
+        {
+            "name": "privacy_summary_default",
+            "value": "本应用需联网，调用XX、XX权限，获取XX信息，以为您提供XX服务。我们仅在您使用具体功能业务时，才会触发上述行为收集使用相关的个人信息。详情请参阅"
+        },
+        {
+            "name": "privacy_link_desc_default",
+            "value": "XX业务与隐私的声明、权限使用说明"
+        },
+        {
+            "name": "symbol_full_stop_zh",
+            "value": "。"
+        },
+        {
+            "name": "mock_product_title_1",
+            "value": "时尚轻商务系列针织打底纯羊毛内搭"
+        },
+        {
+            "name": "mock_product_title_2",
+            "value": "休闲简约经典商务衬衫T恤日系风高级感"
+        },
+        {
+            "name": "mock_service_desc_free_return_7days",
+            "value": "运费险｜7天无理由"
+        },
+        {
+            "name": "mock_promotion_buy2_buy3_discount",
+            "value": "任选2件7.5折,任选3件7折"
+        },
+        {
+            "name": "mock_promotion_discount_85",
+            "value": "8.5折"
+        },
+        {
+            "name": "mock_promotion_free_shipping_single",
+            "value": "单件包邮"
+        },
+        {
+            "name": "mock_label_new_discount",
+            "value": "上新折扣"
+        },
+        {
+            "name": "mock_label_hot_sale",
+            "value": "热销爆款"
+        },
+        {
+            "name": "symbol_semicolon",
+            "value": ";"
+        },
+        {
+            "name": "action_filter",
+            "value": "筛选"
+        },
+        {
+            "name": "action_back",
+            "value": "返回"
+        },
+        {
+            "name": "search_related_products_title",
+            "value": "相关商品"
+        },
+        {
+            "name": "search_scan_related_products_desc",
+            "value": "以下是扫描实物识别出的相关商品"
+        },
+        {
+            "name": "product_detail_title",
+            "value": "商品详情"
+        },
+        {
+            "name": "cart_add_success",
+            "value": "成功加入购物车"
+        },
+        {
+            "name": "product_collect_success",
+            "value": "收藏商品成功！"
+        },
+        {
+            "name": "product_cancel_collect_confirm",
+            "value": "是否确认取消收藏该商品？"
+        },
+        {
+            "name": "product_cancel_collect_success",
+            "value": "取消收藏成功！"
+        },
+        {
+            "name": "shipping_express",
+            "value": "快递发货"
+        },
+        {
+            "name": "shipping_self_pickup",
+            "value": "到店自提"
+        },
+        {
+            "name": "custom_service_contact_title",
+            "value": "联系客服"
+        },
+        {
+            "name": "custom_service_phone",
+            "value": "电话客服"
+        },
+        {
+            "name": "custom_service_online",
+            "value": "在线客服"
+        },
+        {
+            "name": "custom_service_phone_masked",
+            "value": "012****7890"
+        },
+        {
+            "name": "custom_service_call_now",
+            "value": "一键拨号"
+        },
+        {
+            "name": "setting_about_title",
+            "value": "关于"
+        },
+        {
+            "name": "setting_about_version_info",
+            "value": "版本信息"
+        },
+        {
+            "name": "setting_about_hotline",
+            "value": "客服电话"
+        },
+        {
+            "name": "setting_privacy_title",
+            "value": "隐私设置"
+        },
+        {
+            "name": "logout_action",
+            "value": "退出登录"
+        },
+        {
+            "name": "logout_loading",
+            "value": "正在退出登录..."
+        },
+        {
+            "name": "logout_confirm_content",
+            "value": "确定退出登录吗？"
+        },
+        {
+            "name": "logout_toast_success",
+            "value": "已退出登录"
+        },
+        {
+            "name": "logout_toast_failed",
+            "value": "未正常退出登录"
+        },
+        {
+            "name": "symbol_letter_a",
+            "value": "A"
+        },
+        {
+            "name": "setting_title",
+            "value": "设置"
+        },
+        {
+            "name": "setting_group_account_security",
+            "value": "账户与安全"
+        },
+        {
+            "name": "setting_group_notifications_display",
+            "value": "通知与显示"
+        },
+        {
+            "name": "setting_group_storage_cache",
+            "value": "存储与缓存"
+        },
+        {
+            "name": "setting_group_about_app",
+            "value": "关于应用"
+        },
+        {
+            "name": "setting_item_profile",
+            "value": "个人信息"
+        },
+        {
+            "name": "setting_item_language_select",
+            "value": "语言选择"
+        },
+        {
+            "name": "setting_item_push_notifications",
+            "value": "推送通知"
+        },
+        {
+            "name": "setting_item_clear_cache",
+            "value": "清除缓存"
+        },
+        {
+            "name": "setting_item_clear_data",
+            "value": "清除数据"
+        },
+        {
+            "name": "setting_item_about_us",
+            "value": "关于我们"
+        },
+        {
+            "name": "setting_item_privacy_policy",
+            "value": "隐私政策"
+        },
+        {
+            "name": "setting_item_user_agreement",
+            "value": "用户协议"
+        },
+        {
+            "name": "setting_item_version",
+            "value": "版本号"
+        },
+        {
+            "name": "app_version_v1_0_0",
+            "value": "v1.0.0"
+        },
+        {
+            "name": "setting_clear_cache_title",
+            "value": "清除缓存"
+        },
+        {
+            "name": "setting_clear_cache_confirm",
+            "value": "确定要清除应用缓存吗？"
+        },
+        {
+            "name": "setting_clear_cache_toast_success",
+            "value": "缓存已清除"
+        },
+        {
+            "name": "setting_clear_cache_toast_failed",
+            "value": "清除缓存失败"
+        },
+        {
+            "name": "setting_clear_data_title",
+            "value": "清除数据"
+        },
+        {
+            "name": "setting_clear_data_confirm",
+            "value": "清除后将无法恢复，确认继续？"
+        },
+        {
+            "name": "setting_clear_data_toast_success",
+            "value": "数据已清除"
+        },
+        {
+            "name": "setting_clear_data_toast_failed",
+            "value": "清除数据失败"
+        },
+        {
+            "name": "action_exit_edit",
+            "value": "退出编辑"
+        },
+        {
+            "name": "action_delete_success",
+            "value": "删除成功！"
+        },
+        {
+            "name": "view_history_title",
+            "value": "浏览历史"
+        },
+        {
+            "name": "view_history_delete_confirm",
+            "value": "是否确认删除浏览历史记录？"
+        },
+        {
+            "name": "my_collection_title",
+            "value": "我的收藏"
+        },
+        {
+            "name": "my_collection_cancel_confirm",
+            "value": "是否确认取消收藏？"
+        },
+        {
+            "name": "my_collection_cancel_success",
+            "value": "取消收藏成功！"
+        },
+        {
+            "name": "action_save",
+            "value": "保存"
+        },
+        {
+            "name": "profile_edit_back_confirm",
+            "value": "当前编辑内容未保存，是否确认返回？"
+        },
+        {
+            "name": "profile_field_avatar",
+            "value": "头像"
+        },
+        {
+            "name": "profile_field_nickname",
+            "value": "昵称"
+        },
+        {
+            "name": "profile_field_phone",
+            "value": "手机号"
+        },
+        {
+            "name": "profile_nickname_placeholder",
+            "value": "请输入昵称"
+        },
+        {
+            "name": "profile_set_nickname_title",
+            "value": "设置昵称"
+        },
+        {
+            "name": "privacy_setting_personalized_recommendation",
+            "value": "个性化推荐"
+        },
+        {
+            "name": "privacy_setting_notifications_toggle",
+            "value": "通知开关"
+        },
+        {
+            "name": "privacy_setting_third_party_info_sharing_list",
+            "value": "第三方信息共享清单"
+        },
+        {
+            "name": "privacy_setting_personal_info_collection_list",
+            "value": "个人信息收集清单"
+        },
+        {
+            "name": "setting_font_size_title",
+            "value": "字体大小"
+        },
+        {
+            "name": "sample_hello_world",
+            "value": "Hello World"
+        },
+        {
+            "name": "setting_font_preview_desc",
+            "value": "预览字体效果"
+        },
+        {
+            "name": "setting_font_follow_system",
+            "value": "跟随系统"
+        },
+        {
+            "name": "dialog_language_select_title",
+            "value": "语言选择"
+        },
+        {
+            "name": "price_filter_title",
+            "value": "选择价格区间"
+        },
+        {
+            "name": "price_filter_quick_select",
+            "value": "快速选择"
+        },
+        {
+            "name": "price_filter_custom_range",
+            "value": "自定义区间"
+        },
+        {
+            "name": "price_filter_min_price_placeholder",
+            "value": "最低价"
+        },
+        {
+            "name": "price_filter_max_price_placeholder",
+            "value": "最高价"
+        },
+        {
+            "name": "price_filter_range_0_100",
+            "value": "0-100"
+        },
+        {
+            "name": "price_filter_range_100_300",
+            "value": "100-300"
+        },
+        {
+            "name": "price_filter_range_300_500",
+            "value": "300-500"
+        },
+        {
+            "name": "price_filter_range_500_1000",
+            "value": "500-1000"
+        },
+        {
+            "name": "price_filter_range_1000_plus",
+            "value": "1000以上"
+        },
+        {
+            "name": "home_title",
+            "value": "惊喜好物"
+        },
+        {
+            "name": "home_load_failed",
+            "value": "页面开小差了，点下面再试一次～"
+        },
+        {
+            "name": "home_retry",
+            "value": "再试一次"
+        },
+        {
+            "name": "home_search_placeholder",
+            "value": "搜一搜今日惊喜好物"
+        },
+        {
+            "name": "home_refresh_release",
+            "value": "松手刷新好物"
+        },
+        {
+            "name": "home_refresh_pull",
+            "value": "下拉发现惊喜"
+        },
+        {
+            "name": "widget_mall_title",
+            "value": "综合商城"
+        },
+        {
+            "name": "tab_home",
+            "value": "首页"
+        },
+        {
+            "name": "tab_category",
+            "value": "分类"
+        },
+        {
+            "name": "tab_cart",
+            "value": "购物车"
+        },
+        {
+            "name": "tab_profile",
+            "value": "我的"
+        },
+        {
+            "name": "profile_menu_collection",
+            "value": "我的收藏"
+        },
+        {
+            "name": "profile_menu_message",
+            "value": "我的消息"
+        },
+        {
+            "name": "profile_menu_address",
+            "value": "地址管理"
+        },
+        {
+            "name": "profile_menu_view_history",
+            "value": "浏览历史"
+        },
+        {
+            "name": "profile_menu_feedback",
+            "value": "意见反馈"
+        },
+        {
+            "name": "profile_menu_contact_service",
+            "value": "联系客服"
+        },
+        {
+            "name": "mock_category_women_classic",
+            "value": "女士经典"
+        },
+        {
+            "name": "mock_category_men_classic",
+            "value": "男士经典"
+        },
+        {
+            "name": "mock_category_children",
+            "value": "儿童"
+        },
+        {
+            "name": "mock_category_featured",
+            "value": "精选"
+        },
+        {
+            "name": "mock_category_cleaning",
+            "value": "清洁用品"
+        },
+        {
+            "name": "mock_category_cotton",
+            "value": "全棉用品"
+        },
+        {
+            "name": "mock_category_sports_leisure",
+            "value": "运动休闲"
+        },
+        {
+            "name": "mock_category_adult_clothing",
+            "value": "成人服装"
+        },
+        {
+            "name": "mock_category_beauty_makeup",
+            "value": "美妆彩妆"
+        },
+        {
+            "name": "mock_category_accessories_jewelry",
+            "value": "饰品首饰"
+        },
+        {
+            "name": "mock_category_electronics",
+            "value": "电子数码"
+        },
+        {
+            "name": "mock_home_title_casual_tshirt_classic",
+            "value": "经典休闲短袖"
+        },
+        {
+            "name": "mock_home_title_comfort_tshirt_classic",
+            "value": "经典舒适短袖"
+        },
+        {
+            "name": "mock_home_title_casual_shirt_classic",
+            "value": "经典休闲衬衫"
+        },
+        {
+            "name": "mock_home_title_business_shirt_classic",
+            "value": "经典商务衬衫"
+        },
+        {
+            "name": "mock_home_title_knit_base_classic",
+            "value": "经典针织打底"
+        },
+        {
+            "name": "mock_home_title_knit_base_fashion",
+            "value": "时尚针织打底"
+        },
+        {
+            "name": "mock_home_title_wool_inner",
+            "value": "纯羊毛内搭"
+        },
+        {
+            "name": "mock_home_title_light_business",
+            "value": "轻商务系列"
+        },
+        {
+            "name": "mock_search_keyword_light_business",
+            "value": "时尚轻商务系列"
+        },
+        {
+            "name": "mock_search_keyword_fall_outfit",
+            "value": "秋季穿搭"
+        },
+        {
+            "name": "mock_search_keyword_knit",
+            "value": "针织"
+        },
+        {
+            "name": "mock_search_keyword_shirt",
+            "value": "衬衫"
+        },
+        {
+            "name": "mock_points_label_redemption",
+            "value": "积分兑换"
+        },
+        {
+            "name": "mock_points_label_check_in",
+            "value": "签到"
+        },
+        {
+            "name": "mock_redemption_title_1",
+            "value": "莫兰迪水杯马克杯可泡茶， 陶瓷磨砂质感"
+        },
+        {
+            "name": "mock_redemption_title_2",
+            "value": "玻璃高脚杯红酒水晶材质耐磨光滑"
+        },
+        {
+            "name": "mock_redemption_title_3",
+            "value": "吸水能力强可擦车可洗澡加大加厚毛巾"
+        },
+        {
+            "name": "mock_redemption_title_4",
+            "value": "简约纯色咖啡杯"
+        },
+        {
+            "name": "mock_address_name_zhangsan",
+            "value": "张三"
+        },
+        {
+            "name": "mock_address_city_beijing",
+            "value": "北京市"
+        },
+        {
+            "name": "mock_address_detail_haidian",
+            "value": "北京市海淀区某小区"
+        },
+        {
+            "name": "mock_logistics_desc_order_submitted",
+            "value": "您提交了订单，请等待商家确认"
+        },
+        {
+            "name": "mock_logistics_desc_courier_pickup",
+            "value": "快递员已取包裹，即将开始运输"
+        },
+        {
+            "name": "mock_logistics_desc_in_transit",
+            "value": "您的包裹正在快马加鞭运输中"
+        },
+        {
+            "name": "mock_logistics_desc_out_for_delivery",
+            "value": "派件交给【华为快递员，联系电话：10000000000】，正在派送途中（如 有任何问题可优先联系我！）"
+        },
+        {
+            "name": "mock_logistics_desc_signed",
+            "value": "您的商品已签收，如有疑问请电话联系快递员。"
+        },
+        {
+            "name": "mock_logistics_desc_self_pickup",
+            "value": "您的商品已由本人到店领取。"
+        },
+        {
+            "name": "mock_express_name_xx",
+            "value": "XX快递"
+        },
+        {
+            "name": "mock_city_nanjing",
+            "value": "南京市"
+        },
+        {
+            "name": "mock_remark_ship_soon",
+            "value": "尽快发货"
+        },
+        {
+            "name": "mock_sku_desc_pink_160_80a",
+            "value": "粉色;160/80A"
+        },
+        {
+            "name": "mock_sku_desc_white_160_80a",
+            "value": "白色;160/80A"
+        },
+        {
+            "name": "mock_product_sales_3000_plus",
+            "value": "已售 3000+"
+        },
+        {
+            "name": "mock_product_sales_5000_plus",
+            "value": "已售 5000+"
+        },
+        {
+            "name": "mock_product_detail_title_1",
+            "value": "时尚轻商务系列针织打底纯羊毛内搭"
+        },
+        {
+            "name": "mock_product_detail_title_2",
+            "value": "休闲简约经典商务衬衫T恤日系风高级感"
+        },
+        {
+            "name": "mock_product_detail_tag_return_shipping_discount_5",
+            "value": "退货包邮费最高减￥5"
+        },
+        {
+            "name": "mock_product_detail_tag_7days_no_reason",
+            "value": "7天无理由"
+        },
+        {
+            "name": "mock_product_detail_logistics_48h_free_shipping",
+            "value": "48小时内发货 | 免运费"
+        },
+        {
+            "name": "mock_product_detail_logistics_24h_ship",
+            "value": "24小时发货"
+        },
+        {
+            "name": "mock_product_detail_logistics_48h_ship",
+            "value": "48小时内发货"
+        },
+        {
+            "name": "mock_product_detail_service_freight_insurance_7days",
+            "value": "运费险｜7天无理由"
+        },
+        {
+            "name": "mock_product_detail_price_remark_paid",
+            "value": "实付"
+        },
+        {
+            "name": "mock_product_detail_total_price_remark_paid",
+            "value": "共实付"
+        },
+        {
+            "name": "mock_product_detail_spec_label_size",
+            "value": "尺码"
+        },
+        {
+            "name": "mock_product_detail_spec_label_color",
+            "value": "颜色"
+        },
+        {
+            "name": "mock_product_color_pink",
+            "value": "粉色"
+        },
+        {
+            "name": "mock_product_color_white",
+            "value": "白色"
+        },
+        {
+            "name": "mock_product_color_yellow",
+            "value": "黄色"
+        },
+        {
+            "name": "mock_product_color_green",
+            "value": "绿色"
+        },
+        {
+            "name": "mock_product_color_black",
+            "value": "黑色"
+        },
+        {
+            "name": "mock_product_color_light_blue_long_sleeve",
+            "value": "浅蓝色长袖"
+        },
+        {
+            "name": "mock_product_color_dark_blue_long_sleeve",
+            "value": "深蓝色长袖"
+        },
+        {
+            "name": "mock_review_user_zhang",
+            "value": "张**"
+        },
+        {
+            "name": "mock_review_user_li",
+            "value": "李**"
+        },
+        {
+            "name": "mock_review_user_xiao",
+            "value": "小**"
+        },
+        {
+            "name": "mock_review_content_1",
+            "value": "这款针织打底衫质量非常棒，纯羊毛材质，穿着舒适，保暖性很好。适合商务场合，搭配西装外套也很合适。"
+        },
+        {
+            "name": "mock_review_content_2",
+            "value": "颜色很百搭，颜色看起来很高级。版型修身，穿上显得很精神。不过稍微有点紧身，建议选大一码。"
+        },
+        {
+            "name": "mock_review_content_3",
+            "value": "深蓝色非常显气质，适合秋冬季节。羊毛材质柔软，洗涤后不易起球，质量上乘。"
+        },
+        {
+            "name": "mock_remark_deliver_soon",
+            "value": "请尽快配送"
+        },
+        {
+            "name": "mock_remark_item_problem_refund",
+            "value": "商品有问题，申请退款"
+        },
+        {
+            "name": "mock_notice_group_system",
+            "value": "系统消息"
+        },
+        {
+            "name": "mock_notice_group_logistics",
+            "value": "物流消息"
+        },
+        {
+            "name": "mock_notice_group_activity",
+            "value": "活动推送"
+        },
+        {
+            "name": "mock_notice_group_customer_service",
+            "value": "客服消息"
+        },
+        {
+            "name": "mock_notice_latest_double11",
+            "value": "双十一热门活动来啦！"
+        },
+        {
+            "name": "mock_notice_latest_shipped_3days",
+            "value": "您的订单已成功发货，预计3天内送达。"
+        },
+        {
+            "name": "mock_notice_latest_welcome_coupon",
+            "value": "欢迎加入我们的商城，赠送您一张满100减50的新人券。"
+        },
+        {
+            "name": "mock_notice_latest_refund_processing",
+            "value": "您的退货申请已受理，请耐心等待~"
+        },
+        {
+            "name": "mock_message_title_system_notice",
+            "value": "系统通知"
+        },
+        {
+            "name": "mock_message_content_double11_full",
+            "value": "双十一热门活动来啦！百万商品限时特惠，快来参与吧！"
+        },
+        {
+            "name": "mock_message_title_system_maintenance",
+            "value": "系统维护通知"
+        },
+        {
+            "name": "mock_message_content_system_maintenance",
+            "value": "系统将于今晚凌晨2:00-4:00进行维护升级，期间可能无法正常访问，敬请谅解。"
+        },
+        {
+            "name": "mock_message_title_version_update",
+            "value": "版本更新"
+        },
+        {
+            "name": "mock_message_content_version_update",
+            "value": "新版本v2.1.0已发布，修复了已知问题并优化了用户体验。"
+        },
+        {
+            "name": "mock_message_title_shipping_notice",
+            "value": "发货通知"
+        },
+        {
+            "name": "mock_message_content_shipping_notice",
+            "value": "您的订单已成功发货，预计3天内送达。快递单号：SF1234567890"
+        },
+        {
+            "name": "mock_message_title_delivering",
+            "value": "配送中"
+        },
+        {
+            "name": "mock_message_content_delivering",
+            "value": "您的包裹正在派送中，快递员：张三，电话：138****1234"
+        },
+        {
+            "name": "mock_message_title_signed_success",
+            "value": "签收成功"
+        },
+        {
+            "name": "mock_message_content_signed_success",
+            "value": "您的包裹已签收，如有问题请联系客服。感谢您的购买！"
+        },
+        {
+            "name": "mock_message_title_new_user",
+            "value": "新人专享"
+        },
+        {
+            "name": "mock_message_content_new_user",
+            "value": "欢迎加入我们的商城，赠送您一张满100减50的新人券，有效期7天。"
+        },
+        {
+            "name": "mock_message_title_flash_sale",
+            "value": "限时秒杀"
+        },
+        {
+            "name": "mock_message_content_flash_sale",
+            "value": "今日10:00-12:00限时秒杀，热门商品低至5折，不容错过！"
+        },
+        {
+            "name": "mock_message_title_member_only",
+            "value": "会员专享"
+        },
+        {
+            "name": "mock_message_content_member_only",
+            "value": "会员专享福利：全场包邮+专属折扣+积分加倍，立即开通享受权益！"
+        },
+        {
+            "name": "mock_message_title_holiday_sale",
+            "value": "节日特惠"
+        },
+        {
+            "name": "mock_message_content_holiday_sale",
+            "value": "国庆大促来袭，全场满199减50，多买多优惠！"
+        },
+        {
+            "name": "mock_message_title_return_processing",
+            "value": "退货处理"
+        },
+        {
+            "name": "mock_message_content_return_processing",
+            "value": "您的退货申请已受理，请耐心等待审核结果，我们将在1-3个工作日内处理。"
+        },
+        {
+            "name": "mock_message_title_question_consult",
+            "value": "问题咨询"
+        },
+        {
+            "name": "mock_message_content_question_consult",
+            "value": "关于您咨询的商品尺寸问题，我们已经为您提交给商家，请等待商家回复。"
+        },
+        {
+            "name": "mock_message_title_complaint_feedback",
+            "value": "投诉反馈"
+        },
+        {
+            "name": "mock_message_content_complaint_feedback",
+            "value": "对于您反映的物流延迟问题，我们深表歉意，已为您申请10元优惠券作为补偿。"
+        },
+        {
+            "name": "tab_all",
+            "value": "全部"
+        },
+        {
+            "name": "tab_pending_payment",
+            "value": "待付款"
+        },
+        {
+            "name": "tab_pending_shipment",
+            "value": "待发货"
+        },
+        {
+            "name": "tab_pending_receipt",
+            "value": "待收货"
+        },
+        {
+            "name": "tab_refund_after_sale",
+            "value": "退款/售后"
+        },
+        {
+            "name": "page_order_search_title",
+            "value": "订单搜索"
+        },
+        {
+            "name": "placeholder_search_product_name",
+            "value": "输入商品名称"
+        },
+        {
+            "name": "action_delete_order",
+            "value": "删除订单"
+        },
+        {
+            "name": "action_reorder",
+            "value": "再买一单"
+        },
+        {
+            "name": "action_cancel_order",
+            "value": "取消订单"
+        },
+        {
+            "name": "action_update_address",
+            "value": "修改地址"
+        },
+        {
+            "name": "action_pay_now",
+            "value": "立即支付"
+        },
+        {
+            "name": "action_refund",
+            "value": "退款"
+        },
+        {
+            "name": "action_urge_shipment",
+            "value": "催发货"
+        },
+        {
+            "name": "action_request_refund",
+            "value": "申请退款"
+        },
+        {
+            "name": "action_confirm_receipt",
+            "value": "确认收货"
+        },
+        {
+            "name": "action_review",
+            "value": "评价"
+        },
+        {
+            "name": "action_view_review",
+            "value": "查看评价"
+        },
+        {
+            "name": "action_edit",
+            "value": "修改"
+        },
+        {
+            "name": "order_empty_title",
+            "value": "还没有相关的订单哟"
+        },
+        {
+            "name": "order_empty_desc",
+            "value": "快去商城选购心仪的商品吧~"
+        },
+        {
+            "name": "action_go_to_mall",
+            "value": "去商城"
+        },
+        {
+            "name": "action_cancel_refund",
+            "value": "取消退款"
+        },
+        {
+            "name": "coupons_tab_can_use",
+            "value": "待使用"
+        },
+        {
+            "name": "coupons_tab_used",
+            "value": "已使用"
+        },
+        {
+            "name": "coupons_tab_expired",
+            "value": "已过期"
+        },
+        {
+            "name": "coupons_total_in_record",
+            "value": "%d 张在册"
+        },
+        {
+            "name": "coupons_empty_title",
+            "value": "这里暂时没有优惠券"
+        },
+        {
+            "name": "coupons_empty_desc",
+            "value": "去活动页看看有没有新的福利吧"
+        },
+        {
+            "name": "coupon_status_can_use",
+            "value": "可使用"
+        },
+        {
+            "name": "coupon_status_not_started",
+            "value": "待开始"
+        },
+        {
+            "name": "coupon_status_below_threshold",
+            "value": "未达门槛"
+        },
+        {
+            "name": "coupon_status_used",
+            "value": "已使用"
+        },
+        {
+            "name": "coupon_status_expired",
+            "value": "已过期"
+        },
+        {
+            "name": "coupon_rule_full_reduction",
+            "value": "满减"
+        },
+        {
+            "name": "coupon_rule_discount",
+            "value": "折扣"
+        },
+        {
+            "name": "coupon_rule_no_threshold",
+            "value": "无门槛"
+        },
+        {
+            "name": "coupon_usage_instructions",
+            "value": "使用说明"
+        },
+        {
+            "name": "coupon_threshold_full_amount",
+            "value": "满%d元可用"
+        },
+        {
+            "name": "coupon_threshold_discount_designated",
+            "value": "指定商品折扣券"
+        },
+        {
+            "name": "coupon_threshold_no_threshold",
+            "value": "无门槛立减"
+        },
+        {
+            "name": "coupon_hint_can_use",
+            "value": "当前满足使用条件，可直接抵扣。"
+        },
+        {
+            "name": "coupon_hint_not_started",
+            "value": "未到生效时间，生效后即可使用。"
+        },
+        {
+            "name": "coupon_hint_below_threshold",
+            "value": "订单金额尚未满足门槛，凑单后可使用。"
+        },
+        {
+            "name": "coupon_hint_used",
+            "value": "该券已使用，感谢惠顾。"
+        },
+        {
+            "name": "coupon_hint_expired",
+            "value": "已过期，关注新的优惠券。"
+        },
+        {
+            "name": "below_threshold",
+            "value": "再购买%s即可使用"
+        },
+        {
+            "name": "below_startTime",
+            "value": "还需%s后可用"
+        },
+        {
+            "name": "coupon_unit_discount",
+            "value": "折"
+        },
+        {
+            "name": "coupons_tab_content_default",
+            "value": "TabContent%d"
+        },
+        {
+            "name": "coupons_select_sheet_title",
+            "value": "选择优惠券"
+        },
+        {
+            "name": "action_compare_with_count",
+            "value": "对比(%d)"
+        },
+        {
+            "name": "section_price_distribution",
+            "value": "价格分布"
+        },
+        {
+            "name": "price_distribution_summary",
+            "value": "共%d件，均价¥%g"
+        },
+        {
+            "name": "action_reset",
+            "value": "重置"
+        },
+        {
+            "name": "label_rating_with_value",
+            "value": "评分%g"
+        },
+        {
+            "name": "label_sold_with_value",
+            "value": "已售%d"
+        },
+        {
+            "name": "member_select_month_sheet_title",
+            "value": "选择月份"
+        },
+        {
+            "name": "member_checkin_title",
+            "value": "签到7天 赚积分"
+        },
+        {
+            "name": "member_checked_prefix",
+            "value": "已打卡"
+        },
+        {
+            "name": "member_checked_suffix",
+            "value": "/7天"
+        },
+        {
+            "name": "member_day_with_index",
+            "value": "第%d天"
+        },
+        {
+            "name": "status_checked_in",
+            "value": "已签到"
+        },
+        {
+            "name": "action_check_in",
+            "value": "签到"
+        },
+        {
+            "name": "label_points_balance",
+            "value": "积分余额"
+        },
+        {
+            "name": "page_points_record_title",
+            "value": "积分记录"
+        },
+        {
+            "name": "label_income",
+            "value": "收入"
+        },
+        {
+            "name": "label_expense",
+            "value": "支出"
+        },
+        {
+            "name": "points_record_disclaimer",
+            "value": "积分明细仅供参考，实际累计积分以账户积分余额为准"
+        },
+        {
+            "name": "page_redemption_submit_title",
+            "value": "确认订单"
+        },
+        {
+            "name": "label_quantity_fixed",
+            "value": "数量: 1"
+        },
+        {
+            "name": "label_points",
+            "value": "积分"
+        },
+        {
+            "name": "label_points_with_value",
+            "value": "%d积分"
+        },
+        {
+            "name": "label_delivery_service",
+            "value": "配送服务"
+        },
+        {
+            "name": "label_shipping_method_express",
+            "value": "快递发货"
+        },
+        {
+            "name": "label_order_amount",
+            "value": "订单金额"
+        },
+        {
+            "name": "label_total_prefix",
+            "value": "合计: "
+        },
+        {
+            "name": "label_yuan_0_plus",
+            "value": "¥0 +"
+        },
+        {
+            "name": "action_submit_order",
+            "value": "提交订单"
+        },
+        {
+            "name": "page_order_submit_title",
+            "value": "确认订单"
+        },
+        {
+            "name": "sheet_amount_detail_title",
+            "value": "金额明细"
+        },
+        {
+            "name": "label_reserved_phone",
+            "value": "预留电话"
+        },
+        {
+            "name": "label_coupon",
+            "value": "优惠券"
+        },
+        {
+            "name": "label_order_total_amount",
+            "value": "订单总金额"
+        },
+        {
+            "name": "label_remark",
+            "value": "备注"
+        },
+        {
+            "name": "payment_huawei_pay",
+            "value": "华为支付"
+        },
+        {
+            "name": "sheet_order_remark_title",
+            "value": "订单备注"
+        },
+        {
+            "name": "symbol_yuan",
+            "value": "¥"
+        },
+        {
+            "name": "symbol_minus",
+            "value": "-"
+        },
+        {
+            "name": "label_paid_prefix",
+            "value": "实付"
+        },
+        {
+            "name": "label_from",
+            "value": "起"
+        },
+        {
+            "name": "label_quantity",
+            "value": "数量"
+        },
+        {
+            "name": "action_confirm",
+            "value": "确定"
+        },
+        {
+            "name": "label_temp_out_of_stock",
+            "value": "暂时缺货"
+        },
+        {
+            "name": "toast_spec_not_selected",
+            "value": "还有规格没有选择"
+        },
+        {
+            "name": "page_my_orders_title",
+            "value": "我的订单"
+        },
+        {
+            "name": "placeholder_search_order",
+            "value": "搜索订单"
+        },
+        {
+            "name": "tab_pending_review",
+            "value": "待评价"
+        },
+        {
+            "name": "tab_reviewed",
+            "value": "已评价"
+        },
+        {
+            "name": "page_logistics_detail_title",
+            "value": "物流详情"
+        },
+        {
+            "name": "page_review_detail_title",
+            "value": "评价详情"
+        },
+        {
+            "name": "sheet_update_address_title",
+            "value": "修改地址"
+        },
+        {
+            "name": "label_original_address",
+            "value": "原地址"
+        },
+        {
+            "name": "label_new_address",
+            "value": "新地址"
+        },
+        {
+            "name": "label_total_price",
+            "value": "总价"
+        },
+        {
+            "name": "label_amount_paid",
+            "value": "实付"
+        },
+        {
+            "name": "symbol_multiply",
+            "value": "x"
+        },
+        {
+            "name": "action_select_address",
+            "value": "选择地址"
+        },
+        {
+            "name": "action_submit_update",
+            "value": "提交修改"
+        },
+        {
+            "name": "page_order_detail_title",
+            "value": "订单详情"
+        },
+        {
+            "name": "order_auto_cancel_prefix",
+            "value": "订单将在 "
+        },
+        {
+            "name": "order_auto_cancel_suffix",
+            "value": " 后取消，请尽快支付"
+        },
+        {
+            "name": "order_refund_to_huawei_pay",
+            "value": "退回华为支付"
+        },
+        {
+            "name": "order_refund_to_coupon_pack",
+            "value": "退回优惠券包"
+        },
+        {
+            "name": "label_discount",
+            "value": "优惠"
+        },
+        {
+            "name": "label_paid_amount",
+            "value": "实付金额"
+        },
+        {
+            "name": "section_order_info_title",
+            "value": "订单信息"
+        },
+        {
+            "name": "label_order_no",
+            "value": "订单号码"
+        },
+        {
+            "name": "action_copy",
+            "value": "复制"
+        },
+        {
+            "name": "label_order_time",
+            "value": "下单时间"
+        },
+        {
+            "name": "label_shipping_method",
+            "value": "配送方式"
+        },
+        {
+            "name": "label_user_remark",
+            "value": "用户备注"
+        },
+        {
+            "name": "label_total_count_prefix",
+            "value": "共"
+        },
+        {
+            "name": "label_total_count_suffix",
+            "value": "件"
+        },
+        {
+            "name": "label_total_inline",
+            "value": "合计 "
+        },
+        {
+            "name": "action_view_detail",
+            "value": "明细"
+        },
+        {
+            "name": "label_goods_amount",
+            "value": "商品金额"
+        },
+        {
+            "name": "label_promo_discount",
+            "value": "活动优惠"
+        },
+        {
+            "name": "label_total",
+            "value": "合计"
+        },
+        {
+            "name": "remark_placeholder",
+            "value": "选填，建议先与商家沟通后再填写"
+        },
+        {
+            "name": "action_select_all",
+            "value": "全选"
+        },
+        {
+            "name": "action_delete",
+            "value": "删除"
+        },
+        {
+            "name": "cart_delete_confirm",
+            "value": "确认删除选中的商品吗？"
+        },
+        {
+            "name": "cart_selected_count_with_quantity",
+            "value": "已选%d件, "
+        },
+        {
+            "name": "label_total_discount_prefix",
+            "value": "共减 ¥"
+        },
+        {
+            "name": "action_checkout",
+            "value": "结算"
+        },
+        {
+            "name": "page_cart_title",
+            "value": "购物车"
+        },
+        {
+            "name": "action_manage",
+            "value": "管理"
+        },
+        {
+            "name": "action_exit_manage",
+            "value": "退出管理"
+        },
+        {
+            "name": "cart_login_tip",
+            "value": "登录后可同步购物车中的商品"
+        },
+        {
+            "name": "action_login",
+            "value": "登录"
+        },
+        {
+            "name": "refresh_release_to_refresh",
+            "value": "释放可刷新页面"
+        },
+        {
+            "name": "refresh_pull_down_to_refresh",
+            "value": "下拉刷新"
+        },
+        {
+            "name": "cart_empty_tip",
+            "value": "购物车空空如也，逛逛有惊喜喔~"
+        },
+        {
+            "name": "page_member_benefits_title",
+            "value": "会员福利"
+        },
+        {
+            "name": "member_benefits_checked_tip",
+            "value": "今日积分已领取，坚持领取积分可兑换更多好物"
+        },
+        {
+            "name": "member_benefits_unchecked_tip",
+            "value": "今天还没有签到，快点击签到领取积分吧~"
+        },
+        {
+            "name": "action_redeem_now",
+            "value": "立即兑换"
+        },
+        {
+            "name": "toast_check_in_success",
+            "value": "签到成功！"
+        },
+        {
+            "name": "toast_redeem_success",
+            "value": "兑换成功！"
+        },
+        {
+            "name": "toast_redemption_fill_info",
+            "value": "请填写正确的收件信息"
+        },
+        {
+            "name": "redemption_placeholder_customer_info",
+            "value": "请填写收件人信息"
+        },
+        {
+            "name": "member_points_not_enough",
+            "value": "积分不足"
+        },
+        {
+            "name": "page_address_edit_title_edit",
+            "value": "编辑地址"
+        },
+        {
+            "name": "page_address_edit_title_create",
+            "value": "新增地址"
+        },
+        {
+            "name": "address_edit_confirm_discard",
+            "value": "当前编辑内容未保存，是否确认返回？"
+        },
+        {
+            "name": "address_field_receiver",
+            "value": "收货人"
+        },
+        {
+            "name": "address_placeholder_receiver",
+            "value": "请填写收货人姓名"
+        },
+        {
+            "name": "address_field_phone",
+            "value": "手机号码"
+        },
+        {
+            "name": "address_placeholder_phone",
+            "value": "请填写收货人手机号"
+        },
+        {
+            "name": "address_field_region",
+            "value": "所在区域"
+        },
+        {
+            "name": "address_placeholder_region",
+            "value": "省市区县、乡镇等"
+        },
+        {
+            "name": "address_field_detail",
+            "value": "详细地址"
+        },
+        {
+            "name": "address_placeholder_detail",
+            "value": "小区、写字楼、门牌号等"
+        },
+        {
+            "name": "address_action_set_default",
+            "value": "设为默认地址"
+        },
+        {
+            "name": "address_toast_get_huawei_success",
+            "value": "获取华为账号地址成功"
+        },
+        {
+            "name": "toast_parse_success",
+            "value": "识别成功"
+        },
+        {
+            "name": "toast_parse_failed",
+            "value": "识别失败"
+        },
+        {
+            "name": "toast_scan_no_valid_code",
+            "value": "未识别到有效码图，请重新扫描"
+        },
+        {
+            "name": "toast_clipboard_permission_failed",
+            "value": "获取剪贴板临时权限失败"
+        },
+        {
+            "name": "address_validate_receiver_required",
+            "value": "请输入收货人姓名"
+        },
+        {
+            "name": "address_validate_phone_required",
+            "value": "请输入手机号码"
+        },
+        {
+            "name": "address_validate_region_required",
+            "value": "请选择所在地区"
+        },
+        {
+            "name": "address_validate_detail_required",
+            "value": "请输入详细地址"
+        },
+        {
+            "name": "country_china",
+            "value": "中国"
+        },
+        {
+            "name": "page_address_manage_title",
+            "value": "收货地址"
+        },
+        {
+            "name": "address_empty_title",
+            "value": "暂无收货地址"
+        },
+        {
+            "name": "address_empty_desc",
+            "value": "添加一个常用地址，结算时即可一键选择"
+        },
+        {
+            "name": "label_default",
+            "value": "默认"
+        },
+        {
+            "name": "address_default_set",
+            "value": "已设为默认"
+        },
+        {
+            "name": "address_default_set_action",
+            "value": "设为默认"
+        },
+        {
+            "name": "address_action_add_new",
+            "value": "添加新地址"
+        },
+        {
+            "name": "address_manage_subtitle",
+            "value": "常用地址一目了然"
+        },
+        {
+            "name": "address_total_label",
+            "value": "地址数"
+        },
+        {
+            "name": "address_default_label",
+            "value": "默认地址"
+        },
+        {
+            "name": "address_delete_confirm_title",
+            "value": "确定要删除地址吗？"
+        },
+        {
+            "name": "page_product_swiper_title",
+            "value": "推荐商品"
+        },
+        {
+            "name": "action_detail",
+            "value": "详情"
+        },
+        {
+            "name": "symbol_currency_yuan",
+            "value": "¥"
+        },
+        {
+            "name": "product_service_free_shipping",
+            "value": "全场包邮"
+        },
+        {
+            "name": "product_service_return_shipping",
+            "value": "退货包运费"
+        },
+        {
+            "name": "product_service_seven_day_return",
+            "value": "7天无理由"
+        },
+        {
+            "name": "action_buy_now",
+            "value": "立即购买"
+        },
+        {
+            "name": "toast_add_to_cart_success",
+            "value": "成功加入购物车"
+        },
+        {
+            "name": "dialog_title_tips",
+            "value": "提示"
+        },
+        {
+            "name": "dialog_confirm_receipt_content",
+            "value": "为了保证您的售后权益，请收到商品确认无误后再确认收货"
+        },
+        {
+            "name": "dialog_cancel_order_content",
+            "value": "取消后无法恢复，是否确认取消订单"
+        },
+        {
+            "name": "dialog_request_refund_content",
+            "value": "是否确认申请退款？"
+        },
+        {
+            "name": "dialog_cancel_refund_content",
+            "value": "是否确认取消退款申请？"
+        },
+        {
+            "name": "dialog_delete_order_content",
+            "value": "是否确认删除订单，删除后不可恢复"
+        },
+        {
+            "name": "toast_urge_shipment_submitted",
+            "value": "已提交催发货申请，请耐心等待~"
+        },
+        {
+            "name": "toast_confirm_receipt_success",
+            "value": "订单确认收货成功"
+        },
+        {
+            "name": "toast_cancel_order_success",
+            "value": "订单取消成功"
+        },
+        {
+            "name": "toast_update_address_success",
+            "value": "地址更新成功！"
+        },
+        {
+            "name": "toast_add_review_success",
+            "value": "添加评论成功！"
+        },
+        {
+            "name": "toast_request_refund_success",
+            "value": "订单申请退款成功，请等待商家确认"
+        },
+        {
+            "name": "toast_cancel_refund_success",
+            "value": "订单取消退款成功，请在收到商品确认无误后确认收货"
+        },
+        {
+            "name": "toast_delete_order_success",
+            "value": "订单删除成功！"
+        },
+        {
+            "name": "toast_copy_success",
+            "value": "复制成功!"
+        },
+        {
+            "name": "toast_copy_failed",
+            "value": "复制失败!"
+        },
+        {
+            "name": "page_review_create_title",
+            "value": "发表评价"
+        },
+        {
+            "name": "page_feedback_title",
+            "value": "意见反馈"
+        },
+        {
+            "name": "feedback_label_problem_desc",
+            "value": "问题描述"
+        },
+        {
+            "name": "feedback_placeholder_problem_desc_required",
+            "value": "请详细描述您的问题（必填）"
+        },
+        {
+            "name": "feedback_label_upload_images",
+            "value": "上传图片"
+        },
+        {
+            "name": "feedback_label_contact",
+            "value": "您的联系方式"
+        },
+        {
+            "name": "feedback_placeholder_contact_optional",
+            "value": "手机号或邮箱（选填）"
+        },
+        {
+            "name": "feedback_action_submit",
+            "value": "提交"
+        },
+        {
+            "name": "feedback_action_submitting",
+            "value": "提交中..."
+        },
+        {
+            "name": "feedback_toast_submit_success",
+            "value": "提交成功"
+        },
+        {
+            "name": "feedback_toast_submit_failed",
+            "value": "提交失败，请稍后重试"
+        },
+        {
+            "name": "common_loading",
+            "value": "正在加载..."
+        },
+        {
+            "name": "feedback_history_title",
+            "value": "反馈记录"
+        },
+        {
+            "name": "feedback_history_empty",
+            "value": "暂无反馈记录"
+        },
+        {
+            "name": "feedback_problem_desc_label",
+            "value": "问题描述"
+        },
+        {
+            "name": "login_privacy_prefix",
+            "value": "已阅读并同意"
+        },
+        {
+            "name": "login_privacy_conjunction",
+            "value": "和"
+        },
+        {
+            "name": "login_user_agreement_title",
+            "value": "《用户协议》"
+        },
+        {
+            "name": "login_user_agreement_label",
+            "value": "用户协议"
+        },
+        {
+            "name": "login_privacy_policy_title",
+            "value": "《隐私政策》"
+        },
+        {
+            "name": "login_privacy_policy_label",
+            "value": "隐私政策"
+        },
+        {
+            "name": "login_huawei_auth_terms_title",
+            "value": "《华为账号用户认证协议》"
+        },
+        {
+            "name": "login_huawei_auth_terms_label",
+            "value": "华为账号用户认证协议"
+        },
+        {
+            "name": "login_huawei_bound_phone_desc",
+            "value": "华为账号绑定号码"
+        },
+        {
+            "name": "login_phone_placeholder",
+            "value": "请输入手机号"
+        },
+        {
+            "name": "login_sms_code_placeholder",
+            "value": "请输入验证码"
+        },
+        {
+            "name": "login_get_sms_code",
+            "value": "获取验证码"
+        },
+        {
+            "name": "login_sms_code_resend_suffix",
+            "value": "秒后重新获取"
+        },
+        {
+            "name": "login_action_login",
+            "value": "点击登录"
+        },
+        {
+            "name": "login_other_methods",
+            "value": "其他方式登录"
+        },
+        {
+            "name": "login_huawei_quick_login",
+            "value": "华为账号一键登录"
+        },
+        {
+            "name": "login_sms_code_mock_tip",
+            "value": "获取验证码为模拟场景，真实获取验证码以业务实现为准"
+        },
+        {
+            "name": "login_toast_mock_success",
+            "value": "Mock登录成功"
+        },
+        {
+            "name": "login_toast_need_accept_privacy",
+            "value": "请先阅读并同意相关协议"
+        },
+        {
+            "name": "login_toast_phone_or_code_empty",
+            "value": "手机号或验证码不能为空"
+        },
+        {
+            "name": "login_toast_sms_code_invalid",
+            "value": "验证码不正确"
+        },
+        {
+            "name": "login_toast_phone_invalid",
+            "value": "手机号码不正确"
+        },
+        {
+            "name": "symbol_required",
+            "value": " *"
+        },
+        {
+            "name": "page_setting_title",
+            "value": "设置"
+        },
+        {
+            "name": "section_account_security",
+            "value": "账户与安全"
+        },
+        {
+            "name": "section_notification_display",
+            "value": "通知与显示"
+        },
+        {
+            "name": "section_storage_cache",
+            "value": "存储与缓存"
+        },
+        {
+            "name": "item_profile",
+            "value": "个人信息"
+        },
+        {
+            "name": "item_privacy",
+            "value": "隐私设置"
+        },
+        {
+            "name": "item_language",
+            "value": "语言选择"
+        },
+        {
+            "name": "item_theme",
+            "value": "主题设置"
+        },
+        {
+            "name": "item_push",
+            "value": "推送通知"
+        },
+        {
+            "name": "item_clear_cache",
+            "value": "清除缓存"
+        },
+        {
+            "name": "item_clear_data",
+            "value": "清除数据"
+        },
+        {
+            "name": "common_confirm",
+            "value": "确认"
+        },
+        {
+            "name": "common_cancel",
+            "value": "取消"
+        },
+        {
+            "name": "action_cancel",
+            "value": "取消"
+        },
+        {
+            "name": "action_multi_select_compare",
+            "value": "多选对比"
+        },
+        {
+            "name": "empty_product_list",
+            "value": "暂无商品"
+        },
+        {
+            "name": "filter_price",
+            "value": "价格"
+        },
+        {
+            "name": "symbol_check",
+            "value": "✓"
+        },
+        {
+            "name": "label_selected",
+            "value": "已选"
+        },
+        {
+            "name": "action_compare",
+            "value": "对比"
+        },
+        {
+            "name": "page_product_compare_title",
+            "value": "商品对比"
+        },
+        {
+            "name": "symbol_close",
+            "value": "✕"
+        },
+        {
+            "name": "empty_compare_selection",
+            "value": "暂未选择商品"
+        },
+        {
+            "name": "empty_data",
+            "value": "暂无数据"
+        },
+        {
+            "name": "action_remove",
+            "value": "移除"
+        },
+        {
+            "name": "action_clear",
+            "value": "清空"
+        },
+        {
+            "name": "action_add_to_cart",
+            "value": "加入购物车"
+        },
+        {
+            "name": "section_about_app",
+            "value": "关于应用"
+        },
+        {
+            "name": "item_about_us",
+            "value": "关于我们"
+        },
+        {
+            "name": "item_user_agreement",
+            "value": "用户协议"
+        },
+        {
+            "name": "item_version",
+            "value": "版本号"
+        },
+        {
+            "name": "app_version_value",
+            "value": "v1.0.0"
+        },
+        {
+            "name": "action_logout",
+            "value": "退出登录"
+        },
+        {
+            "name": "unit_score",
+            "value": "分"
+        },
+        {
+            "name": "label_sold_prefix",
+            "value": "已售"
+        },
+        {
+            "name": "section_compare_params",
+            "value": "对比参数"
+        },
+        {
+            "name": "page_profile_title",
+            "value": "我的"
+        },
+        {
+            "name": "label_vip",
+            "value": "VIP"
+        },
+        {
+            "name": "label_member_level_gold",
+            "value": "会员等级：黄金会员"
+        },
+        {
+            "name": "title_login_account",
+            "value": "登录账户"
+        },
+        {
+            "name": "desc_login_benefits",
+            "value": "享受专属优惠和福利"
+        },
+        {
+            "name": "action_login_now",
+            "value": "立即登录"
+        },
+        {
+            "name": "menu_coupon",
+            "value": "优惠券"
+        },
+        {
+            "name": "menu_collection",
+            "value": "我的收藏"
+        },
+        {
+            "name": "menu_message",
+            "value": "我的消息"
+        },
+        {
+            "name": "menu_address_manage",
+            "value": "地址管理"
+        },
+        {
+            "name": "section_my_orders",
+            "value": "我的订单"
+        },
+        {
+            "name": "action_all_orders",
+            "value": "全部订单"
+        },
+        {
+            "name": "order_status_pending_payment",
+            "value": "待付款"
+        },
+        {
+            "name": "order_status_pending_shipment",
+            "value": "待发货"
+        },
+        {
+            "name": "order_status_pending_receipt",
+            "value": "待收货"
+        },
+        {
+            "name": "order_status_pending_review",
+            "value": "待评价"
+        },
+        {
+            "name": "order_status_canceled",
+            "value": "已取消"
+        },
+        {
+            "name": "order_status_reviewed",
+            "value": "已完成"
+        },
+        {
+            "name": "order_status_refund_in_progress",
+            "value": "退款中"
+        },
+        {
+            "name": "order_status_refunded",
+            "value": "退款成功"
+        },
+        {
+            "name": "order_receive_method_express",
+            "value": "快递到家"
+        },
+        {
+            "name": "order_receive_method_self_pick_up",
+            "value": "到店自取"
+        },
+        {
+            "name": "order_logistic_status_pending_confirm",
+            "value": "待确认"
+        },
+        {
+            "name": "order_logistic_status_shipped",
+            "value": "已发货"
+        },
+        {
+            "name": "order_logistic_status_in_transit",
+            "value": "运输中"
+        },
+        {
+            "name": "order_logistic_status_delivered",
+            "value": "已签收"
+        },
+        {
+            "name": "error_invalid_action_type",
+            "value": "无效的操作类型："
+        },
+        {
+            "name": "order_status_after_sale",
+            "value": "售后"
+        },
+        {
+            "name": "dialog_language_title",
+            "value": "选择语言"
+        },
+        {
+            "name": "lang_zh_cn",
+            "value": "简体中文"
+        },
+        {
+            "name": "lang_en_us",
+            "value": "English"
+        },
+        {
+            "name": "lang_zh_tw",
+            "value": "繁體中文"
+        },
+        {
+            "name": "lang_ja_jp",
+            "value": "日本語"
+        },
+        {
+            "name": "toast_language_changed_restart",
+            "value": "语言已切换，部分页面需要重启后完全生效"
+        },
+        {
+            "name": "dialog_theme_title",
+            "value": "选择主题"
+        },
+        {
+            "name": "theme_light",
+            "value": "浅色"
+        },
+        {
+            "name": "theme_dark",
+            "value": "深色"
+        },
+        {
+            "name": "toast_press_again_to_exit",
+            "value": "再按一次退出"
+        },
+        {
+            "name": "toast_no_item_selected",
+            "value": "您还没有选择商品"
+        },
+        {
+            "name": "toast_add_to_cart_failed",
+            "value": "加入购物车失败，请重试"
+        },
+        {
+            "name": "toast_select_address",
+            "value": "请选择地址"
+        },
+        {
+            "name": "toast_logout_success",
+            "value": "已退出登录"
+        },
+        {
+            "name": "toast_logout_failed",
+            "value": "未正常退出登录"
+        },
+        {
+            "name": "dialog_logout_confirm",
+            "value": "确认退出账号登录吗？"
+        },
+        {
+            "name": "dialog_clear_cache_confirm",
+            "value": "确定要清除应用缓存吗？"
+        },
+        {
+            "name": "toast_cache_cleared",
+            "value": "缓存已清除"
+        },
+        {
+            "name": "toast_clear_cache_failed",
+            "value": "清除缓存失败"
+        },
+        {
+            "name": "dialog_clear_data_confirm",
+            "value": "清除后将无法恢复，确认继续？"
+        },
+        {
+            "name": "toast_data_cleared",
+            "value": "数据已清除"
+        },
+        {
+            "name": "toast_clear_data_failed",
+            "value": "清除数据失败"
+        },
+        {
+            "name": "toast_add_cart_multiple_success",
+            "value": "成功加入%d件商品到购物车"
+        },
+        {
+            "name": "toast_add_cart_partial_success",
+            "value": "成功加入%d件，%d件失败"
+        },
+        {
+            "name": "toast_add_cart_failed",
+            "value": "加入购物车失败，请重试"
+        },
+        {
+            "name": "toast_select_address_first",
+            "value": "请选择地址"
+        },
+        {
+            "name": "toast_avatar_not_supported",
+            "value": "当前版本暂不支持修改头像"
+        },
+        {
+            "name": "share_generate_poster",
+            "value": "生成海报"
+        },
+        {
+            "name": "share_copy_link",
+            "value": "复制链接"
+        },
+        {
+            "name": "time_just_now",
+            "value": "刚刚"
+        },
+        {
+            "name": "time_yesterday",
+            "value": "昨天"
+        },
+        {
+            "name": "toast_spec_incomplete",
+            "value": "还有规格没有选择"
+        },
+        {
+            "name": "toast_out_of_stock",
+            "value": "库存不足"
+        },
+        {
+            "name": "toast_image_subject_not_found",
+            "value": "未识别到有效主体，请重新拍摄或选择图片"
+        },
+        {
+            "name": "toast_quantity_exceed_stock",
+            "value": "数量不能再增加了,超出库存限制!"
+        },
+        {
+            "name": "toast_quantity_min_reached",
+            "value": "宝贝数量不能再减少了~"
+        },
+        {
+            "name": "toast_link_copied",
+            "value": "商品链接复制成功~"
+        },
+        {
+            "name": "toast_link_copy_failed",
+            "value": "商品链接复制失败,请稍后重试"
+        },
+        {
+            "name": "toast_already_latest_version",
+            "value": "已是最新版本"
+        },
+        {
+            "name": "toast_font_size_updated",
+            "value": "字号设置已成功"
+        },
+        {
+            "name": "coupon_name_limited_time_discount",
+            "value": "限时满减"
+        },
+        {
+            "name": "coupon_name_store_wide_discount",
+            "value": "全场折扣"
+        },
+        {
+            "name": "coupon_scenario_new_user_registration",
+            "value": "新用户注册"
+        },
+        {
+            "name": "coupon_reduce_desc_full_reduction",
+            "value": "消费金额达到指定标准,即可享受减免"
+        },
+        {
+            "name": "coupon_reduce_desc_direct_reduction",
+            "value": "消费者直接享受相应减免"
+        },
+        {
+            "name": "coupon_reduce_desc_discount_reduction",
+            "value": "按指定折扣享受相应减免"
+        },
+        {
+            "name": "coupon_instruction_time_label",
+            "value": "优惠时间"
+        },
+        {
+            "name": "coupon_instruction_method_label",
+            "value": "优惠方式"
+        },
+        {
+            "name": "coupon_instruction_scenario_label",
+            "value": "使用场景"
+        },
+        {
+            "name": "time_unit_day",
+            "value": "%s 天"
+        },
+        {
+            "name": "time_unit_days",
+            "value": "%s 天"
+        },
+        {
+            "name": "time_unit_week",
+            "value": "%s 周"
+        },
+        {
+            "name": "time_unit_weeks",
+            "value": "%s 周"
+        },
+        {
+            "name": "time_unit_month",
+            "value": "%s 月"
+        },
+        {
+            "name": "time_unit_months",
+            "value": "%s 月"
+        },
+        {
+            "name": "time_unit_year",
+            "value": "%s 年"
+        },
+        {
+            "name": "time_unit_years",
+            "value": "%s 年"
+        },
+        {
+            "name": "coupon_select_tab_available",
+            "value": "可用"
+        },
+        {
+            "name": "coupon_select_tab_unavailable",
+            "value": "不可用"
+        },
+        {
+            "name": "coupon_name_new_user_exclusive",
+            "value": "新人专享"
+        },
+        {
+            "name": "coupon_name_no_threshold_instant",
+            "value": "无门槛立减"
+        },
+        {
+            "name": "coupon_name_daily_necessities",
+            "value": "生活用品"
+        },
+        {
+            "name": "coupon_name_digital_products",
+            "value": "数码产品"
+        },
+        {
+            "name": "coupon_name_fashion_beauty",
+            "value": "服饰美妆"
+        },
+        {
+            "name": "coupon_name_food_fresh",
+            "value": "食品生鲜"
+        },
+        {
+            "name": "coupon_name_home_textiles",
+            "value": "家居家纺"
+        },
+        {
+            "name": "use_now",
+            "value": "立即使用"
+        }
+    ]
+}

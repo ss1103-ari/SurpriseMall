@@ -1,20 +1,21 @@
 import { BaseResponse } from './BaseResponse';
+import type { ResourceStr } from 'lib_foundation';
 
 export interface ProductSkuItem {
   productId: string;
   skuCode: string;
-  skuDesc: string;
+  skuDesc: ResourceStr;
   stock: number;
   banner: string;
-  title: string;
-  serviceDesc: string;
+  title: ResourceStr;
+  serviceDesc: ResourceStr;
   price: number;
   dashPrice?: number;
 }
 
 export interface LabelItem {
   preset: number;
-  data: string;
+  data: ResourceStr;
 }
 
 export interface ProductCardItem {
@@ -22,19 +23,19 @@ export interface ProductCardItem {
   productId: string;
   price: number;
   dashPrice?: number;
-  title: string;
+  title: ResourceStr;
   banner: ResourceStr;
-  promotion: string[];
+  promotion: ResourceStr[];
   label: LabelItem[];
   summary: ProductItemSummary;
   sales: number;
 }
 
 export interface ProductItemSummary {
-  size: string[];
+  size: ResourceStr[];
   minPrice: number;
   maxPrice: number;
-  place: string;
+  place: ResourceStr;
 }
 
 export interface ProductListResp extends BaseResponse {

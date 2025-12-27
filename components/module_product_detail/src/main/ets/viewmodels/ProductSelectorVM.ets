@@ -2,6 +2,7 @@ import { promptAction } from '@kit.ArkUI';
 import { SpecViewModel } from '../commons/Models';
 import { ProductSelectionInfo, SkuItem, SpecOption } from '../commons/Types';
 import { ProductDetailApis } from '../https/Apis';
+import { resolveResourceToString } from 'lib_foundation';
 
 @ObservedV2
 export class ProductSelectorVM {
@@ -167,22 +168,22 @@ export class ProductSelectorVM {
   // 修改商品数量
   handleCountChange(isAdd: boolean = true) {
     if (!this.curSku) {
-      promptAction.showToast({ message: '还有规格没有选择' });
+      promptAction.showToast({ message: $r('app.string.toast_spec_incomplete') });
       return;
     }
     if (this.curSku.stock <= 0) {
-      promptAction.showToast({ message: '库存不足' });
+      promptAction.showToast({ message: $r('app.string.toast_out_of_stock') });
       return;
     }
     if (isAdd) {
       if (this.selectedCount >= this.curSku.stock) {
-        promptAction.showToast({ message: '数量不能再增加了，超出库存限制！' });
+        promptAction.showToast({ message: $r('app.string.toast_quantity_exceed_stock') });
       } else {
         this.selectedCount++;
       }
     } else {
       if (this.selectedCount <= 1) {
-        promptAction.showToast({ message: '宝贝数量不能再减少了~' });
+        promptAction.showToast({ message: $r('app.string.toast_quantity_min_reached') });
       } else {
         this.selectedCount--;
       }

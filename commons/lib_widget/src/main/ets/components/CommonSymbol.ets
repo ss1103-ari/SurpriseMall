@@ -3,7 +3,7 @@ export struct CommonSymbol{
   @Param @Require
   src:Resource
   @Param
-  color:ResourceColor = $r('sys.color.font_primary')
+  color:ResourceColor = $r('app.color.color_text_primary')
 
   build() {
     Row(){
@@ -14,7 +14,7 @@ export struct CommonSymbol{
     .width(40)
     .height(40)
     .borderRadius(20)
-    .backgroundColor($r('sys.color.comp_background_tertiary'))
+    .backgroundColor($r('app.color.color_bg_page'))
     .justifyContent(FlexAlign.Center)
   }
 }

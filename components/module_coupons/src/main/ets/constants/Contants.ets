@@ -11,6 +11,5 @@ export class CommonConstants {
   public static readonly FULL_HEIGHT = '100%';
 }
 
-export const MY_TAB_BAR = ['全部', '待使用', '已使用', '已过期'];
-
-export const SELECT_TAB_BAR = ['可用', '不可用'];
+// 注意: MY_TAB_BAR 和 SELECT_TAB_BAR 已废弃，请使用国际化资源
+// 优惠券Tab: coupons_tab_all, coupons_tab_can_use, coupons_tab_used, coupons_tab_expired

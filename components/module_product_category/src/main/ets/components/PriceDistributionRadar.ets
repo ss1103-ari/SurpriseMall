@@ -76,14 +76,14 @@ export struct PriceDistributionRadar {
       // 标题和统计信息
       Row() {
         Column() {
-          Text('价格分布')
+          Text($r('app.string.section_price_distribution'))
             .fontSize(16)
             .fontWeight(FontWeight.Bold)
-            .fontColor($r('app.color.font_color_level1'));
+            .fontColor($r('app.color.color_text_primary'));
           if (this.totalProducts > 0) {
-            Text(`共${this.totalProducts}件，均价¥${this.avgPrice}`)
+            Text($r('app.string.price_distribution_summary', this.totalProducts, this.avgPrice))
               .fontSize(12)
-              .fontColor($r('app.color.font_color_level2'))
+              .fontColor($r('app.color.color_text_secondary'))
               .margin({ top: 4 });
           }
         };
@@ -92,13 +92,13 @@ export struct PriceDistributionRadar {
 
         Row({ space: 8 }) {
           if (this.selectedRange !== '') {
-            Button('重置')
+            Button($r('app.string.action_reset'))
               .height(28)
               .padding({ left: 8, right: 8 })
               .fontSize(12)
               .type(ButtonType.Normal)
-              .fontColor($r('app.color.theme_color'))
-              .backgroundColor($r('app.color.background_color_grey'))
+              .fontColor($r('app.color.color_brand_primary'))
+              .backgroundColor($r('app.color.color_bg_page'))
               .onClick(() => {
                 this.selectedRange = '';
                 this.onRangeSelect('');
@@ -107,12 +107,12 @@ export struct PriceDistributionRadar {
 
           if (this.totalProducts > 0) {
             Column({ space: 4 }) {
-              Text(`评分${this.avgRating}`)
+              Text($r('app.string.label_rating_with_value', this.avgRating))
                 .fontSize(12)
-                .fontColor($r('app.color.font_color_level2'));
-              Text(`已售${this.totalSales}`)
+                .fontColor($r('app.color.color_text_secondary'));
+              Text($r('app.string.label_sold_with_value', this.totalSales))
                 .fontSize(12)
-                .fontColor($r('app.color.font_color_level2'));
+                .fontColor($r('app.color.color_text_secondary'));
             }
             .alignItems(HorizontalAlign.End);
           }
@@ -137,21 +137,21 @@ export struct PriceDistributionRadar {
               Text(item.range)
                 .width(60)
                 .fontSize(12)
-                .fontColor($r('app.color.font_color_level2'));
+                .fontColor($r('app.color.color_text_secondary'));
 
               // 柱子背景和数据柱
               Stack() {
                 Row()
                   .width('100%')
                   .height(24)
-                  .backgroundColor('rgba(0,0,0,0.05)')
+                  .backgroundColor($r('app.color.color_overlay_05'))
                   .borderRadius(4);
 
                 if (this.maxCount > 0) {
                   Row()
                     .layoutWeight((item.count / this.maxCount))
                     .height(24)
-                    .backgroundColor($r('app.color.theme_color'))
+                    .backgroundColor($r('app.color.color_brand_primary'))
                     .borderRadius(4)
                     .opacity(0.8)
                     .animation({
@@ -170,12 +170,12 @@ export struct PriceDistributionRadar {
                   .textAlign(TextAlign.End)
                   .fontSize(12)
                   .fontWeight(FontWeight.Medium)
-                  .fontColor($r('app.color.font_color_level1'));
+                  .fontColor($r('app.color.color_text_primary'));
                 Text(`${Math.round(item.percentage)}%`)
                   .width(40)
                   .textAlign(TextAlign.End)
                   .fontSize(11)
-                  .fontColor($r('app.color.font_color_level2'));
+                  .fontColor($r('app.color.color_text_secondary'));
               }
               .alignItems(HorizontalAlign.End);
             }
@@ -186,7 +186,7 @@ export struct PriceDistributionRadar {
         .width('100%')
         .padding(12)
         .borderRadius(8)
-        .backgroundColor($r('app.color.background_color_grey'));
+        .backgroundColor($r('app.color.color_bg_page'));
 
         // 价格段选择按钮组（支持滑动）
         Scroll() {
@@ -198,19 +198,19 @@ export struct PriceDistributionRadar {
                 .fontSize(12)
                 .fontColor(
                   this.selectedRange === item.range ?
-                    $r('sys.color.ohos_id_color_text_primary_contrary') :
-                    $r('app.color.font_color_level2')
+                    $r('app.color.color_text_on_primary') :
+                    $r('app.color.color_text_secondary')
                 )
                 .backgroundColor(
                   this.selectedRange === item.range ?
-                    $r('app.color.theme_color') :
-                    $r('app.color.background_color_white')
+                    $r('app.color.color_brand_primary') :
+                    $r('app.color.color_bg_card')
                 )
                 .border({
                   width: 1,
                   color: this.selectedRange === item.range ?
-                    $r('app.color.theme_color') :
-                    $r('app.color.background_color_grey')
+                    $r('app.color.color_brand_primary') :
+                    $r('app.color.color_divider')
                 })
                 .borderRadius(4)
                 .type(ButtonType.Normal)
@@ -240,6 +240,6 @@ export struct PriceDistributionRadar {
     .width('100%')
     .padding(16)
     .borderRadius(8)
-    .backgroundColor($r('app.color.background_color_white'));
+    .backgroundColor($r('app.color.color_bg_card'));
   }
 }

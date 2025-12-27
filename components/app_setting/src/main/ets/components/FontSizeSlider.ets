@@ -6,7 +6,7 @@ import { FONT_SIZE_LIST, FontSizeEnum } from '../constants/FontOptions';
 export struct FontSizeSlider {
   @Param currentRatio: number = FontSizeEnum.NORMAL;
   @Param disabled: boolean = false;
-  @Param themeColor: ResourceColor = $r('sys.color.multi_color_07');
+  @Param themeColor: ResourceColor = $r('app.color.color_route_primary');
   @Event onRatioChange: (value: FontSizeEnum) => void = () => {
   };
   @Local sliderV: number = 1;
@@ -18,13 +18,13 @@ export struct FontSizeSlider {
   build() {
     Column() {
       Row() {
-        Text('字体大小')
+        Text($r('app.string.setting_font_size_title'))
           .fontSize(this.getDescFg(16))
-          .fontColor($r('sys.color.font_primary'))
+          .fontColor($r('app.color.color_text_primary'))
           .fontWeight(FontWeight.Medium)
         Text(this.currentRatioLabel)
           .fontSize(this.getDescFg(14))
-          .fontColor($r('sys.color.font_secondary'))
+          .fontColor($r('app.color.color_text_secondary'))
           .fontWeight(FontWeight.Regular)
       }
       .width(CommonConstants.FULL_PERCENT)
@@ -37,9 +37,9 @@ export struct FontSizeSlider {
       })
 
       Row({ space: CommonConstants.PADDING_S }) {
-        Text('A')
+        Text($r('app.string.symbol_letter_a'))
           .fontSize(this.getDescFg(14 * FontSizeEnum.SMALL))
-          .fontColor($r('sys.color.font_secondary'))
+          .fontColor($r('app.color.color_text_secondary'))
           .accessibilityLevel('no')
         Slider({
           min: 0,
@@ -59,9 +59,9 @@ export struct FontSizeSlider {
             this.sliderV = value;
             this.onRatioChange(FONT_SIZE_LIST[value].value as number);
           })
-        Text('A')
+        Text($r('app.string.symbol_letter_a'))
           .fontSize(this.getDescFg(14 * FontSizeEnum.XL))
-          .fontColor($r('sys.color.font_secondary'))
+          .fontColor($r('app.color.color_text_secondary'))
           .accessibilityLevel('no')
       }
       .width(CommonConstants.FULL_PERCENT)
@@ -72,7 +72,7 @@ export struct FontSizeSlider {
     }
     .width(CommonConstants.FULL_PERCENT)
     .borderRadius($r('app.float.xl_radius'))
-    .backgroundColor($r('sys.color.comp_background_list_card'))
+    .backgroundColor($r('app.color.color_bg_card'))
     .clip(true)
     .padding({
       top: CommonConstants.PADDING_XS,

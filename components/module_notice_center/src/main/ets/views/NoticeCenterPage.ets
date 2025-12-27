@@ -65,18 +65,18 @@ export struct NoticeCenterPage {
           .margin({ right: $r('app.string.space_s') })
           .borderRadius($r('app.string.border_radius_capsule'))
           .stateStyles({
-            normal: { .backgroundColor($r('app.color.background_color_transparent'))
+            normal: { .backgroundColor($r('app.color.color_overlay_transparent'))
             },
-            pressed: { .backgroundColor($r('sys.color.interactive_pressed'))
+            pressed: { .backgroundColor($r('app.color.color_overlay_05'))
             },
           })
           .onClick(() => {
             this.stack.pop()
           })
       }
-      Text('消息通知')
+      Text($r('app.string.notice_center_title'))
         .fontSize($r('sys.float.Title_S'))
-        .fontColor($r('app.color.font_color_level1'))
+        .fontColor($r('app.color.color_text_primary'))
         .fontWeight(FontWeight.Bold)
       Blank()
       this.buildClearAll()
@@ -89,19 +89,19 @@ export struct NoticeCenterPage {
     Row() {
       SymbolGlyph($r('sys.symbol.clean'))
         .fontSize(22)
-        .fontColor([$r('sys.color.font_primary')])
+        .fontColor([$r('app.color.color_text_primary')])
     }
     .width(42)
     .height(42)
     .borderRadius(21)
-    .backgroundColor('rgba(0,0,0,0.04)')
+  .backgroundColor($r('app.color.color_overlay_04'))
     .justifyContent(FlexAlign.Center)
     .onClick(() => {
       NoticeApis.changeAllNoticeReadStatus().then(async (res) => {
         if (res === 0) {
           await this.getMessageGroup()
           this.getUIContext().getPromptAction().showToast({
-            message: '操作成功',
+            message: $r('app.string.action_success'),
           })
         }
       })
@@ -111,37 +111,37 @@ export struct NoticeCenterPage {
   @Builder
   buildHero() {
     Column({ space: 8 }) {
-      Text('收件箱概览')
+      Text($r('app.string.notice_center_inbox_overview'))
         .fontSize(14)
-        .fontColor('#8A8A9E')
+        .fontColor($r('app.color.color_notice_text_hint'))
 
       Row({ space: 12 }) {
         Column({ space: 4 }) {
-          Text('未读消息')
+          Text($r('app.string.notice_center_unread_messages'))
             .fontSize(12)
-            .fontColor('#8A8A9E')
+            .fontColor($r('app.color.color_notice_text_hint'))
           Text(`${this.unreadTotal}`)
             .fontSize(28)
             .fontWeight(FontWeight.Bold)
-            .fontColor($r('app.color.theme_color'))
+            .fontColor($r('app.color.color_brand_primary'))
         }
         .padding({ left: 14, right: 14, top: 12, bottom: 12 })
-        .backgroundColor('rgba(255,77,142,0.08)')
+        .backgroundColor($r('app.color.color_notice_tag_bg'))
         .borderRadius(16)
 
         Column({ space: 4 }) {
-          Text('全部分组')
+          Text($r('app.string.notice_center_all_groups'))
             .fontSize(12)
-            .fontColor('#8A8A9E')
+            .fontColor($r('app.color.color_notice_text_hint'))
           Text(`${this.groups.length}`)
             .fontSize(18)
             .fontWeight(FontWeight.Medium)
-            .fontColor('#2C2F36')
+            .fontColor($r('app.color.color_notice_text_title'))
         }
         .padding({ left: 14, right: 14, top: 12, bottom: 12 })
-        .backgroundColor('#FFFFFF')
+        .backgroundColor($r('app.color.color_bg_card'))
         .borderRadius(16)
-        .shadow({ radius: 12, color: 'rgba(0,0,0,0.04)', offsetX: 0, offsetY: 4 })
+        .shadow({ radius: 12, color: $r('app.color.color_notice_shadow_soft'), offsetX: 0, offsetY: 4 })
       }
     }
     .padding({ top: 12, bottom: 4 })
@@ -158,7 +158,7 @@ export struct NoticeCenterPage {
                 count: group.unreadCount,
                 style: {
                   badgeSize: 16,
-                  badgeColor: $r('app.color.theme_color'),
+                  badgeColor: $r('app.color.color_brand_primary'),
                   fontWeight: FontWeight.Medium,
                   fontSize: 10,
                 },
@@ -179,13 +179,13 @@ export struct NoticeCenterPage {
                     .fontWeight(FontWeight.Medium)
                   Text(formatTimestamp(group.latestTime))
                     .fontSize(12)
-                    .fontColor('#8A8A9E')
+                    .fontColor($r('app.color.color_notice_text_hint'))
                 }
 
                 Text(group.latestContent)
                   .width('100%')
                   .fontSize(13)
-                  .fontColor('#4B4F59')
+                  .fontColor($r('app.color.color_notice_text_body'))
                   .maxLines(1)
                   .textOverflow({ overflow: TextOverflow.Ellipsis })
               }
@@ -193,19 +193,19 @@ export struct NoticeCenterPage {
 
               SymbolGlyph($r('sys.symbol.chevron_right'))
                 .fontSize(18)
-                .fontColor([$r('sys.color.font_secondary')])
+                .fontColor([$r('app.color.color_text_secondary')])
             }
           }
           .padding({ left: 12, right: 12, top: 12, bottom: 12 })
-          .backgroundColor($r('app.color.background_color_white'))
+          .backgroundColor($r('app.color.color_bg_card'))
           .borderRadius(16)
-          .shadow({ radius: 10, color: 'rgba(0,0,0,0.06)', offsetX: 0, offsetY: 4 })
+          .shadow({ radius: 10, color: $r('app.color.color_notice_shadow_medium'), offsetX: 0, offsetY: 4 })
           .onClick(() => {
             this.stack.pushPath({ name: NoticeRouterMap.NOTICE_LIST, param: group })
             NoticeApis.changeNoticeReadStatus(group.type)
           })
         }
-      }, (group: MessageGroup) => group.type + group.title)
+      }, (group: MessageGroup) => group.type.toString() + JSON.stringify(group.title))
     }
     .scrollBar(BarState.Off)
     .padding({ top: 12, bottom: 12 })

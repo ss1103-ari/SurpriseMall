@@ -17,8 +17,8 @@ class ConfirmDialogParams implements IConfirmDialogParams {
   primaryTitle: ResourceStr = '';
   secondaryTitle: ResourceStr = '';
   content: ResourceStr = '';
-  priBtnV: ResourceStr = '取消';
-  secBtnV: ResourceStr = '确定';
+  priBtnV: ResourceStr = $r('app.string.action_cancel');
+  secBtnV: ResourceStr = $r('app.string.action_confirm');
   priBtnFg: ResourceColor = $r('app.color.font_color_level2');
   secBtnFg: ResourceColor = $r('app.color.theme_color');
   confirm: () => void = () => {
@@ -85,7 +85,7 @@ function confirmDialogView(params: ConfirmDialogParams) {
     }
     .width($r('app.string.size_percent_full'))
     .borderRadius($r('app.string.border_radius_32'))
-    .backgroundColor($r('sys.color.comp_background_primary'))
+    .backgroundColor($r('app.color.color_bg_card'))
     .constraintSize({ maxWidth: 400 })
   }
   .width($r('app.string.size_percent_full'))

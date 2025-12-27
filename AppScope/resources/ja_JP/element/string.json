@@ -1,0 +1,2560 @@
+{
+  "string": [
+    {
+      "name": "page_my_coupons_title",
+      "value": "マイクーポン"
+    },
+    {
+      "name": "coupons_tab_all",
+      "value": "すべて"
+    },
+    {
+      "name": "review_label_product",
+      "value": "商品レビュー"
+    },
+    {
+      "name": "review_label_logistics",
+      "value": "配送サービス"
+    },
+    {
+      "name": "review_label_customer_service",
+      "value": "カスタマーサービス"
+    },
+    {
+      "name": "review_placeholder_leave_feedback",
+      "value": "貴重なご意見をお寄せください"
+    },
+    {
+      "name": "cart_toast_no_item_selected",
+      "value": "商品が選択されていません"
+    },
+    {
+      "name": "cart_toast_min_quantity",
+      "value": "これ以上数量を減らすことはできません"
+    },
+    {
+      "name": "cart_toast_max_stock",
+      "value": "在庫制限を超えるため、これ以上数量を増やすことはできません"
+    },
+    {
+      "name": "cart_recommend_title",
+      "value": "おすすめ"
+    },
+    {
+      "name": "symbol_space",
+      "value": " "
+    },
+    {
+      "name": "symbol_semicolon_with_space",
+      "value": "; "
+    },
+    {
+      "name": "preview_image_title",
+      "value": "画像プレビュー"
+    },
+    {
+      "name": "preview_video_title",
+      "value": "動画プレビュー"
+    },
+    {
+      "name": "search_empty_no_results",
+      "value": "結果なし"
+    },
+    {
+      "name": "common_empty_no_data",
+      "value": "データなし"
+    },
+    {
+      "name": "symbol_pipe_with_spaces",
+      "value": " | "
+    },
+    {
+      "name": "sort_default",
+      "value": "デフォルト"
+    },
+    {
+      "name": "sort_price",
+      "value": "価格"
+    },
+    {
+      "name": "sort_sales",
+      "value": "販売数"
+    },
+    {
+      "name": "action_search",
+      "value": "検索"
+    },
+    {
+      "name": "action_done",
+      "value": "完了"
+    },
+    {
+      "name": "action_view_all",
+      "value": "すべて表示"
+    },
+    {
+      "name": "search_input_placeholder",
+      "value": "検索内容を入力してください"
+    },
+    {
+      "name": "search_guess_like_title",
+      "value": "おすすめ商品"
+    },
+    {
+      "name": "search_hot_list_title",
+      "value": "トレンド"
+    },
+    {
+      "name": "search_hot_rate_prefix",
+      "value": "人気 "
+    },
+    {
+      "name": "search_history_title",
+      "value": "検索履歴"
+    },
+    {
+      "name": "search_history_delete_all",
+      "value": "すべて削除"
+    },
+    {
+      "name": "search_history_clear_confirm_message",
+      "value": "すべての検索履歴を削除しますか？"
+    },
+    {
+      "name": "search_keyword_shirt",
+      "value": "シャツ"
+    },
+    {
+      "name": "search_keyword_base_layer",
+      "value": "インナー"
+    },
+    {
+      "name": "search_keyword_summer_cardigan",
+      "value": "夏カーディガン"
+    },
+    {
+      "name": "search_keyword_summer_plus_size",
+      "value": "夏プラスサイズ"
+    },
+    {
+      "name": "search_keyword_xinjiang_cotton",
+      "value": "新疆綿"
+    },
+    {
+      "name": "search_keyword_cotton_linen_shirt",
+      "value": "綿麻シャツ"
+    },
+    {
+      "name": "search_keyword_office_commute",
+      "value": "オフィスウェア"
+    },
+    {
+      "name": "search_keyword_business",
+      "value": "ビジネス"
+    },
+    {
+      "name": "search_keyword_trending_item",
+      "value": "トレンドアイテム"
+    },
+    {
+      "name": "search_keyword_inner_tshirt",
+      "value": "インナーTシャツ"
+    },
+    {
+      "name": "search_keyword_knit_base",
+      "value": "ニットインナー"
+    },
+    {
+      "name": "search_hot_business_series",
+      "value": "ビジネスシリーズ"
+    },
+    {
+      "name": "search_hot_pure_wool",
+      "value": "純ウール下着"
+    },
+    {
+      "name": "search_hot_summer_trending",
+      "value": "夏のトレンドアイテム"
+    },
+    {
+      "name": "search_hot_travel_outfit",
+      "value": "トラベルウェア"
+    },
+    {
+      "name": "search_hot_huawei_laptop",
+      "value": "Huawei HarmonyOSノートPC"
+    },
+    {
+      "name": "search_hot_cosmetics",
+      "value": "Vitality MAX化粧品"
+    },
+    {
+      "name": "search_hot_fashion_item",
+      "value": "ファッションアイテム"
+    },
+    {
+      "name": "search_hot_knit_base",
+      "value": "ニットインナー"
+    },
+    {
+      "name": "search_hot_air_conditioner",
+      "value": "1.5HP Air Conditioner"
+    },
+    {
+      "name": "search_hot_summer_slimming",
+      "value": "Summer Slimming Clothes"
+    },
+    {
+      "name": "product_share_title",
+      "value": "シェア"
+    },
+    {
+      "name": "product_share_system_share",
+      "value": "システム共有"
+    },
+    {
+      "name": "product_share_poster_save_success",
+      "value": "ポスターが保存されました。今すぐシェアしましょう。"
+    },
+    {
+      "name": "product_share_scan_qr_to_view_product",
+      "value": "QRコードをスキャンして商品を表示"
+    },
+    {
+      "name": "action_success",
+      "value": "成功"
+    },
+    {
+      "name": "notice_center_title",
+      "value": "お知らせ"
+    },
+    {
+      "name": "notice_center_inbox_overview",
+      "value": "受信トレイ概要"
+    },
+    {
+      "name": "notice_center_unread_messages",
+      "value": "未読"
+    },
+    {
+      "name": "notice_center_all_groups",
+      "value": "すべてのグループ"
+    },
+    {
+      "name": "notice_list_empty_title",
+      "value": "通知はありません"
+    },
+    {
+      "name": "notice_list_empty_desc",
+      "value": "重要な更新が届き次第お知らせします。"
+    },
+    {
+      "name": "notice_list_unread_label",
+      "value": "未読"
+    },
+    {
+      "name": "notice_delete_confirm",
+      "value": "このメッセージを削除しますか？"
+    },
+    {
+      "name": "notice_delete_success",
+      "value": "メッセージが削除されました！"
+    },
+    {
+      "name": "product_meta_material",
+      "value": "材質"
+    },
+    {
+      "name": "product_meta_material_value_knit",
+      "value": "ニット"
+    },
+    {
+      "name": "product_meta_type",
+      "value": "タイプ"
+    },
+    {
+      "name": "product_meta_type_value_womenswear",
+      "value": "レディースウェア"
+    },
+    {
+      "name": "product_meta_origin",
+      "value": "原産地"
+    },
+    {
+      "name": "product_meta_origin_value_guangdong",
+      "value": "広東省"
+    },
+    {
+      "name": "search_empty_result",
+      "value": "該当する結果がありません"
+    },
+    {
+      "name": "product_detail_section_title",
+      "value": "商品詳細"
+    },
+    {
+      "name": "product_review_title",
+      "value": "レビュー"
+    },
+    {
+      "name": "product_review_empty",
+      "value": "まだレビューがありません"
+    },
+    {
+      "name": "action_more",
+      "value": "もっと見る"
+    },
+    {
+      "name": "cart_title",
+      "value": "カート"
+    },
+    {
+      "name": "product_review_page_title",
+      "value": "すべてのレビュー"
+    },
+    {
+      "name": "product_review_loading",
+      "value": "読み込み中"
+    },
+    {
+      "name": "product_review_reach_end",
+      "value": "これ以上ありません"
+    },
+    {
+      "name": "mock_product_place_china",
+      "value": "中国"
+    },
+    {
+      "name": "product_selector_out_of_stock_suffix",
+      "value": "（在庫切れ）"
+    },
+    {
+      "name": "product_selector_title",
+      "value": "商品仕様を選択"
+    },
+    {
+      "name": "product_spec_color",
+      "value": "カラー"
+    },
+    {
+      "name": "product_spec_size",
+      "value": "サイズ"
+    },
+    {
+      "name": "action_agree",
+      "value": "同意する"
+    },
+    {
+      "name": "action_agree_and_continue",
+      "value": "同意して続行"
+    },
+    {
+      "name": "action_exit_app",
+      "value": "Exit app"
+    },
+    {
+      "name": "privacy_need_agree_prefix",
+      "value": "You need to agree to continue with "
+    },
+    {
+      "name": "privacy_agree_tip",
+      "value": "Please read the statement carefully. By tapping \"Agree\", you acknowledge and agree to let us provide this app service to you."
+    },
+    {
+      "name": "privacy_summary_default",
+      "value": "This app requires network access and may request permissions to provide services. We only collect and use relevant personal information when you use specific features. For details, please refer to"
+    },
+    {
+      "name": "privacy_link_desc_default",
+      "value": "Business & Privacy Statement and Permission Usage Guide"
+    },
+    {
+      "name": "symbol_full_stop_zh",
+      "value": "."
+    },
+    {
+      "name": "mock_product_title_1",
+      "value": "ファッション軽ビジネスシリーズニット下着純ウールインナー"
+    },
+    {
+      "name": "mock_product_title_2",
+      "value": "カジュアルシンプル定番ビジネスシャツTシャツ日系風高級感"
+    },
+    {
+      "name": "mock_service_desc_free_return_7days",
+      "value": "送料保険｜7日間無条件返品"
+    },
+    {
+      "name": "mock_promotion_buy2_buy3_discount",
+      "value": "2点選択で25%OFF、3点選択で30%OFF"
+    },
+    {
+      "name": "mock_promotion_discount_85",
+      "value": "15%OFF"
+    },
+    {
+      "name": "mock_promotion_free_shipping_single",
+      "value": "1点送料無料"
+    },
+    {
+      "name": "mock_label_new_discount",
+      "value": "新商品割引"
+    },
+    {
+      "name": "mock_label_hot_sale",
+      "value": "人気爆売れ"
+    },
+    {
+      "name": "symbol_semicolon",
+      "value": ";"
+    },
+    {
+      "name": "action_filter",
+      "value": "フィルター"
+    },
+    {
+      "name": "action_back",
+      "value": "戻る"
+    },
+    {
+      "name": "search_related_products_title",
+      "value": "関連商品"
+    },
+    {
+      "name": "search_scan_related_products_desc",
+      "value": "以下は実物スキャンで識別された関連商品です"
+    },
+    {
+      "name": "product_detail_title",
+      "value": "商品詳細"
+    },
+    {
+      "name": "cart_add_success",
+      "value": "カートに追加しました"
+    },
+    {
+      "name": "product_collect_success",
+      "value": "お気に入りに追加しました"
+    },
+    {
+      "name": "product_cancel_collect_confirm",
+      "value": "この商品をお気に入りから削除しますか？"
+    },
+    {
+      "name": "product_cancel_collect_success",
+      "value": "お気に入りから削除しました"
+    },
+    {
+      "name": "shipping_express",
+      "value": "宅配便配送"
+    },
+    {
+      "name": "shipping_self_pickup",
+      "value": "店舗受取"
+    },
+    {
+      "name": "custom_service_contact_title",
+      "value": "カスタマーサポート"
+    },
+    {
+      "name": "custom_service_phone",
+      "value": "電話サポート"
+    },
+    {
+      "name": "custom_service_online",
+      "value": "オンラインサポート"
+    },
+    {
+      "name": "custom_service_phone_masked",
+      "value": "012****7890"
+    },
+    {
+      "name": "custom_service_call_now",
+      "value": "ワンタッチダイヤル"
+    },
+    {
+      "name": "setting_about_title",
+      "value": "アプリについて"
+    },
+    {
+      "name": "setting_about_version_info",
+      "value": "バージョン情報"
+    },
+    {
+      "name": "setting_about_hotline",
+      "value": "お問い合わせ電話"
+    },
+    {
+      "name": "setting_privacy_title",
+      "value": "プライバシー設定"
+    },
+    {
+      "name": "logout_action",
+      "value": "ログアウト"
+    },
+    {
+      "name": "logout_loading",
+      "value": "ログアウト中..."
+    },
+    {
+      "name": "logout_confirm_content",
+      "value": "ログアウトしますか？"
+    },
+    {
+      "name": "logout_toast_success",
+      "value": "ログアウトしました"
+    },
+    {
+      "name": "logout_toast_failed",
+      "value": "ログアウトに失敗しました"
+    },
+    {
+      "name": "symbol_letter_a",
+      "value": "A"
+    },
+    {
+      "name": "setting_title",
+      "value": "設定"
+    },
+    {
+      "name": "setting_group_account_security",
+      "value": "アカウントとセキュリティ"
+    },
+    {
+      "name": "setting_group_notifications_display",
+      "value": "通知と表示"
+    },
+    {
+      "name": "setting_group_storage_cache",
+      "value": "ストレージとキャッシュ"
+    },
+    {
+      "name": "setting_group_about_app",
+      "value": "アプリについて"
+    },
+    {
+      "name": "setting_item_profile",
+      "value": "個人情報"
+    },
+    {
+      "name": "setting_item_language_select",
+      "value": "言語選択"
+    },
+    {
+      "name": "setting_item_push_notifications",
+      "value": "プッシュ通知"
+    },
+    {
+      "name": "setting_item_clear_cache",
+      "value": "キャッシュをクリア"
+    },
+    {
+      "name": "setting_item_clear_data",
+      "value": "データをクリア"
+    },
+    {
+      "name": "setting_item_about_us",
+      "value": "私たちについて"
+    },
+    {
+      "name": "setting_item_privacy_policy",
+      "value": "プライバシーポリシー"
+    },
+    {
+      "name": "setting_item_user_agreement",
+      "value": "利用規約"
+    },
+    {
+      "name": "setting_item_version",
+      "value": "バージョン番号"
+    },
+    {
+      "name": "app_version_v1_0_0",
+      "value": "v1.0.0"
+    },
+    {
+      "name": "setting_clear_cache_title",
+      "value": "キャッシュをクリア"
+    },
+    {
+      "name": "setting_clear_cache_confirm",
+      "value": "アプリのキャッシュをクリアしてもよろしいですか？"
+    },
+    {
+      "name": "setting_clear_cache_toast_success",
+      "value": "キャッシュをクリアしました"
+    },
+    {
+      "name": "setting_clear_cache_toast_failed",
+      "value": "キャッシュのクリアに失敗しました"
+    },
+    {
+      "name": "setting_clear_data_title",
+      "value": "データをクリア"
+    },
+    {
+      "name": "setting_clear_data_confirm",
+      "value": "クリア後は復元できません。続行しますか？"
+    },
+    {
+      "name": "setting_clear_data_toast_success",
+      "value": "データをクリアしました"
+    },
+    {
+      "name": "setting_clear_data_toast_failed",
+      "value": "データのクリアに失敗しました"
+    },
+    {
+      "name": "action_exit_edit",
+      "value": "退出編集"
+    },
+    {
+      "name": "action_delete_success",
+      "value": "削除成功！"
+    },
+    {
+      "name": "view_history_title",
+      "value": "閲覧履歴"
+    },
+    {
+      "name": "view_history_delete_confirm",
+      "value": "閲覧履歴を削除してもよろしいですか？"
+    },
+    {
+      "name": "my_collection_title",
+      "value": "マイお気に入り"
+    },
+    {
+      "name": "my_collection_cancel_confirm",
+      "value": "お気に入りから削除してもよろしいですか？"
+    },
+    {
+      "name": "my_collection_cancel_success",
+      "value": "お気に入りから削除しました"
+    },
+    {
+      "name": "action_save",
+      "value": "保存"
+    },
+    {
+      "name": "profile_edit_back_confirm",
+      "value": "編集内容が保存されていません。戻りますか？"
+    },
+    {
+      "name": "profile_field_avatar",
+      "value": "アバター"
+    },
+    {
+      "name": "profile_field_nickname",
+      "value": "ニックネーム"
+    },
+    {
+      "name": "profile_field_phone",
+      "value": "携帯番号"
+    },
+    {
+      "name": "profile_nickname_placeholder",
+      "value": "ニックネームを入力してください"
+    },
+    {
+      "name": "profile_set_nickname_title",
+      "value": "ニックネーム設定"
+    },
+    {
+      "name": "privacy_setting_personalized_recommendation",
+      "value": "パーソナライズドおすすめ"
+    },
+    {
+      "name": "privacy_setting_notifications_toggle",
+      "value": "通知スイッチ"
+    },
+    {
+      "name": "privacy_setting_third_party_info_sharing_list",
+      "value": "第三者情報共有リスト"
+    },
+    {
+      "name": "privacy_setting_personal_info_collection_list",
+      "value": "個人情報収集リスト"
+    },
+    {
+      "name": "setting_font_size_title",
+      "value": "フォントサイズ"
+    },
+    {
+      "name": "sample_hello_world",
+      "value": "Hello World"
+    },
+    {
+      "name": "setting_font_preview_desc",
+      "value": "フォント効果プレビュー"
+    },
+    {
+      "name": "setting_font_follow_system",
+      "value": "システムに従う"
+    },
+    {
+      "name": "dialog_language_select_title",
+      "value": "言語選択"
+    },
+    {
+      "name": "price_filter_title",
+      "value": "価格帯を選択"
+    },
+    {
+      "name": "price_filter_quick_select",
+      "value": "クイック選択"
+    },
+    {
+      "name": "price_filter_custom_range",
+      "value": "カスタム範囲"
+    },
+    {
+      "name": "price_filter_min_price_placeholder",
+      "value": "最低価格"
+    },
+    {
+      "name": "price_filter_max_price_placeholder",
+      "value": "最高価格"
+    },
+    {
+      "name": "price_filter_range_0_100",
+      "value": "0-100"
+    },
+    {
+      "name": "price_filter_range_100_300",
+      "value": "100-300"
+    },
+    {
+      "name": "price_filter_range_300_500",
+      "value": "300-500"
+    },
+    {
+      "name": "price_filter_range_500_1000",
+      "value": "500-1000"
+    },
+    {
+      "name": "price_filter_range_1000_plus",
+      "value": "1000以上"
+    },
+    {
+      "name": "home_title",
+      "value": "サプライズ商品"
+    },
+    {
+      "name": "home_load_failed",
+      "value": "ページの読み込みに失敗しました。下のボタンで再試行してください"
+    },
+    {
+      "name": "home_retry",
+      "value": "再試行"
+    },
+    {
+      "name": "home_search_placeholder",
+      "value": "今日のサプライズ商品を検索"
+    },
+    {
+      "name": "home_refresh_release",
+      "value": "離して更新"
+    },
+    {
+      "name": "home_refresh_pull",
+      "value": "下にスワイプしてサプライズを発見"
+    },
+    {
+      "name": "widget_mall_title",
+      "value": "総合モール"
+    },
+    {
+      "name": "tab_home",
+      "value": "ホーム"
+    },
+    {
+      "name": "tab_category",
+      "value": "カテゴリー"
+    },
+    {
+      "name": "tab_cart",
+      "value": "カート"
+    },
+    {
+      "name": "tab_profile",
+      "value": "マイ"
+    },
+    {
+      "name": "profile_menu_collection",
+      "value": "マイお気に入り"
+    },
+    {
+      "name": "profile_menu_message",
+      "value": "マイ消息"
+    },
+    {
+      "name": "profile_menu_address",
+      "value": "住所管理"
+    },
+    {
+      "name": "profile_menu_view_history",
+      "value": "閲覧履歴"
+    },
+    {
+      "name": "profile_menu_feedback",
+      "value": "フィードバック"
+    },
+    {
+      "name": "profile_menu_contact_service",
+      "value": "カスタマーサポート"
+    },
+    {
+      "name": "mock_category_women_classic",
+      "value": "レディースクラシック"
+    },
+    {
+      "name": "mock_category_men_classic",
+      "value": "メンズクラシック"
+    },
+    {
+      "name": "mock_category_children",
+      "value": "キッズ"
+    },
+    {
+      "name": "mock_category_featured",
+      "value": "厳選商品"
+    },
+    {
+      "name": "mock_category_cleaning",
+      "value": "清掃用品"
+    },
+    {
+      "name": "mock_category_cotton",
+      "value": "オーガニックコットン"
+    },
+    {
+      "name": "mock_category_sports_leisure",
+      "value": "スポーツ&レジャー"
+    },
+    {
+      "name": "mock_category_adult_clothing",
+      "value": "大人向けアパレル"
+    },
+    {
+      "name": "mock_category_beauty_makeup",
+      "value": "美容&コスメ"
+    },
+    {
+      "name": "mock_category_accessories_jewelry",
+      "value": "アクセサリー&ジュエリー"
+    },
+    {
+      "name": "mock_category_electronics",
+      "value": "電子機器&デジタル"
+    },
+    {
+      "name": "mock_home_title_casual_tshirt_classic",
+      "value": "クラシックカジュアル半袖"
+    },
+    {
+      "name": "mock_home_title_comfort_tshirt_classic",
+      "value": "クラシック快適半袖"
+    },
+    {
+      "name": "mock_home_title_casual_shirt_classic",
+      "value": "クラシックカジュアルシャツ"
+    },
+    {
+      "name": "mock_home_title_business_shirt_classic",
+      "value": "クラシックビジネスシャツ"
+    },
+    {
+      "name": "mock_home_title_knit_base_classic",
+      "value": "クラシックニットインナー"
+    },
+    {
+      "name": "mock_home_title_knit_base_fashion",
+      "value": "ファッションニットインナー"
+    },
+    {
+      "name": "mock_home_title_wool_inner",
+      "value": "純ウールインナー"
+    },
+    {
+      "name": "mock_home_title_light_business",
+      "value": "ライトビジネスシリーズ"
+    },
+    {
+      "name": "mock_search_keyword_light_business",
+      "value": "ファッションライトビジネスシリーズ"
+    },
+    {
+      "name": "mock_search_keyword_fall_outfit",
+      "value": "秋コーディネート"
+    },
+    {
+      "name": "mock_search_keyword_knit",
+      "value": "ニット"
+    },
+    {
+      "name": "mock_search_keyword_shirt",
+      "value": "シャツ"
+    },
+    {
+      "name": "mock_points_label_redemption",
+      "value": "ポイント交換"
+    },
+    {
+      "name": "mock_points_label_check_in",
+      "value": "チェックイン"
+    },
+    {
+      "name": "mock_redemption_title_1",
+      "value": "モランディウォーターカップマグカップお茶可能、陶器マット質感"
+    },
+    {
+      "name": "mock_redemption_title_2",
+      "value": "ガラスワイングラスクリスタル素材耐摩耗性滑らか"
+    },
+    {
+      "name": "mock_redemption_title_3",
+      "value": "吸水性抜群洗車可能お風呂可能特大厚手タオル"
+    },
+    {
+      "name": "mock_redemption_title_4",
+      "value": "シンプル無地コーヒーカップ"
+    },
+    {
+      "name": "mock_address_name_zhangsan",
+      "value": "張三"
+    },
+    {
+      "name": "mock_address_city_beijing",
+      "value": "北京市"
+    },
+    {
+      "name": "mock_address_detail_haidian",
+      "value": "北京市海淀区某住宅地"
+    },
+    {
+      "name": "mock_logistics_desc_order_submitted",
+      "value": "ご注文を送信しました。販売者の確認をお待ちください"
+    },
+    {
+      "name": "mock_logistics_desc_courier_pickup",
+      "value": "配達員が荷物を集荷しました。まもなく配送開始"
+    },
+    {
+      "name": "mock_logistics_desc_in_transit",
+      "value": "お荷物は配送中です"
+    },
+    {
+      "name": "mock_logistics_desc_out_for_delivery",
+      "value": "配達拠点から【Huawei配達員、連絡先：10000000000】に渡され、配達中です（ご不明な点がございましたらお気軽にご連絡ください）"
+    },
+    {
+      "name": "mock_logistics_desc_signed",
+      "value": "商品を受け取りました。ご不明な点がございましたら配達員にお電話ください"
+    },
+    {
+      "name": "mock_logistics_desc_self_pickup",
+      "value": "商品をご本人様が店舗で受け取りました"
+    },
+    {
+      "name": "mock_express_name_xx",
+      "value": "XX配送"
+    },
+    {
+      "name": "mock_city_nanjing",
+      "value": "南京市"
+    },
+    {
+      "name": "mock_remark_ship_soon",
+      "value": "早めに発送"
+    },
+    {
+      "name": "mock_sku_desc_pink_160_80a",
+      "value": "ピンク;160/80A"
+    },
+    {
+      "name": "mock_sku_desc_white_160_80a",
+      "value": "ホワイト;160/80A"
+    },
+    {
+      "name": "mock_product_sales_3000_plus",
+      "value": "販売数 3000+"
+    },
+    {
+      "name": "mock_product_sales_5000_plus",
+      "value": "販売数 5000+"
+    },
+    {
+      "name": "mock_product_detail_title_1",
+      "value": "ファッション軽ビジネスシリーズニット下着純ウールインナー"
+    },
+    {
+      "name": "mock_product_detail_title_2",
+      "value": "カジュアルシンプル定番ビジネスシャツTシャツ日系風高級感"
+    },
+    {
+      "name": "mock_product_detail_tag_return_shipping_discount_5",
+      "value": "返品送料最大￥5割引"
+    },
+    {
+      "name": "mock_product_detail_tag_7days_no_reason",
+      "value": "7日間無条件返品"
+    },
+    {
+      "name": "mock_product_detail_logistics_48h_free_shipping",
+      "value": "48時間以内発送｜送料無料"
+    },
+    {
+      "name": "mock_product_detail_logistics_24h_ship",
+      "value": "24時間以内発送"
+    },
+    {
+      "name": "mock_product_detail_logistics_48h_ship",
+      "value": "48時間以内発送"
+    },
+    {
+      "name": "mock_product_detail_service_freight_insurance_7days",
+      "value": "送料保険｜7日間無条件返品"
+    },
+    {
+      "name": "mock_product_detail_price_remark_paid",
+      "value": "実際支払い"
+    },
+    {
+      "name": "mock_product_detail_total_price_remark_paid",
+      "value": "合計実際支払い"
+    },
+    {
+      "name": "mock_product_detail_spec_label_size",
+      "value": "サイズ"
+    },
+    {
+      "name": "mock_product_detail_spec_label_color",
+      "value": "カラー"
+    },
+    {
+      "name": "mock_product_color_pink",
+      "value": "ピンク"
+    },
+    {
+      "name": "mock_product_color_white",
+      "value": "ホワイト"
+    },
+    {
+      "name": "mock_product_color_yellow",
+      "value": "イエロー"
+    },
+    {
+      "name": "mock_product_color_green",
+      "value": "グリーン"
+    },
+    {
+      "name": "mock_product_color_black",
+      "value": "ブラック"
+    },
+    {
+      "name": "mock_product_color_light_blue_long_sleeve",
+      "value": "ライトブルー長袖"
+    },
+    {
+      "name": "mock_product_color_dark_blue_long_sleeve",
+      "value": "ダークブルー長袖"
+    },
+    {
+      "name": "mock_review_user_zhang",
+      "value": "張**"
+    },
+    {
+      "name": "mock_review_user_li",
+      "value": "李**"
+    },
+    {
+      "name": "mock_review_user_xiao",
+      "value": "小**"
+    },
+    {
+      "name": "mock_review_content_1",
+      "value": "このニット下着の品質は非常に素晴らしいです。純ウール素材で着心地が良く、保温性も優れています。ビジネスシーンに適しており、スーツの上着と合わせても良いです。"
+    },
+    {
+      "name": "mock_review_content_2",
+      "value": "色がとても合わせやすく、高級感があります。フィット感があり、着ると精神的に見えます。ただし、少しタイトなので、ワンサイズ大きめを選ぶことをお勧めします。"
+    },
+    {
+      "name": "mock_review_content_3",
+      "value": "ダークブルーは非常に気品があり、秋冬シーズンに適しています。ウール素材は柔らかく、洗濯後も毛玉ができにくく、品質が上質です。"
+    },
+    {
+      "name": "mock_remark_deliver_soon",
+      "value": "早めに配送してください"
+    },
+    {
+      "name": "mock_remark_item_problem_refund",
+      "value": "商品に問題があり、返金を申請します"
+    },
+    {
+      "name": "mock_notice_group_system",
+      "value": "システムメッセージ"
+    },
+    {
+      "name": "mock_notice_group_logistics",
+      "value": "配送メッセージ"
+    },
+    {
+      "name": "mock_notice_group_activity",
+      "value": "キャンペーン通知"
+    },
+    {
+      "name": "mock_notice_group_customer_service",
+      "value": "カスタマーサポートメッセージ"
+    },
+    {
+      "name": "mock_notice_latest_double11",
+      "value": "ダブルイレブン人気キャンペーン開催中！"
+    },
+    {
+      "name": "mock_notice_latest_shipped_3days",
+      "value": "ご注文の商品は発送されました。3日以内にお届け予定です"
+    },
+    {
+      "name": "mock_notice_latest_welcome_coupon",
+      "value": "モールへようこそ！新規会員様に100円以上で50円割引クーポンをプレゼント"
+    },
+    {
+      "name": "mock_notice_latest_refund_processing",
+      "value": "返品申請を受け付けました。しばらくお待ちください"
+    },
+    {
+      "name": "mock_message_title_system_notice",
+      "value": "システム通知"
+    },
+    {
+      "name": "mock_message_content_double11_full",
+      "value": "ダブルイレブン人気キャンペーン開催中！数百万点の商品が期間限定特価！今すぐご参加ください"
+    },
+    {
+      "name": "mock_message_title_system_maintenance",
+      "value": "システムメンテナンス通知"
+    },
+    {
+      "name": "mock_message_content_system_maintenance",
+      "value": "本日深夜2:00-4:00にシステムメンテナンスを実施いたします。期間中はご利用いただけない場合がございます。ご了承ください"
+    },
+    {
+      "name": "mock_message_title_version_update",
+      "value": "バージョンアップデート"
+    },
+    {
+      "name": "mock_message_content_version_update",
+      "value": "新バージョンv2.1.0がリリースされました。既知の問題を修正し、ユーザーエクスペリエンスを最適化しました"
+    },
+    {
+      "name": "mock_message_title_shipping_notice",
+      "value": "発送通知"
+    },
+    {
+      "name": "mock_message_content_shipping_notice",
+      "value": "ご注文の商品は発送されました。3日以内にお届け予定です。配送番号：SF1234567890"
+    },
+    {
+      "name": "mock_message_title_delivering",
+      "value": "配送中"
+    },
+    {
+      "name": "mock_message_content_delivering",
+      "value": "お荷物は配送中です。配達員：張三、電話：138****1234"
+    },
+    {
+      "name": "mock_message_title_signed_success",
+      "value": "受取完了"
+    },
+    {
+      "name": "mock_message_content_signed_success",
+      "value": "お荷物を受け取りました。ご不明な点がございましたらカスタマーサポートまでご連絡ください。ご購入ありがとうございました"
+    },
+    {
+      "name": "mock_message_title_new_user",
+      "value": "新規会員様限定"
+    },
+    {
+      "name": "mock_message_content_new_user",
+      "value": "モールへようこそ！100円以上で50円割引の新規会員クーポンをプレゼント。有効期限7日間"
+    },
+    {
+      "name": "mock_message_title_flash_sale",
+      "value": "タイムセール"
+    },
+    {
+      "name": "mock_message_content_flash_sale",
+      "value": "本日10:00-12:00タイムセール開催！人気商品が最大50%OFF、お見逃しなく"
+    },
+    {
+      "name": "mock_message_title_member_only",
+      "value": "会員様限定"
+    },
+    {
+      "name": "mock_message_content_member_only",
+      "value": "会員様限定特典：全商品送料無料＋専用割引＋ポイント2倍！今すぐ会員登録して特典をゲット"
+    },
+    {
+      "name": "mock_message_title_holiday_sale",
+      "value": "ホリデーセール"
+    },
+    {
+      "name": "mock_message_content_holiday_sale",
+      "value": "国慶節大セール開催！全商品199円以上で50円割引、まとめ買いでさらにお得"
+    },
+    {
+      "name": "mock_message_title_return_processing",
+      "value": "返品処理"
+    },
+    {
+      "name": "mock_message_content_return_processing",
+      "value": "返品申請を受け付けました。審査結果をお待ちください。1-3営業日以内に処理いたします"
+    },
+    {
+      "name": "mock_message_title_question_consult",
+      "value": "お問い合わせ"
+    },
+    {
+      "name": "mock_message_content_question_consult",
+      "value": "商品サイズに関するお問い合わせについて、販売者に転送いたしました。販売者からの返信をお待ちください"
+    },
+    {
+      "name": "mock_message_title_complaint_feedback",
+      "value": "苦情フィードバック"
+    },
+    {
+      "name": "mock_message_content_complaint_feedback",
+      "value": "配送遅延に関するご指摘、誠に申し訳ございません。お詫びとして10円クーポンを発行させていただきました"
+    },
+    {
+      "name": "tab_all",
+      "value": "すべて"
+    },
+    {
+      "name": "tab_pending_payment",
+      "value": "支払待ち"
+    },
+    {
+      "name": "tab_pending_shipment",
+      "value": "発送待ち"
+    },
+    {
+      "name": "tab_pending_receipt",
+      "value": "受取待ち"
+    },
+    {
+      "name": "tab_refund_after_sale",
+      "value": "返金/アフターサービス"
+    },
+    {
+      "name": "page_order_search_title",
+      "value": "注文検索"
+    },
+    {
+      "name": "placeholder_search_product_name",
+      "value": "商品名を入力してください"
+    },
+    {
+      "name": "action_delete_order",
+      "value": "注文を削除"
+    },
+    {
+      "name": "action_reorder",
+      "value": "再注文"
+    },
+    {
+      "name": "action_cancel_order",
+      "value": "注文をキャンセル"
+    },
+    {
+      "name": "action_update_address",
+      "value": "住所を変更"
+    },
+    {
+      "name": "action_pay_now",
+      "value": "今すぐ支払う"
+    },
+    {
+      "name": "action_refund",
+      "value": "返金"
+    },
+    {
+      "name": "action_urge_shipment",
+      "value": "出荷を催促"
+    },
+    {
+      "name": "action_request_refund",
+      "value": "返金を申請"
+    },
+    {
+      "name": "action_confirm_receipt",
+      "value": "受取を確認"
+    },
+    {
+      "name": "action_review",
+      "value": "レビュー"
+    },
+    {
+      "name": "action_view_review",
+      "value": "レビューを見る"
+    },
+    {
+      "name": "action_edit",
+      "value": "変更"
+    },
+    {
+      "name": "order_empty_title",
+      "value": "まだ関連する注文がありません"
+    },
+    {
+      "name": "order_empty_desc",
+      "value": "モールでお気に入りの商品を選びましょう〜"
+    },
+    {
+      "name": "action_go_to_mall",
+      "value": "モールへ"
+    },
+    {
+      "name": "action_cancel_refund",
+      "value": "返金をキャンセル"
+    },
+    {
+      "name": "coupons_tab_can_use",
+      "value": "未使用"
+    },
+    {
+      "name": "coupons_tab_used",
+      "value": "使用済み"
+    },
+    {
+      "name": "coupons_tab_expired",
+      "value": "期限切れ"
+    },
+    {
+      "name": "coupons_total_in_record",
+      "value": "%d 枚"
+    },
+    {
+      "name": "coupons_empty_title",
+      "value": "現在クーポンがありません"
+    },
+    {
+      "name": "coupons_empty_desc",
+      "value": "キャンペーンページで新しい特典をチェックしましょう"
+    },
+    {
+      "name": "coupon_status_can_use",
+      "value": "使用可能"
+    },
+    {
+      "name": "coupon_status_not_started",
+      "value": "開始前"
+    },
+    {
+      "name": "coupon_status_below_threshold",
+      "value": "条件未達成"
+    },
+    {
+      "name": "coupon_status_used",
+      "value": "使用済み"
+    },
+    {
+      "name": "coupon_status_expired",
+      "value": "期限切れ"
+    },
+    {
+      "name": "coupon_rule_full_reduction",
+      "value": "割引"
+    },
+    {
+      "name": "coupon_rule_discount",
+      "value": "割引"
+    },
+    {
+      "name": "coupon_rule_no_threshold",
+      "value": "条件なし"
+    },
+    {
+      "name": "coupon_usage_instructions",
+      "value": "使用方法"
+    },
+    {
+      "name": "coupon_threshold_full_amount",
+      "value": "%d元以上で使用可能"
+    },
+    {
+      "name": "coupon_threshold_discount_designated",
+      "value": "指定商品割引クーポン"
+    },
+    {
+      "name": "coupon_threshold_no_threshold",
+      "value": "条件なし即時割引"
+    },
+    {
+      "name": "coupon_hint_can_use",
+      "value": "現在使用条件を満たしており、直接割引できます。"
+    },
+    {
+      "name": "coupon_hint_not_started",
+      "value": "有効期間前です。有効後に使用できます。"
+    },
+    {
+      "name": "coupon_hint_below_threshold",
+      "value": "注文金額がまだ条件を満たしていません。追加購入後に使用できます。"
+    },
+    {
+      "name": "coupon_hint_used",
+      "value": "このクーポンは使用済みです。ご利用ありがとうございました。"
+    },
+    {
+      "name": "coupon_hint_expired",
+      "value": "期限切れです。新しいクーポンをご確認ください。"
+    },
+    {
+      "name": "coupon_unit_discount",
+      "value": "割"
+    },
+    {
+      "name": "coupons_tab_content_default",
+      "value": "TabContent%d"
+    },
+    {
+      "name": "coupons_select_sheet_title",
+      "value": "クーポンを選択"
+    },
+    {
+      "name": "action_compare_with_count",
+      "value": "比較(%d)"
+    },
+    {
+      "name": "section_price_distribution",
+      "value": "価格分布"
+    },
+    {
+      "name": "price_distribution_summary",
+      "value": "合計%d点、平均価格¥%g"
+    },
+    {
+      "name": "action_reset",
+      "value": "リセット"
+    },
+    {
+      "name": "label_rating_with_value",
+      "value": "評価%g"
+    },
+    {
+      "name": "label_sold_with_value",
+      "value": "販売数%d"
+    },
+    {
+      "name": "member_select_month_sheet_title",
+      "value": "月を選択"
+    },
+    {
+      "name": "member_checkin_title",
+      "value": "7日間チェックイン ポイントを貯める"
+    },
+    {
+      "name": "member_checked_prefix",
+      "value": "チェックイン済み"
+    },
+    {
+      "name": "member_checked_suffix",
+      "value": "/7日"
+    },
+    {
+      "name": "member_day_with_index",
+      "value": "%d日目"
+    },
+    {
+      "name": "status_checked_in",
+      "value": "チェックイン済み"
+    },
+    {
+      "name": "action_check_in",
+      "value": "チェックイン"
+    },
+    {
+      "name": "label_points_balance",
+      "value": "ポイント残高"
+    },
+    {
+      "name": "page_points_record_title",
+      "value": "ポイント履歴"
+    },
+    {
+      "name": "label_income",
+      "value": "獲得"
+    },
+    {
+      "name": "label_expense",
+      "value": "使用"
+    },
+    {
+      "name": "points_record_disclaimer",
+      "value": "ポイント明細は参考用です。実際の累計ポイントはアカウントのポイント残高を基準とします"
+    },
+    {
+      "name": "page_redemption_submit_title",
+      "value": "注文確認"
+    },
+    {
+      "name": "label_quantity_fixed",
+      "value": "数量: 1"
+    },
+    {
+      "name": "label_points",
+      "value": "ポイント"
+    },
+    {
+      "name": "label_points_with_value",
+      "value": "%dポイント"
+    },
+    {
+      "name": "label_delivery_service",
+      "value": "配送サービス"
+    },
+    {
+      "name": "label_shipping_method_express",
+      "value": "宅配便"
+    },
+    {
+      "name": "label_order_amount",
+      "value": "注文金額"
+    },
+    {
+      "name": "label_total_prefix",
+      "value": "合計: "
+    },
+    {
+      "name": "label_yuan_0_plus",
+      "value": "¥0 +"
+    },
+    {
+      "name": "action_submit_order",
+      "value": "注文を送信"
+    },
+    {
+      "name": "page_order_submit_title",
+      "value": "注文確認"
+    },
+    {
+      "name": "sheet_amount_detail_title",
+      "value": "金額明細"
+    },
+    {
+      "name": "label_reserved_phone",
+      "value": "登録電話番号"
+    },
+    {
+      "name": "label_coupon",
+      "value": "クーポン"
+    },
+    {
+      "name": "label_order_total_amount",
+      "value": "注文合計金額"
+    },
+    {
+      "name": "label_remark",
+      "value": "備考"
+    },
+    {
+      "name": "payment_huawei_pay",
+      "value": "Huawei Pay"
+    },
+    {
+      "name": "sheet_order_remark_title",
+      "value": "注文備考"
+    },
+    {
+      "name": "symbol_yuan",
+      "value": "¥"
+    },
+    {
+      "name": "symbol_minus",
+      "value": "-"
+    },
+    {
+      "name": "label_paid_prefix",
+      "value": "実払い"
+    },
+    {
+      "name": "label_from",
+      "value": "から"
+    },
+    {
+      "name": "label_quantity",
+      "value": "数量"
+    },
+    {
+      "name": "action_confirm",
+      "value": "確定"
+    },
+    {
+      "name": "label_temp_out_of_stock",
+      "value": "一時的に在庫切れ"
+    },
+    {
+      "name": "toast_spec_not_selected",
+      "value": "まだ選択していない仕様があります"
+    },
+    {
+      "name": "page_my_orders_title",
+      "value": "マイ注文"
+    },
+    {
+      "name": "placeholder_search_order",
+      "value": "注文を検索"
+    },
+    {
+      "name": "tab_pending_review",
+      "value": "レビュー待ち"
+    },
+    {
+      "name": "tab_reviewed",
+      "value": "レビュー済み"
+    },
+    {
+      "name": "page_logistics_detail_title",
+      "value": "配送詳細"
+    },
+    {
+      "name": "page_review_detail_title",
+      "value": "レビュー詳細"
+    },
+    {
+      "name": "sheet_update_address_title",
+      "value": "住所を変更"
+    },
+    {
+      "name": "label_original_address",
+      "value": "元の住所"
+    },
+    {
+      "name": "label_new_address",
+      "value": "新しい住所"
+    },
+    {
+      "name": "label_total_price",
+      "value": "合計価格"
+    },
+    {
+      "name": "label_amount_paid",
+      "value": "実払い"
+    },
+    {
+      "name": "symbol_multiply",
+      "value": "x"
+    },
+    {
+      "name": "action_select_address",
+      "value": "住所を選択"
+    },
+    {
+      "name": "action_submit_update",
+      "value": "変更を送信"
+    },
+    {
+      "name": "page_order_detail_title",
+      "value": "注文詳細"
+    },
+    {
+      "name": "order_auto_cancel_prefix",
+      "value": "注文は "
+    },
+    {
+      "name": "order_auto_cancel_suffix",
+      "value": " 後にキャンセルされます。お早めにお支払いください"
+    },
+    {
+      "name": "order_refund_to_huawei_pay",
+      "value": "Huawei Payに返金"
+    },
+    {
+      "name": "order_refund_to_coupon_pack",
+      "value": "クーポンパックに返却"
+    },
+    {
+      "name": "label_discount",
+      "value": "割引"
+    },
+    {
+      "name": "label_paid_amount",
+      "value": "実払い金額"
+    },
+    {
+      "name": "section_order_info_title",
+      "value": "注文情報"
+    },
+    {
+      "name": "label_order_no",
+      "value": "注文番号"
+    },
+    {
+      "name": "action_copy",
+      "value": "コピー"
+    },
+    {
+      "name": "label_order_time",
+      "value": "注文日時"
+    },
+    {
+      "name": "label_shipping_method",
+      "value": "配送方法"
+    },
+    {
+      "name": "label_user_remark",
+      "value": "ユーザー備考"
+    },
+    {
+      "name": "label_total_count_prefix",
+      "value": "合計"
+    },
+    {
+      "name": "label_total_count_suffix",
+      "value": "点"
+    },
+    {
+      "name": "label_total_inline",
+      "value": "合計 "
+    },
+    {
+      "name": "action_view_detail",
+      "value": "明細"
+    },
+    {
+      "name": "label_goods_amount",
+      "value": "商品金額"
+    },
+    {
+      "name": "label_promo_discount",
+      "value": "キャンペーン割引"
+    },
+    {
+      "name": "label_total",
+      "value": "合計"
+    },
+    {
+      "name": "remark_placeholder",
+      "value": "任意入力、ショップと事前に相談してから記入することをお勧めします"
+    },
+    {
+      "name": "action_select_all",
+      "value": "全選択"
+    },
+    {
+      "name": "action_delete",
+      "value": "削除"
+    },
+    {
+      "name": "cart_delete_confirm",
+      "value": "選択した商品を削除してもよろしいですか？"
+    },
+    {
+      "name": "cart_selected_count_with_quantity",
+      "value": "%d点を選択, "
+    },
+    {
+      "name": "label_total_discount_prefix",
+      "value": "合計割引 ¥"
+    },
+    {
+      "name": "action_checkout",
+      "value": "お会計"
+    },
+    {
+      "name": "page_cart_title",
+      "value": "カート"
+    },
+    {
+      "name": "action_manage",
+      "value": "管理"
+    },
+    {
+      "name": "action_exit_manage",
+      "value": "管理を終了"
+    },
+    {
+      "name": "cart_login_tip",
+      "value": "ログイン後、カート内の商品を同期できます"
+    },
+    {
+      "name": "action_login",
+      "value": "ログイン"
+    },
+    {
+      "name": "refresh_release_to_refresh",
+      "value": "離すと更新します"
+    },
+    {
+      "name": "refresh_pull_down_to_refresh",
+      "value": "下に引いて更新"
+    },
+    {
+      "name": "cart_empty_tip",
+      "value": "カートは空です。商品を見てみましょう〜"
+    },
+    {
+      "name": "page_member_benefits_title",
+      "value": "会員特典"
+    },
+    {
+      "name": "member_benefits_checked_tip",
+      "value": "本日のポイントは受け取り済みです。毎日受け取ることでより多くの商品と交換できます"
+    },
+    {
+      "name": "member_benefits_unchecked_tip",
+      "value": "本日はまだチェックインしていません。チェックインしてポイントを受け取りましょう〜"
+    },
+    {
+      "name": "action_redeem_now",
+      "value": "今すぐ交換"
+    },
+    {
+      "name": "member_points_not_enough",
+      "value": "ポイント不足"
+    },
+    {
+      "name": "page_address_edit_title_edit",
+      "value": "住所編集"
+    },
+    {
+      "name": "page_address_edit_title_create",
+      "value": "住所追加"
+    },
+    {
+      "name": "address_edit_confirm_discard",
+      "value": "現在の編集内容は保存されていません。戻ってもよろしいですか？"
+    },
+    {
+      "name": "address_field_receiver",
+      "value": "受取人"
+    },
+    {
+      "name": "address_placeholder_receiver",
+      "value": "受取人の氏名を入力してください"
+    },
+    {
+      "name": "address_field_phone",
+      "value": "携帯電話番号"
+    },
+    {
+      "name": "address_placeholder_phone",
+      "value": "受取人の携帯電話番号を入力してください"
+    },
+    {
+      "name": "address_field_region",
+      "value": "所在地域"
+    },
+    {
+      "name": "address_placeholder_region",
+      "value": "省市区县、乡镇等"
+    },
+    {
+      "name": "address_field_detail",
+      "value": "详细住所"
+    },
+    {
+      "name": "address_placeholder_detail",
+      "value": "小区、写字楼、门牌号等"
+    },
+    {
+      "name": "address_action_set_default",
+      "value": "设为デフォルト住所"
+    },
+    {
+      "name": "address_toast_get_huawei_success",
+      "value": "获取华为アカウント住所成功"
+    },
+    {
+      "name": "toast_parse_success",
+      "value": "识别成功"
+    },
+    {
+      "name": "toast_parse_failed",
+      "value": "识别失敗"
+    },
+    {
+      "name": "toast_clipboard_permission_failed",
+      "value": "クリップボードの一時権限の取得に失敗しました"
+    },
+    {
+      "name": "address_validate_receiver_required",
+      "value": "受取人の氏名を入力してください"
+    },
+    {
+      "name": "address_validate_phone_required",
+      "value": "携帯電話番号を入力してください"
+    },
+    {
+      "name": "address_validate_region_required",
+      "value": "所在地域を選択してください"
+    },
+    {
+      "name": "address_validate_detail_required",
+      "value": "詳細住所を入力してください"
+    },
+    {
+      "name": "country_china",
+      "value": "中国"
+    },
+    {
+      "name": "page_address_manage_title",
+      "value": "配送先住所"
+    },
+    {
+      "name": "address_empty_title",
+      "value": "配送先住所がありません"
+    },
+    {
+      "name": "address_empty_desc",
+      "value": "よく使う住所を追加すると、お会計時にワンタップで選択できます"
+    },
+    {
+      "name": "label_default",
+      "value": "デフォルト"
+    },
+    {
+      "name": "address_default_set",
+      "value": "デフォルトに設定しました"
+    },
+    {
+      "name": "address_default_set_action",
+      "value": "デフォルトに設定"
+    },
+    {
+      "name": "address_action_add_new",
+      "value": "新しい住所を追加"
+    },
+    {
+      "name": "address_manage_subtitle",
+      "value": "よく使う住所を一目で確認"
+    },
+    {
+      "name": "address_total_label",
+      "value": "住所数"
+    },
+    {
+      "name": "address_default_label",
+      "value": "デフォルト住所"
+    },
+    {
+      "name": "address_delete_confirm_title",
+      "value": "この住所を削除してもよろしいですか？"
+    },
+    {
+      "name": "page_product_swiper_title",
+      "value": "おすすめ商品"
+    },
+    {
+      "name": "action_detail",
+      "value": "詳細"
+    },
+    {
+      "name": "symbol_currency_yuan",
+      "value": "¥"
+    },
+    {
+      "name": "product_service_free_shipping",
+      "value": "全品送料無料"
+    },
+    {
+      "name": "product_service_return_shipping",
+      "value": "返品送料無料"
+    },
+    {
+      "name": "product_service_seven_day_return",
+      "value": "7日間無条件返品"
+    },
+    {
+      "name": "action_buy_now",
+      "value": "今すぐ購入"
+    },
+    {
+      "name": "toast_add_to_cart_success",
+      "value": "カートに追加しました"
+    },
+    {
+      "name": "dialog_title_tips",
+      "value": "ヒント"
+    },
+    {
+      "name": "dialog_confirm_receipt_content",
+      "value": "アフターサービスの権利を保証するため、商品を受け取り問題がないことを確認してから受取確認をしてください"
+    },
+    {
+      "name": "dialog_cancel_order_content",
+      "value": "キャンセル後は復元できません。注文をキャンセルしてもよろしいですか"
+    },
+    {
+      "name": "dialog_request_refund_content",
+      "value": "返金を申請してもよろしいですか？"
+    },
+    {
+      "name": "dialog_cancel_refund_content",
+      "value": "返金申請をキャンセルしてもよろしいですか？"
+    },
+    {
+      "name": "dialog_delete_order_content",
+      "value": "注文を削除してもよろしいですか。削除後は復元できません"
+    },
+    {
+      "name": "toast_urge_shipment_submitted",
+      "value": "出荷催促の申請を送信しました。しばらくお待ちください〜"
+    },
+    {
+      "name": "toast_confirm_receipt_success",
+      "value": "注文の受取確認が完了しました"
+    },
+    {
+      "name": "toast_cancel_order_success",
+      "value": "注文をキャンセルしました"
+    },
+    {
+      "name": "toast_update_address_success",
+      "value": "住所を更新しました！"
+    },
+    {
+      "name": "toast_add_review_success",
+      "value": "レビューを追加しました！"
+    },
+    {
+      "name": "toast_request_refund_success",
+      "value": "注文の返金申請が完了しました。ショップの確認をお待ちください"
+    },
+    {
+      "name": "toast_cancel_refund_success",
+      "value": "注文の返金をキャンセルしました。商品を受け取り問題がないことを確認してから受取確認をしてください"
+    },
+    {
+      "name": "toast_delete_order_success",
+      "value": "注文を削除しました！"
+    },
+    {
+      "name": "toast_copy_success",
+      "value": "コピーしました!"
+    },
+    {
+      "name": "toast_copy_failed",
+      "value": "コピー失敗!"
+    },
+    {
+      "name": "page_feedback_title",
+      "value": "フィードバック"
+    },
+    {
+      "name": "feedback_label_problem_desc",
+      "value": "問題の説明"
+    },
+    {
+      "name": "feedback_placeholder_problem_desc_required",
+      "value": "問題を詳しく説明してください（必須）"
+    },
+    {
+      "name": "feedback_label_upload_images",
+      "value": "画像をアップロード"
+    },
+    {
+      "name": "feedback_label_contact",
+      "value": "連絡先"
+    },
+    {
+      "name": "feedback_placeholder_contact_optional",
+      "value": "携帯電話番号またはメールアドレス（任意）"
+    },
+    {
+      "name": "feedback_action_submit",
+      "value": "送信"
+    },
+    {
+      "name": "feedback_action_submitting",
+      "value": "送信中..."
+    },
+    {
+      "name": "feedback_toast_submit_success",
+      "value": "送信しました"
+    },
+    {
+      "name": "feedback_toast_submit_failed",
+      "value": "送信に失敗しました。しばらくしてから再試行してください"
+    },
+    {
+      "name": "common_loading",
+      "value": "読み込み中..."
+    },
+    {
+      "name": "feedback_history_title",
+      "value": "フィードバック履歴"
+    },
+    {
+      "name": "feedback_history_empty",
+      "value": "フィードバック履歴がありません"
+    },
+    {
+      "name": "feedback_problem_desc_label",
+      "value": "問題の説明"
+    },
+    {
+      "name": "login_privacy_prefix",
+      "value": "以下を読み、同意します"
+    },
+    {
+      "name": "login_privacy_conjunction",
+      "value": "および"
+    },
+    {
+      "name": "login_user_agreement_title",
+      "value": "利用規約"
+    },
+    {
+      "name": "login_user_agreement_label",
+      "value": "利用規約"
+    },
+    {
+      "name": "login_privacy_policy_title",
+      "value": "プライバシーポリシー"
+    },
+    {
+      "name": "login_privacy_policy_label",
+      "value": "プライバシーポリシー"
+    },
+    {
+      "name": "login_huawei_auth_terms_title",
+      "value": "Huaweiアカウントユーザー認証契約"
+    },
+    {
+      "name": "login_huawei_auth_terms_label",
+      "value": "Huaweiアカウントユーザー認証契約"
+    },
+    {
+      "name": "login_huawei_bound_phone_desc",
+      "value": "Huaweiアカウントに紐付けられた電話番号"
+    },
+    {
+      "name": "login_phone_placeholder",
+      "value": "電話番号を入力してください"
+    },
+    {
+      "name": "login_sms_code_placeholder",
+      "value": "認証コードを入力してください"
+    },
+    {
+      "name": "login_get_sms_code",
+      "value": "コードを取得"
+    },
+    {
+      "name": "login_sms_code_resend_suffix",
+      "value": "秒後に再送信"
+    },
+    {
+      "name": "login_action_login",
+      "value": "ログイン"
+    },
+    {
+      "name": "login_other_methods",
+      "value": "その他のログイン方法"
+    },
+    {
+      "name": "login_huawei_quick_login",
+      "value": "Huaweiアカウントクイックログイン"
+    },
+    {
+      "name": "login_sms_code_mock_tip",
+      "value": "これはモックSMSコードフローです。ビジネスロジックで実際のSMSを実装してください。"
+    },
+    {
+      "name": "login_toast_mock_success",
+      "value": "モックログイン成功"
+    },
+    {
+      "name": "login_toast_need_accept_privacy",
+      "value": "まず契約を読んで同意してください"
+    },
+    {
+      "name": "login_toast_phone_or_code_empty",
+      "value": "電話番号または認証コードを入力してください"
+    },
+    {
+      "name": "login_toast_sms_code_invalid",
+      "value": "認証コードが無効です"
+    },
+    {
+      "name": "login_toast_phone_invalid",
+      "value": "電話番号が無効です"
+    },
+    {
+      "name": "symbol_required",
+      "value": " *"
+    },
+    {
+      "name": "app_name",
+      "value": "サプライズモール"
+    },
+    {
+      "name": "agcitkid_huawei_comprehensive_mall",
+      "value": "agcit_huawei_comprehensive_mall_module_product_detail/1.0.3,agcit_huawei_comprehensive_mall_module_address_manage/1.0.4,agcit_huawei_comprehensive_mall_module_shopping_cart/1.0.2,agcit_huawei_comprehensive_mall_module_product_share/1.0.1,agcit_huawei_comprehensive_mall_module_product_search/1.0.1,agcit_huawei_comprehensive_mall_module_coupons/1.0.1,agcit_huawei_comprehensive_mall_module_product_review/1.0.0,agcit_huawei_comprehensive_mall_module_custom_service_chat/1.0.0,agcit_huawei_comprehensive_mall_module_product_filter/1.0.0,agcit_huawei_comprehensive_mall_module_product_scan/1.0.0"
+    },
+    {
+      "name": "page_setting_title",
+      "value": "設定"
+    },
+    {
+      "name": "section_account_security",
+      "value": "アカウントとセキュリティ"
+    },
+    {
+      "name": "section_notification_display",
+      "value": "通知と表示"
+    },
+    {
+      "name": "section_storage_cache",
+      "value": "ストレージとキャッシュ"
+    },
+    {
+      "name": "item_profile",
+      "value": "個人情報"
+    },
+    {
+      "name": "item_privacy",
+      "value": "プライバシー設定"
+    },
+    {
+      "name": "item_language",
+      "value": "言語選択"
+    },
+    {
+      "name": "item_theme",
+      "value": "テーマ設定"
+    },
+    {
+      "name": "item_push",
+      "value": "プッシュ通知"
+    },
+    {
+      "name": "item_clear_cache",
+      "value": "キャッシュをクリア"
+    },
+    {
+      "name": "item_clear_data",
+      "value": "データをクリア"
+    },
+    {
+      "name": "common_confirm",
+      "value": "確認"
+    },
+    {
+      "name": "common_cancel",
+      "value": "キャンセル"
+    },
+    {
+      "name": "action_cancel",
+      "value": "キャンセル"
+    },
+    {
+      "name": "action_multi_select_compare",
+      "value": "複数選択して比較"
+    },
+    {
+      "name": "empty_product_list",
+      "value": "商品がありません"
+    },
+    {
+      "name": "filter_price",
+      "value": "価格"
+    },
+    {
+      "name": "symbol_check",
+      "value": "✓"
+    },
+    {
+      "name": "label_selected",
+      "value": "選択済み"
+    },
+    {
+      "name": "action_compare",
+      "value": "比較"
+    },
+    {
+      "name": "page_product_compare_title",
+      "value": "商品比較"
+    },
+    {
+      "name": "symbol_close",
+      "value": "✕"
+    },
+    {
+      "name": "empty_compare_selection",
+      "value": "まだ商品が選択されていません"
+    },
+    {
+      "name": "empty_data",
+      "value": "データなし"
+    },
+    {
+      "name": "action_remove",
+      "value": "削除"
+    },
+    {
+      "name": "action_clear",
+      "value": "クリア"
+    },
+    {
+      "name": "action_add_to_cart",
+      "value": "カートに入れる"
+    },
+    {
+      "name": "section_about_app",
+      "value": "アプリについて"
+    },
+    {
+      "name": "item_about_us",
+      "value": "私たちについて"
+    },
+    {
+      "name": "item_user_agreement",
+      "value": "利用規約"
+    },
+    {
+      "name": "item_version",
+      "value": "バージョン番号"
+    },
+    {
+      "name": "app_version_value",
+      "value": "v1.0.0"
+    },
+    {
+      "name": "action_logout",
+      "value": "ログアウト"
+    },
+    {
+      "name": "unit_score",
+      "value": "点"
+    },
+    {
+      "name": "label_sold_prefix",
+      "value": "販売数"
+    },
+    {
+      "name": "section_compare_params",
+      "value": "パラメータ比較"
+    },
+    {
+      "name": "page_profile_title",
+      "value": "マイ"
+    },
+    {
+      "name": "label_vip",
+      "value": "VIP"
+    },
+    {
+      "name": "label_member_level_gold",
+      "value": "会員レベル：ゴールド会員"
+    },
+    {
+      "name": "title_login_account",
+      "value": "アカウントにログイン"
+    },
+    {
+      "name": "desc_login_benefits",
+      "value": "限定割引と特典をお楽しみください"
+    },
+    {
+      "name": "action_login_now",
+      "value": "今すぐログイン"
+    },
+    {
+      "name": "menu_coupon",
+      "value": "クーポン"
+    },
+    {
+      "name": "menu_collection",
+      "value": "マイお気に入り"
+    },
+    {
+      "name": "menu_message",
+      "value": "マイメッセージ"
+    },
+    {
+      "name": "menu_address_manage",
+      "value": "住所管理"
+    },
+    {
+      "name": "section_my_orders",
+      "value": "マイ注文"
+    },
+    {
+      "name": "action_all_orders",
+      "value": "すべての注文"
+    },
+    {
+      "name": "order_status_pending_payment",
+      "value": "支払待ち"
+    },
+    {
+      "name": "order_status_pending_shipment",
+      "value": "発送待ち"
+    },
+    {
+      "name": "order_status_pending_receipt",
+      "value": "受取待ち"
+    },
+    {
+      "name": "order_status_pending_review",
+      "value": "レビュー待ち"
+    },
+    {
+      "name": "order_status_canceled",
+      "value": "キャンセル済み"
+    },
+    {
+      "name": "order_status_reviewed",
+      "value": "完了"
+    },
+    {
+      "name": "order_status_refund_in_progress",
+      "value": "返金処理中"
+    },
+    {
+      "name": "order_status_refunded",
+      "value": "返金完了"
+    },
+    {
+      "name": "order_receive_method_express",
+      "value": "宅配便配送"
+    },
+    {
+      "name": "order_receive_method_self_pick_up",
+      "value": "店舗受取"
+    },
+    {
+      "name": "order_logistic_status_pending_confirm",
+      "value": "確認待ち"
+    },
+    {
+      "name": "order_logistic_status_shipped",
+      "value": "発送済み"
+    },
+    {
+      "name": "order_logistic_status_in_transit",
+      "value": "配送中"
+    },
+    {
+      "name": "order_logistic_status_delivered",
+      "value": "受取済み"
+    },
+    {
+      "name": "error_invalid_action_type",
+      "value": "無効な操作タイプ："
+    },
+    {
+      "name": "order_status_after_sale",
+      "value": "アフターサービス"
+    },
+    {
+      "name": "dialog_language_title",
+      "value": "言語を選択"
+    },
+    {
+      "name": "lang_zh_cn",
+      "value": "簡体字中国語"
+    },
+    {
+      "name": "lang_en_us",
+      "value": "English"
+    },
+    {
+      "name": "lang_zh_tw",
+      "value": "繁体字中国語"
+    },
+    {
+      "name": "lang_ja_jp",
+      "value": "日本語"
+    },
+    {
+      "name": "toast_language_changed_restart",
+      "value": "言語が切り替わりました。一部のページは再起動後に完全に有効になります"
+    },
+    {
+      "name": "dialog_theme_title",
+      "value": "テーマを選択"
+    },
+    {
+      "name": "theme_light",
+      "value": "ライト"
+    },
+    {
+      "name": "theme_dark",
+      "value": "ダーク"
+    },
+    {
+      "name": "toast_press_again_to_exit",
+      "value": "もう一度押すと終了します"
+    },
+    {
+      "name": "toast_no_item_selected",
+      "value": "まだ商品を選択していません"
+    },
+    {
+      "name": "toast_add_to_cart_failed",
+      "value": "カートへの追加に失敗しました。再試行してください"
+    },
+    {
+      "name": "toast_select_address",
+      "value": "住所を選択してください"
+    },
+    {
+      "name": "toast_logout_success",
+      "value": "ログアウトしました"
+    },
+    {
+      "name": "toast_logout_failed",
+      "value": "正常にログアウトできませんでした"
+    },
+    {
+      "name": "dialog_logout_confirm",
+      "value": "アカウントからログアウトしてもよろしいですか？"
+    },
+    {
+      "name": "dialog_clear_cache_confirm",
+      "value": "アプリのキャッシュをクリアしてもよろしいですか？"
+    },
+    {
+      "name": "toast_cache_cleared",
+      "value": "キャッシュをクリアしました"
+    },
+    {
+      "name": "toast_clear_cache_failed",
+      "value": "キャッシュのクリアに失敗しました"
+    },
+    {
+      "name": "dialog_clear_data_confirm",
+      "value": "クリア後は復元できません。続行してもよろしいですか？"
+    },
+    {
+      "name": "toast_data_cleared",
+      "value": "データをクリアしました"
+    },
+    {
+      "name": "toast_clear_data_failed",
+      "value": "データのクリアに失敗しました"
+    },
+    {
+      "name": "search_toast_input_empty",
+      "value": "検索内容を入力してください〜"
+    },
+    {
+      "name": "action_check_update",
+      "value": "更新を確認"
+    },
+    {
+      "name": "toast_has_new_version",
+      "value": "新しいバージョンがあります"
+    },
+    {
+      "name": "toast_already_latest_version",
+      "value": "最新バージョンです"
+    }
+  ]
+}

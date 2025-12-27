@@ -22,7 +22,7 @@ export struct OrderListPageNew {
   build() {
     NavDestination() {
       NavTitleBar({
-        title: '我的订单',
+        title: $r('app.string.page_my_orders_title'),
         showSearchIcon: true,
         bgColor: $r('app.color.background_color_white'),
         onSearchClick: () => {
@@ -45,14 +45,14 @@ export struct OrderListPageNew {
       Row() {
         Image($r('app.media.ic_search'))
           .width(18)
-          .fillColor('#999999')
+          .fillColor($r('app.color.color_text_secondary'))
           .margin({ right: 8 })
-        Text('搜索订单')
+        Text($r('app.string.placeholder_search_order'))
           .fontSize(14)
-          .fontColor('#999999')
+          .fontColor($r('app.color.color_text_secondary'))
       }
       .width($r('app.string.size_percent_full'))
-      .backgroundColor('#F5F5F5')
+      .backgroundColor($r('app.color.color_bg_grey_light'))
       .borderRadius(20)
       .padding({
         top: 10,
@@ -96,7 +96,7 @@ export struct OrderListPageNew {
         .layoutWeight(1)
         .align(Alignment.Top)
         .width($r('app.string.size_percent_full'))
-        .backgroundColor('#F8F8F8')
+        .backgroundColor($r('app.color.color_bg_surface_secondary'))
         .padding({
           left: 12,
           right: 12,
@@ -156,12 +156,12 @@ export struct OrderListPageNew {
   buildReviewOrderList() {
     Column() {
       Row() {
-        Text('待评价')
+        Text($r('app.string.tab_pending_review'))
           .reviewTabStyle(this.vm.reviewTabIndex === 0)
           .onClick(() => {
             this.vm.switchReviewTab(0)
           })
-        Text('已评价')
+        Text($r('app.string.tab_reviewed'))
           .reviewTabStyle(this.vm.reviewTabIndex === 1)
           .onClick(() => {
             this.vm.switchReviewTab(1)
@@ -176,10 +176,10 @@ export struct OrderListPageNew {
   }
 
   @Builder
-  buildTabBarItem(name: string, index: number) {
+  buildTabBarItem(name: ResourceStr, index: number) {
     Column() {
       Text(name)
-        .fontColor(this.vm.currentIndex === index ? '#4CAF50' : '#666666')
+        .fontColor(this.vm.currentIndex === index ? $r('app.color.color_success') : $r('app.color.color_text_tertiary'))
         .fontSize(15)
         .fontWeight(this.vm.currentIndex === index ? FontWeight.Bold : FontWeight.Normal)
         .lineHeight(22)
@@ -187,7 +187,7 @@ export struct OrderListPageNew {
       Row()
         .height(3)
         .width(this.curBreakpoint.value === BreakpointTypeEnum.SM ? 24 : 44)
-        .backgroundColor('#4CAF50')
+        .backgroundColor($r('app.color.color_success'))
         .borderRadius(2)
         .opacity(this.vm.currentIndex === index ? 1 : 0);
     }
@@ -204,5 +204,5 @@ function reviewTabStyle(isSelected: boolean) {
   .fontSize(15)
   .fontWeight(isSelected ? FontWeight.Bold : FontWeight.Normal)
   .margin({ left: 16 })
-  .fontColor(isSelected ? '#4CAF50' : '#666666')
+  .fontColor(isSelected ? $r('app.color.color_success') : $r('app.color.color_text_tertiary'))
 }

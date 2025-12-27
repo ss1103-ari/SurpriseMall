@@ -20,17 +20,17 @@ export struct LogoutBtn {
           LoadingProgress()
             .width(16)
             .aspectRatio(1)
-            .color($r('sys.color.icon_secondary'))
+            .color($r('app.color.color_icon_secondary'))
             .visibility(this.isLoading ? Visibility.Visible : Visibility.None)
           Text(this.signOutBtnLabel)
             .fontSize(this.fontModel.getFg(16))
-            .fontColor($r('sys.color.font_primary'))
+            .fontColor($r('app.color.color_text_primary'))
             .fontWeight(FontWeight.Medium)
             .maxFontScale(2)
         }
       }
       .width(CommonConstants.FULL_PERCENT)
-      .backgroundColor($r('sys.color.comp_background_tertiary'))
+      .backgroundColor($r('app.color.color_bg_card'))
       .padding({ top: CommonConstants.PADDING_M, bottom: CommonConstants.PADDING_M })
       .enabled(!this.isLoading)
       .onClick(() => {
@@ -43,16 +43,16 @@ export struct LogoutBtn {
 
   onSignOutBtnClick() {
     CommonConfirmDialog.show({
-      content: '确定退出登录吗？',
+      content: $r('app.string.logout_confirm_content'),
       confirm: () => {
         this.isLoading = true;
         this.signOutApi()
           .then(() => {
             this.visible = false;
-            this.getUIContext().getPromptAction().showToast({ message: '已退出登录' });
+            this.getUIContext().getPromptAction().showToast({ message: $r('app.string.logout_toast_success') });
           })
           .catch(() => {
-            this.getUIContext().getPromptAction().showToast({ message: '未正常退出登录' });
+            this.getUIContext().getPromptAction().showToast({ message: $r('app.string.logout_toast_failed') });
           })
           .finally(() => {
             this.isLoading = false;
@@ -64,8 +64,8 @@ export struct LogoutBtn {
   @Computed
   get signOutBtnLabel() {
     if (this.isLoading) {
-      return '正在退出登录...'
+      return $r('app.string.logout_loading')
     }
-    return '退出登录'
+    return $r('app.string.logout_action')
   }
 }

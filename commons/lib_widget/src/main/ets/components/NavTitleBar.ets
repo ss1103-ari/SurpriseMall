@@ -1,9 +1,9 @@
-import { routerStack } from 'lib_foundation';
+import { routerStack, ResourceStr } from 'lib_foundation';
 
 @ComponentV2
 export struct NavTitleBar {
   @Param
-  title: string = ''
+  title: ResourceStr = ''
   @Param
   titleColor: ResourceColor = $r('app.color.font_color_level1')
   @Param
@@ -40,7 +40,7 @@ export struct NavTitleBar {
             .stateStyles({
               normal: { .backgroundColor($r('app.color.background_color_transparent'))
               },
-              pressed: { .backgroundColor($r('sys.color.interactive_pressed'))
+              pressed: { .backgroundColor($r('app.color.color_overlay_05'))
               },
             })
             .onClick(() => {

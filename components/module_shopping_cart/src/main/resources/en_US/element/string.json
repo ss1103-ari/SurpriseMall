@@ -1,0 +1,52 @@
+{
+    "string": [
+        {
+            "name": "product_title_knitwear",
+            "value": "Fashion Light Business Series Knitted Base Pure Wool Inner Wear"
+        },
+        {
+            "name": "product_title_shirt",
+            "value": "Casual Simple Classic Business Shirt T-shirt Japanese Style Premium Feel"
+        },
+        {
+            "name": "sku_pink_160",
+            "value": "Pink; 160/80A"
+        },
+        {
+            "name": "sku_pink_165",
+            "value": "Pink; 165/84A"
+        },
+        {
+            "name": "sku_pink_170",
+            "value": "Pink; 170/88A"
+        },
+        {
+            "name": "sku_white_160",
+            "value": "White; 160/80A"
+        },
+        {
+            "name": "sku_black_s",
+            "value": "Black; S"
+        },
+        {
+            "name": "sku_black_m",
+            "value": "Black; M"
+        },
+        {
+            "name": "sku_black_l",
+            "value": "Black; L"
+        },
+        {
+            "name": "sku_white_s",
+            "value": "White; S"
+        },
+        {
+            "name": "sku_blue_s",
+            "value": "Light Blue Long Sleeve; S"
+        },
+        {
+            "name": "service_desc",
+            "value": "Shipping Insurance | 7 Days No Reason Return"
+        }
+    ]
+}

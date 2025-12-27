@@ -7,8 +7,24 @@ import {
   WebModel,
 } from 'app_setting'
 import { preferences } from '@kit.ArkData'
-import { routerStack } from 'lib_foundation'
+import { routerStack, LanguageManager, LanguageType } from 'lib_foundation'
 import { NavTitleBar } from 'lib_widget'
+
+function localizedHtml(name: string, allowLocalized: boolean = false): string {
+  if (!allowLocalized) {
+    return `resource://rawfile/static/html/${name}.html`
+  }
+  const lang = LanguageManager.getInstance().getLanguage()
+  let suffix = ''
+  if (lang === LanguageType.ZH_TW) {
+    suffix = '-zh-TW'
+  } else if (lang === LanguageType.JA_JP) {
+    suffix = '-ja-JP'
+  } else if (lang === LanguageType.EN_US) {
+    suffix = '-en-US'
+  }
+  return `resource://rawfile/static/html/${name}${suffix}.html`
+}
 
 @Builder
 export function buildSettingPrivacyPage() {
@@ -24,7 +40,7 @@ export struct SettingPrivacyPage {
   stack: NavPathStack = routerStack
   @Local recommendItem: SettingItem = new SettingItem()
     .setType(SettingType.SWITCH)
-    .setLabel('个性化推荐')
+    .setLabel($r('app.string.privacy_setting_personalized_recommendation'))
     .setSwitchValue(true)
     .setClickEvent((isOn) => {
       const value = !!isOn
@@ -33,7 +49,7 @@ export struct SettingPrivacyPage {
     })
   @Local noticeItem: SettingItem = new SettingItem()
     .setType(SettingType.SWITCH)
-    .setLabel('通知开关')
+    .setLabel($r('app.string.privacy_setting_notifications_toggle'))
     .setSwitchValue(true)
     .setClickEvent((isOn) => {
       const value = !!isOn
@@ -50,25 +66,25 @@ export struct SettingPrivacyPage {
   group3: SettingGroup = new SettingGroup()
     .setList([
       new SettingItem()
-        .setLabel('用户协议')
+        .setLabel($r('app.string.setting_item_user_agreement'))
         .setSupportedType(SupportedSetting.WEB)
-        .setExtraParams({ src: 'resource://rawfile/static/html/user-agreement.html' } as WebModel),
+        .setExtraParams({ src: localizedHtml('user-agreement', true) } as WebModel),
       new SettingItem()
-        .setLabel('隐私政策')
+        .setLabel($r('app.string.setting_item_privacy_policy'))
         .setSupportedType(SupportedSetting.WEB)
-        .setExtraParams({ src: 'resource://rawfile/static/html/privacy-policy.html' } as WebModel),
+        .setExtraParams({ src: localizedHtml('privacy-policy', true) } as WebModel),
     ])
   @Local
   group4: SettingGroup = new SettingGroup()
     .setList([
       new SettingItem()
-        .setLabel('第三方信息共享清单')
+        .setLabel($r('app.string.privacy_setting_third_party_info_sharing_list'))
         .setSupportedType(SupportedSetting.WEB)
-        .setExtraParams({ src: 'resource://rawfile/static/html/third-party-info.html' } as WebModel),
+        .setExtraParams({ src: localizedHtml('third-party-info', true) } as WebModel),
       new SettingItem()
-        .setLabel('个人信息收集清单')
+        .setLabel($r('app.string.privacy_setting_personal_info_collection_list'))
         .setSupportedType(SupportedSetting.WEB)
-        .setExtraParams({ src: 'resource://rawfile/static/html/personal-info-collection.html' } as WebModel),
+        .setExtraParams({ src: localizedHtml('personal-info-collection', true) } as WebModel),
     ])
 
   aboutToAppear(): void {
@@ -79,7 +95,7 @@ export struct SettingPrivacyPage {
   public build(): void {
     NavDestination() {
       Column() {
-        NavTitleBar({ title: '隐私设置' })
+        NavTitleBar({ title: $r('app.string.setting_privacy_title') })
 
         SettingView({
           pathStack: this.stack,
@@ -92,7 +108,7 @@ export struct SettingPrivacyPage {
       .alignItems(HorizontalAlign.Start)
       .justifyContent(FlexAlign.Start)
       .expandSafeArea([SafeAreaType.SYSTEM, SafeAreaType.CUTOUT], [SafeAreaEdge.TOP, SafeAreaEdge.BOTTOM])
-      .backgroundColor('#FFF1F3F5')
+      .backgroundColor($r('app.color.color_bg_page'))
     }
     .hideTitleBar(true)
   }

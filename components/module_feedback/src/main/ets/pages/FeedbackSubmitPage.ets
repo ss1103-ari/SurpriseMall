@@ -31,7 +31,7 @@ struct FeedbackSubmitPage {
   private form: FeedbackFormVM = new FeedbackFormVM(this.uiContext);
 
   @Local
-  themeColor:ResourceColor = '#E64566'
+  themeColor: ResourceColor = $r('app.color.color_brand_primary')
 
   public aboutToAppear(): void {
     this.cacheKeyboardAvoidMode = this.uiContext.getKeyboardAvoidMode();
@@ -59,15 +59,15 @@ struct FeedbackSubmitPage {
                    * 问题描述编辑
                    */
                   Text() {
-                    Span('问题描述')
-                      .fontColor($r('sys.color.font_secondary'))
-                    Span(' *')
-                      .fontColor($r('sys.color.warning'))
+                    Span($r('app.string.feedback_label_problem_desc'))
+                      .fontColor($r('app.color.color_text_secondary'))
+                    Span($r('app.string.symbol_required'))
+                      .fontColor($r('app.color.color_warning'))
                   }
                   .fontSize($r('sys.float.Body_M'))
                   .margin({ top: 24, bottom: 8 })
                   TextArea({
-                    placeholder: '请详细描述您的问题（必填）',
+                    placeholder: $r('app.string.feedback_placeholder_problem_desc_required'),
                     text: this.form.description
                   })
                     .caretColor(this.themeColor)
@@ -76,16 +76,16 @@ struct FeedbackSubmitPage {
                     .height(150)
                     .borderRadius(16)
                     .padding(12)
-                    .backgroundColor($r('sys.color.comp_background_primary'))
-                    .placeholderColor($r('sys.color.font_secondary'))
+                    .backgroundColor($r('app.color.color_bg_card'))
+                    .placeholderColor($r('app.color.color_text_secondary'))
                     .placeholderFont({ size: $r('sys.float.Body_L'), weight: FontWeight.Regular })
-                    .fontColor($r('sys.color.font_primary'))
+                    .fontColor($r('app.color.color_text_primary'))
                     .fontSize($r('sys.float.Body_L'))
                     .fontWeight(FontWeight.Regular)
                     .borderWidth($r('sys.float.border_medium'))
                     .borderColor(this.form.descriptionErrorMessage ?
-                      $r('sys.color.warning') :
-                      $r('sys.color.comp_background_primary')
+                      $r('app.color.color_warning') :
+                      $r('app.color.color_bg_card')
                     )
                     .maxLength(Config.DESC_TEXT_MAX_LENGTH)
                     .showCounter(true)
@@ -102,16 +102,16 @@ struct FeedbackSubmitPage {
                     Text(this.form.descriptionErrorMessage)
                       .margin({ top: 8 })
                       .padding({ left: 8 })
-                      .fontColor($r('sys.color.warning'))
+                      .fontColor($r('app.color.color_warning'))
                       .fontSize($r('sys.float.Caption_M'))
                       .fontWeight(FontWeight.Regular)
                   }
                   /**
                    * 选图列表编辑
                    */
-                  Text('上传图片')
+                  Text($r('app.string.feedback_label_upload_images'))
                     .fontSize($r('sys.float.Body_M'))
-                    .fontColor($r('sys.color.font_secondary'))
+                    .fontColor($r('app.color.color_text_secondary'))
                     .margin({ top: 24, bottom: 8 })
                   Grid() {
                     /**
@@ -127,7 +127,7 @@ struct FeedbackSubmitPage {
                             .draggable(false)
                           SymbolGlyph($r('sys.symbol.xmark_circle_fill'))
                             .fontSize(24)
-                            .fontColor(['#FF999999', $r('sys.color.comp_background_primary')])
+                            .fontColor([$r('app.color.color_text_secondary'), $r('app.color.color_bg_card')])
                             .renderingStrategy(SymbolRenderingStrategy.MULTIPLE_COLOR)
                             .fontWeight(FontWeight.Normal)
                             .onClick(() => this.form.selectedUris.splice(index, 1))
@@ -135,7 +135,7 @@ struct FeedbackSubmitPage {
                         .width('100%')
                         .aspectRatio(1)
                         .borderRadius(16)
-                        .backgroundColor($r('sys.color.comp_background_primary'))
+                        .backgroundColor($r('app.color.color_bg_card'))
                         .clip(true)
                       }
                     }, (uri: string, index: number) => index + '_' + uri)
@@ -147,13 +147,13 @@ struct FeedbackSubmitPage {
                         Button() {
                           SymbolGlyph($r('sys.symbol.plus'))
                             .fontSize(24)
-                            .fontColor([$r('sys.color.icon_secondary')])
+                            .fontColor([$r('app.color.color_text_secondary')])
                             .fontWeight(FontWeight.Normal)
                         }
                         .width('100%')
                         .aspectRatio(1)
                         .type(ButtonType.ROUNDED_RECTANGLE)
-                        .backgroundColor($r('sys.color.comp_background_primary'))
+                        .backgroundColor($r('app.color.color_bg_card'))
                         .onClick(async () => {
                           const maxSelectNumber: number = Config.MAX_IMAGE_COUNT - this.form.selectedUris.length;
                           const uris: string[] = await pickImage(maxSelectNumber);
@@ -171,12 +171,12 @@ struct FeedbackSubmitPage {
                   /**
                    * 联系方式编辑
                    */
-                  Text('您的联系方式')
+                  Text($r('app.string.feedback_label_contact'))
                     .fontSize($r('sys.float.Body_M'))
-                    .fontColor($r('sys.color.font_secondary'))
+                    .fontColor($r('app.color.color_text_secondary'))
                     .margin({ top: 24, bottom: 8 })
                   TextInput({
-                    placeholder: '手机号或邮箱（选填）',
+                    placeholder: $r('app.string.feedback_placeholder_contact_optional'),
                     text: this.form.contact
                   })
                     .width('100%')
@@ -184,16 +184,16 @@ struct FeedbackSubmitPage {
                     .borderRadius(16)
                     .caretColor(this.themeColor)
                     .padding({ left: 12, right: 12, top: 0, bottom: 0 })
-                    .backgroundColor($r('sys.color.comp_background_primary'))
-                    .placeholderColor($r('sys.color.font_secondary'))
+                    .backgroundColor($r('app.color.color_bg_card'))
+                    .placeholderColor($r('app.color.color_text_secondary'))
                     .placeholderFont({ size: $r('sys.float.Body_L'), weight: FontWeight.Regular })
-                    .fontColor($r('sys.color.font_primary'))
+                    .fontColor($r('app.color.color_text_primary'))
                     .fontSize($r('sys.float.Body_L'))
                     .fontWeight(FontWeight.Regular)
                     .borderWidth($r('sys.float.border_medium'))
                     .borderColor(this.form.contactErrorMessage ?
-                      $r('sys.color.warning') :
-                      $r('sys.color.comp_background_primary')
+                      $r('app.color.color_warning') :
+                      $r('app.color.color_bg_card')
                     )
                     .focusable(!this.isSubmitting)
                     .onChange((value: string) => this.form.contact = value)
@@ -208,7 +208,7 @@ struct FeedbackSubmitPage {
                     Text(this.form.contactErrorMessage)
                       .margin({ top: 8 })
                       .padding({ left: 8 })
-                      .fontColor($r('sys.color.warning'))
+                      .fontColor($r('app.color.color_warning'))
                       .fontSize($r('sys.float.Caption_M'))
                       .fontWeight(FontWeight.Regular)
                   }
@@ -238,15 +238,15 @@ struct FeedbackSubmitPage {
                       LoadingProgress()
                         .width(24)
                         .height(24)
-                        .color($r('sys.color.icon_on_primary'))
+                        .color($r('app.color.color_text_primary_contrary'))
                         .margin({ right: 5 })
-                      Text('提交中...')
+                      Text($r('app.string.feedback_action_submitting'))
                         .fontWeight(FontWeight.Medium)
-                        .fontColor($r('sys.color.font_on_primary'))
+                        .fontColor($r('app.color.color_text_primary_contrary'))
                     } else {
-                      Text('提交')
+                      Text($r('app.string.feedback_action_submit'))
                         .fontWeight(FontWeight.Medium)
-                        .fontColor($r('sys.color.font_on_primary'))
+                        .fontColor($r('app.color.color_text_primary_contrary'))
                     }
                   }
                 }
@@ -255,7 +255,7 @@ struct FeedbackSubmitPage {
                 .type(ButtonType.ROUNDED_RECTANGLE)
                 .stateEffect(!this.isSubmitting)
                 .opacity(this.isSubmitting ? 0.4 : 1)
-                .backgroundColor($r('sys.color.multi_color_07'))
+                .backgroundColor($r('app.color.color_brand_primary'))
                 .onClick(async () => {
                   if (this.isSubmitting) {
                     return;
@@ -267,10 +267,10 @@ struct FeedbackSubmitPage {
                   this.isSubmitting = true;
                   const isSuccess: boolean = await Api.submitFeedback(this.form.toSubmitDTO());
                   if (isSuccess) {
-                    this.uiContext.getPromptAction().showToast({ message: '提交成功' });
+                    this.uiContext.getPromptAction().showToast({ message: $r('app.string.feedback_toast_submit_success') });
                     this.navPathStack.replacePathByName(PageName.FeedbackHistory, null);
                   } else {
-                    this.uiContext.getPromptAction().showToast({ message: '提交失败，请稍后重试' });
+                    this.uiContext.getPromptAction().showToast({ message: $r('app.string.feedback_toast_submit_failed') });
                   }
                   this.isSubmitting = false;
                 })
@@ -299,7 +299,7 @@ struct FeedbackSubmitPage {
       }
       .width('100%')
       .height('100%')
-      .backgroundColor($r('sys.color.background_secondary'))
+  .backgroundColor($r('app.color.color_bg_page'))
       .expandSafeArea([SafeAreaType.SYSTEM, SafeAreaType.CUTOUT], [SafeAreaEdge.TOP, SafeAreaEdge.BOTTOM])
     }
     .hideTitleBar(true)
@@ -320,22 +320,22 @@ struct FeedbackSubmitPage {
       Button() {
         SymbolGlyph($r('sys.symbol.chevron_backward'))
           .fontSize(24)
-          .fontColor([$r('sys.color.icon_primary')])
+          .fontColor([$r('app.color.color_text_primary')])
           .fontWeight(FontWeight.Normal)
       }
       .width(40)
       .height(40)
       .margin({ right: 8 })
       .type(ButtonType.Circle)
-      .backgroundColor($r('sys.color.comp_background_tertiary'))
+  .backgroundColor($r('app.color.color_bg_card'))
       .onClick(() => this.navPathStack.pop())
       /**
        * 标题文本
        */
-      Text('意见反馈')
+      Text($r('app.string.page_feedback_title'))
         .layoutWeight(1)
         .fontSize(20)
-        .fontColor($r('sys.color.font_primary'))
+        .fontColor($r('app.color.color_text_primary'))
         .fontWeight(FontWeight.Bold)
         .maxLines(1)
       /**
@@ -344,14 +344,14 @@ struct FeedbackSubmitPage {
       Button() {
         SymbolGlyph($r('sys.symbol.doc_plaintext'))
           .fontSize(24)
-          .fontColor([$r('sys.color.icon_primary')])
+          .fontColor([$r('app.color.color_text_primary')])
           .fontWeight(FontWeight.Normal)
       }
       .width(40)
       .height(40)
       .margin({ left: 8 })
       .type(ButtonType.Circle)
-      .backgroundColor($r('sys.color.comp_background_tertiary'))
+  .backgroundColor($r('app.color.color_bg_card'))
       .onClick(() => this.navPathStack.pushPathByName(PageName.FeedbackHistory, null))
     }
     .width('100%')

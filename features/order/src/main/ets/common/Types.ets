@@ -4,13 +4,14 @@ import {
   OrderButtonStyleMap,
   OrderActionMap,
 } from './Enums';
+import type { ResourceStr } from 'lib_foundation';
 
 /**
  * 订单类型
  */
 export interface OrderType {
   type: OrderTabsMap;
-  label: string;
+  label: ResourceStr;
   statusInfo: OrderStatusInfo[];
 }
 
@@ -28,7 +29,7 @@ export interface OrderStatusInfo {
 export interface OrderAction {
   style: OrderButtonStyleMap;
   actionType: OrderActionMap;
-  label: string;
+  label: ResourceStr;
   enableHide?: boolean;
 }
 

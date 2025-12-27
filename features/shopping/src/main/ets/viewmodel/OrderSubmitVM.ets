@@ -53,8 +53,8 @@ export class OrderSubmitVM {
   @Computed
   get ShippingLabel() {
     return this.shippingIndex === ShippingOption.EXPRESS
-      ? '快递发货'
-      : '到店自提';
+      ? $r('app.string.shipping_express')
+      : $r('app.string.shipping_self_pickup');
   }
 
   @Computed
@@ -114,7 +114,7 @@ export class OrderSubmitVM {
       this.shippingIndex === ShippingOption.EXPRESS &&
         (!this.customerName || !this.customerAddress)
     ) {
-      promptAction.showToast({ message: '请选择地址' });
+      promptAction.showToast({ message: $r('app.string.toast_select_address_first') });
       return;
     }
     this.createOrder();

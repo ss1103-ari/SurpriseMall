@@ -1,5 +1,6 @@
 import { Constants } from '../commons/Constants';
 import { ProductInfo, ProductServiceItem } from '../commons/Types';
+import { resolveResourceToString } from 'lib_foundation';
 
 @ComponentV2
 export struct ProductInfoCard {
@@ -21,11 +22,11 @@ export struct ProductInfoCard {
         if (!this.showPolicyOnly && !this.showExtraOnly) {
           Row() {
           Text() {
-            Span('¥').priceTextStyle();
-            Span(this.productInfo.price).priceTextStyle().fontSize(24);
-            Span(' ').letterSpacing(4);
-            Span('¥').dashPriceTextStyle();
-            Span(this.productInfo.dashPrice).dashPriceTextStyle();
+            Span($r('app.string.symbol_yuan')).priceTextStyle();
+            Span(this.productInfo.price.toString()).priceTextStyle().fontSize(24);
+            Span($r('app.string.symbol_space')).letterSpacing(4);
+            Span($r('app.string.symbol_yuan')).dashPriceTextStyle();
+            Span(this.productInfo.dashPrice.toString()).dashPriceTextStyle();
           }
           .margin({ right: 4 });
 
@@ -77,10 +78,14 @@ export struct ProductInfoCard {
           Column({ space: 8 }) {
             // 顶部一栏：材质 | 类型 | 产地（固定值）
             this.extraMetaBuilder();
-            // 第1行：48小时内发货 | 免运费
-            this.serviceInfoBuilder(this.filterServices(['48小时', '免运费']))
-            // 第2行：运费险 | 7天无理由
-            this.serviceInfoBuilder(this.filterServices(['运费险', '7天']))
+            // 第1行：48小时内发货 | 免运费 (显示logistics的第一项)
+            if (this.productInfo.logistics && this.productInfo.logistics.length > 0) {
+              this.serviceInfoBuilder([this.productInfo.logistics[0]]);
+            }
+            // 第2行：运费险 | 7天无理由 (显示service的第一项)
+            if (this.productInfo.service && this.productInfo.service.length > 0) {
+              this.serviceInfoBuilder([this.productInfo.service[0]]);
+            }
           }
         } else if (this.showServices) {
           // 默认展示全部小字信息（顶部卡片可通过 showServices=false 隐藏）
@@ -93,13 +98,15 @@ export struct ProductInfoCard {
       .padding({ left: 16, right: 16, top: 16, bottom: 16 })
       .backgroundColor(this.bgColor)
       .borderRadius($r('sys.float.corner_radius_level11'))
-      .shadow({ radius: 10, color: '#22000000', offsetX: 0, offsetY: 4 });
+  .shadow({ radius: 10, color: $r('app.color.color_shadow_soft'), offsetX: 0, offsetY: 4 });
     }
   }
 
   filterServices(keywords: string[]): ProductServiceItem[] {
     const all: ProductServiceItem[] = [...(this.productInfo?.logistics ?? []), ...(this.productInfo?.service ?? [])]
-    return all.filter((s: ProductServiceItem) => keywords.some(k => s.content.includes(k)))
+    return all.filter((s: ProductServiceItem): boolean => 
+      keywords.some((k: string): boolean => resolveResourceToString(s.content).includes(k))
+    )
   }
 
   @Builder
@@ -110,8 +117,8 @@ export struct ProductInfoCard {
       // 1) 材质（1/3）
       Row().width('34%') {
         Column({ space: 2 }) {
-          Text('材质').infoTextStyle().fontColor(Constants.FONT_COLOR_LEVEL2)
-          Text('针织').infoTextStyle().fontColor(Constants.FONT_COLOR_LEVEL3)
+          Text($r('app.string.product_meta_material')).infoTextStyle().fontColor(Constants.FONT_COLOR_LEVEL2)
+          Text($r('app.string.product_meta_material_value_knit')).infoTextStyle().fontColor(Constants.FONT_COLOR_LEVEL3)
         }
       }
 
@@ -119,10 +126,10 @@ export struct ProductInfoCard {
       Column() {
         Blank().height(2)
         Row() {
-          Text(' ')
+          Text($r('app.string.symbol_space'))
             .width(1)
             .height(24)
-            .backgroundColor($r('sys.color.comp_divider'))
+            .backgroundColor($r('app.color.color_divider'))
         }
         Blank().height(2)
       }
@@ -130,8 +137,8 @@ export struct ProductInfoCard {
       // 2) 类型（1/3）
       Row().width('33%') {
         Column({ space: 2 }) {
-          Text('类型').infoTextStyle().fontColor(Constants.FONT_COLOR_LEVEL2)
-          Text('女装').infoTextStyle().fontColor(Constants.FONT_COLOR_LEVEL3)
+          Text($r('app.string.product_meta_type')).infoTextStyle().fontColor(Constants.FONT_COLOR_LEVEL2)
+          Text($r('app.string.product_meta_type_value_womenswear')).infoTextStyle().fontColor(Constants.FONT_COLOR_LEVEL3)
         }
       }
 
@@ -139,10 +146,10 @@ export struct ProductInfoCard {
       Column() {
         Blank().height(2)
         Row() {
-          Text(' ')
+          Text($r('app.string.symbol_space'))
             .width(1)
             .height(24)
-            .backgroundColor($r('sys.color.comp_divider'))
+            .backgroundColor($r('app.color.color_divider'))
         }
         Blank().height(2)
       }
@@ -150,8 +157,8 @@ export struct ProductInfoCard {
       // 3) 产地（1/3）
       Row().width('33%') {
         Column({ space: 2 }) {
-          Text('产地').infoTextStyle().fontColor(Constants.FONT_COLOR_LEVEL2)
-          Text('广东').infoTextStyle().fontColor(Constants.FONT_COLOR_LEVEL3)
+          Text($r('app.string.product_meta_origin')).infoTextStyle().fontColor(Constants.FONT_COLOR_LEVEL2)
+          Text($r('app.string.product_meta_origin_value_guangdong')).infoTextStyle().fontColor(Constants.FONT_COLOR_LEVEL3)
         }
       }
     }
@@ -171,7 +178,7 @@ export struct ProductInfoCard {
           Image(services[0].icon)
             .width(14)
             .height(10)
-            .fillColor($r('sys.color.mask_tertiary'))
+            .fillColor($r('app.color.color_icon_tertiary'))
             .margin({ right: 8 });
           Text(services[0].content)
             .infoTextStyle()
@@ -183,10 +190,10 @@ export struct ProductInfoCard {
         Column().margin({ left: 2, right: 2 }) {
           Blank().height(2)
           Row() {
-            Text(' ')
+            Text($r('app.string.symbol_space'))
               .width(1)
               .height(24)
-              .backgroundColor($r('sys.color.comp_divider'))
+              .backgroundColor($r('app.color.color_divider'))
           }
           Blank().height(2)
         }
@@ -196,7 +203,7 @@ export struct ProductInfoCard {
           Image(services[1].icon)
             .width(14)
             .height(10)
-            .fillColor($r('sys.color.mask_tertiary'))
+            .fillColor($r('app.color.color_icon_tertiary'))
             .margin({ right: 8 });
           Text(services[1].content)
             .infoTextStyle()
@@ -214,14 +221,14 @@ export struct ProductInfoCard {
             Image(service.icon)
               .width(14)
               .height(10)
-              .fillColor($r('sys.color.mask_tertiary'))
+              .fillColor($r('app.color.color_icon_tertiary'))
               .margin({ right: 8 });
             Text(service.content)
               .infoTextStyle();
           }
           .width('100%')
           .justifyContent(FlexAlign.Start);
-        }, (item: ProductServiceItem) => item.content);
+        }, (item: ProductServiceItem) => JSON.stringify(item.content));
       }
       .alignItems(HorizontalAlign.Start);
     }
@@ -242,7 +249,7 @@ function dashPriceTextStyle() {
   .fontColor(Constants.FONT_COLOR_LEVEL3)
   .decoration({
     type: TextDecorationType.LineThrough,
-    color: '#66000000',
+    color: $r('app.color.color_text_tertiary'),
   });
 }
 

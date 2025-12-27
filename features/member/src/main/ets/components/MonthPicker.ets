@@ -67,11 +67,11 @@ export struct MonthPicker {
           font: { size: $r('app.float.font_size_14'), weight: FontWeight.Regular },
         })
         .textStyle({
-          color: $r('app.color.font_color_level1'),
+          color: $r('app.color.color_text_primary'),
           font: { size: $r('app.float.font_size_16'), weight: FontWeight.Regular },
         })
         .selectedTextStyle({
-          color: $r('app.color.theme_color'),
+          color: $r('app.color.color_brand_primary'),
           font: {
             size: $r('app.float.font_size_20'),
             weight: FontWeight.Medium,
@@ -81,20 +81,20 @@ export struct MonthPicker {
         .width('100%');
       Blank();
       Row() {
-        Text('取消')
+        Text($r('app.string.action_cancel'))
           .onClick(() => {
             this.handleCancel?.();
           })
-          .fontColor($r('app.color.font_color_level2'))
+          .fontColor($r('app.color.color_text_secondary'))
           .textButtonStyle()
 
         Blank().width(16);
 
-        Text('确定')
+        Text($r('app.string.action_confirm'))
           .onClick(() => {
             this.handleConfirm?.(this.selectedMonth);
           })
-          .fontColor($r('app.color.theme_color'))
+          .fontColor($r('app.color.color_brand_primary'))
           .textButtonStyle()
       }
       .width($r('app.string.size_percent_full'))

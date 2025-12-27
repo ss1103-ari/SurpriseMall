@@ -63,7 +63,7 @@ export struct CategoryPageContent {
     NavDestination() {
       Column() {
         NavTitleBar({
-          title: '分类',
+          title: $r('app.string.tab_category'),
         }) {
           Row() {
             Image($r('app.media.ic_search_filled'))

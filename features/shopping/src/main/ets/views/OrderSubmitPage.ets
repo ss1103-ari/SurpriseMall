@@ -1,4 +1,5 @@
 import { routerStack, Style } from 'lib_foundation';
+import type { ResourceStr } from 'lib_foundation';
 import { ShippingOption } from '../commons/Enums';
 import { OrderSubmitVM } from '../viewmodel/OrderSubmitVM';
 import { ShippingInfoButton } from '../components/ShippingInfoButton';
@@ -27,8 +28,8 @@ export struct OrderSubmitPage {
   build() {
     NavDestination() {
       NavTitleBar({
-        title: '确认订单',
-        titleColor: $r('app.color.font_color_level1_invert'),
+        title: $r('app.string.page_order_submit_title'),
+        titleColor: $r('app.color.color_text_on_primary'),
       })
 
       Scroll() {
@@ -55,9 +56,9 @@ export struct OrderSubmitPage {
         customContentBuilder: () => {
           this.priceDetailPopupBuilder();
         },
-        title: '金额明细',
+        title: $r('app.string.sheet_amount_detail_title'),
       })
-        .backgroundColor(Color.White)
+        .backgroundColor($r('app.color.color_bg_card'))
         .onAreaChange((_ov, nv) => {
           if (nv.globalPosition.y) {
             this.popupMaskHeight = nv.globalPosition.y;
@@ -74,7 +75,10 @@ export struct OrderSubmitPage {
     })
     .hideTitleBar(true)
     .linearGradient({
-      colors: [[0x1A18A999, 0.1], [0x00f1f3f5, 0.5]],
+      colors: [
+        [$r('app.color.color_order_submit_gradient_0'), 0.1],
+        [$r('app.color.color_order_submit_gradient_1'), 0.5],
+      ],
     });
   }
 
@@ -129,9 +133,9 @@ export struct OrderSubmitPage {
           Column() {
             Text(this.vm.SHOP_ADDRESS).addressInfoStyle();
             Text() {
-              Span('预留电话');
-              Span(' ').letterSpacing(2);
-              Span(this.vm.SHOP_PHONE).fontColor('#18A999');
+              Span($r('app.string.label_reserved_phone'));
+              Span($r('app.string.symbol_space')).letterSpacing(2);
+              Span(this.vm.SHOP_PHONE).fontColor($r('app.color.color_brand_secondary'));
             }.customerLabelStyle();
           }
           .layoutWeight(1)
@@ -155,13 +159,13 @@ export struct OrderSubmitPage {
       };
 
       this.infoItemBuilder({
-        label: '配送服务',
+        label: $r('app.string.label_delivery_service'),
         content: this.vm.ShippingLabel,
       });
       this.infoItemBuilder({
-        label: '优惠券',
+        label: $r('app.string.label_coupon'),
         content: '-¥' + this.vm.discountPrice,
-        contentColor: '#18A999',
+        contentColor: $r('app.color.color_brand_secondary'),
         callback: () => {
           Coupons.select({
             totalMoney: this.vm.totalPrice,
@@ -173,11 +177,11 @@ export struct OrderSubmitPage {
         },
       });
       this.infoItemBuilder({
-        label: '订单总金额',
+        label: $r('app.string.label_order_total_amount'),
         content: '¥' + this.vm.finalPrice,
       });
       this.infoItemBuilder({
-        label: '备注',
+        label: $r('app.string.label_remark'),
         content: this.vm.remark,
         callback: () => {
           this.showRemarkSheet = true;
@@ -187,8 +191,8 @@ export struct OrderSubmitPage {
     .containerStyle()
     .bindSheet($$this.showRemarkSheet, this.remarkEditSheet(), {
       height: 400,
-      title: { title: '订单备注' },
-      backgroundColor: Style.BACKGROUND_COLOR,
+      title: { title: $r('app.string.sheet_order_remark_title') },
+      backgroundColor: $r('app.color.color_bg_page'),
       onWillDismiss: (action) => {
         this.vm.remarkCache = '';
         action.dismiss();
@@ -199,11 +203,11 @@ export struct OrderSubmitPage {
   @Builder
   paymentBuilder() {
     Row() {
-      Text('华为支付').formContentStyle().fontSize(16)
+      Text($r('app.string.payment_huawei_pay')).formContentStyle().fontSize(16)
       Blank()
-      Radio({ value: '华为支付', group: 'payment' })
+      Radio({ value: 'huawei_pay', group: 'payment' })
         .checked(true)
-        .radioStyle({ checkedBackgroundColor: '#18A999' })
+        .radioStyle({ checkedBackgroundColor: $r('app.color.color_brand_secondary') })
     }
     .containerStyle();
   }
@@ -214,42 +218,42 @@ export struct OrderSubmitPage {
       Row() {
         Column() {
           Row() {
-            Text('共')
+            Text($r('app.string.label_total_count_prefix'))
               .fontSize(12)
-              .fontColor('#666666');
+              .fontColor($r('app.color.color_text_tertiary'));
             Text(this.vm.totalProductCount.toString())
               .fontSize(14)
-              .fontColor('#18A999')
+              .fontColor($r('app.color.color_brand_secondary'))
               .fontWeight(FontWeight.Medium)
               .margin({ left: 2, right: 2 });
-            Text('件')
+            Text($r('app.string.label_total_count_suffix'))
               .fontSize(12)
-              .fontColor('#666666');
+              .fontColor($r('app.color.color_text_tertiary'));
           }
           .margin({ bottom: 4 });
           
           Text() {
-            Span('合计 ')
+            Span($r('app.string.label_total_inline'))
               .fontSize(13)
-              .fontColor('#333333');
-            Span('¥')
+              .fontColor($r('app.color.color_text_primary'));
+            Span($r('app.string.symbol_yuan'))
               .fontSize(16)
               .fontWeight(FontWeight.Bold)
-              .fontColor('#18A999');
+              .fontColor($r('app.color.color_brand_secondary'));
             Span(this.vm.finalPrice.toString())
               .fontSize(22)
               .fontWeight(FontWeight.Bold)
-              .fontColor('#18A999');
+              .fontColor($r('app.color.color_brand_secondary'));
           };
 
           Row() {
-            Text('明细')
-              .fontColor('#18A999')
+            Text($r('app.string.action_view_detail'))
+              .fontColor($r('app.color.color_brand_secondary'))
               .fontSize(12);
             Image($r('sys.media.ohos_ic_public_arrow_up'))
               .width(14)
               .height(14)
-              .fillColor('#18A999')
+              .fillColor($r('app.color.color_brand_secondary'))
               .margin({ left: 4 });
           }
           .margin({ top: 4 })
@@ -261,14 +265,14 @@ export struct OrderSubmitPage {
         
         Blank();
 
-        Button('提交订单')
+        Button($r('app.string.action_submit_order'))
           .width(140)
           .height(48)
           .fontSize(16)
           .fontWeight(FontWeight.Bold)
-          .backgroundColor('#18A999')
+          .backgroundColor($r('app.color.color_brand_secondary'))
           .borderRadius(24)
-          .shadow({ radius: 16, color: 'rgba(76, 175, 80, 0.3)', offsetX: 0, offsetY: 4 })
+          .shadow({ radius: 16, color: $r('app.color.color_success_bg'), offsetX: 0, offsetY: 4 })
           .onClick(() => {
             this.vm.onSubmit();
           });
@@ -277,7 +281,7 @@ export struct OrderSubmitPage {
       .alignItems(VerticalAlign.Center);
     }
     .width('100%')
-    .backgroundColor('#FFFFFF')
+    .backgroundColor($r('app.color.color_bg_card'))
     .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.BOTTOM])
     .padding({
       top: 12,
@@ -285,14 +289,14 @@ export struct OrderSubmitPage {
       left: 16,
       right: 16,
     })
-    .shadow({ radius: 16, color: 'rgba(0,0,0,0.08)', offsetX: 0, offsetY: -2 });
+    .shadow({ radius: 16, color: $r('app.color.color_overlay_08'), offsetX: 0, offsetY: -2 });
   }
 
   @Builder
   infoItemBuilder($$: InfoBuilderParam) {
     Row() {
       Text($$.label)
-        .fontColor('#666666')
+        .fontColor($r('app.color.color_text_tertiary'))
         .fontSize(14)
         .fontWeight(FontWeight.Medium)
 
@@ -313,29 +317,29 @@ export struct OrderSubmitPage {
     .alignItems(VerticalAlign.Center)
     .width('100%')
     .padding({ top: 14, bottom: 14 })
-    .border({ width: { bottom: 1 }, color: '#F0F0F0' });
+    .border({ width: { bottom: 1 }, color: $r('app.color.color_divider') });
   }
 
   @Builder
   priceDetailPopupBuilder() {
     Column({ space: 14 }) {
-      this.PopupContentItem('商品金额', this.vm.totalDashPrice);
+      this.PopupContentItem($r('app.string.label_goods_amount'), this.vm.totalDashPrice);
       if (this.vm.totalPrice < this.vm.totalDashPrice) {
-        this.PopupContentItem('活动优惠', this.vm.totalDashPrice - this.vm.totalPrice, true);
+        this.PopupContentItem($r('app.string.label_promo_discount'), this.vm.totalDashPrice - this.vm.totalPrice, true);
       }
       if (this.vm.discountPrice) {
-        this.PopupContentItem('优惠券', this.vm.discountPrice, true);
+        this.PopupContentItem($r('app.string.label_coupon'), this.vm.discountPrice, true);
       }
       Row() {
-        Text('合计')
-          .fontColor($r('sys.color.ohos_id_color_text_primary'))
+        Text($r('app.string.label_total'))
+          .fontColor($r('app.color.color_text_primary'))
           .fontWeight(FontWeight.Medium);
 
         Text() {
-          Span('¥').fontSize(12);
+          Span($r('app.string.symbol_yuan')).fontSize(12);
           Span(this.vm.finalPrice.toString());
         }
-        .fontColor('#18A999')
+        .fontColor($r('app.color.color_brand_secondary'))
         .fontWeight(FontWeight.Medium);
       }
       .width('100%')
@@ -343,25 +347,26 @@ export struct OrderSubmitPage {
     }
     .width('100%')
     .alignItems(HorizontalAlign.Start)
-    .backgroundColor($r('sys.color.white'));
+    .backgroundColor($r('app.color.color_bg_card'));
   }
 
   @Builder
-  PopupContentItem(label: string, value: number, isDiscount: boolean = false) {
+  PopupContentItem(label: ResourceStr, value: number, isDiscount: boolean = false) {
     Row() {
       Text(label)
         .fontSize(14)
-        .fontColor($r('sys.color.ohos_id_color_text_tertiary'))
+        .fontColor($r('app.color.color_text_tertiary'))
         .fontWeight(FontWeight.Regular);
 
       Text() {
         if (isDiscount) {
-          Span('-')
+          Span($r('app.string.symbol_minus'))
         }
-        Span(`¥${value}`)
+        Span($r('app.string.symbol_yuan'))
+        Span(value.toString())
       }
       .fontSize(14)
-      .fontColor($r('sys.color.ohos_id_color_text_primary'))
+      .fontColor($r('app.color.color_text_primary'))
       .fontWeight(FontWeight.Medium);
     }
     .width('100%')
@@ -373,11 +378,11 @@ export struct OrderSubmitPage {
     Column() {
       Scroll() {
         Column() {
-          TextArea({ text: this.vm.remark, placeholder: '选填，建议先与商家沟通后再填写' })
+          TextArea({ text: this.vm.remark, placeholder: $r('app.string.remark_placeholder') })
             .width('100%')
             .height(120)
-            .caretColor('#18A999')
-            .fontColor(Style.FONT_COLOR_LEVEL1)
+            .caretColor($r('app.color.color_brand_secondary'))
+            .fontColor($r('app.color.color_text_primary'))
             .fontSize(Style.FONT_SIZE_14)
             .placeholderFont({ size: Style.FONT_SIZE_14 })
             .maxLength(100)
@@ -396,11 +401,11 @@ export struct OrderSubmitPage {
       .edgeEffect(EdgeEffect.Spring)
       .scrollBar(BarState.Off)
 
-      Button('确定')
+      Button($r('app.string.action_confirm'))
         .width('100%')
         .height(40)
         .margin({ bottom: $r('app.string.space_m') })
-        .backgroundColor('#18A999')
+        .backgroundColor($r('app.color.color_brand_secondary'))
         .onClick(() => {
           this.vm.remark = this.vm.remarkCache;
           this.showRemarkSheet = false;
@@ -409,7 +414,7 @@ export struct OrderSubmitPage {
     .width('100%')
     .height('100%')
     .padding(16)
-    .backgroundColor(Style.BACKGROUND_COLOR);
+    .backgroundColor($r('app.color.color_bg_page'));
   }
 }
 
@@ -422,12 +427,12 @@ function arrowStyle() {
 
 @Styles
 function containerStyle() {
-  .backgroundColor('#FFFFFF')
+  .backgroundColor($r('app.color.color_bg_card'))
   .padding(16)
   .borderRadius(16)
   .width('100%')
   .margin({ bottom: 12 })
-  .shadow({ radius: 12, color: 'rgba(0,0,0,0.04)', offsetX: 0, offsetY: 2 });
+  .shadow({ radius: 12, color: $r('app.color.color_overlay_04'), offsetX: 0, offsetY: 2 });
 }
 
 @Extend(Text)
@@ -456,8 +461,8 @@ function formContentStyle(color?: ResourceColor) {
 }
 
 class InfoBuilderParam {
-  label: string = '';
-  content: string = '';
+  label: ResourceStr = '';
+  content: ResourceStr = '';
   contentColor?: ResourceColor;
   callback?: () => void;
 }

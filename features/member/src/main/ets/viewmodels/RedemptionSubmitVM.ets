@@ -1,4 +1,4 @@
-import { routerStack, WindowUtil } from 'lib_foundation';
+import { routerStack, WindowUtil, resolveResourceToString } from 'lib_foundation';
 import { UserApis, UserPointRedemptionSku } from 'lib_network';
 import { getDefaultAddress } from 'module_address_manage';
 
@@ -7,7 +7,7 @@ export class RedemptionSubmitVM {
   @Trace
   customerAddress: string = '';
   @Trace
-  customerName: string = '请填写收件人信息';
+  customerName: string = resolveResourceToString($r('app.string.redemption_placeholder_customer_info'));
   @Trace
   customerPhone: string = '';
   @Trace
@@ -21,7 +21,7 @@ export class RedemptionSubmitVM {
   @Computed
   get displayCustomerInfo() {
     if (!this.customerName && !this.customerPhone) {
-      return '请填写收件人信息'
+      return resolveResourceToString($r('app.string.redemption_placeholder_customer_info'))
     }
     return this.customerName + ' ' + this.customerPhone;
   }
@@ -42,12 +42,12 @@ export class RedemptionSubmitVM {
       return;
     }
     if (!this.customerAddress || !this.customerName || !this.customerPhone) {
-      WindowUtil.toast('请填写正确的收件信息');
+      WindowUtil.toast(resolveResourceToString($r('app.string.toast_redemption_fill_info')))
       return;
     }
     const res = await UserApis.redeemPointsForProducts(this.product)
     if (res.code === 0) {
-      WindowUtil.toast('兑换成功！')
+      WindowUtil.toast(resolveResourceToString($r('app.string.toast_redeem_success')))
       routerStack.pop(1)
     }
   }

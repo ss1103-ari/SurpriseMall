@@ -9,9 +9,10 @@ import {
   AddProductInfo,
 } from '../commons/Model';
 import { MockProductData } from './MockProductData';
+import type { ResourceStr } from 'lib_foundation';
 
-function handleBannerIcon(banner: string): ResourceStr {
-  if (banner.startsWith('app://')) {
+function handleBannerIcon(banner: ResourceStr): ResourceStr {
+  if (typeof banner === 'string' && banner.startsWith('app://')) {
     const imgPath: string = banner.split('/spec/')[1];
     const imgUrl = imgPath.split('.')[0];
     const path: string = 'app.media.' + imgUrl;
@@ -143,16 +144,7 @@ export class CartApi {
   public static addProductToCart(productInfo: AddProductInfo): Promise<string> {
     const cartData = CartApi._getCartData();
     const skuCode = productInfo.productId.replace('product_', 'sku_') + '1';
-    
-    // 转换banner从ResourceStr到string
-    let bannerStr: string = '';
-    if (typeof productInfo.banner === 'string') {
-      bannerStr = productInfo.banner;
-    } else {
-      // 如果是Resource类型，使用默认值
-      bannerStr = 'app://dev/media/spec/mock_pink.jpg';
-    }
-    
+
     // 检查是否已存在
     const card = cartData.cards.find((item) => item.productId === productInfo.productId);
     if (card) {
@@ -164,7 +156,7 @@ export class CartApi {
         skuDesc: '默认规格',
         stock: 10,
         count: productInfo.count || 1,
-        banner: bannerStr,
+        banner: productInfo.banner,
         title: productInfo.title,
         serviceDesc: '运费险｜7天无理由',
         price: productInfo.price,

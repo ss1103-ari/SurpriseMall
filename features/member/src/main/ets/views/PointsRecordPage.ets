@@ -17,13 +17,15 @@ struct PointsRecordPage {
   build() {
     NavDestination() {
       Column() {
-        Text('积分余额').fontColor($r('app.color.font_color_level1')).fontSize($r('app.float.font_size_14'))
+        Text($r('app.string.label_points_balance'))
+          .fontColor($r('app.color.color_text_primary'))
+          .fontSize($r('app.float.font_size_14'))
         Text((this.vm.totalPoints ?? 0).toString()).fontWeight(FontWeight.Bold)
         Column() {
           this.buildRecordHeader()
           this.buildRecordList()
         }
-        .backgroundColor($r('app.color.background_color_white'))
+        .backgroundColor($r('app.color.color_bg_card'))
         .width($r('app.string.size_percent_full'))
         .borderRadius($r('app.float.border_radius_l'))
         .padding($r('app.float.space_m'))
@@ -33,9 +35,9 @@ struct PointsRecordPage {
       .width($r('app.string.size_percent_full'))
       .padding($r('app.float.space_l'))
     }
-    .title('积分记录')
+    .title($r('app.string.page_points_record_title'))
     .linearGradient({
-      colors: [['#33e64566', 0], ['#f1f3f5', 0.3]],
+      colors: [[$r('app.color.color_member_gradient_0'), 0], [$r('app.color.color_member_gradient_1'), 0.3]],
     })
     .onReady(() => {
       this.vm.getPointRecord()
@@ -48,12 +50,12 @@ struct PointsRecordPage {
       Row({ space: 12 }) {
         ForEach([0, 1], (type: number) => {
           Column() {
-            Text(type === UserPointsUsedType.INCOME ? '收入' : '支出')
-              .fontColor(this.vm.selectedType === type ? $r('app.color.theme_color') :
-                $r('app.color.font_color_level2'))
+            Text(type === UserPointsUsedType.INCOME ? $r('app.string.label_income') : $r('app.string.label_expense'))
+              .fontColor(this.vm.selectedType === type ? $r('app.color.color_brand_primary') :
+                $r('app.color.color_text_secondary'))
               .fontSize($r('app.float.font_size_14'))
             Divider()
-              .color($r('app.color.theme_color'))
+              .color($r('app.color.color_brand_primary'))
               .strokeWidth(2)
               .width(20)
               .margin({ top: $r('app.float.space_xs') })
@@ -68,7 +70,7 @@ struct PointsRecordPage {
       Row() {
         Text(this.vm.month)
           .fontSize($r('app.float.font_size_14'))
-          .fontColor($r('app.color.font_color_level1'))
+          .fontColor($r('app.color.color_text_primary'))
         SymbolGlyph($r('sys.symbol.chevron_down'))
       }
       .onClick(() => {
@@ -81,7 +83,7 @@ struct PointsRecordPage {
     .bindSheet($$this.vm.showMonthPicker, this.buildMonthPicker(), {
       height: 360,
       preferType: SheetType.CENTER,
-      title: { title: '选择月份' },
+      title: { title: $r('app.string.member_select_month_sheet_title') },
     });
   }
 
@@ -93,17 +95,17 @@ struct PointsRecordPage {
           Column({ space: 12 }) {
             Text(record.label)
               .fontSize($r('app.float.font_size_14'))
-              .fontColor($r('app.color.font_color_level1'))
+              .fontColor($r('app.color.color_text_primary'))
             Row() {
               Text(Formatter.formatFullDate(new Date(record.time)))
                 .fontSize($r('app.float.font_size_12'))
-                .fontColor($r('app.color.font_color_level2'))
+                .fontColor($r('app.color.color_text_secondary'))
               Text() {
                 Span(record.points > 0 ? '+' : '')
                 Span(record.points.toString())
               }
               .fontSize($r('app.float.font_size_14'))
-              .fontColor($r('app.color.theme_color'))
+              .fontColor($r('app.color.color_brand_primary'))
             }
             .width($r('app.string.size_percent_full'))
             .justifyContent(FlexAlign.SpaceBetween)
@@ -112,15 +114,15 @@ struct PointsRecordPage {
           .alignItems(HorizontalAlign.Start)
 
         }
-      }, (record: UserPointsRecordItem) => record.type + record.label)
+      }, (record: UserPointsRecordItem) => record.type + '_' + record.label)
     }
     .divider({ strokeWidth: 1 })
 
     Divider()
       .margin({ top: $r('app.float.space_l'), bottom: $r('app.float.space_l') })
-    Text('积分明细仅供参考，实际累计积分以账户积分余额为准')
+    Text($r('app.string.points_record_disclaimer'))
       .fontSize($r('app.float.font_size_10'))
-      .fontColor($r('app.color.font_color_level3'))
+      .fontColor($r('app.color.color_text_tertiary'))
   }
 
   @Builder

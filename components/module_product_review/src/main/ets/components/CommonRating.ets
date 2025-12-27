@@ -1,5 +1,6 @@
 import { MyRatingStyle } from 'module_ui_base';
 import { Constants } from '../commons/Constants';
+import type { ResourceStr } from 'lib_foundation';
 
 @ComponentV2
 export struct CommonRating {
@@ -10,7 +11,7 @@ export struct CommonRating {
   @Param
   starSize: number = 20
   @Param
-  label: string = '';
+  label: ResourceStr = '';
   @Event
   handleChange: (rating: number) => void
 

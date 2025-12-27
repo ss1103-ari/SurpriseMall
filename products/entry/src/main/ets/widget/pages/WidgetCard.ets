@@ -32,10 +32,10 @@ struct WidgetCard {
           .height(30)
           .objectFit(ImageFit.Contain)
           .margin({ left: 16, right: 16 })
-        Text('综合商城')
+        Text($r('app.string.widget_mall_title'))
           .fontSize($r('app.float.font_size_16'))
           .fontWeight(FontWeight.Medium)
-          .fontColor($r('sys.color.font_primary'))
+          .fontColor($r('app.color.color_text_primary'))
       }
       .height(this.fullHeightPercent)
       .justifyContent(FlexAlign.Start)

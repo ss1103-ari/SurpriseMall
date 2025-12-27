@@ -1,7 +1,7 @@
 import { ShareType } from './Enums';
 
 export interface ShareItem {
-  label: string;
+  label: ResourceStr;
   type: ShareType;
   icon: ResourceStr;
 }

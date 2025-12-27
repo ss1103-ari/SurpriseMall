@@ -5,6 +5,7 @@ import {
   RouterMap,
   routerStack,
   WindowUtil,
+  resolveResourceToString,
 } from 'lib_foundation'
 import { PreOrderInfoReq, ProductApis, ProductCardItem } from 'lib_network'
 import { CommonSymbol, NavTitleBar } from 'lib_widget'
@@ -46,13 +47,13 @@ export struct ProductSwiperPage {
   }
 
   @Computed
-  get productResource() {
+  get productResource(): ProductResource | undefined {
     if (!this.curProduct) {
       return undefined
     }
     const resource: ProductResource = {
       image: this.curProduct.banner,
-      title: this.curProduct.title,
+      title: resolveResourceToString(this.curProduct.title),
       price: this.curProduct.price,
       url: `http://test/${this.curProduct.productId}`,
     }
@@ -72,7 +73,7 @@ export struct ProductSwiperPage {
             }, (card: ProductCardItem) => card.productId)
           }
           .cachedCount(3)
-          .backgroundColor($r('app.color.background_color_grey'))
+          .backgroundColor($r('app.color.color_bg_page'))
           .layoutWeight(1)
           .vertical(true)
           .autoPlay(false)
@@ -108,7 +109,7 @@ export struct ProductSwiperPage {
   @Builder
   buildHeader() {
     NavTitleBar({
-      title: '推荐商品',
+      title: $r('app.string.page_product_swiper_title'),
     }) {
       Row({ space: 8 }) {
         CommonSymbol({ src: $r('sys.symbol.cart') })
@@ -144,22 +145,22 @@ export struct ProductSwiperPage {
             param: card.productId,
           })
         })
-        .backgroundColor($r('app.color.background_color_grey'))
+  .backgroundColor($r('app.color.color_bg_page'))
 
       Column() {
         Row() {
           Text(card.title)
-            .fontColor($r('app.color.font_color_level1'))
+            .fontColor($r('app.color.color_text_primary'))
             .margin({ right: $r('app.float.space_m') })
             .layoutWeight(1)
             .maxLines(1)
             .textOverflow({ overflow: TextOverflow.Ellipsis })
           Row() {
-            Text('详情')
-              .fontColor($r('sys.color.icon_emphasize'))
+            Text($r('app.string.action_detail'))
+              .fontColor($r('app.color.color_brand_primary'))
               .margin({ right: $r('app.float.space_xs') })
             SymbolGlyph($r('sys.symbol.chevron_right'))
-              .fontColor([$r('sys.color.icon_emphasize')])
+              .fontColor([$r('app.color.color_brand_primary')])
               .width(12)
               .height(24)
               .fontSize(24)
@@ -177,17 +178,17 @@ export struct ProductSwiperPage {
 
         Row() {
           Text() {
-            Span('¥')
+            Span($r('app.string.symbol_currency_yuan'))
               .fontSize($r('app.float.font_size_12'))
-              .fontColor($r('app.color.theme_color'))
+              .fontColor($r('app.color.color_brand_primary'))
             Span(card.price.toString())
               .fontSize($r('app.float.font_size_24'))
-              .fontColor($r('app.color.theme_color'))
+              .fontColor($r('app.color.color_brand_primary'))
               .fontWeight(FontWeight.Medium)
 
-            Span(' ').letterSpacing(2)
+            Span($r('app.string.symbol_space')).letterSpacing(2)
             if (card.dashPrice) {
-              Span('¥')
+              Span($r('app.string.symbol_currency_yuan'))
                 .fontSize($r('app.float.font_size_12'))
                 .decoration({ type: TextDecorationType.LineThrough })
               Span(card.dashPrice.toString())
@@ -195,38 +196,41 @@ export struct ProductSwiperPage {
                 .decoration({ type: TextDecorationType.LineThrough })
             }
           }
-          .fontColor($r('app.color.font_color_level2'))
+          .fontColor($r('app.color.color_text_secondary'))
           .layoutWeight(1)
 
-          Text(`已售${card.sales}+`)
-            .fontColor($r('app.color.font_color_level2'))
-            .fontSize($r('app.float.font_size_14'))
+          Text() {
+            Span($r('app.string.label_sold_prefix'))
+            Span(card.sales.toString() + '+')
+          }
+          .fontColor($r('app.color.color_text_secondary'))
+          .fontSize($r('app.float.font_size_14'))
         }
         .width($r('app.string.size_percent_full'))
         .margin({ bottom: $r('app.float.space_m') })
 
         Row({ space: 12 }) {
-          Text('全场包邮')
+          Text($r('app.string.product_service_free_shipping'))
             .fontSize(12)
-            .fontColor($r('app.color.font_color_level3'))
+            .fontColor($r('app.color.color_text_tertiary'))
 
-          Text('退货包运费')
+          Text($r('app.string.product_service_return_shipping'))
             .fontSize(12)
-            .fontColor($r('app.color.font_color_level3'))
+            .fontColor($r('app.color.color_text_tertiary'))
 
-          Text('7天无理由')
+          Text($r('app.string.product_service_seven_day_return'))
             .fontSize(12)
-            .fontColor($r('app.color.font_color_level3'))
+            .fontColor($r('app.color.color_text_tertiary'))
         }
         .width($r('app.string.size_percent_full'))
         .margin({ bottom: $r('app.float.space_m') })
 
         Row() {
-          Button('加入购物车')
+          Button($r('app.string.action_add_to_cart'))
             .bottomButtonStyle()
-            .borderColor($r('app.color.background_color_grey_light'))
-            .fontColor($r('app.color.theme_color'))
-            .backgroundColor($r('app.color.background_color_grey_light'))
+            .borderColor($r('app.color.color_bg_page'))
+            .fontColor($r('app.color.color_brand_primary'))
+            .backgroundColor($r('app.color.color_bg_page'))
             .borderRadius({
               topLeft: $r('sys.float.corner_radius_level10'),
               bottomLeft: $r('sys.float.corner_radius_level10'),
@@ -239,10 +243,10 @@ export struct ProductSwiperPage {
               this.util.handleButtonClick(ProductOperationType.ADD_TO_CART, true)
             });
 
-          Button('立即购买')
+          Button($r('app.string.action_buy_now'))
             .bottomButtonStyle()
-            .borderColor($r('app.color.theme_color'))
-            .backgroundColor($r('app.color.theme_color'))
+            .borderColor($r('app.color.color_brand_primary'))
+            .backgroundColor($r('app.color.color_brand_primary'))
             .borderRadius({
               topLeft: 0,
               bottomLeft: 0,
@@ -259,14 +263,14 @@ export struct ProductSwiperPage {
         .justifyContent(FlexAlign.End)
       }
       .alignItems(HorizontalAlign.Start)
-      .backgroundColor($r('app.color.background_color_white'))
+      .backgroundColor($r('app.color.color_bg_card'))
       .padding({
         left: $r('app.float.space_l'),
         right: $r('app.float.space_l'),
         bottom: 24,
       })
     }
-    .backgroundColor($r('app.color.background_color_white'))
+    .backgroundColor($r('app.color.color_bg_card'))
   }
 
   initUtil() {
@@ -278,7 +282,7 @@ export struct ProductSwiperPage {
           const newCartData = await CartApi.getCartData()
           iData.global.cartVersion = newCartData.version;
           iData.global.cartTotal = newCartData.total;
-          WindowUtil.toast('成功加入购物车');
+          WindowUtil.toast(resolveResourceToString($r('app.string.toast_add_to_cart_success')))
         });
       },
       handlePayNow: (skuCode, count) => {

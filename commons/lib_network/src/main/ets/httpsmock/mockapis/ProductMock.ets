@@ -4,6 +4,7 @@ import { AxiosRequestConfig, HttpStatusCode } from '@ohos/axios';
 import { RequestUrlMap } from '../../constants/Enums';
 import { ProductListReq } from '../../types/RequestTypes';
 import { BaseResponse } from '../../types/responses/BaseResponse';
+import { resolveResourceToString } from 'lib_foundation';
 import {
   ProductCardItem,
   ProductCollectStatusResp,
@@ -179,9 +180,11 @@ export class ProductMockApis {
 
     // 根据关键字过滤
     if (keyword) {
-      filteredList = filteredList.filter((item) =>
-      item.title.includes(keyword),
-      );
+      const keywordLower = keyword.toLowerCase();
+      filteredList = filteredList.filter((item) => {
+        const titleStr = resolveResourceToString(item.title).toLowerCase();
+        return titleStr.includes(keywordLower);
+      });
     }
 
     // 根据筛选条件过滤
@@ -192,7 +195,7 @@ export class ProductMockApis {
             return true;
           }
           if (filter.id === 'size') {
-            return item.summary.size.some((size)=>filter.value.includes(size));
+            return item.summary.size.some((size: string | Resource)=>filter.value.includes(resolveResourceToString(size)));
           }
           if (filter.id === 'price') {
             const prices = filter.value[0].split('-').map((item) => Number(item));

@@ -207,7 +207,7 @@ export struct ProductCategory {
         .constraintSize({ maxWidth: 240 })
         .height('100%')
         .borderWidth({ right: 1 })
-        .borderColor($r('app.color.background_color_grey'));
+  .borderColor($r('app.color.color_divider'));
 
         Column() {
           if (this.curSubCategoryList.length) {
@@ -224,9 +224,9 @@ export struct ProductCategory {
               Image($r('app.media.ic_search_empty'))
                 .width(120)
                 .height(120);
-              Text('暂无数据')
+              Text($r('app.string.empty_data'))
                 .fontSize($r('app.string.font_size_12'))
-                .fontColor($r('app.color.font_color_level2'));
+                .fontColor($r('app.color.color_text_secondary'));
             }
             .layoutWeight(1)
             .justifyContent(FlexAlign.Center)
@@ -261,7 +261,7 @@ export struct ProductCategory {
       Text(item.label)
         .maxLines(1)
         .textOverflow({ overflow: TextOverflow.Ellipsis })
-        .fontColor(index === this.curIndex ? $r('app.color.theme_color') : $r('app.color.font_color_level2'))
+        .fontColor(index === this.curIndex ? $r('app.color.color_brand_primary') : $r('app.color.color_text_secondary'))
         .fontWeight(index === this.curIndex ? FontWeight.Medium : FontWeight.Regular)
         .fontSize(12);
     }
@@ -284,10 +284,10 @@ export struct ProductCategory {
           items: this.curSubCategoryList,
           itemStyle: {
             size: ChipSize.SMALL,
-            backgroundColor: $r('sys.color.ohos_id_color_button_normal'),
-            fontColor: $r('sys.color.ohos_id_color_text_primary'),
-            selectedBackgroundColor: $r('app.color.theme_color'),
-            selectedFontColor: $r('sys.color.ohos_id_color_text_primary_contrary'),
+            backgroundColor: $r('app.color.color_bg_page'),
+            fontColor: $r('app.color.color_text_primary'),
+            selectedBackgroundColor: $r('app.color.color_brand_primary'),
+            selectedFontColor: $r('app.color.color_text_primary_contrary'),
           },
           selectedIndexes: [this.curSubIndex],
           multiple: false,
@@ -306,13 +306,13 @@ export struct ProductCategory {
               .width(16)
               .height(16)
               .fillColor(this.viewMode === ViewMode.GRID ?
-              $r('app.color.theme_color') : $r('app.color.font_color_level3'))
+              $r('app.color.color_brand_primary') : $r('app.color.color_text_tertiary'))
           }
           .width(32)
           .height(32)
           .type(ButtonType.Normal)
           .backgroundColor(this.viewMode === ViewMode.GRID ?
-          $r('app.color.background_color_grey') : Color.Transparent)
+          $r('app.color.color_bg_page') : Color.Transparent)
           .onClick(() => {
             this.viewMode = ViewMode.GRID
           })
@@ -322,13 +322,13 @@ export struct ProductCategory {
               .width(16)
               .height(16)
               .fillColor(this.viewMode === ViewMode.LIST ?
-              $r('app.color.theme_color') : $r('app.color.font_color_level3'))
+              $r('app.color.color_brand_primary') : $r('app.color.color_text_tertiary'))
           }
           .width(32)
           .height(32)
           .type(ButtonType.Normal)
           .backgroundColor(this.viewMode === ViewMode.LIST ?
-          $r('app.color.background_color_grey') : Color.Transparent)
+          $r('app.color.color_bg_page') : Color.Transparent)
           .onClick(() => {
             this.viewMode = ViewMode.LIST
           })
@@ -337,7 +337,7 @@ export struct ProductCategory {
       .width('100%')
 
       Text(this.curSubCategoryList[this.curSubIndex]?.label?.text ?? '')
-        .fontColor($r('app.color.font_color_level1'))
+        .fontColor($r('app.color.color_text_primary'))
         .fontSize($r('app.string.font_size_14'))
         .fontWeight(FontWeight.Bold)
         .margin({
@@ -403,22 +403,25 @@ export struct ProductCategory {
         .maxLines(2)
         .textOverflow({ overflow: TextOverflow.Ellipsis })
         .fontSize(12)
-        .fontColor($r('app.color.font_color_level1'))
+        .fontColor($r('app.color.color_text_primary'))
         .margin({ top: 8 });
 
       Row() {
         Blank();
 
-        Text('⭐ ' + (item.rating ?? 0))
-          .fontSize(12)
-          .fontColor($r('app.color.font_color_level2'));
+        Text() {
+          Span($r('app.string.symbol_check'))
+          Span(' ' + (item.rating ?? 0).toString())
+        }
+        .fontSize(12)
+        .fontColor($r('app.color.color_text_secondary'));
       }
       .width('100%')
       .margin({ top: 4 });
     }
     .width('100%')
     .padding(8)
-    .backgroundColor($r('app.color.background_color_white'))
+    .backgroundColor($r('app.color.color_bg_card'))
     .borderRadius(8)
     .onClick(() => {
       this.handleClickCard?.(item);
@@ -439,25 +442,31 @@ export struct ProductCategory {
           .maxLines(2)
           .textOverflow({ overflow: TextOverflow.Ellipsis })
           .fontSize(14)
-          .fontColor($r('app.color.font_color_level1'))
+          .fontColor($r('app.color.color_text_primary'))
           .fontWeight(FontWeight.Medium);
 
         Row({ space: 4 }) {
-          Text('⭐ ' + (item.rating ?? 0))
-            .fontSize(12)
-            .fontColor($r('app.color.font_color_level2'));
+          Text() {
+            Span($r('app.string.symbol_check'))
+            Span(' ' + (item.rating ?? 0).toString())
+          }
+          .fontSize(12)
+          .fontColor($r('app.color.color_text_secondary'));
 
           if (item.ratingCount) {
-            Text('(' + item.ratingCount + ')')
+            Text(`(${item.ratingCount})`)
               .fontSize(11)
-              .fontColor($r('app.color.font_color_level3'));
+              .fontColor($r('app.color.color_text_tertiary'));
           }
         };
 
         if (item.sales) {
-          Text('已售 ' + item.sales)
-            .fontSize(12)
-            .fontColor($r('app.color.font_color_level3'));
+          Text() {
+            Span($r('app.string.label_sold_prefix'))
+            Span(item.sales.toString())
+          }
+          .fontSize(12)
+          .fontColor($r('app.color.color_text_tertiary'));
         }
       }
       .layoutWeight(1)
@@ -466,7 +475,7 @@ export struct ProductCategory {
     }
     .width('100%')
     .padding(12)
-    .backgroundColor($r('app.color.background_color_white'))
+    .backgroundColor($r('app.color.color_bg_card'))
     .borderRadius(8)
     .onClick(() => {
       this.handleClickCard?.(item);

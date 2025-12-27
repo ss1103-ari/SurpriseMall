@@ -6,6 +6,7 @@ import {
   ScenarioStatus,
   VerificationStatus,
 } from '../types/Types';
+import type { ResourceStr } from 'lib_foundation';
 
 /**
  * 获取优惠减免金额
@@ -26,14 +27,14 @@ export function getReduceAmount(coupon: CouponItem, orderMoney: number) {
 /**
  * 获取减免方式说明
  */
-export function getReduceDesc(coupon: CouponItem) {
+export function getReduceDesc(coupon: CouponItem): ResourceStr {
   switch (coupon.amountRule.discountType) {
     case ReductionTypes.FULL_REDUCTION:
-      return '消费金额达到指定标准,即可享受减免';
+      return $r('app.string.coupon_reduce_desc_full_reduction');
     case ReductionTypes.DIRECT_REDUCTION:
-      return '消费者直接享受相应减免';
+      return $r('app.string.coupon_reduce_desc_direct_reduction');
     case ReductionTypes.DISCOUNT_REDUCTION:
-      return '按指定折扣享受相应减免';
+      return $r('app.string.coupon_reduce_desc_discount_reduction');
     default:
       return '';
   }
@@ -42,22 +43,22 @@ export function getReduceDesc(coupon: CouponItem) {
 /**
  * 获取距离优惠日天数
  */
-export function getReduceDays(coupon: CouponItem) {
+export function getReduceDays(coupon: CouponItem): ResourceStr {
   const currentDate = new Date();
   const targetDate = new Date(coupon.startTime);
   const timeDifference = targetDate.getTime() - currentDate.getTime();
   const daysDifference = Math.ceil(timeDifference / (1000 * 3600 * 24));
   if (daysDifference < 7) {
-    return `${daysDifference} 天`;
+    return $r('app.string.time_unit_days', daysDifference);
   } else if (daysDifference < 30) {
     const weeks = Math.floor(daysDifference / 7);
-    return `${weeks} 周`;
+    return $r('app.string.time_unit_weeks', weeks);
   } else if (daysDifference < 365) {
     const months = Math.floor(daysDifference / 30);
-    return `${months} 月`;
+    return $r('app.string.time_unit_months', months);
   } else {
     const years = Math.floor(daysDifference / 365);
-    return `${years} 年`;
+    return $r('app.string.time_unit_years', years);
   }
 }
 

@@ -42,7 +42,7 @@ struct PrivacyPreview {
           .geolocationAccess(false)
           .darkMode(this.mode)
           .forceDarkAccess(true)
-          .backgroundColor($r('sys.color.background_secondary'))
+      .backgroundColor($r('app.color.color_bg_page'))
           .layoutWeight(1)
           .verticalScrollBarAccess(false)
           .horizontalScrollBarAccess(false)
@@ -56,7 +56,7 @@ struct PrivacyPreview {
         bottom: $r('app.string.space_l'),
       })
     }
-    .backgroundColor($r('sys.color.background_secondary'))
+    .backgroundColor($r('app.color.color_bg_page'))
     .onReady((context) => {
       const param =
         context.pathStack.getParamByName(PrivacyAgreementRouterMap.PRIVACY_PREVIEW) as ResourceStr[] | undefined

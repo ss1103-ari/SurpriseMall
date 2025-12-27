@@ -5,13 +5,14 @@ import {
 } from '../https/MockData';
 import { ProductOperationType } from './Enums';
 import { ProductInfo, ProductReviewItem, ProductSaleOptions } from './Types';
+import type { ResourceStr } from 'lib_foundation';
 
 @ObservedV2
 export class SpecViewModel {
   @Trace specKey: string;
-  @Trace label: string;
+  @Trace label: ResourceStr;
   @Trace id: string;
-  @Trace value: string;
+  @Trace value: ResourceStr;
   @Trace image?: ResourceStr;
   @Trace isOutOfStock: boolean;
   @Trace isSelected: boolean;
@@ -19,9 +20,9 @@ export class SpecViewModel {
 
   constructor(
     specKey: string,
-    label: string,
+    label: ResourceStr,
     id: string,
-    value: string,
+    value: ResourceStr,
     isOutOfStock: boolean,
     isSelected: boolean,
   ) {

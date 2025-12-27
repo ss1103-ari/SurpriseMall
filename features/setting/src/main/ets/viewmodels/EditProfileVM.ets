@@ -34,7 +34,7 @@ export class EditProfileVM {
     error: BusinessError,
     data: functionalButtonComponentManager.ChooseAvatarResult,
   ) {
-    promptAction.showToast({ message: '当前版本暂不支持修改头像' });
+    promptAction.showToast({ message: $r('app.string.toast_avatar_not_supported') });
     return;
   }
 

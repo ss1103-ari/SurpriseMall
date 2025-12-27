@@ -72,7 +72,7 @@ export struct OrderExpressInfoPage {
       }
       this.showExpress = false
     })
-    .title('物流详情')
+    .title($r('app.string.page_logistics_detail_title'))
 
   }
 
@@ -88,7 +88,7 @@ export struct OrderExpressInfoPage {
               top: 12,
               bottom: 16,
             })
-          Text('复制')
+          Text($r('app.string.action_copy'))
             .fontSize($r('app.float.font_size_10'))
             .borderWidth(1)
             .borderColor($r('app.color.theme_color'))
@@ -118,14 +118,14 @@ export struct OrderExpressInfoPage {
                   .width(12)
                   .height(12)
                   .fill(index === 0 ? $r('app.color.theme_color') : $r('app.color.background_color_white'))
-                  .stroke(index === 0 ? $r('app.color.theme_color') : $r('sys.color.comp_divider'))
+                  .stroke(index === 0 ? $r('app.color.theme_color') : $r('app.color.color_divider'))
 
                 if (index !== this.vm.orderItem!.logisticInfo.length - 1) {
                   Column()
                     .width(2)
                     .height(48)
                     .borderWidth({ right: 1 })
-                    .borderColor($r('sys.color.comp_divider'))
+                    .borderColor($r('app.color.color_divider'))
                     .borderStyle(BorderStyle.Dashed)
                     .margin({ left: -1 })
                 }
@@ -136,7 +136,7 @@ export struct OrderExpressInfoPage {
                   Text(OrderUtil.getLogisticStatusLabel(node.status))
                     .fontSize(14)
                     .fontWeight(FontWeight.Medium)
-                    .fontColor(index === 0 ? $r('app.color.theme_color') : $r('sys.color.font_primary'))
+                    .fontColor(index === 0 ? $r('app.color.theme_color') : $r('app.color.color_text_primary'))
                     .margin({ right: 12 })
                   Text(node.time)
                     .fontSize(12)
@@ -186,7 +186,7 @@ export struct OrderExpressInfoPage {
         Text(name)
           .fontSize(14)
           .fontWeight(FontWeight.Regular)
-          .fontColor($r('sys.color.font_primary'))
+          .fontColor($r('app.color.color_text_primary'))
       }
       .width(56)
       .height('100%')

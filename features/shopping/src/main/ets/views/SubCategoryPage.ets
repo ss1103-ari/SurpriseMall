@@ -1,4 +1,4 @@
-import { RouterMap, routerStack, Style, LazyDataSource } from 'lib_foundation';
+import { RouterMap, routerStack, Style, LazyDataSource, resolveResourceToString } from 'lib_foundation';
 import { FilterSelectionItem, ProductSummaryItem, ProductApis } from 'lib_network';
 import { ProductCardItem } from 'lib_network/src/main/ets/types/responses/ProductResponse';
 import { SortTypeMap } from '../commons/Enums';
@@ -90,7 +90,7 @@ export function buildSubCategoryPage() {
 @ComponentV2
 export struct SubCategoryPage {
   @Local
-  title: string = ''
+  title: ResourceStr = ''
   @Local
   curCategoryId: string = ''
   @Local
@@ -166,7 +166,7 @@ export struct SubCategoryPage {
   convertToCompareItem(item: ProductCardItem): CompareProductItem {
     const compareItem: CompareProductItem = {
       id: item.productId,
-      title: item.title,
+      title: resolveResourceToString(item.title),
       banner: item.banner,
       price: item.price,
       dashPrice: item.dashPrice
@@ -174,15 +174,15 @@ export struct SubCategoryPage {
     return compareItem;
   }
 
-  // 价格筛选相关方法（独立功能）
-  private getPriceFilterText(): string {
+  // 价格筛选相关方法(独立功能)
+  private getPriceFilterText(): ResourceStr {
     if (this.currentPriceRange.min === 0 && this.currentPriceRange.max === 0) {
-      return '价格';
+      return $r('app.string.filter_price');
     }
     if (this.currentPriceRange.max === 999999) {
-      return `¥${this.currentPriceRange.min}+`;
+      return resolveResourceToString($r('app.string.symbol_yuan')) + this.currentPriceRange.min + '+';
     }
-    return `¥${this.currentPriceRange.min}-${this.currentPriceRange.max}`;
+    return resolveResourceToString($r('app.string.symbol_yuan')) + this.currentPriceRange.min + '-' + this.currentPriceRange.max;
   }
 
   private hasPriceFilter(): boolean {
@@ -248,13 +248,17 @@ export struct SubCategoryPage {
     console.info(`[购物车更新] total: ${newCartData.total}, cards: ${newCartData.cards.length}`);
 
     if (successCount > 0) {
-      promptAction.showToast({ 
+      const messageKey = failCount > 0 
+        ? 'app.string.toast_add_cart_partial_success' 
+        : 'app.string.toast_add_cart_multiple_success';
+      
+      /* /* promptAction.showToast({ 
         message: failCount > 0 
-          ? `成功加入${successCount}件，${failCount}件失败` 
-          : `成功加入${successCount}件商品到购物车` 
-      });
+          ? resolveResourceToString($r(messageKey, successCount, failCount))
+          : resolveResourceToString($r(messageKey, successCount))
+      }); */ */
     } else {
-      promptAction.showToast({ message: '加入购物车失败，请重试' });
+      promptAction.showToast({ message: $r('app.string.toast_add_cart_failed') });
     }
     
     // 清空对比列表并关闭弹窗
@@ -280,9 +284,9 @@ export struct SubCategoryPage {
               .height(32)
               .padding({ left: 12, right: 12 })
               .type(ButtonType.Normal)
-              .backgroundColor(this.hasPriceFilter() ? $r('app.color.theme_color') : $r('app.color.background_color_grey'))
+              .backgroundColor(this.hasPriceFilter() ? $r('app.color.color_brand_primary') : $r('app.color.color_bg_page'))
               .fontColor(this.hasPriceFilter() ?
-              $r('sys.color.ohos_id_color_text_primary_contrary') : $r('app.color.font_color_level1'))
+              $r('app.color.color_on_brand_primary') : $r('app.color.color_text_primary'))
               .margin({ left: 8 })
               .onClick(() => {
                 // 关闭对比弹窗，打开价格筛选
@@ -293,14 +297,14 @@ export struct SubCategoryPage {
               })
 
             // 多选对比按钮
-            Button(this.compareMode ? '取消' : '多选对比')
+            Button(this.compareMode ? $r('app.string.action_cancel') : $r('app.string.action_multi_select_compare'))
               .fontSize(14)
               .height(32)
               .padding({ left: 12, right: 12 })
               .type(ButtonType.Normal)
-              .backgroundColor(this.compareMode ? $r('app.color.theme_color') : $r('app.color.background_color_grey'))
+              .backgroundColor(this.compareMode ? $r('app.color.color_brand_primary') : $r('app.color.color_bg_page'))
               .fontColor(this.compareMode ?
-              $r('sys.color.ohos_id_color_text_primary_contrary') : $r('app.color.font_color_level1'))
+              $r('app.color.color_on_brand_primary') : $r('app.color.color_text_primary'))
               .onClick(() => {
                 this.compareMode = !this.compareMode
                 if (!this.compareMode) {
@@ -310,7 +314,7 @@ export struct SubCategoryPage {
           }
           .width($r('app.string.size_percent_full'))
           .padding($r('app.float.space_m'))
-          .backgroundColor($r('app.color.background_color_white'))
+          .backgroundColor($r('app.color.color_bg_card'))
 
           Column() {
             if (this.isLoading && this.dataList.isEmpty()) {
@@ -323,9 +327,9 @@ export struct SubCategoryPage {
                 Image($r('app.media.ic_search_empty'))
                   .width(120)
                   .height(120)
-                Text('暂无商品')
+                Text($r('app.string.empty_product_list'))
                   .fontSize(14)
-                  .fontColor($r('app.color.font_color_level2'))
+                  .fontColor($r('app.color.color_text_secondary'))
               }
               .width('100%')
               .justifyContent(FlexAlign.Center)
@@ -416,12 +420,12 @@ export struct SubCategoryPage {
       }
       .width('90%')
       .borderRadius(16)
-      .backgroundColor($r('app.color.background_color_white'))
+      .backgroundColor($r('app.color.color_bg_card'))
       .padding(16)
     }
     .width('100%')
     .height('100%')
-    .backgroundColor('rgba(0,0,0,0.5)')
+    .backgroundColor($r('app.color.color_mask_50'))
     .justifyContent(FlexAlign.Center)
     .onClick(() => {
       this.showPriceFilter = false
@@ -435,7 +439,7 @@ export struct SubCategoryPage {
       Column()
         .width('100%')
         .layoutWeight(1)
-        .backgroundColor('rgba(0,0,0,0.5)')
+        .backgroundColor($r('app.color.color_mask_50'))
         .onClick(() => {
           this.showCompareSheet = false
         })
@@ -446,7 +450,7 @@ export struct SubCategoryPage {
       }
       .width('100%')
       .height('60%')
-      .backgroundColor($r('app.color.background_color_white'))
+      .backgroundColor($r('app.color.color_bg_card'))
       .borderRadius({ topLeft: 16, topRight: 16 })
     }
     .width('100%')
@@ -475,27 +479,28 @@ export struct SubCategoryPage {
 
         Column({ space: 8 }) {
           Text(item.title)
-            .fontColor($r('app.color.font_color_level1'))
+            .fontColor($r('app.color.color_text_primary'))
             .fontWeight(FontWeight.Medium)
             .fontSize(12)
             .maxLines(2)
             .textOverflow({ overflow: TextOverflow.Ellipsis })
 
           Text() {
-            Span('¥')
+            Span($r('app.string.symbol_yuan'))
             Span(item.price.toString()).fontSize(16)
             if (item.dashPrice) {
-              Span(' ').letterSpacing(2)
-              Span('¥' + item.dashPrice)
-                .fontColor($r('app.color.font_color_level3'))
+              Span($r('app.string.symbol_space')).letterSpacing(2)
+              Span($r('app.string.symbol_yuan'))
+              Span(item.dashPrice.toString())
+                .fontColor($r('app.color.color_text_tertiary'))
                 .decoration({
                   type: TextDecorationType.LineThrough,
-                  color: $r('app.color.font_color_level3')
+                  color: $r('app.color.color_text_tertiary')
                 })
             }
           }
           .fontSize(12)
-          .fontColor($r('app.color.theme_color'))
+          .fontColor($r('app.color.color_brand_primary'))
           .fontWeight(FontWeight.Medium)
         }
         .padding(8)
@@ -505,7 +510,7 @@ export struct SubCategoryPage {
       .borderRadius(16)
       .clip(true)
       .alignItems(HorizontalAlign.Start)
-      .backgroundColor($r('app.color.background_color_white'))
+  .backgroundColor($r('app.color.color_bg_card'))
       .width('100%')
 
       // 多选模式下显示复选框，贴顶对齐，减少空白
@@ -515,16 +520,16 @@ export struct SubCategoryPage {
           if (this.refreshTrigger >= 0 && this.compareManager.isProductSelected(item.productId)) {
             Stack() {
               Circle({ width: 24, height: 24 })
-                .fill($r('app.color.theme_color'))
-              Text('✓')
+                .fill($r('app.color.color_brand_primary'))
+              Text($r('app.string.symbol_check'))
                 .fontSize(16)
-                .fontColor($r('sys.color.ohos_id_color_text_primary_contrary'))
+                .fontColor($r('app.color.color_on_brand_primary'))
                 .fontWeight(FontWeight.Bold)
             }
             .alignContent(Alignment.Center)
           } else {
             Circle({ width: 24, height: 24 })
-              .stroke($r('app.color.font_color_level3'))
+              .stroke($r('app.color.color_text_tertiary'))
               .strokeWidth(2)
               .fillOpacity(0)
           }
@@ -542,18 +547,23 @@ export struct SubCategoryPage {
   @Builder
   compareFloatingButtonBuilder() {
     Row({ space: 8 }) {
-      Text(`已选 ${this.selectedCount}/4`)
-        .fontSize(14)
-        .fontColor($r('sys.color.ohos_id_color_text_primary_contrary'))
+      Text() {
+        Span($r('app.string.label_selected'))
+        Span(' ')
+        Span(this.selectedCount.toString())
+        Span('/4')
+      }
+      .fontSize(14)
+      .fontColor($r('app.color.color_on_brand_primary'))
 
-      Text('对比')
+      Text($r('app.string.action_compare'))
         .fontSize(14)
         .fontWeight(FontWeight.Medium)
-        .fontColor($r('sys.color.ohos_id_color_text_primary_contrary'))
+        .fontColor($r('app.color.color_on_brand_primary'))
     }
     .height(48)
     .padding({ left: 20, right: 20 })
-    .backgroundColor($r('app.color.theme_color'))
+    .backgroundColor($r('app.color.color_brand_primary'))
     .borderRadius(24)
     .margin({ right: 16, bottom: 80 })
     .onClick(() => {
@@ -573,10 +583,10 @@ export struct SubCategoryPage {
       // 顶部操作栏 - 使用Stack定位确保按钮完整显示
       Stack() {
         Row({ space: 8 }) {
-          Text('商品对比')
+          Text($r('app.string.page_product_compare_title'))
             .fontSize(18)
             .fontWeight(FontWeight.Bold)
-            .fontColor($r('app.color.font_color_level1'))
+            .fontColor($r('app.color.color_text_primary'))
         }
         .width('100%')
         .justifyContent(FlexAlign.Start)
@@ -584,13 +594,13 @@ export struct SubCategoryPage {
 
         // 关闭按钮 - 使用绝对定位
         Row() {
-          Button('✕')
+          Button($r('app.string.symbol_close'))
             .type(ButtonType.Normal)
             .width(36)
             .height(36)
             .fontSize(18)
-            .fontColor($r('sys.color.ohos_id_color_text_primary_contrary'))
-            .backgroundColor($r('app.color.theme_color'))
+            .fontColor($r('app.color.color_on_brand_primary'))
+            .backgroundColor($r('app.color.color_brand_primary'))
             .borderRadius(18)
             .onClick(() => {
               this.showCompareSheet = false
@@ -610,9 +620,9 @@ export struct SubCategoryPage {
           Image($r('app.media.ic_search_empty'))
             .width(100)
             .height(100)
-          Text('暂未选择商品')
+          Text($r('app.string.empty_compare_selection'))
             .fontSize(14)
-            .fontColor($r('app.color.font_color_level2'))
+            .fontColor($r('app.color.color_text_secondary'))
             .margin({ top: 12 })
         }
         .layoutWeight(1)
@@ -635,13 +645,13 @@ export struct SubCategoryPage {
                     Column() {
                       Row() {
                         Blank()
-                        Button('移除')
+                        Button($r('app.string.action_remove'))
                           .width(56)
                           .height(28)
                           .type(ButtonType.Normal)
                           .fontSize(12)
-                          .backgroundColor('rgba(0,0,0,0.6)')
-                          .fontColor($r('sys.color.ohos_id_color_text_primary_contrary'))
+                          .backgroundColor($r('app.color.color_mask_60'))
+                          .fontColor($r('app.color.color_on_brand_primary'))
                           .onClick(() => {
                             this.compareManager.removeProduct(item.id)
                             // 移除后可能需要关闭弹窗
@@ -665,25 +675,31 @@ export struct SubCategoryPage {
                   Column({ space: 4 }) {
                     Text(item.title)
                       .fontSize(13)
-                      .fontColor($r('app.color.font_color_level1'))
+                      .fontColor($r('app.color.color_text_primary'))
                       .maxLines(2)
                       .textOverflow({ overflow: TextOverflow.Ellipsis })
                       .fontWeight(FontWeight.Medium)
                       .width('100%')
 
                     Row({ space: 8 }) {
-                      Text(`¥${item.price}`)
-                        .fontSize(15)
-                        .fontWeight(FontWeight.Bold)
-                        .fontColor($r('app.color.theme_color'))
+                      Text() {
+                        Span($r('app.string.symbol_yuan'))
+                        Span(item.price.toString())
+                      }
+                      .fontSize(15)
+                      .fontWeight(FontWeight.Bold)
+                      .fontColor($r('app.color.color_brand_primary'))
 
                       if (item.dashPrice && item.dashPrice > item.price) {
-                        Text(`¥${item.dashPrice}`)
-                          .fontSize(11)
-                          .fontColor($r('app.color.font_color_level2'))
-                          .decoration({
-                            type: TextDecorationType.LineThrough
-                          })
+                        Text() {
+                          Span($r('app.string.symbol_yuan'))
+                          Span(item.dashPrice.toString())
+                        }
+                        .fontSize(11)
+                        .fontColor($r('app.color.color_text_secondary'))
+                        .decoration({
+                          type: TextDecorationType.LineThrough
+                        })
                       }
                     }
                     .width('100%')
@@ -694,7 +710,7 @@ export struct SubCategoryPage {
                 .width('100%')
                 .padding(8)
                 .borderRadius(8)
-                .backgroundColor($r('app.color.background_color_grey'))
+                .backgroundColor($r('app.color.color_bg_page'))
               }, (item: CompareProductItem) => item.id + '_' + this.refreshTrigger)
             }
             .loop(false)
@@ -713,22 +729,22 @@ export struct SubCategoryPage {
 
       // 底部操作按钮
       Row({ space: 12 }) {
-        Button('清空')
+        Button($r('app.string.action_clear'))
           .layoutWeight(1)
           .height(44)
           .fontSize(16)
-          .fontColor($r('app.color.theme_color'))
-          .backgroundColor($r('app.color.background_color_grey'))
+          .fontColor($r('app.color.color_brand_primary'))
+          .backgroundColor($r('app.color.color_bg_page'))
           .onClick(() => {
             this.compareManager.clearAll()
           })
 
-        Button('加入购物车')
+        Button($r('app.string.action_add_to_cart'))
           .layoutWeight(1)
           .height(44)
           .fontSize(16)
-          .fontColor($r('sys.color.ohos_id_color_text_primary_contrary'))
-          .backgroundColor($r('app.color.theme_color'))
+          .fontColor($r('app.color.color_on_brand_primary'))
+          .backgroundColor($r('app.color.color_brand_primary'))
           .onClick(() => {
             this.addAllToCart()
           })
@@ -738,6 +754,6 @@ export struct SubCategoryPage {
     }
     .height('100%')
     .width('100%')
-    .backgroundColor($r('app.color.background_color_white'))
+    .backgroundColor($r('app.color.color_bg_card'))
   }
 }

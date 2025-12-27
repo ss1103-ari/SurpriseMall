@@ -10,44 +10,44 @@ export class ProfileUtil {
     {
       type: MainMenuOption.COUPON,
       icon: $r('app.media.ic_mine_coupon'),
-      label: '优惠券',
+      label: $r('app.string.page_my_coupons_title'),
     },
     {
       type: MainMenuOption.COLLECTION,
       icon: $r('app.media.ic_mine_collection'),
-      label: '我的收藏',
+      label: $r('app.string.profile_menu_collection'),
     },
     {
       type: MainMenuOption.MESSAGE,
       icon: $r('app.media.ic_mine_message'),
-      label: '我的消息',
+      label: $r('app.string.profile_menu_message'),
     },
     {
       type: MainMenuOption.ADDRESS,
       icon: $r('app.media.ic_mine_address'),
-      label: '地址管理',
+      label: $r('app.string.profile_menu_address'),
     },
   ];
   public static readonly SUB_MENU_LIST: SubMenuItem[] = [
     {
       type: SubMenuOption.VIEW_HISTORY,
       icon: $r('sys.symbol.arrow_counterclockwise_clock'),
-      label: '浏览历史',
+      label: $r('app.string.profile_menu_view_history'),
     },
     // {
     //   type: SubMenuOption.FEEDBACK,
     //   icon: $r('sys.symbol.doc_plaintext_and_pencil'),
-    //   label: '意见反馈',
+  //   label: $r('app.string.profile_menu_feedback'),
     // },
     // {
     //   type: SubMenuOption.CUSTOM_SERVICE,
     //   icon: $r('sys.symbol.service'),
-    //   label: '联系客服',
+  //   label: $r('app.string.profile_menu_contact_service'),
     // },
     {
       type: SubMenuOption.SETTINGS,
       icon: $r('sys.symbol.gearshape'),
-      label: '设置',
+      label: $r('app.string.page_setting_title'),
     },
   ];
 

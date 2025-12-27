@@ -1,18 +1,20 @@
+import type { ResourceStr } from 'lib_foundation';
+
 export interface CategoryItem {
   id: string;
-  label: string;
+  label: ResourceStr;
   iconUrl: ResourceStr;
   subCategory?: SubCategoryItem[];
 }
 
 export interface SubCategoryItem {
   id: string;
-  label: string;
+  label: ResourceStr;
 }
 
 export interface ProductSummaryItem {
   banner: ResourceStr;
-  title: string;
+  title: ResourceStr;
   subCategoryId: string;
   id: string;
   price?: number;

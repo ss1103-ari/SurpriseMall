@@ -16,7 +16,7 @@ export struct SettingView {
   // 展示形式
   @Param displayType: DisplayType = DisplayType.PAGE;
   // 主题色
-  @Param themeColor: ResourceColor = $r('sys.color.brand');
+  @Param themeColor: ResourceColor = $r('app.color.color_route_primary');
   // 页面内边距
   @Param pagePadding: Padding = {};
   // 是否已登录

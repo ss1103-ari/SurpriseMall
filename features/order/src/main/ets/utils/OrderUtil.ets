@@ -1,7 +1,7 @@
 import { common } from '@kit.AbilityKit';
 import { BusinessError, pasteboard } from '@kit.BasicServicesKit';
 import { paymentService } from '@kit.PaymentKit';
-import { Logger, RouterMap, routerStack, WindowUtil } from 'lib_foundation';
+import { Logger, resolveResourceToString, ResourceStr, RouterMap, routerStack, WindowUtil } from 'lib_foundation';
 import { AddressInfo, OrderApis, OrderItem, OrderSkuItem } from 'lib_network';
 import { OrderReviewReq } from 'lib_network';
 import { CommonConfirmDialog, CustomServiceSheet } from 'lib_widget';
@@ -26,37 +26,37 @@ import { OrderActionReq, OrderStatusInfo } from '../common/Types';
 const TAG: string = '[OrderUtil]';
 
 export class OrderUtil {
-  public static getStatusLabel(status: number) {
-    const labelMap: Map<OrderStatusMap, string> = new Map([
-      [OrderStatusMap.PENDING_PAYMENT, '待付款'],
-      [OrderStatusMap.CANCELED, '已取消'],
-      [OrderStatusMap.PENDING_SHIPMENT, '待发货'],
-      [OrderStatusMap.PENDING_RECEIPT, '待收货'],
-      [OrderStatusMap.PENDING_REVIEW, '交易成功'],
-      [OrderStatusMap.REVIEWED, '已完成'],
-      [OrderStatusMap.REFUND_IN_PROGRESS, '退款中'],
-      [OrderStatusMap.REFUNDED, '退款成功'],
+  public static getStatusLabel(status: number): ResourceStr {
+    const labelMap: Map<OrderStatusMap, ResourceStr> = new Map([
+      [OrderStatusMap.PENDING_PAYMENT, $r('app.string.order_status_pending_payment')],
+      [OrderStatusMap.CANCELED, $r('app.string.order_status_canceled')],
+      [OrderStatusMap.PENDING_SHIPMENT, $r('app.string.order_status_pending_shipment')],
+      [OrderStatusMap.PENDING_RECEIPT, $r('app.string.order_status_pending_receipt')],
+      [OrderStatusMap.PENDING_REVIEW, $r('app.string.order_status_pending_review')],
+      [OrderStatusMap.REVIEWED, $r('app.string.order_status_reviewed')],
+      [OrderStatusMap.REFUND_IN_PROGRESS, $r('app.string.order_status_refund_in_progress')],
+      [OrderStatusMap.REFUNDED, $r('app.string.order_status_refunded')],
     ]);
     return labelMap.get(status) ?? '';
   }
 
-  public static getReceiveMethodLabel(method: number) {
+  public static getReceiveMethodLabel(method: number): ResourceStr {
     if (method === OrderShipmentMap.EXPRESS) {
-      return '快递到家';
+      return $r('app.string.order_receive_method_express');
     } else if (method === OrderShipmentMap.SELF_PICK_UP) {
-      return '到店自取';
+      return $r('app.string.order_receive_method_self_pick_up');
     }
     return '';
   }
 
-  public static getLogisticStatusLabel(status: number) {
-    const labelMap: Map<number, string> = new Map([
-      [1, '待确认'],
-      [2, '已发货'],
-      [3, '运输中'],
-      [4, '已签收'],
-    ])
-    return labelMap.get(status) ?? ''
+  public static getLogisticStatusLabel(status: number): ResourceStr {
+    const labelMap: Map<number, ResourceStr> = new Map([
+      [1, $r('app.string.order_logistic_status_pending_confirm')],
+      [2, $r('app.string.order_logistic_status_shipped')],
+      [3, $r('app.string.order_logistic_status_in_transit')],
+      [4, $r('app.string.order_logistic_status_delivered')],
+    ]);
+    return labelMap.get(status) ?? '';
   }
 
   public static getButtonList(status: number) {
@@ -99,7 +99,7 @@ export class OrderUtil {
     if (handler) {
       handler(param);
     } else {
-      Logger.error(TAG, 'invalid action type.' + actionType);
+      Logger.error(TAG, resolveResourceToString($r('app.string.error_invalid_action_type')) + actionType);
     }
   }
 
@@ -124,7 +124,7 @@ export class OrderUtil {
    */
   public static handleUrgeShipment(param: OrderActionReq) {
     // 处理催促发货逻辑
-    WindowUtil.toast('已提交催发货申请，请耐心等待~');
+    WindowUtil.toast(resolveResourceToString($r('app.string.toast_urge_shipment_submitted')))
   }
 
   /**
@@ -133,13 +133,13 @@ export class OrderUtil {
    */
   public static handleConfirmReceipt(param: OrderActionReq) {
     CommonConfirmDialog.show({
-      primaryTitle: '提示',
-      content: '为了保证您的售后权益，请收到商品确认无误后再确认收货',
+      primaryTitle: $r('app.string.dialog_title_tips'),
+      content: $r('app.string.dialog_confirm_receipt_content'),
       confirm: () => {
         OrderApis.updateDetail(param.orderNo, {
           status: OrderStatusMap.PENDING_REVIEW,
         }).then(() => {
-          WindowUtil.toast('订单确认收货成功');
+          WindowUtil.toast(resolveResourceToString($r('app.string.toast_confirm_receipt_success')))
           param.callback?.();
         });
       },
@@ -152,14 +152,14 @@ export class OrderUtil {
    */
   public static handleCancelOrder(param: OrderActionReq) {
     CommonConfirmDialog.show({
-      primaryTitle: '提示',
-      content: '取消后无法恢复，是否确认取消订单',
+      primaryTitle: $r('app.string.dialog_title_tips'),
+      content: $r('app.string.dialog_cancel_order_content'),
       confirm: () => {
         OrderApis.updateDetail(param.orderNo, {
           status: OrderStatusMap.CANCELED,
         }).then((res) => {
           if (res.code === 0) {
-            WindowUtil.toast('订单取消成功');
+            WindowUtil.toast(resolveResourceToString($r('app.string.toast_cancel_order_success')))
             param.callback?.();
           }
         });
@@ -176,7 +176,7 @@ export class OrderUtil {
       addressInfo: param.data as AddressInfo,
     }).then((res) => {
       if (res.code === 0) {
-        WindowUtil.toast('地址更新成功！');
+        WindowUtil.toast(resolveResourceToString($r('app.string.toast_update_address_success')))
         param.callback?.();
       }
     });
@@ -190,7 +190,7 @@ export class OrderUtil {
     OrderApis.addComment(param.orderNo, param.data as OrderReviewReq).then(
       (res) => {
         if (res.code === 0) {
-          WindowUtil.toast('添加评论成功！');
+          WindowUtil.toast(resolveResourceToString($r('app.string.toast_add_review_success')))
           param.callback?.();
         }
       },
@@ -222,14 +222,14 @@ export class OrderUtil {
    */
   public static handleRequestRefund(param: OrderActionReq) {
     CommonConfirmDialog.show({
-      primaryTitle: '提示',
-      content: '是否确认申请退款？',
+      primaryTitle: $r('app.string.dialog_title_tips'),
+      content: $r('app.string.dialog_request_refund_content'),
       confirm: () => {
         OrderApis.updateDetail(param.orderNo, {
           status: OrderStatusMap.REFUND_IN_PROGRESS,
         }).then((res) => {
           if (res.code === 0) {
-            WindowUtil.toast('订单申请退款成功，请等待商家确认');
+            WindowUtil.toast(resolveResourceToString($r('app.string.toast_request_refund_success')))
             param.callback?.();
           }
         });
@@ -250,16 +250,14 @@ export class OrderUtil {
       status = OrderStatusMap.PENDING_RECEIPT
     }
     CommonConfirmDialog.show({
-      primaryTitle: '提示',
-      content: '是否确认取消退款申请？',
+      primaryTitle: $r('app.string.dialog_title_tips'),
+      content: $r('app.string.dialog_cancel_refund_content'),
       confirm: () => {
         OrderApis.updateDetail(param.orderNo, {
           status,
         }).then((res) => {
           if (res.code === 0) {
-            WindowUtil.toast(
-              '订单取消退款成功，请在收到商品确认无误后确认收货',
-            );
+            WindowUtil.toast(resolveResourceToString($r('app.string.toast_cancel_refund_success')))
             param.callback?.();
           }
         });
@@ -282,7 +280,7 @@ export class OrderUtil {
         promises.push(promise);
       });
       Promise.all(promises).then(() => {
-        WindowUtil.toast('成功加入购物车');
+        WindowUtil.toast(resolveResourceToString($r('app.string.toast_add_to_cart_success')))
         routerStack.pushPath({ name: RouterMap.PRODUCT_CART });
       });
     }
@@ -294,12 +292,12 @@ export class OrderUtil {
    */
   public static handleDelete(param: OrderActionReq) {
     CommonConfirmDialog.show({
-      primaryTitle: '提示',
-      content: '是否确认删除订单，删除后不可恢复',
+      primaryTitle: $r('app.string.dialog_title_tips'),
+      content: $r('app.string.dialog_delete_order_content'),
       confirm: () => {
         OrderApis.deleteDetail(param.orderNo).then((res) => {
           if (res.code === 0) {
-            WindowUtil.toast('订单删除成功！');
+            WindowUtil.toast(resolveResourceToString($r('app.string.toast_delete_order_success')))
             param.callback?.();
           }
         });
@@ -320,10 +318,10 @@ export class OrderUtil {
     systemPasteboard
       .setData(pasteboardData)
       .then(() => {
-        WindowUtil.toast('复制成功!');
+        WindowUtil.toast(resolveResourceToString($r('app.string.toast_copy_success')))
       })
       .catch((err: BusinessError) => {
-        WindowUtil.toast('复制失败!');
+        WindowUtil.toast(resolveResourceToString($r('app.string.toast_copy_failed')))
         Logger.error(
           TAG,
           'copy order number failed. error:' + JSON.stringify(err),

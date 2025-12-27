@@ -2,13 +2,29 @@ import { authentication, loginComponentManager, LoginWithHuaweiIDButton } from '
 import { BusinessError } from '@kit.BasicServicesKit';
 import { util } from '@kit.ArkTS';
 import { promptAction } from '@kit.ArkUI';
-import { iData, RouterMap, routerStack } from 'lib_foundation';
+import { iData, RouterMap, routerStack, resolveResourceToString, LanguageManager, LanguageType } from 'lib_foundation';
 import { LoginParams } from '../models/LoginParams';
 import { IPrivacyText } from '../models/IPrivacyText';
 import { IColor } from '../commons/CommonConst';
 import { ErrorCode } from '../commons/ErrorCode';
 
 const IS_DEV_MODE: boolean = true;
+
+function localizedHtml(name: string, allowLocalized: boolean = false): string {
+  if (!allowLocalized) {
+    return `resource://rawfile/static/html/${name}.html`
+  }
+  const lang = LanguageManager.getInstance().getLanguage()
+  let suffix = ''
+  if (lang === LanguageType.ZH_TW) {
+    suffix = '-zh-TW'
+  } else if (lang === LanguageType.JA_JP) {
+    suffix = '-ja-JP'
+  } else if (lang === LanguageType.EN_US) {
+    suffix = '-en-US'
+  }
+  return `resource://rawfile/static/html/${name}${suffix}.html`
+}
 
 @ComponentV2
 export struct HuaweiQuickLoginPage {
@@ -23,35 +39,35 @@ export struct HuaweiQuickLoginPage {
   private isFinish: boolean = false;
   private privacyTexts: IPrivacyText[] = [
     {
-      text: '已阅读并同意',
+      text: $r('app.string.login_privacy_prefix'),
       type: loginComponentManager.TextType.PLAIN_TEXT,
     },
     {
-      text: '《用户协议》',
+      text: $r('app.string.login_user_agreement_title'),
       type: loginComponentManager.TextType.RICH_TEXT,
       extraParams: {
-        'label': '用户协议',
-        'url': 'resource://rawfile/static/html/user-agreement.html',
+        'label': resolveResourceToString($r('app.string.login_user_agreement_label')),
+        'url': localizedHtml('user-agreement', true),
       },
     },
     {
-      text: '《隐私政策》',
+      text: $r('app.string.login_privacy_policy_title'),
       type: loginComponentManager.TextType.RICH_TEXT,
       extraParams: {
-        'label': '隐私政策',
+        'label': resolveResourceToString($r('app.string.login_privacy_policy_label')),
         'url': 'resource://rawfile/static/html/privacy-policy.html',
       },
     },
     {
-      text: '和',
+      text: $r('app.string.login_privacy_conjunction'),
       type: loginComponentManager.TextType.PLAIN_TEXT,
     },
     {
-      text: '《华为账号用户认证协议》',
+      text: $r('app.string.login_huawei_auth_terms_title'),
       type: loginComponentManager.TextType.RICH_TEXT,
       extraParams: {
-        'label': '华为账号用户认证协议',
-        'url': 'resource://rawfile/static/html/authentication-terms.html',
+        'label': resolveResourceToString($r('app.string.login_huawei_auth_terms_label')),
+        'url': localizedHtml('authentication-terms', true),
       },
     },
   ];
@@ -103,7 +119,7 @@ export struct HuaweiQuickLoginPage {
                     .fontSize(30)
                     .fontColor(IColor.BLACK_TRANSPARENT_90)
                     .fontWeight(FontWeight.Bold)
-                  Text('华为账号绑定号码')
+                  Text($r('app.string.login_huawei_bound_phone_desc'))
                     .fontSize(12)
                     .fontColor(IColor.BLACK_TRANSPARENT_60)
                     .fontWeight(FontWeight.Regular)
@@ -140,8 +156,8 @@ export struct HuaweiQuickLoginPage {
                     controller: this.loginButtonController,
                   })
                     .margin({ top: 48 })
-                  Button('其他方式登录')
-                    .fontColor($r('sys.color.font_primary'))
+                  Button($r('app.string.login_other_methods'))
+                    .fontColor($r('app.color.color_text_primary'))
                     .width('100%')
                     .height(40)
                     .backgroundColor(IColor.BLACK_TRANSPARENT_5)
@@ -246,7 +262,7 @@ export struct HuaweiQuickLoginPage {
     iData.global.userInfo.phone = '12345678900';
     iData.global.userInfo.avatar = '';
     if (isShowToast) {
-      promptAction.showToast({ message: 'Mock登录成功' });
+      promptAction.showToast({ message: $r('app.string.login_toast_mock_success') });
     }
     this.onFinish();
     this.isFinish = true;
@@ -287,7 +303,7 @@ export struct HuaweiQuickLoginPage {
   private dealHuaweiQuickLoginError(error: BusinessError<void>): void {
     if (error.code === ErrorCode.ERROR_CODE_AGREEMENT_STATUS_NOT_ACCEPTED) {
       // 用户未同意协议
-      promptAction.showToast({ message: '请先阅读并同意相关协议' });
+      promptAction.showToast({ message: $r('app.string.login_toast_need_accept_privacy') });
     } else if (IS_DEV_MODE) {
       // 当前为开发模式，执行 Mock 登录
       this.onMockLogin();

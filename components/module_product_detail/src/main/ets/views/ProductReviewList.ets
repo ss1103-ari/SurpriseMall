@@ -40,7 +40,7 @@ export struct ProductReviewList {
               LoadingProgress()
                 .width(20)
                 .margin({ right: $r('app.string.space_s') })
-              Text('加载中')
+              Text($r('app.string.product_review_loading'))
                 .fontSize($r('app.string.font_size_14'))
                 .fontColor(Constants.FONT_COLOR_LEVEL2)
             }
@@ -52,7 +52,7 @@ export struct ProductReviewList {
 
         if (this.reachEnd) {
           ListItem() {
-            Text('已经到达底部')
+            Text($r('app.string.product_review_reach_end'))
               .fontSize($r('app.string.font_size_12'))
               .fontColor($r('app.color.font_color_level3'))
               .width($r('app.string.size_percent_full'))
@@ -73,10 +73,10 @@ export struct ProductReviewList {
         right: $r('app.string.space_l'),
         top: $r('app.string.space_m'),
       })
-      .divider({ strokeWidth: 1, color: $r('sys.color.comp_divider') })
+      .divider({ strokeWidth: 1, color: $r('app.color.color_divider') })
 
     }
-    .title('全部评价')
+    .title($r('app.string.product_review_page_title'))
     .onReady((context) => {
       const param = context.pathInfo.param as string
       if (param) {

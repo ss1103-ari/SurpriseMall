@@ -1,9 +1,11 @@
+import type { ResourceStr } from 'lib_foundation';
+import { resolveResourceToString } from 'lib_foundation';
 import { Constants } from '../commons/Constants';
 
 @ComponentV2
 export struct SearchBar {
   @Param
-  placeholder:string = ''
+  placeholder: ResourceStr | string = ''
   @Param
   searchWords: string = '';
   @Param
@@ -17,6 +19,12 @@ export struct SearchBar {
   @Event
   submitSearch: (value: string) => void = () => {
   };
+  
+  private searchButtonText: string = '';
+  
+  aboutToAppear(): void {
+    this.searchButtonText = resolveResourceToString($r('app.string.action_search'));
+  }
   controller: SearchController = new SearchController();
   SEARCH_BAR_ID = 'search_bar';
 
@@ -60,13 +68,11 @@ export struct SearchBar {
         Search({
           value: this.searchWords,
           controller: this.controller,
-          placeholder: this.placeholder ?this.placeholder: '请输入搜索内容',
+          placeholder: this.placeholder ? this.placeholder : $r('app.string.search_input_placeholder'),
         })
           .layoutWeight(1)
           .backgroundColor(Constants.BACKGROUND_COLOR_GREY_2)
-          .searchButton('搜索', {
-            fontColor: Constants.THEME_COLOR,
-          })
+          .searchButton(this.searchButtonText)
           .defaultFocus(true)
           .enableKeyboardOnFocus(true)
           .searchIcon({ size: 0 })
@@ -77,11 +83,12 @@ export struct SearchBar {
               this.getUIContext().getFocusController().requestFocus(this.SEARCH_BAR_ID);
             }
           })
-          .onChange((value) => {
+          .onChange((value: string) => {
             this.updateSearchWords?.(value);
           })
-          .onSubmit((value) => {
-            this.submitSearch?.(value?value:this.placeholder);
+          .onSubmit((value: string) => {
+            const submitValue = value ? value : (typeof this.placeholder === 'string' ? this.placeholder : resolveResourceToString(this.placeholder));
+            this.submitSearch?.(submitValue);
           });
       }
     }
@@ -89,7 +96,7 @@ export struct SearchBar {
       left: Constants.SPACE_L,
       right: Constants.SPACE_S,
     })
-    .backgroundColor(Constants.BACKGROUND_COLOR)
+    .backgroundColor($r('app.color.color_bg_page'))
     .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.TOP]);
 
   }

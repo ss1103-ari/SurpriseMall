@@ -51,6 +51,6 @@ export class CustomTouchItem implements AttributeModifier<CommonAttribute> {
   }
 
   applyPressedAttribute(instance: CommonAttribute): void {
-    instance.backgroundColor($r('sys.color.interactive_pressed'));
+    instance.backgroundColor($r('app.color.color_overlay_05'));
   }
 }

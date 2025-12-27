@@ -2,6 +2,7 @@ import { CommonConfirmDialog } from 'module_ui_base';
 import { MessageGroup, MessageItem } from '../commons/Types'
 import { formatTimestamp } from '../commons/Utils';
 import { NoticeApis } from '../https/Apis'
+import { resolveResourceToString } from 'lib_foundation'
 
 import('../https/MockApis');
 
@@ -28,12 +29,12 @@ export struct NoticeListPage {
       } else if (!this.list.length) {
         Column({ space: 12 }) {
           Image($r('app.media.ic_search_empty')).width(120).opacity(0.8)
-          Text('暂无消息通知')
+          Text($r('app.string.notice_list_empty_title'))
             .fontSize(14)
-            .fontColor('#8A8A9E')
-          Text('保持关注，我们会在第一时间推送重要消息')
+            .fontColor($r('app.color.color_notice_text_hint'))
+          Text($r('app.string.notice_list_empty_desc'))
             .fontSize(12)
-            .fontColor('#C4C6D1')
+            .fontColor($r('app.color.color_notice_text_hint_secondary'))
         }
         .layoutWeight(1)
         .justifyContent(FlexAlign.Center)
@@ -60,13 +61,13 @@ export struct NoticeListPage {
     .onReady(async (context) => {
       this.group = context.pathInfo.param as MessageGroup | undefined
       if (this.group) {
-        this.title = this.group.title;
+        this.title = resolveResourceToString(this.group.title);
         this.isLoading = true
         this.list = await NoticeApis.getNoticeList(this.group.type)
       }
       this.isLoading = false;
     })
-    .backgroundColor($r('app.color.background_color_grey'))
+    .backgroundColor($r('app.color.color_bg_page'))
   }
 
   @Builder
@@ -77,7 +78,7 @@ export struct NoticeListPage {
           .fontColor([$r('app.color.background_color_white')])
           .fontSize(20)
       }
-      .backgroundColor($r('sys.color.warning'))
+  .backgroundColor($r('app.color.color_warning'))
       .width(40)
       .height(40)
       .borderRadius(20)
@@ -89,7 +90,7 @@ export struct NoticeListPage {
     .width(72)
     .height('100%')
     .justifyContent(FlexAlign.Center)
-    .backgroundColor($r('app.color.background_color_grey'))
+    .backgroundColor($r('app.color.color_bg_page'))
   }
 
   @Builder
@@ -106,7 +107,7 @@ export struct NoticeListPage {
             Text(this.group.title)
               .fontSize(13)
               .fontWeight(FontWeight.Medium)
-              .fontColor('#2C2F36')
+              .fontColor($r('app.color.color_notice_text_title'))
             Text(formatTimestamp(message.timestamp))
               .contentStyle()
           }
@@ -114,11 +115,11 @@ export struct NoticeListPage {
           Blank().layoutWeight(1)
 
           if (!message.isRead) {
-            Text('未读')
+            Text($r('app.string.notice_list_unread_label'))
               .fontSize(11)
-              .fontColor($r('app.color.theme_color'))
+              .fontColor($r('app.color.color_brand_primary'))
               .padding({ left: 8, right: 8, top: 4, bottom: 4 })
-              .backgroundColor('rgba(255,77,142,0.08)')
+              .backgroundColor($r('app.color.color_notice_tag_bg'))
               .borderRadius(12)
           }
         }
@@ -132,24 +133,24 @@ export struct NoticeListPage {
           .fontSize(13)
           .lineHeight(18)
       }
-      .backgroundColor($r('app.color.background_color_white'))
+  .backgroundColor($r('app.color.color_bg_card'))
       .borderRadius($r('app.string.border_radius_16'))
       .padding($r('app.string.space_m'))
       .width($r('app.string.size_percent_full'))
       .alignItems(HorizontalAlign.Start)
-      .shadow({ radius: 10, color: 'rgba(0,0,0,0.05)', offsetX: 0, offsetY: 4 })
+  .shadow({ radius: 10, color: $r('app.color.color_notice_shadow_soft'), offsetX: 0, offsetY: 4 })
     }
 
   }
 
   handleNoticeDelete(id: string) {
     CommonConfirmDialog.show({
-      content: '是否确认删除此条消息？',
+      content: $r('app.string.notice_delete_confirm'),
       confirm: () => {
         NoticeApis.deleteNotice(id)
           .then(async (res) => {
             if (res === 0) {
-              this.getUIContext().getPromptAction().showToast({ message: '消息删除成功！' })
+              this.getUIContext().getPromptAction().showToast({ message: $r('app.string.notice_delete_success') })
               this.isLoading = true
               this.list = await NoticeApis.getNoticeList(this.group!.type)
               this.isLoading = false
@@ -163,7 +164,7 @@ export struct NoticeListPage {
 @Extend(Text)
 function titleStyle() {
   .fontWeight(FontWeight.Medium)
-  .fontColor($r('app.color.font_color_level1'))
+  .fontColor($r('app.color.color_text_primary'))
   .margin({
     top: $r('app.string.space_m'),
     bottom: $r('app.string.space_m'),
@@ -173,5 +174,5 @@ function titleStyle() {
 @Extend(Text)
 function contentStyle() {
   .fontSize(12)
-  .fontColor($r('app.color.font_color_level2'))
+  .fontColor($r('app.color.color_text_secondary'))
 }

@@ -199,20 +199,20 @@ export struct ShoppingCart {
           .draggable(false)
           .objectFit(ImageFit.Cover)
           .margin({ bottom: 12 })
-        Text('登录后可同步购物车中的商品')
+        Text($r('app.string.cart_login_tip'))
           .fontSize(14)
-          .fontColor($r('sys.color.mask_secondary'))
+          .fontColor($r('app.color.color_text_secondary'))
           .margin({ bottom: 12 })
         Button() {
-          Text('登录')
+          Text($r('app.string.action_login'))
             .fontSize(14)
-            .fontColor(Color.White)
+            .fontColor($r('app.color.color_on_brand_secondary'))
             .fontWeight(600)
         }
         .width(100)
         .height(38)
         .type(ButtonType.Normal)
-        .backgroundColor('#18A999')
+        .backgroundColor($r('app.color.color_brand_secondary'))
         .borderRadius(21)
         .onClick(() => {
           this.onLogin && this.onLogin();
@@ -227,7 +227,7 @@ export struct ShoppingCart {
     .borderRadius(12)
     .alignItems(HorizontalAlign.Center)
     .justifyContent(FlexAlign.Start)
-    .backgroundColor(Color.White)
+  .backgroundColor($r('app.color.color_bg_card'))
   }
 
   @Builder
@@ -249,12 +249,12 @@ export struct ShoppingCart {
         LoadingProgress()
           .height(32)
       } else if (this.vm.refreshStatus === RefreshStatus.OverDrag) {
-        Text('释放可刷新页面')
-          .fontColor($r('sys.color.mask_secondary'))
+        Text($r('app.string.refresh_release_to_refresh'))
+          .fontColor($r('app.color.color_text_secondary'))
           .fontSize(14)
       } else if (this.vm.refreshStatus === RefreshStatus.Drag) {
-        Text('下拉刷新')
-          .fontColor($r('sys.color.mask_secondary'))
+        Text($r('app.string.refresh_pull_down_to_refresh'))
+          .fontColor($r('app.color.color_text_secondary'))
           .fontSize(14)
       }
     }
@@ -275,12 +275,12 @@ export struct ShoppingCart {
           .draggable(false)
           .objectFit(ImageFit.Cover)
           .margin({ bottom: 16, top: 80 })
-        Text('购物车空空如也，逛逛有惊喜喔~')
+        Text($r('app.string.cart_empty_tip'))
           .fontSize(12)
-          .fontColor($r('sys.color.mask_secondary'))
+          .fontColor($r('app.color.color_text_secondary'))
           .margin({ bottom: 24 })
       }
-      .backgroundColor(Color.White)
+  .backgroundColor($r('app.color.color_bg_card'))
       .borderRadius(16)
       .width('100%')
       .height('100%')

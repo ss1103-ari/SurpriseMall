@@ -1,4 +1,4 @@
-import { LanguageManager, LanguageType, LanguageConfig, iData, routerStack, RouterMap, WindowUtil } from 'lib_foundation'
+import { LanguageManager, LanguageType, LanguageConfig, iData, routerStack, RouterMap, WindowUtil, resolveResourceToString } from 'lib_foundation'
 import { LanguageSelector, NavTitleBar, CommonConfirmDialog } from 'lib_widget'
 
 /**
@@ -13,44 +13,44 @@ export struct SettingPageEnhanced {
   build() {
     NavDestination() {
       Column() {
-        NavTitleBar({ title: '设置' })
+        NavTitleBar({ title: $r('app.string.setting_title') })
 
         Scroll() {
           Column({ space: 12 }) {
             // 账户与安全区域
-            this.SettingGroup('账户与安全', () => {
-              this.SettingItem('个人信息', '', true, () => {
+            this.SettingGroup($r('app.string.setting_group_account_security'), () => {
+              this.SettingItem($r('app.string.setting_item_profile'), '', true, () => {
                 routerStack.pushPath({ name: RouterMap.USER_PROFILE_EDIT })
               })
-              this.SettingItem('隐私设置', '', true, () => {
+              this.SettingItem($r('app.string.setting_privacy_title'), '', true, () => {
                 routerStack.pushPath({ name: RouterMap.SETTING_PRIVACY })
               })
             })
 
             // 通知与显示区域
-            this.SettingGroup('通知与显示', () => {
-              this.SettingItem('语言选择', this.currentLanguageLabel, true, () => {
+            this.SettingGroup($r('app.string.setting_group_notifications_display'), () => {
+              this.SettingItem($r('app.string.setting_item_language_select'), this.currentLanguageLabel, true, () => {
                 this.showLanguageSelector = true
               })
-              this.SettingSwitch('推送通知', true)
+              this.SettingSwitch($r('app.string.setting_item_push_notifications'), true)
             })
 
             // 存储与缓存区域
-            this.SettingGroup('存储与缓存', () => {
-              this.SettingItem('清除缓存', '', false, () => {
+            this.SettingGroup($r('app.string.setting_group_storage_cache'), () => {
+              this.SettingItem($r('app.string.setting_item_clear_cache'), '', false, () => {
                 this.handleClearCache()
               })
-              this.SettingItem('清除数据', '', false, () => {
+              this.SettingItem($r('app.string.setting_item_clear_data'), '', false, () => {
                 this.handleClearData()
               })
             })
 
             // 关于应用区域
-            this.SettingGroup('关于应用', () => {
-              this.SettingItem('关于我们', '', true)
-              this.SettingItem('隐私政策', '', true)
-              this.SettingItem('用户协议', '', true)
-              this.SettingItem('版本号', 'v1.0.0', false)
+            this.SettingGroup($r('app.string.setting_group_about_app'), () => {
+              this.SettingItem($r('app.string.setting_item_about_us'), '', true)
+              this.SettingItem($r('app.string.setting_item_privacy_policy'), '', true)
+              this.SettingItem($r('app.string.setting_item_user_agreement'), '', true)
+              this.SettingItem($r('app.string.setting_item_version'), $r('app.string.app_version_v1_0_0'), false)
             })
 
             Spacer()
@@ -63,20 +63,20 @@ export struct SettingPageEnhanced {
 
         // 退出登录按钮
         if (iData.global.isLogin) {
-          Button('退出登录')
+          Button($r('app.string.logout_action'))
             .width('90%')
             .height(50)
             .fontSize(16)
-            .fontColor($r('sys.color.font_primary'))
-            .backgroundColor($r('sys.color.comp_background_tertiary'))
+            .fontColor($r('app.color.color_text_primary'))
+            .backgroundColor($r('app.color.color_bg_card'))
             .margin({ bottom: 20 })
             .onClick(() => {
               CommonConfirmDialog.show({
-                content: '确认退出账号登录吗？',
+                content: $r('app.string.logout_confirm_content'),
                 confirm: () => {
                   iData.global.userInfo.reset()
                   iData.global.isLogin = false
-                  WindowUtil.toast('已退出登录')
+                  /* /* WindowUtil.toast(resolveResourceToString($r('app.string.logout_toast_success'))) */ */
                   routerStack.pop()
                 },
               })
@@ -87,7 +87,7 @@ export struct SettingPageEnhanced {
       .height('100%')
       .alignItems(HorizontalAlign.Start)
       .justifyContent(FlexAlign.Start)
-      .backgroundColor('#FFF1F3F5')
+  .backgroundColor($r('app.color.color_bg_page'))
       .expandSafeArea([SafeAreaType.SYSTEM, SafeAreaType.CUTOUT], [SafeAreaEdge.TOP, SafeAreaEdge.BOTTOM])
     }
     .hideTitleBar(true)
@@ -99,7 +99,7 @@ export struct SettingPageEnhanced {
         Column()
           .width('100%')
           .height('100%')
-          .backgroundColor('rgba(0, 0, 0, 0.4)')
+          .backgroundColor($r('app.color.color_mask_50'))
           .onClick(() => {
             this.showLanguageSelector = false
           })
@@ -107,18 +107,18 @@ export struct SettingPageEnhanced {
         // 语言选择器面板
         Column() {
           Row({ space: 12 }) {
-            Text('语言选择')
+            Text($r('app.string.dialog_language_select_title'))
               .fontSize(18)
               .fontWeight(FontWeight.Bold)
               .layoutWeight(1)
 
-          Button('✕')
-            .width(40)
-            .height(40)
-            .backgroundColor('transparent')
-            .onClick(() => {
-              this.showLanguageSelector = false
-            })
+            Button($r('app.string.symbol_close'))
+              .width(40)
+              .height(40)
+              .backgroundColor(Color.Transparent)
+              .onClick(() => {
+                this.showLanguageSelector = false
+              })
           }
           .width('100%')
           .height(50)
@@ -127,18 +127,18 @@ export struct SettingPageEnhanced {
 
           Divider()
             .strokeWidth(1)
-            .color('#F0F0F0')
+            .color($r('app.color.color_divider'))
 
           LanguageSelector()
             .layoutWeight(1)
 
-          Button('确定')
+          Button($r('app.string.action_confirm'))
             .width('90%')
             .height(44)
-            .backgroundColor('#007AFF')
+            .backgroundColor($r('app.color.color_brand_primary'))
             .borderRadius(8)
             .fontSize(16)
-            .fontColor('#FFFFFF')
+            .fontColor($r('app.color.color_on_brand_primary'))
             .margin({ top: 16, bottom: 20 })
             .onClick(() => {
               this.currentLanguage = LanguageManager.getInstance().getLanguage()
@@ -147,7 +147,7 @@ export struct SettingPageEnhanced {
             })
         }
         .width('85%')
-        .backgroundColor('#FFFFFF')
+        .backgroundColor($r('app.color.color_bg_card'))
         .borderRadius(16)
         .padding(0)
       }
@@ -160,18 +160,18 @@ export struct SettingPageEnhanced {
   }
 
   @Builder
-  SettingGroup(title: string, content: () => void) {
+  SettingGroup(title: ResourceStr, content: () => void) {
     Column({ space: 0 }) {
       Text(title)
         .fontSize(14)
-        .fontColor('#999999')
+        .fontColor($r('app.color.color_text_secondary'))
         .padding({ left: 16, bottom: 8 })
 
       Column() {
         content()
       }
       .width('100%')
-      .backgroundColor('white')
+      .backgroundColor($r('app.color.color_bg_card'))
       .borderRadius(12)
       .overflow(Overflow.Hidden)
     }
@@ -179,26 +179,26 @@ export struct SettingPageEnhanced {
   }
 
   @Builder
-  SettingItem(label: string, value: string = '', hasArrow: boolean = true, onClick?: () => void) {
+  SettingItem(label: ResourceStr, value: string = '', hasArrow: boolean = true, onClick?: () => void) {
     Column() {
       Row({ space: 12 }) {
         Text(label)
           .fontSize(16)
-          .fontColor('#333333')
+          .fontColor($r('app.color.color_text_primary'))
 
         Spacer()
 
         if (value) {
           Text(value)
             .fontSize(14)
-            .fontColor('#999999')
+            .fontColor($r('app.color.color_text_secondary'))
         }
 
         if (hasArrow) {
           Image($r('app.media.ic_arrow_right'))
             .width(16)
             .height(16)
-            .fillColor('#999999')
+            .fillColor($r('app.color.color_text_secondary'))
         }
       }
       .width('100%')
@@ -208,7 +208,7 @@ export struct SettingPageEnhanced {
 
       Divider()
         .strokeWidth(1)
-        .color('#F0F0F0')
+        .color($r('app.color.color_divider'))
         .margin({ left: 16 })
     }
     .onClick(() => {
@@ -219,11 +219,11 @@ export struct SettingPageEnhanced {
   }
 
   @Builder
-  SettingSwitch(label: string, initialValue: boolean) {
+  SettingSwitch(label: ResourceStr, initialValue: boolean) {
     Row({ space: 12 }) {
       Text(label)
         .fontSize(16)
-        .fontColor('#333333')
+        .fontColor($r('app.color.color_text_primary'))
 
       Spacer()
 
@@ -239,7 +239,7 @@ export struct SettingPageEnhanced {
 
     Divider()
       .strokeWidth(1)
-      .color('#F0F0F0')
+      .color($r('app.color.color_divider'))
       .margin({ left: 16 })
   }
 
@@ -248,14 +248,14 @@ export struct SettingPageEnhanced {
    */
   private handleClearCache(): void {
     CommonConfirmDialog.show({
-      title: '清除缓存',
-      content: '确定要清除应用缓存吗？',
+      title: $r('app.string.setting_clear_cache_title'),
+      content: $r('app.string.setting_clear_cache_confirm'),
       confirm: () => {
         try {
           // TODO: 实现清除缓存逻辑
-          WindowUtil.toast('缓存已清除')
+          /* /* WindowUtil.toast(resolveResourceToString($r('app.string.setting_clear_cache_toast_success'))) */ */
         } catch (err) {
-          WindowUtil.toast('清除缓存失败')
+          /* /* WindowUtil.toast(resolveResourceToString($r('app.string.setting_clear_cache_toast_failed'))) */ */
         }
       },
     })
@@ -266,14 +266,14 @@ export struct SettingPageEnhanced {
    */
   private handleClearData(): void {
     CommonConfirmDialog.show({
-      title: '清除数据',
-      content: '清除后将无法恢复，确认继续？',
+      title: $r('app.string.setting_clear_data_title'),
+      content: $r('app.string.setting_clear_data_confirm'),
       confirm: () => {
         try {
           // TODO: 实现清除数据逻辑
-          WindowUtil.toast('数据已清除')
+          /* /* WindowUtil.toast(resolveResourceToString($r('app.string.setting_clear_data_toast_success'))) */ */
         } catch (err) {
-          WindowUtil.toast('清除数据失败')
+          /* /* WindowUtil.toast(resolveResourceToString($r('app.string.setting_clear_data_toast_failed'))) */ */
         }
       },
     })

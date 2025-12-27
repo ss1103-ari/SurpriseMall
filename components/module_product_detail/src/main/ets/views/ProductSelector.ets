@@ -44,7 +44,7 @@ export struct ProductSelector {
     }
     .width('100%')
     .height('100%')
-    .backgroundColor(Constants.BACKGROUND_COLOR)
+  .backgroundColor($r('app.color.color_bg_card'))
     .alignItems(HorizontalAlign.Start)
     .padding(16)
     .borderRadius({
@@ -67,10 +67,12 @@ export struct ProductSelector {
         // 价格标签
         Column() {
           Text() {
-            Span('实付 ¥');
+            Span($r('app.string.label_paid_prefix'));
+            Span(' ');
+            Span($r('app.string.symbol_yuan'));
             Span(this.vm.curPrice.toString()).fontSize(24);
             if (!this.vm.curSku) {
-              Span('起');
+              Span($r('app.string.label_from'));
             }
           }
           .fontColor(Constants.THEME_COLOR)
@@ -79,17 +81,17 @@ export struct ProductSelector {
           .margin({ bottom: 4 });
 
           Text() {
-            Span('¥');
+            Span($r('app.string.symbol_yuan'));
             Span(this.vm.curDashPrice.toString());
           }
           .fontSize(12)
-          .fontColor(Constants.FONT_COLOR_LEVEL1)
+          .fontColor($r('app.color.color_text_primary'))
           .decoration({ type: TextDecorationType.LineThrough })
           .margin({ bottom: 20 });
 
           ForEach(this.vm.stockInfo.services, (str: string) => {
             Text(str)
-              .fontColor($r('sys.color.mask_tertiary'))
+              .fontColor($r('app.color.color_text_tertiary'))
               .fontSize(12);
           }, (item: string) => item);
         }
@@ -117,17 +119,17 @@ export struct ProductSelector {
               }
               Text() {
                 Span(item.value);
-                Span(item.isTempOutOfStock || item.isOutOfStock ? '(缺货)' : '');
+                Span(item.isTempOutOfStock || item.isOutOfStock ? $r('app.string.product_selector_out_of_stock_suffix') : '');
               }
-              .fontColor(item.isSelected ? Constants.THEME_COLOR : Constants.FONT_COLOR_LEVEL1)
+              .fontColor(item.isSelected ? Constants.THEME_COLOR : $r('app.color.color_text_primary'))
               .fontSize(14)
               .margin(8);
             }
             .borderRadius(4)
             .borderWidth(1)
             .flexShrink(1)
-            .borderColor(item.isSelected ? Constants.THEME_COLOR : Constants.BACKGROUND_COLOR_GREY_2)
-            .backgroundColor(item.isSelected ? Constants.BACKGROUND_COLOR_THEME : Constants.BACKGROUND_COLOR_GREY_2)
+            .borderColor(item.isSelected ? Constants.THEME_COLOR : $r('app.color.color_border_default'))
+            .backgroundColor(item.isSelected ? $r('app.color.color_bg_grey_light') : $r('app.color.color_bg_surface_secondary'))
             .opacity(item.isOutOfStock || item.isTempOutOfStock ? 0.5 : 1)
             .onClick(() => {
               this.vm.handleSpecClick(item);
@@ -144,11 +146,11 @@ export struct ProductSelector {
   @Builder
   amountInfoBuilder() {
     Row() {
-      Text('数量').specKeyTextStyle();
+      Text($r('app.string.label_quantity')).specKeyTextStyle();
       Row() {
         Image($r('app.media.ic_minus'))
           .amountOperatorIconStyle()
-          .fillColor(this.vm.selectedCount <= 1 ? Constants.FONT_COLOR_LEVEL3 : Constants.FONT_COLOR_LEVEL1)
+          .fillColor(this.vm.selectedCount <= 1 ? $r('app.color.color_text_disabled') : $r('app.color.color_text_primary'))
           .onClick(() => {
             this.vm.handleCountChange(false);
           });
@@ -156,25 +158,25 @@ export struct ProductSelector {
         Text(this.vm.selectedCount.toString())
           .fontSize(14)
           .fontWeight(FontWeight.Medium)
-          .fontColor(Constants.FONT_COLOR_LEVEL1)
+          .fontColor($r('app.color.color_text_primary'))
           .margin(4)
           .padding(4)
           .borderRadius(0)
           .width(32)
           .textAlign(TextAlign.Center)
-          .backgroundColor(Constants.BACKGROUND_COLOR_GREY);
+          .backgroundColor($r('app.color.color_bg_page'));
 
         Image($r('app.media.ic_plus'))
           .amountOperatorIconStyle()
           .fillColor(
             !this.vm.curSku || this.vm.curSku && this.vm.selectedCount >= this.vm.curSku.stock ?
-              Constants.FONT_COLOR_LEVEL3 :
-              Constants.FONT_COLOR_LEVEL1)
+              $r('app.color.color_text_disabled') :
+              $r('app.color.color_text_primary'))
           .onClick(() => {
             this.vm.handleCountChange();
           });
       }
-      .backgroundColor(Constants.BACKGROUND_COLOR_GREY)
+      .backgroundColor($r('app.color.color_bg_page'))
       .borderRadius(5)
       .margin({ right: 10 });
     }
@@ -184,14 +186,14 @@ export struct ProductSelector {
 
   @Builder
   bottomOperationBuilder() {
-    Button(this.vm.enableConfirm ? '确定' : '暂时缺货')
+    Button(this.vm.enableConfirm ? $r('app.string.action_confirm') : $r('app.string.label_temp_out_of_stock'))
       .width('100%')
       .height(40)
-      .backgroundColor(this.vm.enableConfirm ? Constants.THEME_COLOR : Constants.FONT_COLOR_LEVEL3)
-      .fontColor($r('sys.color.font_on_primary'))
+      .backgroundColor(this.vm.enableConfirm ? Constants.THEME_COLOR : $r('app.color.color_text_disabled'))
+      .fontColor($r('app.color.color_text_on_primary'))
       .onClick(() => {
         if (!this.vm.curSku) {
-          promptAction.showToast({ message: '还有规格没有选择' });
+          promptAction.showToast({ message: $r('app.string.toast_spec_not_selected') });
           return;
         }
         if (this.vm.enableConfirm) {
@@ -210,7 +212,7 @@ export struct ProductSelector {
 function specKeyTextStyle() {
   .fontSize(16)
   .fontWeight(FontWeight.Medium)
-  .fontColor(Constants.FONT_COLOR_LEVEL1)
+  .fontColor($r('app.color.color_text_primary'))
   .margin({ bottom: 12 });
 }
 
@@ -223,5 +225,5 @@ function amountOperatorIconStyle() {
     right: 12,
   })
   .objectFit(ImageFit.Contain)
-  .fillColor(Constants.FONT_COLOR_LEVEL1);
+  .fillColor($r('app.color.color_text_primary'));
 }

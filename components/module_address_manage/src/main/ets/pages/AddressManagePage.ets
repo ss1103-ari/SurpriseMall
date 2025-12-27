@@ -41,10 +41,10 @@ struct AddressManagePage {
       .height('100%')
       .alignItems(HorizontalAlign.Start)
       .justifyContent(FlexAlign.Start)
-      .backgroundColor(IColor.BACKGROUND)
+      .backgroundColor($r('app.color.color_bg_page'))
       .expandSafeArea([SafeAreaType.SYSTEM, SafeAreaType.CUTOUT], [SafeAreaEdge.BOTTOM, SafeAreaEdge.TOP])
     }
-    .title('收货地址')
+    .title($r('app.string.page_address_manage_title'))
   }
 
   @Builder
@@ -70,13 +70,13 @@ struct AddressManagePage {
           .padding({ left: IStyle.CARD_GAP, right: IStyle.CARD_GAP })
         } else {
           Column({ space: 8 }) {
-            Text('暂无收货地址')
+            Text($r('app.string.address_empty_title'))
               .fontSize(16)
               .fontWeight(FontWeight.Medium)
-              .fontColor(IColor.BLACK_TRANSPARENT_90)
-            Text('添加一个常用地址，结算时即可一键选择')
+              .fontColor($r('app.color.color_text_primary'))
+            Text($r('app.string.address_empty_desc'))
               .fontSize(12)
-              .fontColor(IColor.BLACK_TRANSPARENT_60)
+              .fontColor($r('app.color.color_text_secondary'))
           }
         }
       }
@@ -97,14 +97,14 @@ struct AddressManagePage {
         Column({ space: 8 }) {
           Text(address.title)
             .width('100%')
-            .fontColor(IColor.BLACK_TRANSPARENT_90)
+            .fontColor($r('app.color.color_text_primary'))
             .fontSize(16)
             .fontWeight(600)
             .maxLines(1)
             .textOverflow({ overflow: TextOverflow.Ellipsis })
           Text(address.fullAddress)
             .width('100%')
-            .fontColor(IColor.BLACK_TRANSPARENT_60)
+            .fontColor($r('app.color.color_text_secondary'))
             .fontSize(13)
             .maxLines(2)
             .textOverflow({ overflow: TextOverflow.Ellipsis })
@@ -113,11 +113,11 @@ struct AddressManagePage {
         .layoutWeight(1)
 
         if (address.isDefault) {
-          Text('默认')
+          Text($r('app.string.label_default'))
             .fontSize(10)
-            .fontColor(IColor.THEME_PRIMARY)
+            .fontColor($r('app.color.color_brand_primary'))
             .padding({ left: 10, right: 10, top: 4, bottom: 4 })
-            .backgroundColor('#1A18A999')
+            .backgroundColor($r('app.color.color_overlay_08'))
             .borderRadius(12)
         }
       }
@@ -129,11 +129,11 @@ struct AddressManagePage {
             .height(16)
             .margin(0)
             .hitTestBehavior(HitTestMode.None)
-            .selectedColor('#18A999')
+            .selectedColor($r('app.color.color_brand_primary'))
             .shape(CheckBoxShape.CIRCLE)
             .select(address.isDefault)
-          Text(address.isDefault ? '已设为默认' : '设为默认')
-            .fontColor($r('sys.color.font_primary'))
+          Text(address.isDefault ? $r('app.string.address_default_set') : $r('app.string.address_default_set_action'))
+            .fontColor($r('app.color.color_text_primary'))
             .fontSize(12)
             .margin({ left: 8 })
         }
@@ -149,8 +149,8 @@ struct AddressManagePage {
 
         Row({ space: 12 }) {
           Row() {
-            Text('删除')
-              .fontColor(IColor.BLACK_TRANSPARENT_60)
+            Text($r('app.string.action_delete'))
+              .fontColor($r('app.color.color_text_secondary'))
               .fontSize(11)
           }
           .buttonStyle()
@@ -165,8 +165,8 @@ struct AddressManagePage {
           })
 
           Row() {
-            Text('编辑')
-              .fontColor(IColor.BLACK_TRANSPARENT_60)
+            Text($r('app.string.action_edit'))
+              .fontColor($r('app.color.color_text_secondary'))
               .fontSize(11)
           }
           .buttonStyle()
@@ -183,9 +183,9 @@ struct AddressManagePage {
     }
     .width('100%')
     .borderRadius(14)
-    .backgroundColor(IColor.WHITE)
+    .backgroundColor($r('app.color.color_bg_card'))
     .padding(18)
-    .shadow({ radius: 12, color: IColor.BLACK_TRANSPARENT_5, offsetX: 0, offsetY: 6 })
+    .shadow({ radius: 12, color: $r('app.color.color_shadow_medium'), offsetX: 0, offsetY: 6 })
     .onClick(() => {
       if (this.ctx.isSelectMode) {
         this.ctx.onSelect(address.toDTO());
@@ -198,12 +198,12 @@ struct AddressManagePage {
   private buildCreateAddressButton(): void {
     Column() {
       Row() {
-        Button('添加新地址')
+        Button($r('app.string.address_action_add_new'))
           .width('88%')
           .height(44)
           .fontWeight(600)
           .fontSize(15)
-          .backgroundColor('#18A999')
+          .backgroundColor($r('app.color.color_brand_primary'))
           .borderRadius(12)
           .onClick(() => {
             this.ctx.editingAddressDTO = null;
@@ -216,7 +216,7 @@ struct AddressManagePage {
       .alignItems(VerticalAlign.Center)
       .justifyContent(FlexAlign.Center)
     }
-    .backgroundColor(IColor.WHITE)
+    .backgroundColor($r('app.color.color_bg_card'))
     .expandSafeArea([SafeAreaType.SYSTEM, SafeAreaType.CUTOUT], [SafeAreaEdge.BOTTOM, SafeAreaEdge.TOP])
   }
 
@@ -224,37 +224,37 @@ struct AddressManagePage {
   private buildHeroSection(): void {
     Row({ space: 12 }) {
       Column({ space: 6 }) {
-        Text('地址管理')
+        Text($r('app.string.page_address_manage_title'))
           .fontSize(18)
           .fontWeight(FontWeight.Bold)
-          .fontColor(IColor.BLACK_TRANSPARENT_90)
-        Text('常用地址一目了然')
+          .fontColor($r('app.color.color_text_primary'))
+        Text($r('app.string.address_manage_subtitle'))
           .fontSize(12)
-          .fontColor(IColor.BLACK_TRANSPARENT_60)
+          .fontColor($r('app.color.color_text_secondary'))
       }
       .layoutWeight(1)
 
       Column({ space: 4 }) {
-        Text('地址数').fontSize(11).fontColor(IColor.BLACK_TRANSPARENT_60)
+        Text($r('app.string.address_total_label')).fontSize(11).fontColor($r('app.color.color_text_secondary'))
         Text(`${this.totalCount}`)
           .fontSize(20)
           .fontWeight(FontWeight.Medium)
-          .fontColor(IColor.THEME_PRIMARY)
+          .fontColor($r('app.color.color_brand_primary'))
       }
       .padding({ left: 12, right: 12, top: 10, bottom: 10 })
-      .backgroundColor(IColor.WHITE)
+      .backgroundColor($r('app.color.color_bg_card'))
       .borderRadius(12)
-      .shadow({ radius: 10, color: IColor.BLACK_TRANSPARENT_5, offsetX: 0, offsetY: 4 })
+  .shadow({ radius: 10, color: $r('app.color.color_shadow_soft'), offsetX: 0, offsetY: 4 })
 
       Column({ space: 4 }) {
-        Text('默认地址').fontSize(11).fontColor(IColor.BLACK_TRANSPARENT_60)
+        Text($r('app.string.address_default_label')).fontSize(11).fontColor($r('app.color.color_text_secondary'))
         Text(`${this.defaultCount}`)
           .fontSize(20)
           .fontWeight(FontWeight.Medium)
-          .fontColor(IColor.BLACK_TRANSPARENT_90)
+          .fontColor($r('app.color.color_text_primary'))
       }
       .padding({ left: 12, right: 12, top: 10, bottom: 10 })
-      .backgroundColor('#FFF7F7F9')
+      .backgroundColor($r('app.color.color_bg_surface'))
       .borderRadius(12)
     }
     .width('100%')
@@ -277,32 +277,32 @@ class ParamsForDeleteDialog {
 @Builder
 function buildDeleteDialog(params: ParamsForDeleteDialog): void {
   Column() {
-    Text('确定要删除地址吗？')
+    Text($r('app.string.address_delete_confirm_title'))
       .fontSize(16)
-      .fontColor(IColor.BLACK_TRANSPARENT_90)
+      .fontColor($r('app.color.color_text_primary'))
       .fontWeight(600)
       .margin({ bottom: 8 })
     Row() {
       Button() {
-        Text('取消')
-          .fontColor(IColor.BLACK_TRANSPARENT_60)
+        Text($r('app.string.action_cancel'))
+          .fontColor($r('app.color.color_text_secondary'))
       }
       .width('50%')
       .height(40)
       .fontWeight(500)
       .type(ButtonType.Normal)
-      .backgroundColor(Color.Transparent)
+  .backgroundColor($r('app.color.color_overlay_transparent'))
       .onClick(() => params.onClose())
 
       Button() {
-        Text('删除')
-          .fontColor(IColor.THEME_PRIMARY)
+        Text($r('app.string.action_delete'))
+          .fontColor($r('app.color.color_brand_primary'))
       }
       .width('50%')
       .height(40)
       .fontWeight(500)
       .type(ButtonType.Normal)
-      .backgroundColor(Color.Transparent)
+      .backgroundColor($r('app.color.color_overlay_transparent'))
       .onClick(() => {
         params.onClose();
         params.onDelete();
@@ -313,14 +313,14 @@ function buildDeleteDialog(params: ParamsForDeleteDialog): void {
   .width('90%')
   .padding(16)
   .justifyContent(FlexAlign.Start)
-  .backgroundColor(IColor.GRAY_LIGHT_TRANSPARENT_85)
+  .backgroundColor($r('app.color.color_bg_surface_secondary'))
   .borderRadius(24)
 }
 
 @Extend(Row)
 function buttonStyle() {
   .borderWidth(1)
-  .borderColor('#99000000')
+  .borderColor($r('app.color.color_overlay_08'))
   .borderRadius($r('app.string.border_radius_capsule'))
   .padding({
     left: 8,

@@ -6,6 +6,7 @@ import { CommonRating } from '../components/CommonRating'
 import { photoAccessHelper } from '@kit.MediaLibraryKit'
 import { Logger } from 'module_ui_base'
 import { ReviewMediaType } from '../commons/Enums';
+import { resolveResourceToString } from 'lib_foundation'
 
 const TAG: string = '[ProductReviewCreation]'
 
@@ -40,7 +41,7 @@ export struct ProductReviewCreation {
   @Computed
   get previewSheetTitle() {
     if (this.previewItem) {
-      return this.previewItem.type === ReviewMediaType.IMAGE ? '图片预览' : '视频预览'
+      return this.previewItem.type === ReviewMediaType.IMAGE ? $r('app.string.preview_image_title') : $r('app.string.preview_video_title')
     }
     return ''
   }
@@ -51,7 +52,7 @@ export struct ProductReviewCreation {
         const item = new SkuReviewModel()
         item.productId = sku.productId
         item.skuCode = sku.skuCode
-        item.skuDesc = sku.skuDesc
+        item.skuDesc = resolveResourceToString(sku.skuDesc)
         this.draft.reviewList.push(item)
       })
     }
@@ -74,8 +75,8 @@ export struct ProductReviewCreation {
       .align(Alignment.Top)
       .margin({ bottom: $r('app.string.space_l') })
 
-      Button('提交')
-        .backgroundColor($r('app.color.theme_color'))
+      Button($r('app.string.feedback_action_submit'))
+        .backgroundColor($r('app.color.color_brand_primary'))
         .width($r('app.string.size_percent_full'))
         .enabled(this.enableSubmit)
         .onClick(() => {
@@ -113,7 +114,7 @@ export struct ProductReviewCreation {
           }
         }, (item: SkuReviewModel, index: number) => index + item.skuCode)
       }
-      .divider({ color: $r('sys.color.comp_divider'), strokeWidth: 1 })
+  .divider({ color: $r('app.color.color_divider'), strokeWidth: 1 })
 
     }
   }
@@ -123,7 +124,7 @@ export struct ProductReviewCreation {
     Column({ space: 16 }) {
       if (isSingle) {
         CommonRating({
-          label: '商品评价',
+          label: $r('app.string.review_label_product'),
           rating: this.draft.reviewList[0].rating,
           handleChange: (rating) => {
             this.draft.reviewList[0].rating = rating;
@@ -131,14 +132,14 @@ export struct ProductReviewCreation {
         })
       }
       CommonRating({
-        label: '物流服务',
+        label: $r('app.string.review_label_logistics'),
         rating: this.draft.shipmentRating,
         handleChange: (rating) => {
           this.draft.shipmentRating = rating;
         },
       })
       CommonRating({
-        label: '客服服务',
+        label: $r('app.string.review_label_customer_service'),
         rating: this.draft.serviceRating,
         handleChange: (rating) => {
           this.draft.serviceRating = rating;
@@ -150,17 +151,17 @@ export struct ProductReviewCreation {
   @Builder
   buildInput(isSummary: boolean = true, text: string, model?: SkuReviewModel, index?: number) {
     TextArea({
-      placeholder: '请在此留下您的宝贵意见',
+      placeholder: $r('app.string.review_placeholder_leave_feedback'),
       text,
     })
       .width($r('app.string.size_percent_full'))
       .height(120)
       .align(Alignment.TopStart)
-      .selectedBackgroundColor($r('app.color.theme_color'))
-      .backgroundColor($r('sys.color.white'))
-      .caretColor($r('app.color.theme_color'))
+  .selectedBackgroundColor($r('app.color.color_brand_primary'))
+  .backgroundColor($r('app.color.color_bg_card'))
+  .caretColor($r('app.color.color_brand_primary'))
       .placeholderFont({ size: 14 })
-      .placeholderColor($r('sys.color.font_tertiary'))
+  .placeholderColor($r('app.color.color_text_tertiary'))
       .maxLength(100)
       .showCounter(true)
       .onChange((value) => {
@@ -196,7 +197,7 @@ export struct ProductReviewCreation {
       .alignItems(VerticalAlign.Top)
 
       CommonRating({
-        label: '商品评价',
+        label: $r('app.string.review_label_product'),
         handleChange: (rating) => {
           model.rating = rating;
         },
@@ -222,10 +223,10 @@ export struct ProductReviewCreation {
             Image($r('app.media.ic_add'))
               .width(24)
               .height(24)
-              .fillColor($r('sys.color.icon_secondary'))
+              .fillColor($r('app.color.color_icon_tertiary'))
           }
           .width($r('app.string.size_percent_full'))
-          .backgroundColor($r('sys.color.comp_background_tertiary'))
+          .backgroundColor($r('app.color.color_bg_grey_light'))
           .aspectRatio(1)
           .justifyContent(FlexAlign.Center)
           .borderRadius($r('app.string.border_radius_16'))
@@ -282,7 +283,7 @@ export struct ProductReviewCreation {
               .backgroundColor($r('app.color.background_color_transparent'))
             },
             pressed: {
-              .backgroundColor($r('sys.color.interactive_pressed'))
+              .backgroundColor($r('app.color.color_bg_surface_secondary'))
             },
           })
           .onClick(() => {

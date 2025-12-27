@@ -24,7 +24,7 @@ struct CartPage {
 
   private handleCheckout(list: Product[]): void {
     if (!list.length) {
-      promptAction.showToast({ message: '您还没有选择商品' });
+      promptAction.showToast({ message: $r('app.string.cart_toast_no_item_selected') });
       return;
     }
     const orders: PreOrderItem[] = [];
@@ -122,7 +122,7 @@ function buildSpecialDivider() {
       .borderRadius(10)
       .linearGradient({
         angle: -130.6,
-        colors: [['#FF000000', 0.3], ['#00000000', 1.0]],
+        colors: [[$r('app.color.color_mask_50'), 0.3], [$r('app.color.color_overlay_transparent'), 1.0]],
       })
       .margin({ right: 10 })
     Column()
@@ -131,11 +131,11 @@ function buildSpecialDivider() {
       .borderRadius(10)
       .linearGradient({
         angle: -130.6,
-        colors: [['#FF000000', 0.3], ['#00000000', 1.0]],
+        colors: [[$r('app.color.color_mask_50'), 0.3], [$r('app.color.color_overlay_transparent'), 1.0]],
       })
-    Text('猜你喜欢')
+    Text($r('app.string.cart_recommend_title'))
       .fontSize(15)
-      .fontColor('#E6000000')
+      .fontColor($r('app.color.color_text_primary'))
       .margin({ left: 15, right: 15 })
     Column()
       .width(7)
@@ -143,7 +143,7 @@ function buildSpecialDivider() {
       .borderRadius(10)
       .linearGradient({
         angle: 130.6,
-        colors: [['#FF000000', 0.3], ['#00000000', 1.0]],
+        colors: [[$r('app.color.color_mask_50'), 0.3], [$r('app.color.color_overlay_transparent'), 1.0]],
       })
     Column()
       .width(5.5)
@@ -151,7 +151,7 @@ function buildSpecialDivider() {
       .borderRadius(10)
       .linearGradient({
         angle: 130.6,
-        colors: [['#FF000000', 0.3], ['#00000000', 1.0]],
+        colors: [[$r('app.color.color_mask_50'), 0.3], [$r('app.color.color_overlay_transparent'), 1.0]],
       })
       .margin({ left: 10 })
   }

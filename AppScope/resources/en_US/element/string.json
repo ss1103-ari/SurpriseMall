@@ -1,0 +1,2756 @@
+{
+    "string": [
+        {
+            "name": "page_my_coupons_title",
+            "value": "My coupons"
+        },
+        {
+            "name": "coupons_tab_all",
+            "value": "All"
+        },
+        {
+            "name": "review_label_product",
+            "value": "Product review"
+        },
+        {
+            "name": "review_label_logistics",
+            "value": "Logistics service"
+        },
+        {
+            "name": "review_label_customer_service",
+            "value": "Customer service"
+        },
+        {
+            "name": "review_placeholder_leave_feedback",
+            "value": "Please leave your feedback here"
+        },
+        {
+            "name": "cart_toast_no_item_selected",
+            "value": "No items selected"
+        },
+        {
+            "name": "cart_toast_min_quantity",
+            "value": "Minimum quantity reached"
+        },
+        {
+            "name": "cart_toast_max_stock",
+            "value": "Maximum stock reached"
+        },
+        {
+            "name": "cart_recommend_title",
+            "value": "Recommended"
+        },
+        {
+            "name": "symbol_space",
+            "value": " "
+        },
+        {
+            "name": "symbol_semicolon_with_space",
+            "value": "; "
+        },
+        {
+            "name": "preview_image_title",
+            "value": "Image preview"
+        },
+        {
+            "name": "preview_video_title",
+            "value": "Video preview"
+        },
+        {
+            "name": "search_empty_no_results",
+            "value": "No results"
+        },
+        {
+            "name": "common_empty_no_data",
+            "value": "No data"
+        },
+        {
+            "name": "symbol_pipe_with_spaces",
+            "value": " | "
+        },
+        {
+            "name": "sort_default",
+            "value": "Default"
+        },
+        {
+            "name": "sort_price",
+            "value": "Price"
+        },
+        {
+            "name": "sort_sales",
+            "value": "Sales"
+        },
+        {
+            "name": "login_privacy_prefix",
+            "value": "I have read and agree to"
+        },
+        {
+            "name": "login_privacy_conjunction",
+            "value": "and"
+        },
+        {
+            "name": "login_user_agreement_title",
+            "value": "User Agreement"
+        },
+        {
+            "name": "login_user_agreement_label",
+            "value": "User Agreement"
+        },
+        {
+            "name": "login_privacy_policy_title",
+            "value": "Privacy Policy"
+        },
+        {
+            "name": "login_privacy_policy_label",
+            "value": "Privacy Policy"
+        },
+        {
+            "name": "login_huawei_auth_terms_title",
+            "value": "Huawei Account User Authentication Agreement"
+        },
+        {
+            "name": "login_huawei_auth_terms_label",
+            "value": "Huawei Account User Authentication Agreement"
+        },
+        {
+            "name": "login_huawei_bound_phone_desc",
+            "value": "Phone number linked to your Huawei Account"
+        },
+        {
+            "name": "login_phone_placeholder",
+            "value": "Enter phone number"
+        },
+        {
+            "name": "login_sms_code_placeholder",
+            "value": "Enter verification code"
+        },
+        {
+            "name": "login_get_sms_code",
+            "value": "Get code"
+        },
+        {
+            "name": "login_sms_code_resend_suffix",
+            "value": "s to resend"
+        },
+        {
+            "name": "login_action_login",
+            "value": "Log in"
+        },
+        {
+            "name": "login_other_methods",
+            "value": "Other login methods"
+        },
+        {
+            "name": "login_huawei_quick_login",
+            "value": "Huawei Account quick login"
+        },
+        {
+            "name": "login_sms_code_mock_tip",
+            "value": "This is a mock SMS code flow. Implement real SMS in your business logic."
+        },
+        {
+            "name": "login_toast_mock_success",
+            "value": "Mock login success"
+        },
+        {
+            "name": "login_toast_need_accept_privacy",
+            "value": "Please read and accept the agreements first"
+        },
+        {
+            "name": "login_toast_phone_or_code_empty",
+            "value": "Phone number or code can't be empty"
+        },
+        {
+            "name": "login_toast_sms_code_invalid",
+            "value": "Invalid verification code"
+        },
+        {
+            "name": "login_toast_phone_invalid",
+            "value": "Invalid phone number"
+        },
+        {
+            "name": "common_loading",
+            "value": "Loading..."
+        },
+        {
+            "name": "feedback_history_title",
+            "value": "Feedback records"
+        },
+        {
+            "name": "feedback_history_empty",
+            "value": "No feedback records"
+        },
+        {
+            "name": "feedback_problem_desc_label",
+            "value": "Problem description"
+        },
+        {
+            "name": "action_search",
+            "value": "Search"
+        },
+        {
+            "name": "action_done",
+            "value": "Done"
+        },
+        {
+            "name": "action_view_all",
+            "value": "View all"
+        },
+        {
+            "name": "search_input_placeholder",
+            "value": "Enter search content"
+        },
+        {
+            "name": "search_guess_like_title",
+            "value": "You might like"
+        },
+        {
+            "name": "search_hot_list_title",
+            "value": "Trending"
+        },
+        {
+            "name": "search_hot_rate_prefix",
+            "value": "Hot "
+        },
+        {
+            "name": "search_history_title",
+            "value": "Search history"
+        },
+        {
+            "name": "search_history_delete_all",
+            "value": "Delete all"
+        },
+        {
+            "name": "search_history_clear_confirm_message",
+            "value": "Clear all search history?"
+        },
+        {
+            "name": "search_keyword_shirt",
+            "value": "Shirt"
+        },
+        {
+            "name": "search_keyword_base_layer",
+            "value": "Base Layer"
+        },
+        {
+            "name": "search_keyword_summer_cardigan",
+            "value": "Summer Cardigan"
+        },
+        {
+            "name": "search_keyword_summer_plus_size",
+            "value": "Summer Plus Size"
+        },
+        {
+            "name": "search_keyword_xinjiang_cotton",
+            "value": "Xinjiang Cotton"
+        },
+        {
+            "name": "search_keyword_cotton_linen_shirt",
+            "value": "Cotton Linen Shirt"
+        },
+        {
+            "name": "search_keyword_office_commute",
+            "value": "Office Commute"
+        },
+        {
+            "name": "search_keyword_business",
+            "value": "Business"
+        },
+        {
+            "name": "search_keyword_trending_item",
+            "value": "Trending Item"
+        },
+        {
+            "name": "search_keyword_inner_tshirt",
+            "value": "Inner T-shirt"
+        },
+        {
+            "name": "search_keyword_knit_base",
+            "value": "Knit Base"
+        },
+        {
+            "name": "search_hot_business_series",
+            "value": "Business Series"
+        },
+        {
+            "name": "search_hot_pure_wool",
+            "value": "Pure Wool Underwear"
+        },
+        {
+            "name": "search_hot_summer_trending",
+            "value": "Summer Trending Items"
+        },
+        {
+            "name": "search_hot_travel_outfit",
+            "value": "Travel Outfit"
+        },
+        {
+            "name": "search_hot_huawei_laptop",
+            "value": "Huawei HarmonyOS Laptop"
+        },
+        {
+            "name": "search_hot_cosmetics",
+            "value": "Vitality MAX Cosmetics"
+        },
+        {
+            "name": "search_hot_fashion_item",
+            "value": "Fashion Item"
+        },
+        {
+            "name": "search_hot_knit_base",
+            "value": "Knit Base"
+        },
+        {
+            "name": "search_hot_air_conditioner",
+            "value": "1.5HP Air Conditioner"
+        },
+        {
+            "name": "search_hot_summer_slimming",
+            "value": "Summer Slimming Clothes"
+        },
+        {
+            "name": "product_share_title",
+            "value": "Share"
+        },
+        {
+            "name": "product_share_system_share",
+            "value": "System share"
+        },
+        {
+            "name": "product_share_poster_save_success",
+            "value": "Poster saved. Share it now."
+        },
+        {
+            "name": "product_share_scan_qr_to_view_product",
+            "value": "Scan the QR code to view the product"
+        },
+        {
+            "name": "action_success",
+            "value": "Success"
+        },
+        {
+            "name": "product_meta_material",
+            "value": "Material"
+        },
+        {
+            "name": "product_meta_material_value_knit",
+            "value": "Knit"
+        },
+        {
+            "name": "product_meta_type",
+            "value": "Type"
+        },
+        {
+            "name": "product_meta_type_value_womenswear",
+            "value": "Womenswear"
+        },
+        {
+            "name": "product_meta_origin",
+            "value": "Origin"
+        },
+        {
+            "name": "product_meta_origin_value_guangdong",
+            "value": "Guangdong"
+        },
+        {
+            "name": "search_empty_result",
+            "value": "No results"
+        },
+        {
+            "name": "product_detail_section_title",
+            "value": "Product details"
+        },
+        {
+            "name": "product_review_title",
+            "value": "Reviews"
+        },
+        {
+            "name": "product_review_empty",
+            "value": "No reviews yet"
+        },
+        {
+            "name": "action_more",
+            "value": "More"
+        },
+        {
+            "name": "cart_title",
+            "value": "Cart"
+        },
+        {
+            "name": "product_review_page_title",
+            "value": "All reviews"
+        },
+        {
+            "name": "product_review_loading",
+            "value": "Loading"
+        },
+        {
+            "name": "product_review_reach_end",
+            "value": "No more"
+        },
+        {
+            "name": "mock_product_place_china",
+            "value": "China"
+        },
+        {
+            "name": "product_selector_out_of_stock_suffix",
+            "value": "(Out of stock)"
+        },
+        {
+            "name": "product_selector_title",
+            "value": "Select Product Specs"
+        },
+        {
+            "name": "product_spec_color",
+            "value": "Color"
+        },
+        {
+            "name": "product_spec_size",
+            "value": "Size"
+        },
+        {
+            "name": "action_agree",
+            "value": "Agree"
+        },
+        {
+            "name": "action_agree_and_continue",
+            "value": "Agree & continue"
+        },
+        {
+            "name": "action_exit_app",
+            "value": "Exit app"
+        },
+        {
+            "name": "privacy_need_agree_prefix",
+            "value": "You need to agree to continue with "
+        },
+        {
+            "name": "privacy_agree_tip",
+            "value": "Please read the statement carefully. By tapping \"Agree\", you acknowledge and agree to let us provide this app service to you."
+        },
+        {
+            "name": "privacy_summary_default",
+            "value": "This app requires network access and may request permissions to provide services. We only collect and use relevant personal information when you use specific features. For details, please refer to"
+        },
+        {
+            "name": "privacy_link_desc_default",
+            "value": "Business & Privacy Statement and Permission Usage Guide"
+        },
+        {
+            "name": "symbol_full_stop_zh",
+            "value": "."
+        },
+        {
+            "name": "mock_product_title_1",
+            "value": "Fashion light business knit wool inner"
+        },
+        {
+            "name": "mock_product_title_2",
+            "value": "Casual minimalist classic business shirt"
+        },
+        {
+            "name": "mock_service_desc_free_return_7days",
+            "value": "Shipping insurance | 7-day free return"
+        },
+        {
+            "name": "mock_promotion_buy2_buy3_discount",
+            "value": "Buy 2 get 25% off, buy 3 get 30% off"
+        },
+        {
+            "name": "mock_promotion_discount_85",
+            "value": "15% off"
+        },
+        {
+            "name": "mock_promotion_free_shipping_single",
+            "value": "Free shipping"
+        },
+        {
+            "name": "mock_label_new_discount",
+            "value": "New discount"
+        },
+        {
+            "name": "mock_label_hot_sale",
+            "value": "Hot sale"
+        },
+        {
+            "name": "symbol_semicolon",
+            "value": ";"
+        },
+        {
+            "name": "action_filter",
+            "value": "Filter"
+        },
+        {
+            "name": "action_back",
+            "value": "Back"
+        },
+        {
+            "name": "search_related_products_title",
+            "value": "Related products"
+        },
+        {
+            "name": "search_scan_related_products_desc",
+            "value": "Here are the related products identified from the scanned item."
+        },
+        {
+            "name": "product_detail_title",
+            "value": "Product details"
+        },
+        {
+            "name": "cart_add_success",
+            "value": "Added to cart"
+        },
+        {
+            "name": "product_collect_success",
+            "value": "Added to favorites"
+        },
+        {
+            "name": "product_cancel_collect_confirm",
+            "value": "Remove this item from favorites?"
+        },
+        {
+            "name": "product_cancel_collect_success",
+            "value": "Removed from favorites"
+        },
+        {
+            "name": "shipping_express",
+            "value": "Express delivery"
+        },
+        {
+            "name": "shipping_self_pickup",
+            "value": "Store pickup"
+        },
+        {
+            "name": "custom_service_contact_title",
+            "value": "Contact support"
+        },
+        {
+            "name": "custom_service_phone",
+            "value": "Phone support"
+        },
+        {
+            "name": "custom_service_online",
+            "value": "Online support"
+        },
+        {
+            "name": "custom_service_phone_masked",
+            "value": "012****7890"
+        },
+        {
+            "name": "custom_service_call_now",
+            "value": "Call now"
+        },
+        {
+            "name": "setting_about_title",
+            "value": "About"
+        },
+        {
+            "name": "setting_about_version_info",
+            "value": "Version"
+        },
+        {
+            "name": "setting_about_hotline",
+            "value": "Hotline"
+        },
+        {
+            "name": "setting_privacy_title",
+            "value": "Privacy"
+        },
+        {
+            "name": "logout_action",
+            "value": "Sign out"
+        },
+        {
+            "name": "logout_loading",
+            "value": "Signing out..."
+        },
+        {
+            "name": "logout_confirm_content",
+            "value": "Sign out now?"
+        },
+        {
+            "name": "logout_toast_success",
+            "value": "Signed out"
+        },
+        {
+            "name": "logout_toast_failed",
+            "value": "Sign-out failed"
+        },
+        {
+            "name": "symbol_letter_a",
+            "value": "A"
+        },
+        {
+            "name": "setting_title",
+            "value": "Settings"
+        },
+        {
+            "name": "setting_group_account_security",
+            "value": "Account & security"
+        },
+        {
+            "name": "setting_group_notifications_display",
+            "value": "Notifications & display"
+        },
+        {
+            "name": "setting_group_storage_cache",
+            "value": "Storage & cache"
+        },
+        {
+            "name": "setting_group_about_app",
+            "value": "About"
+        },
+        {
+            "name": "setting_item_profile",
+            "value": "Profile"
+        },
+        {
+            "name": "setting_item_language_select",
+            "value": "Language"
+        },
+        {
+            "name": "setting_item_push_notifications",
+            "value": "Push notifications"
+        },
+        {
+            "name": "setting_item_clear_cache",
+            "value": "Clear cache"
+        },
+        {
+            "name": "setting_item_clear_data",
+            "value": "Clear data"
+        },
+        {
+            "name": "setting_item_about_us",
+            "value": "About us"
+        },
+        {
+            "name": "setting_item_privacy_policy",
+            "value": "Privacy policy"
+        },
+        {
+            "name": "setting_item_user_agreement",
+            "value": "User agreement"
+        },
+        {
+            "name": "setting_item_version",
+            "value": "Version"
+        },
+        {
+            "name": "app_version_v1_0_0",
+            "value": "v1.0.0"
+        },
+        {
+            "name": "setting_clear_cache_title",
+            "value": "Clear cache"
+        },
+        {
+            "name": "setting_clear_cache_confirm",
+            "value": "Clear the app cache?"
+        },
+        {
+            "name": "setting_clear_cache_toast_success",
+            "value": "Cache cleared"
+        },
+        {
+            "name": "setting_clear_cache_toast_failed",
+            "value": "Failed to clear cache"
+        },
+        {
+            "name": "setting_clear_data_title",
+            "value": "Clear data"
+        },
+        {
+            "name": "setting_clear_data_confirm",
+            "value": "This can't be undone. Continue?"
+        },
+        {
+            "name": "setting_clear_data_toast_success",
+            "value": "Data cleared"
+        },
+        {
+            "name": "setting_clear_data_toast_failed",
+            "value": "Failed to clear data"
+        },
+        {
+            "name": "action_exit_edit",
+            "value": "Done"
+        },
+        {
+            "name": "action_delete_success",
+            "value": "Deleted successfully!"
+        },
+        {
+            "name": "view_history_title",
+            "value": "View history"
+        },
+        {
+            "name": "view_history_delete_confirm",
+            "value": "Delete view history records?"
+        },
+        {
+            "name": "my_collection_title",
+            "value": "My favorites"
+        },
+        {
+            "name": "my_collection_cancel_confirm",
+            "value": "Remove from favorites?"
+        },
+        {
+            "name": "my_collection_cancel_success",
+            "value": "Removed from favorites!"
+        },
+        {
+            "name": "action_save",
+            "value": "Save"
+        },
+        {
+            "name": "profile_edit_back_confirm",
+            "value": "You have unsaved changes. Go back?"
+        },
+        {
+            "name": "profile_field_avatar",
+            "value": "Avatar"
+        },
+        {
+            "name": "profile_field_nickname",
+            "value": "Nickname"
+        },
+        {
+            "name": "profile_field_phone",
+            "value": "Phone"
+        },
+        {
+            "name": "profile_nickname_placeholder",
+            "value": "Enter nickname"
+        },
+        {
+            "name": "profile_set_nickname_title",
+            "value": "Set nickname"
+        },
+        {
+            "name": "privacy_setting_personalized_recommendation",
+            "value": "Personalized recommendations"
+        },
+        {
+            "name": "privacy_setting_notifications_toggle",
+            "value": "Notifications"
+        },
+        {
+            "name": "privacy_setting_third_party_info_sharing_list",
+            "value": "Third-party info sharing list"
+        },
+        {
+            "name": "privacy_setting_personal_info_collection_list",
+            "value": "Personal info collection list"
+        },
+        {
+            "name": "notice_center_title",
+            "value": "Notifications"
+        },
+        {
+            "name": "notice_center_inbox_overview",
+            "value": "Inbox overview"
+        },
+        {
+            "name": "notice_center_unread_messages",
+            "value": "Unread"
+        },
+        {
+            "name": "notice_center_all_groups",
+            "value": "All groups"
+        },
+        {
+            "name": "notice_list_empty_title",
+            "value": "No notifications"
+        },
+        {
+            "name": "notice_list_empty_desc",
+            "value": "Stay tuned. We'll notify you as soon as important updates arrive."
+        },
+        {
+            "name": "notice_list_unread_label",
+            "value": "Unread"
+        },
+        {
+            "name": "notice_delete_confirm",
+            "value": "Delete this message?"
+        },
+        {
+            "name": "notice_delete_success",
+            "value": "Message deleted!"
+        },
+        {
+            "name": "setting_font_size_title",
+            "value": "Font size"
+        },
+        {
+            "name": "sample_hello_world",
+            "value": "Hello World"
+        },
+        {
+            "name": "setting_font_preview_desc",
+            "value": "Preview text"
+        },
+        {
+            "name": "setting_font_follow_system",
+            "value": "Follow system"
+        },
+        {
+            "name": "dialog_language_select_title",
+            "value": "Language"
+        },
+        {
+            "name": "price_filter_title",
+            "value": "Select price range"
+        },
+        {
+            "name": "price_filter_quick_select",
+            "value": "Quick select"
+        },
+        {
+            "name": "price_filter_custom_range",
+            "value": "Custom range"
+        },
+        {
+            "name": "price_filter_min_price_placeholder",
+            "value": "Min price"
+        },
+        {
+            "name": "price_filter_max_price_placeholder",
+            "value": "Max price"
+        },
+        {
+            "name": "price_filter_range_0_100",
+            "value": "0-100"
+        },
+        {
+            "name": "price_filter_range_100_300",
+            "value": "100-300"
+        },
+        {
+            "name": "price_filter_range_300_500",
+            "value": "300-500"
+        },
+        {
+            "name": "price_filter_range_500_1000",
+            "value": "500-1000"
+        },
+        {
+            "name": "price_filter_range_1000_plus",
+            "value": "1000+"
+        },
+        {
+            "name": "home_title",
+            "value": "Surprise picks"
+        },
+        {
+            "name": "home_load_failed",
+            "value": "Something went wrong. Tap below to try again."
+        },
+        {
+            "name": "home_retry",
+            "value": "Try again"
+        },
+        {
+            "name": "home_search_placeholder",
+            "value": "Search today’s surprise picks"
+        },
+        {
+            "name": "home_refresh_release",
+            "value": "Release to refresh"
+        },
+        {
+            "name": "home_refresh_pull",
+            "value": "Pull down to discover surprises"
+        },
+        {
+            "name": "widget_mall_title",
+            "value": "Mall"
+        },
+        {
+            "name": "tab_home",
+            "value": "Home"
+        },
+        {
+            "name": "tab_category",
+            "value": "Categories"
+        },
+        {
+            "name": "tab_cart",
+            "value": "Cart"
+        },
+        {
+            "name": "tab_profile",
+            "value": "Profile"
+        },
+        {
+            "name": "profile_menu_collection",
+            "value": "My favorites"
+        },
+        {
+            "name": "profile_menu_message",
+            "value": "My messages"
+        },
+        {
+            "name": "profile_menu_address",
+            "value": "Address management"
+        },
+        {
+            "name": "profile_menu_view_history",
+            "value": "Browsing history"
+        },
+        {
+            "name": "profile_menu_feedback",
+            "value": "Feedback"
+        },
+        {
+            "name": "profile_menu_contact_service",
+            "value": "Contact support"
+        },
+        {
+            "name": "mock_category_women_classic",
+            "value": "Women classics"
+        },
+        {
+            "name": "mock_category_men_classic",
+            "value": "Men classics"
+        },
+        {
+            "name": "mock_category_children",
+            "value": "Kids"
+        },
+        {
+            "name": "mock_category_featured",
+            "value": "Featured"
+        },
+        {
+            "name": "mock_category_cleaning",
+            "value": "Cleaning"
+        },
+        {
+            "name": "mock_category_cotton",
+            "value": "Cotton"
+        },
+        {
+            "name": "mock_category_sports_leisure",
+            "value": "Sports & leisure"
+        },
+        {
+            "name": "mock_category_adult_clothing",
+            "value": "Adult clothing"
+        },
+        {
+            "name": "mock_category_beauty_makeup",
+            "value": "Beauty & makeup"
+        },
+        {
+            "name": "mock_category_accessories_jewelry",
+            "value": "Accessories"
+        },
+        {
+            "name": "mock_category_electronics",
+            "value": "Electronics"
+        },
+        {
+            "name": "mock_home_title_casual_tshirt_classic",
+            "value": "Classic casual T-shirt"
+        },
+        {
+            "name": "mock_home_title_comfort_tshirt_classic",
+            "value": "Classic comfy T-shirt"
+        },
+        {
+            "name": "mock_home_title_casual_shirt_classic",
+            "value": "Classic casual shirt"
+        },
+        {
+            "name": "mock_home_title_business_shirt_classic",
+            "value": "Classic business shirt"
+        },
+        {
+            "name": "mock_home_title_knit_base_classic",
+            "value": "Classic knit base layer"
+        },
+        {
+            "name": "mock_home_title_knit_base_fashion",
+            "value": "Fashion knit base layer"
+        },
+        {
+            "name": "mock_home_title_wool_inner",
+            "value": "Wool inner layer"
+        },
+        {
+            "name": "mock_home_title_light_business",
+            "value": "Light business"
+        },
+        {
+            "name": "mock_search_keyword_light_business",
+            "value": "Fashion light business"
+        },
+        {
+            "name": "mock_search_keyword_fall_outfit",
+            "value": "Fall outfit"
+        },
+        {
+            "name": "mock_search_keyword_knit",
+            "value": "Knit"
+        },
+        {
+            "name": "mock_search_keyword_shirt",
+            "value": "Shirt"
+        },
+        {
+            "name": "mock_points_label_redemption",
+            "value": "Points redemption"
+        },
+        {
+            "name": "mock_points_label_check_in",
+            "value": "Check-in"
+        },
+        {
+            "name": "mock_redemption_title_1",
+            "value": "Morandi mug (tea-friendly), matte ceramic"
+        },
+        {
+            "name": "mock_redemption_title_2",
+            "value": "Crystal wine glass, durable and smooth"
+        },
+        {
+            "name": "mock_redemption_title_3",
+            "value": "Extra thick towel with strong absorbency"
+        },
+        {
+            "name": "mock_redemption_title_4",
+            "value": "Simple solid-color coffee cup"
+        },
+        {
+            "name": "mock_address_name_zhangsan",
+            "value": "Zhang San"
+        },
+        {
+            "name": "mock_address_city_beijing",
+            "value": "Beijing"
+        },
+        {
+            "name": "mock_address_detail_haidian",
+            "value": "A community in Haidian District, Beijing"
+        },
+        {
+            "name": "mock_logistics_desc_order_submitted",
+            "value": "Order submitted. Please wait for confirmation."
+        },
+        {
+            "name": "mock_logistics_desc_courier_pickup",
+            "value": "Courier picked up the package. Shipping soon."
+        },
+        {
+            "name": "mock_logistics_desc_in_transit",
+            "value": "Your package is in transit."
+        },
+        {
+            "name": "mock_logistics_desc_out_for_delivery",
+            "value": "Out for delivery. Courier: Huawei courier, Tel: 10000000000."
+        },
+        {
+            "name": "mock_logistics_desc_signed",
+            "value": "Delivered. Contact the courier if you have questions."
+        },
+        {
+            "name": "mock_logistics_desc_self_pickup",
+            "value": "Picked up in person at the store."
+        },
+        {
+            "name": "mock_express_name_xx",
+            "value": "XX Express"
+        },
+        {
+            "name": "mock_city_nanjing",
+            "value": "Nanjing"
+        },
+        {
+            "name": "mock_remark_ship_soon",
+            "value": "Ship as soon as possible"
+        },
+        {
+            "name": "mock_sku_desc_pink_160_80a",
+            "value": "Pink;160/80A"
+        },
+        {
+            "name": "mock_sku_desc_white_160_80a",
+            "value": "White;160/80A"
+        },
+        {
+            "name": "mock_product_sales_3000_plus",
+            "value": "Sold 3000+"
+        },
+        {
+            "name": "mock_product_sales_5000_plus",
+            "value": "Sold 5000+"
+        },
+        {
+            "name": "mock_product_detail_title_1",
+            "value": "Fashion light business knit wool base layer"
+        },
+        {
+            "name": "mock_product_detail_title_2",
+            "value": "Casual minimal classic business shirt T-shirt"
+        },
+        {
+            "name": "mock_product_detail_tag_return_shipping_discount_5",
+            "value": "Return shipping fee discount up to ￥5"
+        },
+        {
+            "name": "mock_product_detail_tag_7days_no_reason",
+            "value": "7-day no-reason return"
+        },
+        {
+            "name": "mock_product_detail_logistics_48h_free_shipping",
+            "value": "Ships within 48 hours | Free shipping"
+        },
+        {
+            "name": "mock_product_detail_logistics_24h_ship",
+            "value": "Ships within 24 hours"
+        },
+        {
+            "name": "mock_product_detail_logistics_48h_ship",
+            "value": "Ships within 48 hours"
+        },
+        {
+            "name": "mock_product_detail_service_freight_insurance_7days",
+            "value": "Freight insurance | 7-day no-reason return"
+        },
+        {
+            "name": "mock_product_detail_price_remark_paid",
+            "value": "Paid"
+        },
+        {
+            "name": "mock_product_detail_total_price_remark_paid",
+            "value": "Total paid"
+        },
+        {
+            "name": "mock_product_detail_spec_label_size",
+            "value": "Size"
+        },
+        {
+            "name": "mock_product_detail_spec_label_color",
+            "value": "Color"
+        },
+        {
+            "name": "mock_product_color_pink",
+            "value": "Pink"
+        },
+        {
+            "name": "mock_product_color_white",
+            "value": "White"
+        },
+        {
+            "name": "mock_product_color_yellow",
+            "value": "Yellow"
+        },
+        {
+            "name": "mock_product_color_green",
+            "value": "Green"
+        },
+        {
+            "name": "mock_product_color_black",
+            "value": "Black"
+        },
+        {
+            "name": "mock_product_color_light_blue_long_sleeve",
+            "value": "Light blue (long sleeve)"
+        },
+        {
+            "name": "mock_product_color_dark_blue_long_sleeve",
+            "value": "Dark blue (long sleeve)"
+        },
+        {
+            "name": "mock_review_user_zhang",
+            "value": "Zhang**"
+        },
+        {
+            "name": "mock_review_user_li",
+            "value": "Li**"
+        },
+        {
+            "name": "mock_review_user_xiao",
+            "value": "Xiao**"
+        },
+        {
+            "name": "mock_review_content_1",
+            "value": "Great quality knit base layer. Pure wool, comfortable and warm. Suitable for business occasions and pairs well with a blazer."
+        },
+        {
+            "name": "mock_review_content_2",
+            "value": "The color is versatile and looks premium. Slim fit and looks sharp, but a bit tight—consider sizing up."
+        },
+        {
+            "name": "mock_review_content_3",
+            "value": "Dark blue looks elegant and is great for autumn and winter. The wool is soft and resists pilling after washing. Excellent quality."
+        },
+        {
+            "name": "mock_remark_deliver_soon",
+            "value": "Please deliver as soon as possible"
+        },
+        {
+            "name": "mock_remark_item_problem_refund",
+            "value": "Item issue, request a refund"
+        },
+        {
+            "name": "mock_notice_group_system",
+            "value": "System"
+        },
+        {
+            "name": "mock_notice_group_logistics",
+            "value": "Logistics"
+        },
+        {
+            "name": "mock_notice_group_activity",
+            "value": "Promotions"
+        },
+        {
+            "name": "mock_notice_group_customer_service",
+            "value": "Support"
+        },
+        {
+            "name": "mock_notice_latest_double11",
+            "value": "Double 11 hot deals are here!"
+        },
+        {
+            "name": "mock_notice_latest_shipped_3days",
+            "value": "Your order has shipped and will arrive in about 3 days."
+        },
+        {
+            "name": "mock_notice_latest_welcome_coupon",
+            "value": "Welcome! Here's a 100-50 coupon for new users."
+        },
+        {
+            "name": "mock_notice_latest_refund_processing",
+            "value": "Your return request is being processed. Please wait."
+        },
+        {
+            "name": "mock_message_title_system_notice",
+            "value": "System notice"
+        },
+        {
+            "name": "mock_message_content_double11_full",
+            "value": "Double 11 hot deals are here! Limited-time discounts await you."
+        },
+        {
+            "name": "mock_message_title_system_maintenance",
+            "value": "Maintenance notice"
+        },
+        {
+            "name": "mock_message_content_system_maintenance",
+            "value": "The system will be maintained from 2:00 to 4:00 AM tonight."
+        },
+        {
+            "name": "mock_message_title_version_update",
+            "value": "Version update"
+        },
+        {
+            "name": "mock_message_content_version_update",
+            "value": "Version v2.1.0 is released with fixes and improvements."
+        },
+        {
+            "name": "mock_message_title_shipping_notice",
+            "value": "Shipping notice"
+        },
+        {
+            "name": "mock_message_content_shipping_notice",
+            "value": "Your order has shipped. Tracking number: SF1234567890."
+        },
+        {
+            "name": "mock_message_title_delivering",
+            "value": "Out for delivery"
+        },
+        {
+            "name": "mock_message_content_delivering",
+            "value": "Your package is out for delivery. Courier: Zhang San, Tel: 138****1234."
+        },
+        {
+            "name": "mock_message_title_signed_success",
+            "value": "Delivered"
+        },
+        {
+            "name": "mock_message_content_signed_success",
+            "value": "Your package is delivered. Contact support if you have issues."
+        },
+        {
+            "name": "mock_message_title_new_user",
+            "value": "New user offer"
+        },
+        {
+            "name": "mock_message_content_new_user",
+            "value": "Welcome! Enjoy a 100-50 coupon valid for 7 days."
+        },
+        {
+            "name": "mock_message_title_flash_sale",
+            "value": "Flash sale"
+        },
+        {
+            "name": "mock_message_content_flash_sale",
+            "value": "Flash sale from 10:00 to 12:00. Up to 50% off."
+        },
+        {
+            "name": "mock_message_title_member_only",
+            "value": "Member exclusive"
+        },
+        {
+            "name": "mock_message_content_member_only",
+            "value": "Members enjoy free shipping, extra discounts, and bonus points."
+        },
+        {
+            "name": "mock_message_title_holiday_sale",
+            "value": "Holiday sale"
+        },
+        {
+            "name": "mock_message_content_holiday_sale",
+            "value": "National Day sale: 50 off for orders over 199."
+        },
+        {
+            "name": "mock_message_title_return_processing",
+            "value": "Return processing"
+        },
+        {
+            "name": "mock_message_content_return_processing",
+            "value": "Your return request is received. We'll process it in 1-3 business days."
+        },
+        {
+            "name": "mock_message_title_question_consult",
+            "value": "Inquiry"
+        },
+        {
+            "name": "mock_message_content_question_consult",
+            "value": "We've forwarded your inquiry to the seller. Please wait for a reply."
+        },
+        {
+            "name": "mock_message_title_complaint_feedback",
+            "value": "Complaint"
+        },
+        {
+            "name": "mock_message_content_complaint_feedback",
+            "value": "We apologize for the delay and have issued a 10-yuan coupon for you."
+        },
+        {
+            "name": "tab_all",
+            "value": "All"
+        },
+        {
+            "name": "tab_pending_payment",
+            "value": "Pending payment"
+        },
+        {
+            "name": "tab_pending_shipment",
+            "value": "Pending shipment"
+        },
+        {
+            "name": "tab_pending_receipt",
+            "value": "Pending receipt"
+        },
+        {
+            "name": "tab_refund_after_sale",
+            "value": "Refund / after-sales"
+        },
+        {
+            "name": "page_order_search_title",
+            "value": "Order search"
+        },
+        {
+            "name": "placeholder_search_product_name",
+            "value": "Enter product name"
+        },
+        {
+            "name": "action_delete_order",
+            "value": "Delete order"
+        },
+        {
+            "name": "action_reorder",
+            "value": "Buy again"
+        },
+        {
+            "name": "action_cancel_order",
+            "value": "Cancel order"
+        },
+        {
+            "name": "action_update_address",
+            "value": "Update address"
+        },
+        {
+            "name": "action_pay_now",
+            "value": "Pay now"
+        },
+        {
+            "name": "action_refund",
+            "value": "Refund"
+        },
+        {
+            "name": "action_urge_shipment",
+            "value": "Urge shipment"
+        },
+        {
+            "name": "action_request_refund",
+            "value": "Request refund"
+        },
+        {
+            "name": "action_confirm_receipt",
+            "value": "Confirm receipt"
+        },
+        {
+            "name": "action_review",
+            "value": "Review"
+        },
+        {
+            "name": "action_view_review",
+            "value": "View review"
+        },
+        {
+            "name": "action_edit",
+            "value": "Edit"
+        },
+        {
+            "name": "order_empty_title",
+            "value": "No related orders yet"
+        },
+        {
+            "name": "order_empty_desc",
+            "value": "Go to the mall and pick something you like"
+        },
+        {
+            "name": "action_go_to_mall",
+            "value": "Go to mall"
+        },
+        {
+            "name": "action_cancel_refund",
+            "value": "Cancel refund"
+        },
+        {
+            "name": "coupons_tab_can_use",
+            "value": "Available"
+        },
+        {
+            "name": "coupons_tab_used",
+            "value": "Used"
+        },
+        {
+            "name": "coupons_tab_expired",
+            "value": "Expired"
+        },
+        {
+            "name": "coupons_total_in_record",
+            "value": "%d coupons"
+        },
+        {
+            "name": "coupons_empty_title",
+            "value": "No coupons"
+        },
+        {
+            "name": "coupons_empty_desc",
+            "value": "Check the promotions page for new offers"
+        },
+        {
+            "name": "coupon_status_can_use",
+            "value": "Available"
+        },
+        {
+            "name": "coupon_status_not_started",
+            "value": "Not started"
+        },
+        {
+            "name": "coupon_status_below_threshold",
+            "value": "Not eligible"
+        },
+        {
+            "name": "coupon_status_used",
+            "value": "Used"
+        },
+        {
+            "name": "coupon_status_expired",
+            "value": "Expired"
+        },
+        {
+            "name": "coupon_rule_full_reduction",
+            "value": "Full reduction"
+        },
+        {
+            "name": "coupon_rule_discount",
+            "value": "Discount"
+        },
+        {
+            "name": "coupon_rule_no_threshold",
+            "value": "No minimum"
+        },
+        {
+            "name": "coupon_usage_instructions",
+            "value": "Instructions"
+        },
+        {
+            "name": "coupon_threshold_full_amount",
+            "value": "Min %d yuan"
+        },
+        {
+            "name": "coupon_threshold_discount_designated",
+            "value": "Discount for designated items"
+        },
+        {
+            "name": "coupon_threshold_no_threshold",
+            "value": "Instant discount"
+        },
+        {
+            "name": "coupon_hint_can_use",
+            "value": "This coupon is eligible and can be applied now."
+        },
+        {
+            "name": "coupon_hint_not_started",
+            "value": "Not active yet. You can use it after it starts."
+        },
+        {
+            "name": "coupon_hint_below_threshold",
+            "value": "Order amount doesn't meet the minimum yet. Add more items to use it."
+        },
+        {
+            "name": "coupon_hint_used",
+            "value": "This coupon has been used."
+        },
+        {
+            "name": "coupon_hint_expired",
+            "value": "Expired. Check for new coupons."
+        },
+        {
+            "name": "below_threshold",
+            "value": "Add %s to meet minimum"
+        },
+        {
+            "name": "below_startTime",
+            "value": "Available in %s"
+        },
+        {
+            "name": "coupon_unit_discount",
+            "value": "OFF"
+        },
+        {
+            "name": "coupons_tab_content_default",
+            "value": "TabContent%d"
+        },
+        {
+            "name": "coupons_select_sheet_title",
+            "value": "Select coupon"
+        },
+        {
+            "name": "action_compare_with_count",
+            "value": "Compare (%d)"
+        },
+        {
+            "name": "section_price_distribution",
+            "value": "Price distribution"
+        },
+        {
+            "name": "price_distribution_summary",
+            "value": "%d items, avg ¥%g"
+        },
+        {
+            "name": "action_reset",
+            "value": "Reset"
+        },
+        {
+            "name": "label_rating_with_value",
+            "value": "Rating %g"
+        },
+        {
+            "name": "label_sold_with_value",
+            "value": "Sold %d"
+        },
+        {
+            "name": "member_select_month_sheet_title",
+            "value": "Select month"
+        },
+        {
+            "name": "member_checkin_title",
+            "value": "Check in for 7 days to earn points"
+        },
+        {
+            "name": "member_checked_prefix",
+            "value": "Checked"
+        },
+        {
+            "name": "member_checked_suffix",
+            "value": "/7 days"
+        },
+        {
+            "name": "member_day_with_index",
+            "value": "Day %d"
+        },
+        {
+            "name": "status_checked_in",
+            "value": "Checked in"
+        },
+        {
+            "name": "action_check_in",
+            "value": "Check in"
+        },
+        {
+            "name": "label_points_balance",
+            "value": "Points balance"
+        },
+        {
+            "name": "page_points_record_title",
+            "value": "Points record"
+        },
+        {
+            "name": "label_income",
+            "value": "Income"
+        },
+        {
+            "name": "label_expense",
+            "value": "Expense"
+        },
+        {
+            "name": "points_record_disclaimer",
+            "value": "Points details are for reference only. Actual points are based on your account balance."
+        },
+        {
+            "name": "page_redemption_submit_title",
+            "value": "Confirm order"
+        },
+        {
+            "name": "label_quantity_fixed",
+            "value": "Qty: 1"
+        },
+        {
+            "name": "label_points",
+            "value": "Points"
+        },
+        {
+            "name": "label_points_with_value",
+            "value": "%d pts"
+        },
+        {
+            "name": "label_delivery_service",
+            "value": "Delivery service"
+        },
+        {
+            "name": "label_shipping_method_express",
+            "value": "Express delivery"
+        },
+        {
+            "name": "label_order_amount",
+            "value": "Order amount"
+        },
+        {
+            "name": "label_total_prefix",
+            "value": "Total: "
+        },
+        {
+            "name": "label_yuan_0_plus",
+            "value": "¥0 +"
+        },
+        {
+            "name": "action_submit_order",
+            "value": "Submit order"
+        },
+        {
+            "name": "page_order_submit_title",
+            "value": "Confirm order"
+        },
+        {
+            "name": "sheet_amount_detail_title",
+            "value": "Amount details"
+        },
+        {
+            "name": "label_reserved_phone",
+            "value": "Reserved phone"
+        },
+        {
+            "name": "label_coupon",
+            "value": "Coupon"
+        },
+        {
+            "name": "label_order_total_amount",
+            "value": "Order total"
+        },
+        {
+            "name": "label_remark",
+            "value": "Remark"
+        },
+        {
+            "name": "payment_huawei_pay",
+            "value": "Huawei Pay"
+        },
+        {
+            "name": "sheet_order_remark_title",
+            "value": "Order remark"
+        },
+        {
+            "name": "symbol_yuan",
+            "value": "¥"
+        },
+        {
+            "name": "symbol_minus",
+            "value": "-"
+        },
+        {
+            "name": "label_paid_prefix",
+            "value": "Paid"
+        },
+        {
+            "name": "label_from",
+            "value": "from"
+        },
+        {
+            "name": "label_quantity",
+            "value": "Quantity"
+        },
+        {
+            "name": "action_confirm",
+            "value": "Confirm"
+        },
+        {
+            "name": "label_temp_out_of_stock",
+            "value": "Out of stock"
+        },
+        {
+            "name": "toast_spec_not_selected",
+            "value": "Please select a specification"
+        },
+        {
+            "name": "page_my_orders_title",
+            "value": "My orders"
+        },
+        {
+            "name": "placeholder_search_order",
+            "value": "Search orders"
+        },
+        {
+            "name": "tab_pending_review",
+            "value": "Pending review"
+        },
+        {
+            "name": "tab_reviewed",
+            "value": "Reviewed"
+        },
+        {
+            "name": "page_logistics_detail_title",
+            "value": "Logistics details"
+        },
+        {
+            "name": "page_review_detail_title",
+            "value": "Review details"
+        },
+        {
+            "name": "sheet_update_address_title",
+            "value": "Update address"
+        },
+        {
+            "name": "label_original_address",
+            "value": "Original address"
+        },
+        {
+            "name": "label_new_address",
+            "value": "New address"
+        },
+        {
+            "name": "label_total_price",
+            "value": "Total"
+        },
+        {
+            "name": "label_amount_paid",
+            "value": "Paid"
+        },
+        {
+            "name": "symbol_multiply",
+            "value": "x"
+        },
+        {
+            "name": "action_select_address",
+            "value": "Choose address"
+        },
+        {
+            "name": "action_submit_update",
+            "value": "Submit update"
+        },
+        {
+            "name": "page_order_detail_title",
+            "value": "Order details"
+        },
+        {
+            "name": "order_auto_cancel_prefix",
+            "value": "Order will be canceled in "
+        },
+        {
+            "name": "order_auto_cancel_suffix",
+            "value": ". Please pay as soon as possible."
+        },
+        {
+            "name": "order_refund_to_huawei_pay",
+            "value": "Refund to Huawei Pay"
+        },
+        {
+            "name": "order_refund_to_coupon_pack",
+            "value": "Refund to coupon pack"
+        },
+        {
+            "name": "label_discount",
+            "value": "Discount"
+        },
+        {
+            "name": "label_paid_amount",
+            "value": "Paid amount"
+        },
+        {
+            "name": "section_order_info_title",
+            "value": "Order info"
+        },
+        {
+            "name": "label_order_no",
+            "value": "Order No."
+        },
+        {
+            "name": "action_copy",
+            "value": "Copy"
+        },
+        {
+            "name": "label_order_time",
+            "value": "Order time"
+        },
+        {
+            "name": "label_shipping_method",
+            "value": "Shipping method"
+        },
+        {
+            "name": "label_user_remark",
+            "value": "User note"
+        },
+        {
+            "name": "label_total_count_prefix",
+            "value": "Total"
+        },
+        {
+            "name": "label_total_count_suffix",
+            "value": "items"
+        },
+        {
+            "name": "label_total_inline",
+            "value": "Total "
+        },
+        {
+            "name": "action_view_detail",
+            "value": "Details"
+        },
+        {
+            "name": "label_goods_amount",
+            "value": "Items subtotal"
+        },
+        {
+            "name": "label_promo_discount",
+            "value": "Promotion discount"
+        },
+        {
+            "name": "label_total",
+            "value": "Total"
+        },
+        {
+            "name": "remark_placeholder",
+            "value": "Optional. We recommend contacting the seller before adding a note."
+        },
+        {
+            "name": "action_select_all",
+            "value": "Select all"
+        },
+        {
+            "name": "action_delete",
+            "value": "Delete"
+        },
+        {
+            "name": "cart_delete_confirm",
+            "value": "Delete selected items?"
+        },
+        {
+            "name": "cart_selected_count_with_quantity",
+            "value": "Selected %d, "
+        },
+        {
+            "name": "label_total_discount_prefix",
+            "value": "Save ¥"
+        },
+        {
+            "name": "action_checkout",
+            "value": "Checkout"
+        },
+        {
+            "name": "page_cart_title",
+            "value": "Cart"
+        },
+        {
+            "name": "action_manage",
+            "value": "Manage"
+        },
+        {
+            "name": "action_exit_manage",
+            "value": "Done"
+        },
+        {
+            "name": "cart_login_tip",
+            "value": "Log in to sync items in your cart"
+        },
+        {
+            "name": "action_login",
+            "value": "Log in"
+        },
+        {
+            "name": "refresh_release_to_refresh",
+            "value": "Release to refresh"
+        },
+        {
+            "name": "refresh_pull_down_to_refresh",
+            "value": "Pull down to refresh"
+        },
+        {
+            "name": "cart_empty_tip",
+            "value": "Your cart is empty. Explore and find surprises!"
+        },
+        {
+            "name": "page_member_benefits_title",
+            "value": "Member benefits"
+        },
+        {
+            "name": "member_benefits_checked_tip",
+            "value": "Today's points have been claimed. Keep checking in to redeem more rewards."
+        },
+        {
+            "name": "member_benefits_unchecked_tip",
+            "value": "You haven't checked in today. Tap check-in to get points!"
+        },
+        {
+            "name": "action_redeem_now",
+            "value": "Redeem now"
+        },
+        {
+            "name": "toast_check_in_success",
+            "value": "Checked in successfully!"
+        },
+        {
+            "name": "toast_redeem_success",
+            "value": "Redeemed successfully!"
+        },
+        {
+            "name": "toast_redemption_fill_info",
+            "value": "Please fill in the correct shipping information"
+        },
+        {
+            "name": "redemption_placeholder_customer_info",
+            "value": "Please fill in recipient information"
+        },
+        {
+            "name": "member_points_not_enough",
+            "value": "Not enough points"
+        },
+        {
+            "name": "page_address_edit_title_edit",
+            "value": "Edit address"
+        },
+        {
+            "name": "page_address_edit_title_create",
+            "value": "New address"
+        },
+        {
+            "name": "address_edit_confirm_discard",
+            "value": "You have unsaved changes. Discard them?"
+        },
+        {
+            "name": "address_field_receiver",
+            "value": "Receiver"
+        },
+        {
+            "name": "address_placeholder_receiver",
+            "value": "Enter receiver name"
+        },
+        {
+            "name": "address_field_phone",
+            "value": "Phone"
+        },
+        {
+            "name": "address_placeholder_phone",
+            "value": "Enter phone number"
+        },
+        {
+            "name": "address_field_region",
+            "value": "Region"
+        },
+        {
+            "name": "address_placeholder_region",
+            "value": "Province/City/District"
+        },
+        {
+            "name": "address_field_detail",
+            "value": "Address"
+        },
+        {
+            "name": "address_placeholder_detail",
+            "value": "Community/Office/Room No."
+        },
+        {
+            "name": "address_action_set_default",
+            "value": "Set as default"
+        },
+        {
+            "name": "address_toast_get_huawei_success",
+            "value": "Huawei address imported"
+        },
+        {
+            "name": "toast_parse_success",
+            "value": "Parsed"
+        },
+        {
+            "name": "toast_parse_failed",
+            "value": "Parse failed"
+        },
+        {
+            "name": "toast_scan_no_valid_code",
+            "value": "No valid barcode detected, please scan again"
+        },
+        {
+            "name": "toast_clipboard_permission_failed",
+            "value": "Failed to obtain clipboard permission"
+        },
+        {
+            "name": "address_validate_receiver_required",
+            "value": "Please enter receiver name"
+        },
+        {
+            "name": "address_validate_phone_required",
+            "value": "Please enter phone number"
+        },
+        {
+            "name": "address_validate_region_required",
+            "value": "Please select region"
+        },
+        {
+            "name": "address_validate_detail_required",
+            "value": "Please enter address"
+        },
+        {
+            "name": "country_china",
+            "value": "China"
+        },
+        {
+            "name": "page_address_manage_title",
+            "value": "Shipping address"
+        },
+        {
+            "name": "address_empty_title",
+            "value": "No address"
+        },
+        {
+            "name": "address_empty_desc",
+            "value": "Add a frequently used address for quick checkout"
+        },
+        {
+            "name": "label_default",
+            "value": "Default"
+        },
+        {
+            "name": "address_default_set",
+            "value": "Default"
+        },
+        {
+            "name": "address_default_set_action",
+            "value": "Set default"
+        },
+        {
+            "name": "address_action_add_new",
+            "value": "Add new"
+        },
+        {
+            "name": "address_manage_subtitle",
+            "value": "Manage your addresses quickly"
+        },
+        {
+            "name": "address_total_label",
+            "value": "Addresses"
+        },
+        {
+            "name": "address_default_label",
+            "value": "Default"
+        },
+        {
+            "name": "address_delete_confirm_title",
+            "value": "Delete this address?"
+        },
+        {
+            "name": "page_product_swiper_title",
+            "value": "Recommended"
+        },
+        {
+            "name": "action_detail",
+            "value": "Details"
+        },
+        {
+            "name": "symbol_currency_yuan",
+            "value": "¥"
+        },
+        {
+            "name": "product_service_free_shipping",
+            "value": "Free shipping"
+        },
+        {
+            "name": "product_service_return_shipping",
+            "value": "Free return shipping"
+        },
+        {
+            "name": "product_service_seven_day_return",
+            "value": "7-day return"
+        },
+        {
+            "name": "action_buy_now",
+            "value": "Buy now"
+        },
+        {
+            "name": "toast_add_to_cart_success",
+            "value": "Added to cart"
+        },
+        {
+            "name": "page_feedback_title",
+            "value": "Feedback"
+        },
+        {
+            "name": "feedback_label_problem_desc",
+            "value": "Problem description"
+        },
+        {
+            "name": "feedback_placeholder_problem_desc_required",
+            "value": "Please describe your issue in detail (required)"
+        },
+        {
+            "name": "feedback_label_upload_images",
+            "value": "Upload images"
+        },
+        {
+            "name": "feedback_label_contact",
+            "value": "Your contact"
+        },
+        {
+            "name": "feedback_placeholder_contact_optional",
+            "value": "Phone or email (optional)"
+        },
+        {
+            "name": "feedback_action_submit",
+            "value": "Submit"
+        },
+        {
+            "name": "feedback_action_submitting",
+            "value": "Submitting..."
+        },
+        {
+            "name": "feedback_toast_submit_success",
+            "value": "Submitted"
+        },
+        {
+            "name": "feedback_toast_submit_failed",
+            "value": "Submit failed. Please try again later"
+        },
+        {
+            "name": "symbol_required",
+            "value": " *"
+        },
+        {
+            "name": "page_setting_title",
+            "value": "Settings"
+        },
+        {
+            "name": "section_account_security",
+            "value": "Account & Security"
+        },
+        {
+            "name": "section_notification_display",
+            "value": "Notifications & Display"
+        },
+        {
+            "name": "section_storage_cache",
+            "value": "Storage & Cache"
+        },
+        {
+            "name": "item_profile",
+            "value": "Profile"
+        },
+        {
+            "name": "item_privacy",
+            "value": "Privacy"
+        },
+        {
+            "name": "item_language",
+            "value": "Language"
+        },
+        {
+            "name": "item_theme",
+            "value": "Theme"
+        },
+        {
+            "name": "item_push",
+            "value": "Push Notifications"
+        },
+        {
+            "name": "item_clear_cache",
+            "value": "Clear Cache"
+        },
+        {
+            "name": "item_clear_data",
+            "value": "Clear Data"
+        },
+        {
+            "name": "common_confirm",
+            "value": "Confirm"
+        },
+        {
+            "name": "common_cancel",
+            "value": "Cancel"
+        },
+        {
+            "name": "action_cancel",
+            "value": "Cancel"
+        },
+        {
+            "name": "action_multi_select_compare",
+            "value": "Multi-select Compare"
+        },
+        {
+            "name": "empty_product_list",
+            "value": "No products"
+        },
+        {
+            "name": "filter_price",
+            "value": "Price"
+        },
+        {
+            "name": "symbol_check",
+            "value": "✓"
+        },
+        {
+            "name": "label_selected",
+            "value": "Selected"
+        },
+        {
+            "name": "action_compare",
+            "value": "Compare"
+        },
+        {
+            "name": "page_product_compare_title",
+            "value": "Product Compare"
+        },
+        {
+            "name": "symbol_close",
+            "value": "✕"
+        },
+        {
+            "name": "empty_compare_selection",
+            "value": "No products selected"
+        },
+        {
+            "name": "empty_data",
+            "value": "No data"
+        },
+        {
+            "name": "action_remove",
+            "value": "Remove"
+        },
+        {
+            "name": "action_clear",
+            "value": "Clear"
+        },
+        {
+            "name": "action_add_to_cart",
+            "value": "Add to cart"
+        },
+        {
+            "name": "section_about_app",
+            "value": "About"
+        },
+        {
+            "name": "item_about_us",
+            "value": "About us"
+        },
+        {
+            "name": "item_user_agreement",
+            "value": "User agreement"
+        },
+        {
+            "name": "item_version",
+            "value": "Version"
+        },
+        {
+            "name": "app_version_value",
+            "value": "v1.0.0"
+        },
+        {
+            "name": "action_logout",
+            "value": "Log out"
+        },
+        {
+            "name": "unit_score",
+            "value": " pts"
+        },
+        {
+            "name": "label_sold_prefix",
+            "value": "Sold "
+        },
+        {
+            "name": "section_compare_params",
+            "value": "Compare parameters"
+        },
+        {
+            "name": "page_profile_title",
+            "value": "Me"
+        },
+        {
+            "name": "label_vip",
+            "value": "VIP"
+        },
+        {
+            "name": "label_member_level_gold",
+            "value": "Membership level: Gold"
+        },
+        {
+            "name": "title_login_account",
+            "value": "Sign in"
+        },
+        {
+            "name": "desc_login_benefits",
+            "value": "Enjoy exclusive deals and perks"
+        },
+        {
+            "name": "action_login_now",
+            "value": "Sign in now"
+        },
+        {
+            "name": "menu_coupon",
+            "value": "Coupons"
+        },
+        {
+            "name": "menu_collection",
+            "value": "Favorites"
+        },
+        {
+            "name": "menu_message",
+            "value": "Messages"
+        },
+        {
+            "name": "menu_address_manage",
+            "value": "Addresses"
+        },
+        {
+            "name": "section_my_orders",
+            "value": "My orders"
+        },
+        {
+            "name": "action_all_orders",
+            "value": "All orders"
+        },
+        {
+            "name": "order_status_pending_payment",
+            "value": "To pay"
+        },
+        {
+            "name": "order_status_pending_shipment",
+            "value": "To ship"
+        },
+        {
+            "name": "order_status_pending_receipt",
+            "value": "To receive"
+        },
+        {
+            "name": "order_status_pending_review",
+            "value": "To review"
+        },
+        {
+            "name": "order_status_canceled",
+            "value": "Canceled"
+        },
+        {
+            "name": "order_status_reviewed",
+            "value": "Completed"
+        },
+        {
+            "name": "order_status_refund_in_progress",
+            "value": "Refund in progress"
+        },
+        {
+            "name": "order_status_refunded",
+            "value": "Refunded"
+        },
+        {
+            "name": "order_receive_method_express",
+            "value": "Express delivery"
+        },
+        {
+            "name": "order_receive_method_self_pick_up",
+            "value": "Store pickup"
+        },
+        {
+            "name": "order_logistic_status_pending_confirm",
+            "value": "Pending confirmation"
+        },
+        {
+            "name": "order_logistic_status_shipped",
+            "value": "Shipped"
+        },
+        {
+            "name": "order_logistic_status_in_transit",
+            "value": "In transit"
+        },
+        {
+            "name": "order_logistic_status_delivered",
+            "value": "Delivered"
+        },
+        {
+            "name": "error_invalid_action_type",
+            "value": "Invalid action type: "
+        },
+        {
+            "name": "order_status_after_sale",
+            "value": "After-sales"
+        },
+        {
+            "name": "dialog_language_title",
+            "value": "Select language"
+        },
+        {
+            "name": "lang_zh_cn",
+            "value": "Simplified Chinese"
+        },
+        {
+            "name": "lang_en_us",
+            "value": "English"
+        },
+        {
+            "name": "lang_zh_tw",
+            "value": "Traditional Chinese"
+        },
+        {
+            "name": "lang_ja_jp",
+            "value": "Japanese"
+        },
+        {
+            "name": "toast_language_changed_restart",
+            "value": "Language updated. Some pages take effect after restart."
+        },
+        {
+            "name": "dialog_theme_title",
+            "value": "Select theme"
+        },
+        {
+            "name": "theme_light",
+            "value": "Light"
+        },
+        {
+            "name": "theme_dark",
+            "value": "Dark"
+        },
+        {
+            "name": "toast_press_again_to_exit",
+            "value": "Press again to exit"
+        },
+        {
+            "name": "toast_no_item_selected",
+            "value": "You haven't selected any items"
+        },
+        {
+            "name": "toast_add_to_cart_failed",
+            "value": "Failed to add to cart. Please try again."
+        },
+        {
+            "name": "toast_select_address",
+            "value": "Please select an address"
+        },
+        {
+            "name": "toast_logout_success",
+            "value": "Logged out"
+        },
+        {
+            "name": "toast_logout_failed",
+            "value": "Logout failed"
+        },
+        {
+            "name": "dialog_logout_confirm",
+            "value": "Are you sure you want to log out?"
+        },
+        {
+            "name": "dialog_clear_cache_confirm",
+            "value": "Clear app cache?"
+        },
+        {
+            "name": "toast_cache_cleared",
+            "value": "Cache cleared"
+        },
+        {
+            "name": "toast_clear_cache_failed",
+            "value": "Failed to clear cache"
+        },
+        {
+            "name": "dialog_clear_data_confirm",
+            "value": "This can't be undone. Continue?"
+        },
+        {
+            "name": "toast_data_cleared",
+            "value": "Data cleared"
+        },
+        {
+            "name": "toast_clear_data_failed",
+            "value": "Failed to clear data"
+        },
+        {
+            "name": "toast_add_cart_multiple_success",
+            "value": "Added %d items to cart"
+        },
+        {
+            "name": "toast_add_cart_partial_success",
+            "value": "Added %d items, %d failed"
+        },
+        {
+            "name": "toast_add_cart_failed",
+            "value": "Failed to add to cart, please try again"
+        },
+        {
+            "name": "toast_select_address_first",
+            "value": "Please select an address"
+        },
+        {
+            "name": "toast_avatar_not_supported",
+            "value": "Changing avatar is not supported in this version"
+        },
+        {
+            "name": "share_generate_poster",
+            "value": "Generate Poster"
+        },
+        {
+            "name": "share_copy_link",
+            "value": "Copy Link"
+        },
+        {
+            "name": "time_just_now",
+            "value": "Just now"
+        },
+        {
+            "name": "time_yesterday",
+            "value": "Yesterday"
+        },
+        {
+            "name": "toast_spec_incomplete",
+            "value": "Please select all specifications"
+        },
+        {
+            "name": "toast_out_of_stock",
+            "value": "Out of stock"
+        },
+        {
+            "name": "toast_image_subject_not_found",
+            "value": "No subject detected. Please retake or choose another image"
+        },
+        {
+            "name": "toast_quantity_exceed_stock",
+            "value": "Can't add more, stock limit reached!"
+        },
+        {
+            "name": "toast_quantity_min_reached",
+            "value": "Quantity can't be less than 1"
+        },
+        {
+            "name": "toast_link_copied",
+            "value": "Product link copied"
+        },
+        {
+            "name": "toast_link_copy_failed",
+            "value": "Failed to copy link, please try again"
+        },
+        {
+            "name": "toast_already_latest_version",
+            "value": "Already latest version"
+        },
+        {
+            "name": "action_check_update",
+            "value": "Check for updates"
+        },
+        {
+            "name": "toast_has_new_version",
+            "value": "New version available"
+        },
+        {
+            "name": "coupon_name_limited_time_discount",
+            "value": "Limited Time"
+        },
+        {
+            "name": "coupon_name_store_wide_discount",
+            "value": "Store-wide"
+        },
+        {
+            "name": "coupon_scenario_new_user_registration",
+            "value": "New user registration"
+        },
+        {
+            "name": "coupon_reduce_desc_full_reduction",
+            "value": "Enjoy discounts when purchase amount reaches specified standard"
+        },
+        {
+            "name": "coupon_reduce_desc_direct_reduction",
+            "value": "Enjoy direct discount"
+        },
+        {
+            "name": "coupon_reduce_desc_discount_reduction",
+            "value": "Enjoy discount at specified rate"
+        },
+        {
+            "name": "coupon_instruction_time_label",
+            "value": "Discount period"
+        },
+        {
+            "name": "coupon_instruction_method_label",
+            "value": "Discount method"
+        },
+        {
+            "name": "coupon_instruction_scenario_label",
+            "value": "Usage scenario"
+        },
+        {
+            "name": "time_unit_day",
+            "value": "%s day"
+        },
+        {
+            "name": "time_unit_days",
+            "value": "%s days"
+        },
+        {
+            "name": "time_unit_week",
+            "value": "%s week"
+        },
+        {
+            "name": "time_unit_weeks",
+            "value": "%s weeks"
+        },
+        {
+            "name": "time_unit_month",
+            "value": "%s month"
+        },
+        {
+            "name": "time_unit_months",
+            "value": "%s months"
+        },
+        {
+            "name": "time_unit_year",
+            "value": "%s year"
+        },
+        {
+            "name": "time_unit_years",
+            "value": "%s years"
+        },
+        {
+            "name": "coupon_select_tab_available",
+            "value": "Available"
+        },
+        {
+            "name": "coupon_select_tab_unavailable",
+            "value": "Unavailable"
+        },
+        {
+            "name": "coupon_name_new_user_exclusive",
+            "value": "New User Exclusive"
+        },
+        {
+            "name": "coupon_name_no_threshold_instant",
+            "value": "Instant Discount"
+        },
+        {
+            "name": "coupon_name_daily_necessities",
+            "value": "Daily Necessities"
+        },
+        {
+            "name": "coupon_name_digital_products",
+            "value": "Digital Products"
+        },
+        {
+            "name": "coupon_name_fashion_beauty",
+            "value": "Fashion & Beauty"
+        },
+        {
+            "name": "coupon_name_food_fresh",
+            "value": "Food & Fresh"
+        },
+        {
+            "name": "coupon_name_home_textiles",
+            "value": "Home Textiles"
+        },
+        {
+            "name": "use_now",
+            "value": "Use now"
+        },
+        {
+            "name": "dialog_title_tips",
+            "value": "Tips"
+        },
+        {
+            "name": "dialog_confirm_receipt_content",
+            "value": "To protect your after-sales rights, please confirm receipt after verifying the product"
+        },
+        {
+            "name": "dialog_cancel_order_content",
+            "value": "Cancellation cannot be undone. Confirm to cancel this order?"
+        },
+        {
+            "name": "dialog_request_refund_content",
+            "value": "Confirm to request a refund?"
+        },
+        {
+            "name": "dialog_cancel_refund_content",
+            "value": "Confirm to cancel the refund request?"
+        },
+        {
+            "name": "dialog_delete_order_content",
+            "value": "Confirm to delete this order? This cannot be undone"
+        },
+        {
+            "name": "toast_urge_shipment_submitted",
+            "value": "Shipment reminder submitted. Please wait patiently~"
+        },
+        {
+            "name": "toast_confirm_receipt_success",
+            "value": "Order confirmed successfully"
+        },
+        {
+            "name": "toast_cancel_order_success",
+            "value": "Order canceled successfully"
+        },
+        {
+            "name": "toast_update_address_success",
+            "value": "Address updated successfully!"
+        },
+        {
+            "name": "toast_add_review_success",
+            "value": "Review added successfully!"
+        },
+        {
+            "name": "toast_request_refund_success",
+            "value": "Refund requested successfully. Please wait for seller confirmation"
+        },
+        {
+            "name": "toast_cancel_refund_success",
+            "value": "Refund request canceled successfully. Please confirm receipt after verifying the product"
+        },
+        {
+            "name": "toast_delete_order_success",
+            "value": "Order deleted successfully!"
+        },
+        {
+            "name": "toast_copy_success",
+            "value": "Copied!"
+        },
+        {
+            "name": "toast_copy_failed",
+            "value": "Copy failed!"
+        },
+        {
+            "name": "page_review_create_title",
+            "value": "Write Review"
+        },
+        {
+            "name": "search_toast_input_empty",
+            "value": "Please enter search content"
+        }
+    ]
+}

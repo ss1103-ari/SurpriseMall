@@ -1,3 +1,5 @@
+import type { ResourceStr } from 'lib_foundation'
+
 @ComponentV2
 export struct CommonButton {
   @Param
@@ -9,7 +11,7 @@ export struct CommonButton {
   @Param
   isLoading: boolean = false
   @Param
-  title: string = '';
+  title: ResourceStr = '';
   @Param
   icon: ResourceStr = ''
   @Param

@@ -14,7 +14,7 @@ export struct ProductReviewCard {
   @Computed
   get previewSheetTitle() {
     if (this.previewItem) {
-      return this.previewItem.type === ReviewMediaType.IMAGE ? '图片预览' : '视频预览'
+      return this.previewItem.type === ReviewMediaType.IMAGE ? $r('app.string.preview_image_title') : $r('app.string.preview_video_title')
     }
     return ''
   }
@@ -31,11 +31,11 @@ export struct ProductReviewCard {
           Text() {
             Span(this.reviewItem.userName)
               .fontColor(Constants.FONT_COLOR_LEVEL2)
-            Span(' ').letterSpacing(8)
+            Span($r('app.string.symbol_space')).letterSpacing(8)
             ForEach(this.reviewItem.skuDesc, (desc: string, index: number) => {
               Span(desc)
               if (index < this.reviewItem!.skuDesc.length - 1) {
-                Span('; ')
+                Span($r('app.string.symbol_semicolon_with_space'))
               }
             }, (item: string, index: number) => index + item)
           }
@@ -105,7 +105,7 @@ export struct ProductReviewCard {
     .alignItems(HorizontalAlign.Start)
     .backgroundColor(Constants.BACKGROUND_COLOR)
     .borderRadius($r('sys.float.corner_radius_level10'))
-    .shadow({ radius: 8, color: '#22000000', offsetX: 0, offsetY: 2 })
+  .shadow({ radius: 8, color: $r('app.color.color_shadow_soft'), offsetX: 0, offsetY: 2 })
     .padding({ left: 12, right: 12, top: 12, bottom: 12 })
     .bindContentCover(
       $$this.openPreview,
@@ -129,7 +129,7 @@ export struct ProductReviewCard {
               .backgroundColor($r('app.color.background_color_transparent'))
             },
             pressed: {
-              .backgroundColor($r('sys.color.interactive_pressed'))
+              .backgroundColor($r('app.color.color_bg_surface_secondary'))
             },
           })
           .onClick(() => {

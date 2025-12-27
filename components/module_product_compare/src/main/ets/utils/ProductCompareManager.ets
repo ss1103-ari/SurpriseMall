@@ -215,7 +215,7 @@ export class ProductCompareManager {
       {
         name: '价格',
         values: Object.fromEntries(
-          this.selectedProducts.map(p => [p.skuCode, `¥${p.price}`])
+          this.selectedProducts.map(p => [p.skuCode, `${$r('app.string.symbol_yuan')}${p.price}`])
         )
       },
       {

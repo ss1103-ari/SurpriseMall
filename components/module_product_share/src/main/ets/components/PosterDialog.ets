@@ -42,7 +42,7 @@ struct PosterDialog {
         this.defaultPosterBuilder();
       }
       .width(270)
-      .backgroundColor('#FFFFFF')
+      .backgroundColor($r('app.color.color_bg_card'))
       .alignItems(HorizontalAlign.Center)
       .padding(Constants.SPACE_L)
       .borderRadius(Constants.BORDER_RADIUS_16)
@@ -67,7 +67,7 @@ struct PosterDialog {
                   photoAccessHelper.MediaAssetChangeRequest.createAssetRequest(context, photoType, extension);
                 assetChangeRequest.addResource(photoAccessHelper.ResourceType.IMAGE_RESOURCE, buffer);
                 await helper.applyChanges(assetChangeRequest);
-                uiContext.getPromptAction().showToast({ message: '海报保存成功，快去分享吧~' });
+                uiContext.getPromptAction().showToast({ message: $r('app.string.product_share_poster_save_success') });
                 Logger.info(TAG, 'save poster successfully');
               } catch (err) {
                 Logger.error(TAG, `save poster failed. error: ${err.code}, ${err.message}`);
@@ -114,7 +114,7 @@ struct PosterDialog {
           .width(64)
           .height(64)
           .margin({ right: Constants.SPACE_L });
-        Text('扫描二维码查看商品')
+        Text($r('app.string.product_share_scan_qr_to_view_product'))
           .fontSize(12)
           .fontColor(Constants.FONT_COLOR_LEVEL3);
       }

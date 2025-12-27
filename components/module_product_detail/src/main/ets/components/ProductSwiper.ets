@@ -54,7 +54,7 @@ export struct ProductSwiper {
       .indicatorInteractive(true)
       .backgroundColor($r('app.color.background_color_white'))
       .borderRadius($r('sys.float.corner_radius_level11'))
-      .shadow({ radius: 10, color: '#22000000', offsetX: 0, offsetY: 4 })
+      .shadow({ radius: 10, color: $r('app.color.color_shadow_soft'), offsetX: 0, offsetY: 4 })
       .indicator(
         new DotIndicator()
           .selectedItemWidth(10)
@@ -62,7 +62,7 @@ export struct ProductSwiper {
           .selectedColor(Constants.THEME_COLOR)
           .itemWidth(4)
           .itemHeight(4)
-          .color($r('sys.color.comp_background_secondary')),
+          .color($r('app.color.color_bg_surface_secondary')),
       );
 
       // 底部缩略图条（非平板显示）

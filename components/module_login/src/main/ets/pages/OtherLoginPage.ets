@@ -1,9 +1,25 @@
 import { loginComponentManager } from '@kit.AccountKit';
 import { promptAction } from '@kit.ArkUI';
-import { iData, RouterMap, routerStack } from 'lib_foundation';
+import { iData, RouterMap, routerStack, resolveResourceToString, LanguageManager, LanguageType } from 'lib_foundation';
 import { IPrivacyText } from '../models/IPrivacyText';
 import { IColor } from '../commons/CommonConst';
 import { CommonConfirmDialog } from 'module_ui_base';
+
+function localizedHtml(name: string, allowLocalized: boolean = false): string {
+  if (!allowLocalized) {
+    return `resource://rawfile/static/html/${name}.html`
+  }
+  const lang = LanguageManager.getInstance().getLanguage()
+  let suffix = ''
+  if (lang === LanguageType.ZH_TW) {
+    suffix = '-zh-TW'
+  } else if (lang === LanguageType.JA_JP) {
+    suffix = '-ja-JP'
+  } else if (lang === LanguageType.EN_US) {
+    suffix = '-en-US'
+  }
+  return `resource://rawfile/static/html/${name}${suffix}.html`
+}
 
 @ComponentV2
 export struct OtherLoginPage {
@@ -22,27 +38,27 @@ export struct OtherLoginPage {
   private smsCode: string = '';
   private privacyTexts: IPrivacyText[] = [
     {
-      text: '已阅读并同意',
+      text: $r('app.string.login_privacy_prefix'),
       type: loginComponentManager.TextType.PLAIN_TEXT,
     },
     {
-      text: '《用户协议》',
+      text: $r('app.string.login_user_agreement_title'),
       type: loginComponentManager.TextType.RICH_TEXT,
       extraParams: {
-        'label': '用户协议',
-        'url': 'resource://rawfile/static/html/user-agreement.html',
+        'label': resolveResourceToString($r('app.string.login_user_agreement_label')),
+        'url': localizedHtml('user-agreement', true),
       },
     },
     {
-      text: '和',
+      text: $r('app.string.login_privacy_conjunction'),
       type: loginComponentManager.TextType.PLAIN_TEXT,
     },
     {
-      text: '《隐私政策》',
+      text: $r('app.string.login_privacy_policy_title'),
       type: loginComponentManager.TextType.RICH_TEXT,
       extraParams: {
-        'label': '隐私政策',
-        'url': 'resource://rawfile/static/html/privacy-policy.html',
+        'label': resolveResourceToString($r('app.string.login_privacy_policy_label')),
+        'url': localizedHtml('privacy-policy', true),
       },
     },
   ];
@@ -65,11 +81,11 @@ export struct OtherLoginPage {
                 .draggable(false)
                 .objectFit(ImageFit.Contain)
                 .margin({ top: 62 })
-              TextInput({ text: this.phone, placeholder: '请输入手机号' })
+              TextInput({ text: this.phone, placeholder: $r('app.string.login_phone_placeholder') })
                 .height(40)
                 .width('100%')
                 .type(InputType.Number)
-                .placeholderColor($r('sys.color.font_secondary'))
+                .placeholderColor($r('app.color.color_text_secondary'))
                 .caretColor(IColor.THEME_PRIMARY)
                 .maxLength(11)
                 .fontColor(IColor.BLACK_TRANSPARENT_90)
@@ -87,10 +103,10 @@ export struct OtherLoginPage {
                 .onChange((value: string) => this.phone = value)
                 .margin({ top: 62 })
               Row() {
-                TextInput({ text: this.smsCode, placeholder: '请输入验证码' })
+                TextInput({ text: this.smsCode, placeholder: $r('app.string.login_sms_code_placeholder') })
                   .layoutWeight(1)
                   .type(InputType.Number)
-                  .placeholderColor($r('sys.color.font_secondary'))
+                  .placeholderColor($r('app.color.color_text_secondary'))
                   .caretColor(IColor.THEME_PRIMARY)
                   .maxLength(6)
                   .borderRadius(0)
@@ -101,12 +117,12 @@ export struct OtherLoginPage {
                   .backgroundColor(IColor.WHITE)
                   .onChange((value: string) => this.smsCode = value)
                 if (this.verifyCodeTime === 0) {
-                  Text('获取验证码')
+                  Text($r('app.string.login_get_sms_code'))
                     .fontSize(16)
                     .fontColor(IColor.THEME_PRIMARY)
                     .onClick(() => this.getVerifyCode())
                 } else {
-                  Text(this.verifyCodeTime + '秒后重新获取')
+                  Text(`${this.verifyCodeTime}${$r('app.string.login_sms_code_resend_suffix')}`)
                     .fontSize(16)
                     .fontColor(IColor.BLACK_TRANSPARENT_40)
                 }
@@ -120,14 +136,14 @@ export struct OtherLoginPage {
               .padding({ left: 20, right: 20 })
               .margin({ top: 12 })
 
-              Button('点击登录')
+              Button($r('app.string.login_action_login'))
                 .width('100%')
                 .height(40)
                 .backgroundColor(IColor.THEME_PRIMARY)
                 .margin({ top: 36 })
                 .onClick(() => this.onMockLogin())
 
-              Text('其他方式登录')
+              Text($r('app.string.login_other_methods'))
                 .fontSize(14)
                 .fontColor(IColor.BLACK_TRANSPARENT_40)
                 .margin({ top: 36 })
@@ -142,7 +158,7 @@ export struct OtherLoginPage {
                   this.isFinish = true;
                   routerStack.replacePathByName(RouterMap.USER_LOGIN, this.onFinish);
                 })
-              Text('华为账号一键登录')
+              Text($r('app.string.login_huawei_quick_login'))
                 .fontSize(14)
                 .fontColor(IColor.BLACK_TRANSPARENT_40)
                 .margin({ top: 12 })
@@ -203,7 +219,7 @@ export struct OtherLoginPage {
       .alignItems(HorizontalAlign.Start)
       .justifyContent(FlexAlign.Start)
       .expandSafeArea([SafeAreaType.SYSTEM, SafeAreaType.CUTOUT], [SafeAreaEdge.TOP, SafeAreaEdge.BOTTOM])
-      .backgroundColor(Color.White)
+      .backgroundColor($r('app.color.color_bg_page'))
     }
     .onReady((ctx: NavDestinationContext) => {
       if (ctx.pathInfo.param) {
@@ -218,7 +234,7 @@ export struct OtherLoginPage {
     }
 
     CommonConfirmDialog.show({
-      content: '获取验证码为模拟场景，真实获取验证码以业务实现为准',
+      content: $r('app.string.login_sms_code_mock_tip'),
       confirm: () => {
         this.verifyCodeTime = 60;
         const timerId: number = setInterval(() => {
@@ -241,7 +257,7 @@ export struct OtherLoginPage {
     iData.global.userInfo.anonymousPhone = '123******00';
     iData.global.userInfo.phone = '12345678900';
     iData.global.userInfo.avatar = '';
-    promptAction.showToast({ message: 'Mock登录成功' });
+  promptAction.showToast({ message: $r('app.string.login_toast_mock_success') });
     this.onFinish();
     this.isFinish = true;
     routerStack.pop();
@@ -249,19 +265,19 @@ export struct OtherLoginPage {
 
   private verify(): boolean {
     if (!this.isAccepted) {
-      promptAction.showToast({ message: '请先阅读并同意相关协议' });
+      promptAction.showToast({ message: $r('app.string.login_toast_need_accept_privacy') });
       return false;
     }
     if (!this.phone || !this.smsCode) {
-      promptAction.showToast({ message: '手机号或验证码不能为空' });
+      promptAction.showToast({ message: $r('app.string.login_toast_phone_or_code_empty') });
       return false;
     }
     if (!/^\d{6}$/.test(this.smsCode)) {
-      promptAction.showToast({ message: '验证码不正确' });
+      promptAction.showToast({ message: $r('app.string.login_toast_sms_code_invalid') });
       return false;
     }
     if (!/^1[3-9]\d{9}$/.test(this.phone)) {
-      promptAction.showToast({ message: '手机号码不正确' });
+      promptAction.showToast({ message: $r('app.string.login_toast_phone_invalid') });
       return false;
     }
     return true;

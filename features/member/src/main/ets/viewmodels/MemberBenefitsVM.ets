@@ -1,4 +1,4 @@
-import { BreakpointSystem, BreakpointTypeEnum, WindowUtil } from 'lib_foundation';
+import { BreakpointSystem, BreakpointTypeEnum, WindowUtil, resolveResourceToString } from 'lib_foundation';
 import { updateUserPointsReq, UserApis, UserPointRedemptionSku, UserPoints } from 'lib_network';
 import { UserPointsUsedType } from '../commons/Enums';
 
@@ -54,7 +54,7 @@ export class MemberBenefitsVM {
       }
       UserApis.updateUserPoints(data).then((res) => {
         if (res.code === 0) {
-          WindowUtil.toast('签到成功！')
+          WindowUtil.toast(resolveResourceToString($r('app.string.toast_check_in_success')))
           this.getUserPoints()
         }
       })

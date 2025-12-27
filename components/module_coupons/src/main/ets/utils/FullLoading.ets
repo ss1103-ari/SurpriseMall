@@ -64,15 +64,15 @@ export class FullLoading {
 export function fullLoading() {
   Stack({ alignContent: Alignment.Center }) {
     Column() {
-      LoadingProgress().size({ width: 40, height: 40 }).color($r('sys.color.icon_on_primary'))
+      LoadingProgress().size({ width: 40, height: 40 }).color($r('app.color.color_text_primary'))
     }
     .justifyContent(FlexAlign.Center)
     .width(100)
     .height(100)
-    .backgroundColor('#88000000')
+    .backgroundColor($r('app.color.color_overlay_08'))
     .borderRadius($r('app.string.border_radius_8'))
   }
   .width(CommonConstants.FULL_WIDTH)
   .height(CommonConstants.FULL_HEIGHT)
-  .backgroundColor(Color.Transparent)
+  .backgroundColor($r('app.color.color_overlay_transparent'))
 }

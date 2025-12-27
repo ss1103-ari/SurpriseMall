@@ -1,4 +1,4 @@
-import { WindowUtil } from 'lib_foundation'
+import { WindowUtil, resolveResourceToString } from 'lib_foundation'
 import { ProductApis, ProductCardItem } from 'lib_network'
 import { CommonConfirmDialog, NavTitleBar } from 'lib_widget'
 import { ProductList } from '../components/ProductList'
@@ -25,12 +25,12 @@ export struct MyCollectionPage {
   build() {
     NavDestination() {
       NavTitleBar({
-        title: '我的收藏',
+        title: $r('app.string.my_collection_title'),
       }) {
         Blank()
-        Button(this.isEdit ? '退出编辑' : '编辑')
-          .backgroundColor($r('sys.color.comp_background_tertiary'))
-          .fontColor($r('sys.color.font_primary'))
+        Button(this.isEdit ? $r('app.string.action_exit_edit') : $r('app.string.action_edit'))
+          .backgroundColor($r('app.color.color_bg_card'))
+          .fontColor($r('app.color.color_text_primary'))
           .onClick(() => {
             this.isEdit = !this.isEdit
           })
@@ -45,11 +45,11 @@ export struct MyCollectionPage {
         },
         handleDelete: (list: string[]) => {
           CommonConfirmDialog.show({
-            content: '是否确认取消收藏？',
+            content: $r('app.string.my_collection_cancel_confirm'),
             confirm: () => {
               ProductApis.cancelCollectProduct(list).then((res) => {
                 if (res.code === 0) {
-                  WindowUtil.toast('取消收藏成功！')
+                  WindowUtil.toast(resolveResourceToString($r('app.string.my_collection_cancel_success')))
                   this.isEdit = false;
                   this.refresh()
                 }
@@ -60,7 +60,7 @@ export struct MyCollectionPage {
       })
     }
     .hideTitleBar(true)
-    .backgroundColor($r('app.color.background_color_grey'))
+    .backgroundColor($r('app.color.color_bg_page'))
     .onShown(() => {
       this.refresh()
     })

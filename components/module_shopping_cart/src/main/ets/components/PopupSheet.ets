@@ -7,7 +7,7 @@ export struct PopupSheet {
   // 蒙层高度
   @Param maskHeight: Length = '100%';
   // 弹框背景颜色
-  @Param bgColor: ResourceColor = '#fff';
+  @Param bgColor: ResourceColor = $r('app.color.color_bg_card');
   // 弹框圆角
   @Param cornerRadius: string | number = '';
   // 弹框标题
@@ -48,7 +48,7 @@ export struct PopupSheet {
       cornerRadius: 0,
       alignment: DialogAlignment.Bottom,
       isModal: true,
-      maskColor: 0x66000000,
+      maskColor: $r('app.color.color_mask_50'),
       maskRect: {
         x: 0,
         y: 0,
@@ -96,7 +96,7 @@ export struct PopupSheet {
 @ComponentV2
 export struct PopupSheetContent {
   // 弹框背景颜色
-  @Param bgColor: ResourceColor = '#fff';
+  @Param bgColor: ResourceColor = $r('app.color.color_bg_card');
   // 弹框圆角
   @Param cornerRadius: string | number = '';
   // 弹框标题
@@ -154,12 +154,12 @@ export struct PopupSheetContent {
         .layoutWeight(1);
 
       Button({ type: ButtonType.Circle, stateEffect: true }) {
-        Image($r('app.media.ic_close')).fillColor('#191919')
+        Image($r('app.media.ic_close')).fillColor($r('app.color.color_text_primary'))
           .width(18).height(18);
       }
       .width(32)
       .height(32)
-      .backgroundColor('#F3F3F3')
+      .backgroundColor($r('app.color.color_bg_grey_light'))
       .onClick(() => {
         this.close && this.close();
       });

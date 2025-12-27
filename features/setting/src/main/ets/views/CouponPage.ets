@@ -11,7 +11,7 @@ export function buildCouponPage() {
 export struct CouponPage {
   build() {
     NavDestination() {
-      NavTitleBar({ title: '我的优惠券' })
+      NavTitleBar({ title: $r('app.string.page_my_coupons_title') })
 
       MyCouponsView({
         useNow: () => {

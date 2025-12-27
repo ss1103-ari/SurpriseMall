@@ -2,12 +2,12 @@
 export class Product {
   public productId: string = '';
   public skuCode: string = '';
-  @Trace public skuDesc: string = '';
+  @Trace public skuDesc: ResourceStr = '';
   @Trace public stock: number = 0;
   @Trace public count: number = 0;
   @Trace public banner: ResourceStr = '';
-  @Trace public title: string = '';
-  @Trace public serviceDesc: string = '';
+  @Trace public title: ResourceStr = '';
+  @Trace public serviceDesc: ResourceStr = '';
   @Trace public price: number = 0;
   @Trace public dashPrice?: number = 0;
   @Trace public isSelected: boolean = false;

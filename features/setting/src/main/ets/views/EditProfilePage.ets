@@ -37,8 +37,8 @@ export struct EditProfilePage {
             this.editAvatarBuilder();
             this.editNicknameBuilder();
             Blank();
-            Button('保存')
-              .backgroundColor(Style.THEME_COLOR)
+            Button($r('app.string.action_save'))
+              .backgroundColor($r('app.color.color_route_primary'))
               .width('100%')
               .onClick(() => {
                 this.vm.handleSave();
@@ -50,12 +50,12 @@ export struct EditProfilePage {
       .layoutWeight(1)
       .padding(16)
     }
-    .title('个人信息', { backgroundColor: $r('app.color.background_color_grey') })
-    .backgroundColor(Style.BACKGROUND_COLOR_GREY)
+    .title($r('app.string.setting_item_profile'), { backgroundColor: $r('app.color.color_bg_page') })
+    .backgroundColor($r('app.color.color_bg_page'))
     .onBackPressed(() => {
       if (this.hasChange) {
         CommonConfirmDialog.show({
-          content: '当前编辑内容未保存，是否确认返回？',
+          content: $r('app.string.profile_edit_back_confirm'),
           confirm: () => {
             routerStack.pop()
           },
@@ -69,7 +69,7 @@ export struct EditProfilePage {
   @Builder
   editAvatarBuilder() {
     Row() {
-      Text('头像').titleStyle();
+      Text($r('app.string.profile_field_avatar')).titleStyle();
       FunctionalButton({
         params: {
           openType: functionalButtonComponentManager.OpenType.CHOOSE_AVATAR,
@@ -83,7 +83,7 @@ export struct EditProfilePage {
               .width(28)
               .height(28)
               .borderRadius(Style.BORDER_RADIUS_CAPSULE)
-              .backgroundColor(Style.BACKGROUND_COLOR_GREY),
+              .backgroundColor($r('app.color.color_bg_page')),
 
           },
         },
@@ -100,9 +100,9 @@ export struct EditProfilePage {
   editNicknameBuilder() {
     ContainerColumn() {
       Row() {
-        Text('昵称').titleStyle();
+        Text($r('app.string.profile_field_nickname')).titleStyle();
         Row() {
-          Text(this.vm.nickname.length ? this.vm.nickname : '请输入昵称')
+          Text(this.vm.nickname.length ? this.vm.nickname : $r('app.string.profile_nickname_placeholder'))
             .fontSize(14)
             .fontColor(Style.FONT_COLOR_LEVEL2);
           Image($r('app.media.ic_info_edit')).rightIconStyle();
@@ -114,7 +114,7 @@ export struct EditProfilePage {
       .bindSheet($$this.showNicknameDialog, this.nicknameDialogBuilder(), {
         detents: [SheetSize.MEDIUM],
         preferType: SheetType.CENTER,
-        title: { title: '设置昵称' },
+        title: { title: $r('app.string.profile_set_nickname_title') },
         onWillDismiss: (action) => {
           this.vm.tempNickname = '';
           action.dismiss();
@@ -124,7 +124,7 @@ export struct EditProfilePage {
       Divider().margin({ top: $r('app.float.space_m'), bottom: $r('app.float.space_m') })
 
       Row() {
-        Text('手机号').titleStyle();
+        Text($r('app.string.profile_field_phone')).titleStyle();
         Row() {
           Text(this.vm.displayPhone)
             .fontSize(14)
@@ -138,10 +138,10 @@ export struct EditProfilePage {
   @Builder
   nicknameDialogBuilder() {
     Column() {
-      TextInput({ text: this.vm.nickname, placeholder: '请输入昵称' })
+      TextInput({ text: this.vm.nickname, placeholder: $r('app.string.profile_nickname_placeholder') })
         .maxLength(7)
         .backgroundColor(Style.BACKGROUND_COLOR)
-        .caretColor($r('app.color.theme_color'))
+        .caretColor($r('app.color.color_route_primary'))
         .borderRadius(16)
         .cancelButton({
           icon: {
@@ -156,9 +156,9 @@ export struct EditProfilePage {
         });
 
       Blank();
-      Button('确定')
+      Button($r('app.string.action_confirm'))
         .width('100%')
-        .backgroundColor(Style.THEME_COLOR)
+        .backgroundColor($r('app.color.color_route_primary'))
         .onClick(() => {
           this.vm.nickname = this.vm.tempNickname;
           this.showNicknameDialog = false;
@@ -166,7 +166,7 @@ export struct EditProfilePage {
     }
     .height('100%')
     .padding(16)
-    .backgroundColor(Style.BACKGROUND_COLOR_GREY);
+    .backgroundColor($r('app.color.color_bg_page'));
 
   }
 }

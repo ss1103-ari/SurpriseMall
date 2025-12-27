@@ -9,7 +9,7 @@ import { CustomConfigModel } from '../models/CustomConfigModel';
 export struct NavHeaderBar {
   @Param title: ResourceStr = '';
   @Param showBackBtn: boolean = false;
-  @Param bgColor: ResourceColor = '#00000000';
+  @Param bgColor: ResourceColor = Color.Transparent;
   @Param isSubTitle: boolean = true;
   @Param headerBarHeight: Length = $r('app.float.nav_header_height');
   @Param customPadding: Padding = {};
@@ -26,15 +26,15 @@ export struct NavHeaderBar {
         if (this.showBackBtn || this.isSubTitle) {
           Button() {
             SymbolGlyph($r('sys.symbol.chevron_backward'))
-              .fontColor([$r('sys.color.font_primary')])
+              .fontColor([$r('app.color.color_text_primary')])
               .fontWeight(FontWeight.Normal)
               .fontSize($r('app.float.normal_img_size'))
           }
           .width(40)
           .height(40)
           .type(ButtonType.Circle)
-          .backgroundColor($r('sys.color.comp_background_tertiary'))
-          .accessibilityText('返回')
+          .backgroundColor($r('app.color.color_bg_page'))
+          .accessibilityText($r('app.string.action_back'))
           .onClick(() => {
             this.onBack();
           })
@@ -42,7 +42,7 @@ export struct NavHeaderBar {
         if (this.title) {
           Text(this.title)
             .fontSize(this.isSubTitle ? '20vp' : '24vp')
-            .fontColor($r('sys.color.font_primary'))
+            .fontColor($r('app.color.color_text_primary'))
             .fontWeight(FontWeight.Bold)
             .margin({ left: CommonConstants.SPACE_S })
             .id('nav_title')

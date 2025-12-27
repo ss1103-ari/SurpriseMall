@@ -10,13 +10,13 @@ export struct SortBar {
 
   build() {
     Row({ space: 8 }) {
-      Text('默认')
+      Text($r('app.string.sort_default'))
         .sortLabelStyle(this.isSortActive([SortTypeMap.DEFAULT]))
         .onClick(() => {
           this.switchSortType(SortTypeMap.DEFAULT);
         });
       Row() {
-        Text('价格')
+        Text($r('app.string.sort_price'))
           .sortLabelStyle(this.isSortActive([SortTypeMap.PRICE_LOW_TO_HIGH,
             SortTypeMap.PRICE_HIGH_TO_LOW]));
         Column() {
@@ -34,7 +34,7 @@ export struct SortBar {
         }
       });
 
-      Text('销量')
+      Text($r('app.string.sort_sales'))
         .sortLabelStyle(this.isSortActive([SortTypeMap.SALE]))
         .onClick(() => {
           this.switchSortType(SortTypeMap.SALE);

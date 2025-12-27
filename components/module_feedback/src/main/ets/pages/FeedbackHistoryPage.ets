@@ -52,8 +52,8 @@ struct FeedbackHistoryPage {
             if (!this.isInitializing) {
               if (this.feedbacks.length === 0) {
                 Column() {
-                  Text('暂无反馈记录')
-                    .fontColor($r('sys.color.font_secondary'))
+                  Text($r('app.string.feedback_history_empty'))
+                    .fontColor($r('app.color.color_text_secondary'))
                     .fontSize($r('sys.float.Body_M'))
                     .fontWeight(FontWeight.Regular)
                 }
@@ -83,8 +83,8 @@ struct FeedbackHistoryPage {
                 LoadingProgress()
                   .width(72)
                   .height(72)
-                Text('正在加载...')
-                  .fontColor($r('sys.color.font_secondary'))
+                Text($r('app.string.common_loading'))
+                  .fontColor($r('app.color.color_text_secondary'))
                   .fontSize($r('sys.float.Body_M'))
                   .fontWeight(FontWeight.Regular)
               }
@@ -113,7 +113,7 @@ struct FeedbackHistoryPage {
       }
       .width('100%')
       .height('100%')
-      .backgroundColor($r('sys.color.background_secondary'))
+      .backgroundColor($r('app.color.color_bg_page'))
       .expandSafeArea([SafeAreaType.SYSTEM, SafeAreaType.CUTOUT], [SafeAreaEdge.TOP, SafeAreaEdge.BOTTOM])
     }
     .hideTitleBar(true)
@@ -124,18 +124,18 @@ struct FeedbackHistoryPage {
   private buildFeedbackCard(feedback: FeedbackRecordVM): void {
     Column() {
       Text(feedback.displayDate)
-        .fontColor($r('sys.color.font_primary'))
+        .fontColor($r('app.color.color_text_primary'))
         .fontSize($r('sys.float.Body_M'))
         .fontWeight(FontWeight.Regular)
         .margin({ bottom: 12 })
-      Text('问题描述')
-        .fontColor($r('sys.color.font_secondary'))
+      Text($r('app.string.feedback_problem_desc_label'))
+        .fontColor($r('app.color.color_text_secondary'))
         .fontSize($r('sys.float.Body_M'))
         .fontWeight(FontWeight.Regular)
         .margin({ bottom: 8 })
       Text(feedback.description)
         .width('100%')
-        .fontColor($r('sys.color.font_primary'))
+        .fontColor($r('app.color.color_text_primary'))
         .fontSize($r('sys.float.Body_L'))
         .fontWeight(FontWeight.Regular)
         .margin({ bottom: 12 })
@@ -152,7 +152,7 @@ struct FeedbackHistoryPage {
             .width('100%')
             .aspectRatio(1)
             .borderRadius(16)
-            .backgroundColor($r('sys.color.background_secondary'))
+            .backgroundColor($r('app.color.color_bg_page'))
             .clip(true)
           }
         }, (uri: string, index: number) => index + '_' + uri)
@@ -167,7 +167,7 @@ struct FeedbackHistoryPage {
     .padding(12)
     .margin({ top: 12 })
     .borderRadius(16)
-    .backgroundColor($r('sys.color.background_primary'))
+    .backgroundColor($r('app.color.color_bg_card'))
     .alignItems(HorizontalAlign.Start)
   }
 
@@ -190,22 +190,22 @@ struct FeedbackHistoryPage {
       Button() {
         SymbolGlyph($r('sys.symbol.chevron_backward'))
           .fontSize(24)
-          .fontColor([$r('sys.color.icon_primary')])
+          .fontColor([$r('app.color.color_icon_primary')])
           .fontWeight(FontWeight.Normal)
       }
       .width(40)
       .height(40)
       .margin({ right: 8 })
       .type(ButtonType.Circle)
-      .backgroundColor($r('sys.color.comp_background_tertiary'))
+      .backgroundColor($r('app.color.color_bg_surface_secondary'))
       .onClick(() => this.navPathStack.pop())
       /**
        * 标题文本
        */
-      Text('反馈记录')
+      Text($r('app.string.feedback_history_title'))
         .layoutWeight(1)
         .fontSize(20)
-        .fontColor($r('sys.color.font_primary'))
+        .fontColor($r('app.color.color_text_primary'))
         .fontWeight(FontWeight.Bold)
         .maxLines(1)
     }

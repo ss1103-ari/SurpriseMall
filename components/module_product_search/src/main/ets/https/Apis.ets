@@ -1,6 +1,7 @@
 import { AppStorageV2 } from '@kit.ArkUI';
 import { HistoryModel } from '../commons/Models';
 import { HistorySearchItem, HotSearchItem } from '../commons/Types';
+import type { ResourceStr } from 'lib_foundation';
 import {
   GUESS_LIKE_LIST1,
   GUESS_LIKE_LIST2,
@@ -47,8 +48,8 @@ export class ProductSearchApis {
     return Promise.resolve();
   }
 
-  static getGuessLikeList(): Promise<string[]> {
-    let list: string[] = [];
+  static getGuessLikeList(): Promise<ResourceStr[]> {
+    let list: ResourceStr[] = [];
     ProductSearchApis._refreshTimes++;
     if (ProductSearchApis._refreshTimes % 2) {
       list = GUESS_LIKE_LIST1;

@@ -20,16 +20,16 @@ export interface UserPointsRecordResp extends BaseResponse {
 export interface UserPointsRecordItem {
   time: number // 时间戳
   type: number // 0:支出 1:收入
-  label: string
+  label: ResourceStr
   points: number
 }
 
 export interface UserPointRedemptionSku {
   skuCode: string
   price: number
-  title: string
+  title: ResourceStr
   banner: ResourceStr
-  description?: string
+  description?: ResourceStr
 }
 
 export interface ProductForPointsResp extends BaseResponse {

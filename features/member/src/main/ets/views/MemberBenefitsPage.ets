@@ -17,7 +17,7 @@ struct MemberBenefitsPage {
   build() {
     NavDestination() {
       NavTitleBar({
-        title: '会员福利',
+        title: $r('app.string.page_member_benefits_title'),
       })
       Scroll() {
         Column({ space: 12 }) {
@@ -45,7 +45,7 @@ struct MemberBenefitsPage {
     }
     .hideTitleBar(true)
     .linearGradient({
-      colors: [['#33e64566', 0], ['#f1f3f5', 0.3]],
+      colors: [[$r('app.color.color_member_gradient_0'), 0], [$r('app.color.color_member_gradient_1'), 0.3]],
     })
     .onReady(() => {
       this.vm.getUserPoints()
@@ -63,7 +63,8 @@ struct MemberBenefitsPage {
           .margin({ right: $r('app.float.space_xs') })
 
         Text() {
-          Span('积分余额 ')
+          Span($r('app.string.label_points_balance'))
+          Span($r('app.string.symbol_space'))
           Span(`${this.vm.userPoints?.totalPoints ?? 0}`).fontSize($r('app.float.font_size_24'))
         }
         .fontWeight(FontWeight.Medium)
@@ -71,14 +72,15 @@ struct MemberBenefitsPage {
       }
       // 移除路由跳转：USER_POINTS_RECORD 已被删除
 
-      Text(this.vm.isCheckedToday ? '今日积分已领取，坚持领取积分可兑换更多好物' :
-        '今天还没有签到，快点击签到领取积分吧~')
+      Text(this.vm.isCheckedToday
+        ? $r('app.string.member_benefits_checked_tip')
+        : $r('app.string.member_benefits_unchecked_tip'))
         .fontSize($r('app.float.font_size_12'))
-        .fontColor($r('app.color.font_color_level1'))
+        .fontColor($r('app.color.color_text_primary'))
 
     }
     .alignItems(HorizontalAlign.Start)
-    .width($r('app.string.size_percent_full'))
+    .width('100%')
   }
 
   @Builder
@@ -93,7 +95,7 @@ struct MemberBenefitsPage {
             Column({ space: 8 }) {
               Text(product.title)
                 .fontSize(14)
-                .fontColor($r('app.color.font_color_level1'))
+                .fontColor($r('app.color.color_text_primary'))
                 .fontWeight(FontWeight.Medium)
                 .width('100%')
                 .maxLines(2)
@@ -102,14 +104,14 @@ struct MemberBenefitsPage {
               Row() {
                 Text() {
                   Span(product.price.toString())
-                  Span('积分').fontSize($r('app.float.font_size_12'))
+                  Span($r('app.string.label_points')).fontSize($r('app.float.font_size_12'))
                 }
-                .fontColor($r('app.color.theme_color'))
+                .fontColor($r('app.color.color_brand_primary'))
                 .fontWeight(FontWeight.Medium)
 
-                Button(this.vm.isProductValid(product.price) ? '立即兑换' : '积分不足')
+                Button(this.vm.isProductValid(product.price) ? $r('app.string.action_redeem_now') : $r('app.string.member_points_not_enough'))
                   .controlSize(ControlSize.SMALL)
-                  .backgroundColor($r('app.color.theme_color'))
+                  .backgroundColor($r('app.color.color_brand_primary'))
                   .enabled(this.vm.isProductValid(product.price))
                   // 移除路由跳转：USER_REDEMPTION_SUBMIT 已被删除
                   .onClick(() => {
@@ -121,7 +123,7 @@ struct MemberBenefitsPage {
             }
             .padding($r('app.float.space_m'))
           }
-          .backgroundColor($r('app.color.background_color_white'))
+          .backgroundColor($r('app.color.color_bg_card'))
           .borderRadius($r('app.float.border_radius_l'))
         }
       }, (product: UserPointRedemptionSku) => product.skuCode)

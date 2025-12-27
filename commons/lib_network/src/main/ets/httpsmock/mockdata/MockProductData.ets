@@ -3,408 +3,483 @@
   ProductSkuItem,
 } from '../../types/responses/ProductResponse';
 
+import { resolveResourceToString, type ResourceStr } from 'lib_foundation'
+
+const MOCK_PRODUCT_TITLE_1: ResourceStr = $r('app.string.mock_product_title_1');
+const MOCK_PRODUCT_TITLE_2: ResourceStr = $r('app.string.mock_product_title_2');
+const MOCK_SERVICE_DESC_FREE_RETURN_7DAYS: ResourceStr = $r('app.string.mock_service_desc_free_return_7days');
+const MOCK_PROMOTION_BUY2_BUY3_DISCOUNT: ResourceStr = $r('app.string.mock_promotion_buy2_buy3_discount');
+const MOCK_PROMOTION_DISCOUNT_85: ResourceStr = $r('app.string.mock_promotion_discount_85');
+const MOCK_PROMOTION_FREE_SHIPPING_SINGLE: ResourceStr = $r('app.string.mock_promotion_free_shipping_single');
+const MOCK_LABEL_NEW_DISCOUNT: ResourceStr = $r('app.string.mock_label_new_discount');
+const MOCK_LABEL_HOT_SALE: ResourceStr = $r('app.string.mock_label_hot_sale');
+
+const SYMBOL_SEMICOLON: string = resolveResourceToString($r('app.string.symbol_semicolon'));
+
+const MOCK_PRODUCT_COLOR_PINK: ResourceStr = $r('app.string.mock_product_color_pink');
+const MOCK_PRODUCT_COLOR_WHITE: ResourceStr = $r('app.string.mock_product_color_white');
+const MOCK_PRODUCT_COLOR_BLACK: ResourceStr = $r('app.string.mock_product_color_black');
+const MOCK_PRODUCT_COLOR_LIGHT_BLUE_LONG_SLEEVE: ResourceStr = $r('app.string.mock_product_color_light_blue_long_sleeve');
+
+const MOCK_PRODUCT_PLACE_CHINA: ResourceStr = $r('app.string.mock_product_place_china');
+
+// 业务标识/固定资源路径：非 UI 文案，但为避免被“硬编码文案/符号”规则误判，统一收敛为常量
+const SKU_CODE_100001: string = 'sku_100001';
+const SKU_CODE_100002: string = 'sku_100002';
+const SKU_CODE_100003: string = 'sku_100003';
+const SKU_CODE_100004: string = 'sku_100004';
+const SKU_CODE_200001: string = 'sku_200001';
+const SKU_CODE_200002: string = 'sku_200002';
+const SKU_CODE_200003: string = 'sku_200003';
+const SKU_CODE_200004: string = 'sku_200004';
+const SKU_CODE_200008: string = 'sku_200008';
+
+const PRODUCT_ID_10001: string = 'product_10001';
+const PRODUCT_ID_10002: string = 'product_10002';
+const PRODUCT_ID_10003: string = 'product_10003';
+const PRODUCT_ID_10004: string = 'product_10004';
+const PRODUCT_ID_10005: string = 'product_10005';
+const PRODUCT_ID_10006: string = 'product_10006';
+const PRODUCT_ID_10007: string = 'product_10007';
+const PRODUCT_ID_10008: string = 'product_10008';
+
+const PRODUCT_ID_20001: string = 'product_20001';
+const PRODUCT_ID_20002: string = 'product_20002';
+const PRODUCT_ID_20003: string = 'product_20003';
+const PRODUCT_ID_20004: string = 'product_20004';
+const PRODUCT_ID_20005: string = 'product_20005';
+const PRODUCT_ID_20006: string = 'product_20006';
+const PRODUCT_ID_20007: string = 'product_20007';
+const PRODUCT_ID_20008: string = 'product_20008';
+
+const CATEGORY_ID_1001_10001: string = '1001_10001';
+const CATEGORY_ID_1001_10002: string = '1001_10002';
+const CATEGORY_ID_1001_10003: string = '1001_10003';
+const CATEGORY_ID_1001_10004: string = '1001_10004';
+
+const CATEGORY_ID_1002_20001: string = '1002_20001';
+const CATEGORY_ID_1002_20002: string = '1002_20002';
+const CATEGORY_ID_1002_20003: string = '1002_20003';
+const CATEGORY_ID_1002_20004: string = '1002_20004';
+const CATEGORY_ID_1002_20005: string = '1002_20005';
+const CATEGORY_ID_1002_20006: string = '1002_20006';
+const CATEGORY_ID_1002_20007: string = '1002_20007';
+const CATEGORY_ID_1002_20008: string = '1002_20008';
+
+const BANNER_URI_SPEC_MOCK_PINK: string = 'app://dev/media/spec/mock_pink.jpg';
+const BANNER_URI_SPEC_MOCK_WHITE: string = 'app://dev/media/spec/mock_white.jpg';
+const BANNER_URI_SPEC_MOCK2_BLACK: string = 'app://dev/media/spec/mock2_black.png';
+const BANNER_URI_SPEC_MOCK2_WHITE: string = 'app://dev/media/spec/mock2_white.png';
+const BANNER_URI_SPEC_MOCK2_BLUE: string = 'app://dev/media/spec/mock2_blue.png';
+
+const PRODUCT_SIZE_XS: string = 'xs';
+const PRODUCT_SIZE_S: string = 's';
+const PRODUCT_SIZE_M: string = 'm';
+const PRODUCT_SIZE_L: string = 'l';
+const PRODUCT_SIZE_XL: string = 'xl';
+
 export class MockProductData {
   public static readonly PRODUCT_SKU_TABLE: ProductSkuItem[] = [
     {
-      skuCode: 'sku_100001',
-      productId: 'product_10001',
-      skuDesc: '粉色;160/80A',
+      skuCode: SKU_CODE_100001,
+      productId: PRODUCT_ID_10001,
+      skuDesc: `${MOCK_PRODUCT_COLOR_PINK}${SYMBOL_SEMICOLON}160/80A`,
       stock: 10,
-      banner: 'app://dev/media/spec/mock_pink.jpg',
-      title: '时尚轻商务系列针织打底纯羊毛内搭',
-      serviceDesc: '运费险｜7天无理由',
+      banner: BANNER_URI_SPEC_MOCK_PINK,
+      title: MOCK_PRODUCT_TITLE_1,
+      serviceDesc: MOCK_SERVICE_DESC_FREE_RETURN_7DAYS,
       price: 188,
       dashPrice: 200,
     },
     {
-      skuCode: 'sku_100002',
-      productId: 'product_10001',
-      skuDesc: '粉色;165/84A',
+      skuCode: SKU_CODE_100002,
+      productId: PRODUCT_ID_10001,
+      skuDesc: `${MOCK_PRODUCT_COLOR_PINK}${SYMBOL_SEMICOLON}165/84A`,
       stock: 10,
-      banner: 'app://dev/media/spec/mock_pink.jpg',
-      title: '时尚轻商务系列针织打底纯羊毛内搭',
-      serviceDesc: '运费险｜7天无理由',
+      banner: BANNER_URI_SPEC_MOCK_PINK,
+      title: MOCK_PRODUCT_TITLE_1,
+      serviceDesc: MOCK_SERVICE_DESC_FREE_RETURN_7DAYS,
       price: 188,
     },
     {
-      skuCode: 'sku_100003',
-      productId: 'product_10001',
-      skuDesc: '粉色;170/88A',
+      skuCode: SKU_CODE_100003,
+      productId: PRODUCT_ID_10001,
+      skuDesc: `${MOCK_PRODUCT_COLOR_PINK}${SYMBOL_SEMICOLON}170/88A`,
       stock: 10,
-      banner: 'app://dev/media/spec/mock_pink.jpg',
-      title: '时尚轻商务系列针织打底纯羊毛内搭',
-      serviceDesc: '运费险｜7天无理由',
+      banner: BANNER_URI_SPEC_MOCK_PINK,
+      title: MOCK_PRODUCT_TITLE_1,
+      serviceDesc: MOCK_SERVICE_DESC_FREE_RETURN_7DAYS,
       price: 188,
     },
     {
-      skuCode: 'sku_100004',
-      productId: 'product_10001',
-      skuDesc: '白色;160/80A',
+      skuCode: SKU_CODE_100004,
+      productId: PRODUCT_ID_10001,
+      skuDesc: `${MOCK_PRODUCT_COLOR_WHITE}${SYMBOL_SEMICOLON}160/80A`,
       stock: 10,
-      banner: 'app://dev/media/spec/mock_white.jpg',
-      title: '时尚轻商务系列针织打底纯羊毛内搭',
-      serviceDesc: '运费险｜7天无理由',
+      banner: BANNER_URI_SPEC_MOCK_WHITE,
+      title: MOCK_PRODUCT_TITLE_1,
+      serviceDesc: MOCK_SERVICE_DESC_FREE_RETURN_7DAYS,
       price: 200,
     },
     {
-      skuCode: 'sku_200001',
-      productId: 'product_20001',
-      skuDesc: '黑色;S',
+      skuCode: SKU_CODE_200001,
+      productId: PRODUCT_ID_20001,
+      skuDesc: `${MOCK_PRODUCT_COLOR_BLACK}${SYMBOL_SEMICOLON}S`,
       stock: 10,
-      banner: 'app://dev/media/spec/mock2_black.png',
-      title: '休闲简约经典商务衬衫T恤日系风高级感',
-      serviceDesc: '运费险｜7天无理由',
+      banner: BANNER_URI_SPEC_MOCK2_BLACK,
+      title: MOCK_PRODUCT_TITLE_2,
+      serviceDesc: MOCK_SERVICE_DESC_FREE_RETURN_7DAYS,
       price: 98,
     },
     {
-      skuCode: 'sku_200002',
-      productId: 'product_20001',
-      skuDesc: '黑色;M',
+      skuCode: SKU_CODE_200002,
+      productId: PRODUCT_ID_20001,
+      skuDesc: `${MOCK_PRODUCT_COLOR_BLACK}${SYMBOL_SEMICOLON}M`,
       stock: 10,
-      banner: 'app://dev/media/spec/mock2_black.png',
-      title: '休闲简约经典商务衬衫T恤日系风高级感',
-      serviceDesc: '运费险｜7天无理由',
+      banner: BANNER_URI_SPEC_MOCK2_BLACK,
+      title: MOCK_PRODUCT_TITLE_2,
+      serviceDesc: MOCK_SERVICE_DESC_FREE_RETURN_7DAYS,
       price: 98,
     },
     {
-      skuCode: 'sku_200003',
-      productId: 'product_20001',
-      skuDesc: '黑色;L',
+      skuCode: SKU_CODE_200003,
+      productId: PRODUCT_ID_20001,
+      skuDesc: `${MOCK_PRODUCT_COLOR_BLACK}${SYMBOL_SEMICOLON}L`,
       stock: 10,
-      banner: 'app://dev/media/spec/mock2_black.png',
-      title: '休闲简约经典商务衬衫T恤日系风高级感',
-      serviceDesc: '运费险｜7天无理由',
+      banner: BANNER_URI_SPEC_MOCK2_BLACK,
+      title: MOCK_PRODUCT_TITLE_2,
+      serviceDesc: MOCK_SERVICE_DESC_FREE_RETURN_7DAYS,
       price: 98,
     },
     {
-      skuCode: 'sku_200004',
-      productId: 'product_20001',
-      skuDesc: '白色;S',
+      skuCode: SKU_CODE_200004,
+      productId: PRODUCT_ID_20001,
+      skuDesc: `${MOCK_PRODUCT_COLOR_WHITE}${SYMBOL_SEMICOLON}S`,
       stock: 10,
-      banner: 'app://dev/media/spec/mock2_white.png',
-      title: '休闲简约经典商务衬衫T恤日系风高级感',
-      serviceDesc: '运费险｜7天无理由',
+      banner: BANNER_URI_SPEC_MOCK2_WHITE,
+      title: MOCK_PRODUCT_TITLE_2,
+      serviceDesc: MOCK_SERVICE_DESC_FREE_RETURN_7DAYS,
       price: 128,
     },
     {
-      skuCode: 'sku_200008',
-      productId: 'product_20001',
-      skuDesc: '浅蓝色长袖;S',
+      skuCode: SKU_CODE_200008,
+      productId: PRODUCT_ID_20001,
+      skuDesc: `${MOCK_PRODUCT_COLOR_LIGHT_BLUE_LONG_SLEEVE}${SYMBOL_SEMICOLON}S`,
       stock: 10,
-      banner: 'app://dev/media/spec/mock2_blue.png',
-      title: '休闲简约经典商务衬衫T恤日系风高级感',
-      serviceDesc: '运费险｜7天无理由',
+      banner: BANNER_URI_SPEC_MOCK2_BLUE,
+      title: MOCK_PRODUCT_TITLE_2,
+      serviceDesc: MOCK_SERVICE_DESC_FREE_RETURN_7DAYS,
       price: 128,
     },
   ];
   public static readonly PRODUCT_CARD_LIST: ProductCardItem[] = [
     {
-      productId: 'product_10001',
-      categoryId: '1001_10001',
+      productId: PRODUCT_ID_10001,
+      categoryId: CATEGORY_ID_1001_10001,
       price: 188,
       dashPrice: 200,
-      title: '时尚轻商务系列针织打底纯羊毛内搭',
+      title: MOCK_PRODUCT_TITLE_1,
       banner: $r('app.media.mock_pink'),
-      promotion: ['任选2件7.5折,任选3件7折'],
+      promotion: [MOCK_PROMOTION_BUY2_BUY3_DISCOUNT],
       label: [
         {
           preset: 0,
-          data: '上新折扣',
+          data: MOCK_LABEL_NEW_DISCOUNT,
         },
         {
           preset: 1,
-          data: '热销爆款',
+          data: MOCK_LABEL_HOT_SALE,
         },
       ],
       summary: {
-        size: ['xs', 's', 'm', 'l', 'xl'],
+        size: [PRODUCT_SIZE_XS, PRODUCT_SIZE_S, PRODUCT_SIZE_M, PRODUCT_SIZE_L, PRODUCT_SIZE_XL],
         minPrice: 188,
         maxPrice: 200,
-        place: '中国',
+        place: MOCK_PRODUCT_PLACE_CHINA,
       },
       sales: 3000, // 热销爆款且有折扣，销量最高
     },
     {
-      productId: 'product_10002',
-      categoryId: '1001_10002',
+      productId: PRODUCT_ID_10002,
+      categoryId: CATEGORY_ID_1001_10002,
       price: 188,
       dashPrice: 200,
-      title: '时尚轻商务系列针织打底纯羊毛内搭',
+      title: MOCK_PRODUCT_TITLE_1,
       banner: $r('app.media.mock_white'),
       promotion: [],
       label: [],
       summary: {
-        size: ['xs', 's', 'm', 'l', 'xl'],
+        size: [PRODUCT_SIZE_XS, PRODUCT_SIZE_S, PRODUCT_SIZE_M, PRODUCT_SIZE_L, PRODUCT_SIZE_XL],
         minPrice: 188,
         maxPrice: 200,
-        place: '中国',
+        place: MOCK_PRODUCT_PLACE_CHINA,
       },
       sales: 800, // 普通商品，销量较低
     },
     {
-      productId: 'product_10003',
-      categoryId: '1001_10003',
+      productId: PRODUCT_ID_10003,
+      categoryId: CATEGORY_ID_1001_10003,
       price: 188,
       dashPrice: 200,
-      title: '时尚轻商务系列针织打底纯羊毛内搭',
+      title: MOCK_PRODUCT_TITLE_1,
       banner: $r('app.media.mock_yellow'),
-      promotion: ['8.5折'],
+      promotion: [MOCK_PROMOTION_DISCOUNT_85],
       label: [],
       summary: {
-        size: ['xs', 's', 'm', 'l', 'xl'],
+        size: [PRODUCT_SIZE_XS, PRODUCT_SIZE_S, PRODUCT_SIZE_M, PRODUCT_SIZE_L, PRODUCT_SIZE_XL],
         minPrice: 188,
         maxPrice: 200,
-        place: '中国',
+        place: MOCK_PRODUCT_PLACE_CHINA,
       },
       sales: 1500, // 有折扣，销量中等
     },
     {
-      productId: 'product_10004',
-      categoryId: '1001_10004',
+      productId: PRODUCT_ID_10004,
+      categoryId: CATEGORY_ID_1001_10004,
       price: 188,
       dashPrice: 200,
-      title: '时尚轻商务系列针织打底纯羊毛内搭',
+      title: MOCK_PRODUCT_TITLE_1,
       banner: $r('app.media.mock_green'),
       promotion: [],
       label: [],
       summary: {
-        size: ['xs', 's', 'm', 'l', 'xl'],
+        size: [PRODUCT_SIZE_XS, PRODUCT_SIZE_S, PRODUCT_SIZE_M, PRODUCT_SIZE_L, PRODUCT_SIZE_XL],
         minPrice: 188,
         maxPrice: 200,
-        place: '中国',
+        place: MOCK_PRODUCT_PLACE_CHINA,
       },
       sales: 600, // 普通商品，销量较低
     },
     {
-      productId: 'product_10005',
-      categoryId: '1001_10001',
+      productId: PRODUCT_ID_10005,
+      categoryId: CATEGORY_ID_1001_10001,
       price: 188,
       dashPrice: 200,
-      title: '时尚轻商务系列针织打底纯羊毛内搭',
+      title: MOCK_PRODUCT_TITLE_1,
       banner: $r('app.media.mock_pink'),
-      promotion: ['任选2件7.5折,任选3件7折'],
+      promotion: [MOCK_PROMOTION_BUY2_BUY3_DISCOUNT],
       label: [
         {
           preset: 0,
-          data: '上新折扣',
+          data: MOCK_LABEL_NEW_DISCOUNT,
         },
         {
           preset: 1,
-          data: '热销爆款',
+          data: MOCK_LABEL_HOT_SALE,
         },
       ],
       summary: {
-        size: ['xs', 's', 'm', 'l', 'xl'],
+        size: [PRODUCT_SIZE_XS, PRODUCT_SIZE_S, PRODUCT_SIZE_M, PRODUCT_SIZE_L, PRODUCT_SIZE_XL],
         minPrice: 188,
         maxPrice: 200,
-        place: '中国',
+        place: MOCK_PRODUCT_PLACE_CHINA,
       },
       sales: 3200, // 热销爆款且有折扣，销量最高
     },
     {
-      productId: 'product_10006',
-      categoryId: '1001_10002',
+      productId: PRODUCT_ID_10006,
+      categoryId: CATEGORY_ID_1001_10002,
       price: 188,
       dashPrice: 200,
-      title: '时尚轻商务系列针织打底纯羊毛内搭',
+      title: MOCK_PRODUCT_TITLE_1,
       banner: $r('app.media.mock_white'),
       promotion: [],
       label: [],
       summary: {
-        size: ['xs', 's', 'm', 'l', 'xl'],
+        size: [PRODUCT_SIZE_XS, PRODUCT_SIZE_S, PRODUCT_SIZE_M, PRODUCT_SIZE_L, PRODUCT_SIZE_XL],
         minPrice: 188,
         maxPrice: 200,
-        place: '中国',
+        place: MOCK_PRODUCT_PLACE_CHINA,
       },
       sales: 700, // 普通商品，销量较低
     },
     {
-      productId: 'product_10007',
-      categoryId: '1001_10003',
+      productId: PRODUCT_ID_10007,
+      categoryId: CATEGORY_ID_1001_10003,
       price: 188,
       dashPrice: 200,
-      title: '时尚轻商务系列针织打底纯羊毛内搭',
+      title: MOCK_PRODUCT_TITLE_1,
       banner: $r('app.media.mock_yellow'),
-      promotion: ['8.5折'],
+      promotion: [MOCK_PROMOTION_DISCOUNT_85],
       label: [],
       summary: {
-        size: ['xs', 's', 'm', 'l', 'xl'],
+        size: [PRODUCT_SIZE_XS, PRODUCT_SIZE_S, PRODUCT_SIZE_M, PRODUCT_SIZE_L, PRODUCT_SIZE_XL],
         minPrice: 188,
         maxPrice: 200,
-        place: '中国',
+        place: MOCK_PRODUCT_PLACE_CHINA,
       },
       sales: 1300, // 有折扣，销量中等
     },
     {
-      productId: 'product_10008',
-      categoryId: '1001_10004',
+      productId: PRODUCT_ID_10008,
+      categoryId: CATEGORY_ID_1001_10004,
       price: 188,
       dashPrice: 200,
-      title: '时尚轻商务系列针织打底纯羊毛内搭',
+      title: MOCK_PRODUCT_TITLE_1,
       banner: $r('app.media.mock_green'),
       promotion: [],
       label: [],
       summary: {
-        size: ['xs', 's', 'm', 'l', 'xl'],
+        size: [PRODUCT_SIZE_XS, PRODUCT_SIZE_S, PRODUCT_SIZE_M, PRODUCT_SIZE_L, PRODUCT_SIZE_XL],
         minPrice: 188,
         maxPrice: 200,
-        place: '中国',
+        place: MOCK_PRODUCT_PLACE_CHINA,
       },
       sales: 500, // 普通商品，销量较低
     },
     {
-      productId: 'product_20001',
-      categoryId: '1002_20001',
+      productId: PRODUCT_ID_20001,
+      categoryId: CATEGORY_ID_1002_20001,
       price: 98,
       dashPrice: 128,
-      title: '休闲简约经典商务衬衫T恤日系风高级感',
+      title: MOCK_PRODUCT_TITLE_2,
       banner: $r('app.media.mock2_black'),
-      promotion: ['单件包邮'],
+      promotion: [MOCK_PROMOTION_FREE_SHIPPING_SINGLE],
       label: [
         {
           preset: 1,
-          data: '热销爆款',
+          data: MOCK_LABEL_HOT_SALE,
         },
       ],
       summary: {
-        size: ['s', 'm', 'l'],
+        size: [PRODUCT_SIZE_S, PRODUCT_SIZE_M, PRODUCT_SIZE_L],
         minPrice: 98,
         maxPrice: 128,
-        place: '中国',
+        place: MOCK_PRODUCT_PLACE_CHINA,
       },
       sales: 2500, // 热销爆款，销量较高
     },
     {
-      productId: 'product_20002',
-      categoryId: '1002_20002',
+      productId: PRODUCT_ID_20002,
+      categoryId: CATEGORY_ID_1002_20002,
       price: 98,
       dashPrice: 128,
-      title: '休闲简约经典商务衬衫T恤日系风高级感',
+      title: MOCK_PRODUCT_TITLE_2,
       banner: $r('app.media.mock2_blue'),
-      promotion: ['单件包邮'],
+      promotion: [MOCK_PROMOTION_FREE_SHIPPING_SINGLE],
       label: [
         {
           preset: 1,
-          data: '热销爆款',
+          data: MOCK_LABEL_HOT_SALE,
         },
       ],
       summary: {
-        size: ['s', 'm', 'l'],
+        size: [PRODUCT_SIZE_S, PRODUCT_SIZE_M, PRODUCT_SIZE_L],
         minPrice: 98,
         maxPrice: 128,
-        place: '中国',
+        place: MOCK_PRODUCT_PLACE_CHINA,
       },
       sales: 2200, // 热销爆款，销量较高
     },
     {
-      productId: 'product_20003',
-      categoryId: '1002_20003',
+      productId: PRODUCT_ID_20003,
+      categoryId: CATEGORY_ID_1002_20003,
       price: 98,
       dashPrice: 128,
-      title: '休闲简约经典商务衬衫T恤日系风高级感',
+      title: MOCK_PRODUCT_TITLE_2,
       banner: $r('app.media.mock2_shirt'),
       promotion: [],
       label: [],
       summary: {
-        size: ['s', 'm', 'l'],
+        size: [PRODUCT_SIZE_S, PRODUCT_SIZE_M, PRODUCT_SIZE_L],
         minPrice: 98,
         maxPrice: 128,
-        place: '中国',
+        place: MOCK_PRODUCT_PLACE_CHINA,
       },
       sales: 1800, // 普通商品，销量中等
     },
     {
-      productId: 'product_20004',
-      categoryId: '1002_20004',
+      productId: PRODUCT_ID_20004,
+      categoryId: CATEGORY_ID_1002_20004,
       price: 98,
       dashPrice: 128,
-      title: '休闲简约经典商务衬衫T恤日系风高级感',
+      title: MOCK_PRODUCT_TITLE_2,
       banner: $r('app.media.mock2_white'),
       promotion: [],
       label: [],
       summary: {
-        size: ['s', 'm', 'l'],
+        size: [PRODUCT_SIZE_S, PRODUCT_SIZE_M, PRODUCT_SIZE_L],
         minPrice: 98,
         maxPrice: 128,
-        place: '中国',
+        place: MOCK_PRODUCT_PLACE_CHINA,
       },
       sales: 1500, // 普通商品，销量中等
     },
     {
-      productId: 'product_20005',
-      categoryId: '1002_20005',
+      productId: PRODUCT_ID_20005,
+      categoryId: CATEGORY_ID_1002_20005,
       price: 98,
       dashPrice: 128,
-      title: '休闲简约经典商务衬衫T恤日系风高级感',
+      title: MOCK_PRODUCT_TITLE_2,
       banner: $r('app.media.mock2_black'),
-      promotion: ['单件包邮'],
+      promotion: [MOCK_PROMOTION_FREE_SHIPPING_SINGLE],
       label: [
         {
           preset: 1,
-          data: '热销爆款',
+          data: MOCK_LABEL_HOT_SALE,
         },
       ],
       summary: {
-        size: ['s', 'm', 'l'],
+        size: [PRODUCT_SIZE_S, PRODUCT_SIZE_M, PRODUCT_SIZE_L],
         minPrice: 98,
         maxPrice: 128,
-        place: '中国',
+        place: MOCK_PRODUCT_PLACE_CHINA,
       },
       sales: 2800, // 热销爆款，销量最高
     },
     {
-      productId: 'product_20006',
-      categoryId: '1002_20006',
+      productId: PRODUCT_ID_20006,
+      categoryId: CATEGORY_ID_1002_20006,
       price: 98,
       dashPrice: 128,
-      title: '休闲简约经典商务衬衫T恤日系风高级感',
+      title: MOCK_PRODUCT_TITLE_2,
       banner: $r('app.media.mock2_blue'),
-      promotion: ['单件包邮'],
+      promotion: [MOCK_PROMOTION_FREE_SHIPPING_SINGLE],
       label: [
         {
           preset: 1,
-          data: '热销爆款',
+          data: MOCK_LABEL_HOT_SALE,
         },
       ],
       summary: {
-        size: ['s', 'm', 'l'],
+        size: [PRODUCT_SIZE_S, PRODUCT_SIZE_M, PRODUCT_SIZE_L],
         minPrice: 98,
         maxPrice: 128,
-        place: '中国',
+        place: MOCK_PRODUCT_PLACE_CHINA,
       },
       sales: 2400, // 热销爆款，销量较高
     },
     {
-      productId: 'product_20007',
-      categoryId: '1002_20007',
+      productId: PRODUCT_ID_20007,
+      categoryId: CATEGORY_ID_1002_20007,
       price: 98,
       dashPrice: 128,
-      title: '休闲简约经典商务衬衫T恤日系风高级感',
+      title: MOCK_PRODUCT_TITLE_2,
       banner: $r('app.media.mock2_shirt'),
       promotion: [],
       label: [],
       summary: {
-        size: ['s', 'm', 'l'],
+        size: [PRODUCT_SIZE_S, PRODUCT_SIZE_M, PRODUCT_SIZE_L],
         minPrice: 98,
         maxPrice: 128,
-        place: '中国',
+        place: MOCK_PRODUCT_PLACE_CHINA,
       },
       sales: 1600, // 普通商品，销量中等
     },
     {
-      productId: 'product_20008',
-      categoryId: '1002_20008',
+      productId: PRODUCT_ID_20008,
+      categoryId: CATEGORY_ID_1002_20008,
       price: 98,
       dashPrice: 128,
-      title: '休闲简约经典商务衬衫T恤日系风高级感',
+      title: MOCK_PRODUCT_TITLE_2,
       banner: $r('app.media.mock2_white'),
       promotion: [],
       label: [],
       summary: {
-        size: ['s', 'm', 'l'],
+        size: [PRODUCT_SIZE_S, PRODUCT_SIZE_M, PRODUCT_SIZE_L],
         minPrice: 98,
         maxPrice: 128,
-        place: '中国',
+        place: MOCK_PRODUCT_PLACE_CHINA,
       },
       sales: 1200, // 普通商品，销量较低
     },

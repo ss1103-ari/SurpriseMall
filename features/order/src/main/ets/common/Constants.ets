@@ -15,12 +15,12 @@ export const ORDER_STATUS_COMPLETE: OrderStatusInfo = {
     {
       style: OrderButtonStyleMap.GREY,
       actionType: OrderActionMap.DELETE,
-      label: '删除订单',
+      label: $r('app.string.action_delete_order'),
     },
     {
       style: OrderButtonStyleMap.FULFILL,
       actionType: OrderActionMap.REORDER,
-      label: '再买一单',
+      label: $r('app.string.action_reorder'),
     },
   ],
 };
@@ -34,18 +34,18 @@ export const ORDER_STATUS_PENDING_PAYMENT: OrderStatusInfo = {
     {
       style: OrderButtonStyleMap.GREY,
       actionType: OrderActionMap.CANCEL_ORDER,
-      label: '取消订单',
+      label: $r('app.string.action_cancel_order'),
     },
     {
       style: OrderButtonStyleMap.OUTLINE,
       actionType: OrderActionMap.UPDATE_ADDRESS,
-      label: '修改地址',
+      label: $r('app.string.action_update_address'),
       enableHide: true,
     },
     {
       style: OrderButtonStyleMap.FULFILL,
       actionType: OrderActionMap.IMMEDIATE_PAYMENT,
-      label: '立即支付',
+      label: $r('app.string.action_pay_now'),
     },
   ],
 };
@@ -59,18 +59,18 @@ export const ORDER_STATUS_PENDING_SHIPMENT: OrderStatusInfo = {
     {
       style: OrderButtonStyleMap.GREY,
       actionType: OrderActionMap.REQUEST_REFUND,
-      label: '退款',
+      label: $r('app.string.action_refund'),
     },
     {
       style: OrderButtonStyleMap.OUTLINE,
       actionType: OrderActionMap.UPDATE_ADDRESS,
-      label: '修改地址',
+      label: $r('app.string.action_update_address'),
       enableHide: true,
     },
     {
       style: OrderButtonStyleMap.FULFILL,
       actionType: OrderActionMap.URGE_SHIPMENT,
-      label: '催发货',
+      label: $r('app.string.action_urge_shipment'),
     },
   ],
 };
@@ -84,12 +84,12 @@ export const ORDER_STATUS_PENDING_RECEIPT: OrderStatusInfo = {
     {
       style: OrderButtonStyleMap.GREY,
       actionType: OrderActionMap.REQUEST_REFUND,
-      label: '申请退款',
+      label: $r('app.string.action_request_refund'),
     },
     {
       style: OrderButtonStyleMap.FULFILL,
       actionType: OrderActionMap.CONFIRM_RECEIPT,
-      label: '确认收货',
+      label: $r('app.string.action_confirm_receipt'),
     },
   ],
 };
@@ -103,12 +103,12 @@ export const ORDER_STATUS_PENDING_REVIEW: OrderStatusInfo = {
     {
       style: OrderButtonStyleMap.OUTLINE,
       actionType: OrderActionMap.REORDER,
-      label: '再买一单',
+      label: $r('app.string.action_reorder'),
     },
     {
       style: OrderButtonStyleMap.FULFILL,
       actionType: OrderActionMap.REVIEW,
-      label: '评价',
+      label: $r('app.string.action_review'),
     },
   ],
 };
@@ -122,12 +122,12 @@ export const ORDER_STATUS_REVIEWED: OrderStatusInfo = {
     {
       style: OrderButtonStyleMap.OUTLINE,
       actionType: OrderActionMap.REORDER,
-      label: '再买一单',
+      label: $r('app.string.action_reorder'),
     },
     {
       style: OrderButtonStyleMap.FULFILL,
       actionType: OrderActionMap.VIEW_REVIEW,
-      label: '查看评价',
+      label: $r('app.string.action_view_review'),
     },
   ],
 };
@@ -141,7 +141,7 @@ export const ORDER_STATUS_REFUND_IN_PROGRESS: OrderStatusInfo = {
     {
       style: OrderButtonStyleMap.FULFILL,
       actionType: OrderActionMap.CANCEL_REFUND,
-      label: '取消退款',
+      label: $r('app.string.action_cancel_refund'),
     },
   ],
 };
@@ -155,7 +155,7 @@ export const ORDER_STATUS_REFUNDED: OrderStatusInfo = {
     {
       style: OrderButtonStyleMap.GREY,
       actionType: OrderActionMap.DELETE,
-      label: '删除订单',
+      label: $r('app.string.action_delete_order'),
     },
   ],
 };
@@ -163,7 +163,7 @@ export const ORDER_STATUS_REFUNDED: OrderStatusInfo = {
 export const ORDER_TAB_LIST: OrderType[] = [
   {
     type: OrderTabsMap.ALL,
-    label: '全部',
+    label: $r('app.string.tab_all'),
     statusInfo: [
       ORDER_STATUS_COMPLETE,
       ORDER_STATUS_PENDING_PAYMENT,
@@ -177,27 +177,27 @@ export const ORDER_TAB_LIST: OrderType[] = [
   },
   {
     type: OrderTabsMap.PENDING_PAYMENT,
-    label: '待付款',
+    label: $r('app.string.tab_pending_payment'),
     statusInfo: [ORDER_STATUS_PENDING_PAYMENT],
   },
   {
     type: OrderTabsMap.PENDING_SHIPMENT,
-    label: '待发货',
+    label: $r('app.string.tab_pending_shipment'),
     statusInfo: [ORDER_STATUS_PENDING_SHIPMENT],
   },
   {
     type: OrderTabsMap.PENDING_RECEIPT,
-    label: '待收货',
+    label: $r('app.string.tab_pending_receipt'),
     statusInfo: [ORDER_STATUS_PENDING_RECEIPT],
   },
   {
     type: OrderTabsMap.REVIEW,
-    label: '待评价',
+    label: $r('app.string.tab_pending_review'),
     statusInfo: [ORDER_STATUS_PENDING_REVIEW, ORDER_STATUS_REVIEWED],
   },
   {
     type: OrderTabsMap.AFTER_SALE,
-    label: '退款/售后',
+    label: $r('app.string.tab_refund_after_sale'),
     statusInfo: [ORDER_STATUS_REFUND_IN_PROGRESS, ORDER_STATUS_REFUNDED],
   },
 ];

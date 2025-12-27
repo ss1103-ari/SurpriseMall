@@ -10,11 +10,11 @@ export function SettingAboutBuilder() {
 
 @ComponentV2
 struct SettingAbout {
-  vm: SettingAboutVM = new SettingAboutVM();
+  @Local vm: SettingAboutVM = new SettingAboutVM();
 
   build() {
     NavDestination() {
-      NavHeaderBar({ title: '关于' })
+      NavHeaderBar({ title: $r('app.string.setting_about_title') })
       if (this.vm.configInfo.isSheet) {
         this.coreView()
       } else {
@@ -29,8 +29,8 @@ struct SettingAbout {
         .layoutWeight(1)
       }
     }
-    .attributeModifier(this.vm.pageModifier)
-    .backgroundColor(this.vm.configInfo.isSheet ? $r('app.color.page_bg') : $r('sys.color.background_secondary'))
+  .attributeModifier(this.vm.pageModifier)
+  .backgroundColor(this.vm.configInfo.isSheet ? $r('app.color.page_bg') : $r('app.color.color_bg_page'))
   }
 
   @Builder
@@ -40,7 +40,7 @@ struct SettingAbout {
         this.appInfo()
         this.cardInfo()
         Blank()
-        this.otherInfo()
+        this.copyrightInfo()
       }
       .width(CommonConstants.FULL_PERCENT)
       .height(CommonConstants.FULL_PERCENT)
@@ -54,10 +54,7 @@ struct SettingAbout {
     Column({ space: CommonConstants.SPACE_S }) {
       Row()
         .layoutWeight(1)
-        .constraintSize({
-          minHeight: 16,
-          maxHeight: 32,
-        })
+        .constraintSize({ minHeight: 16, maxHeight: 32 })
       Image(this.vm.appIcon)
         .width(72)
         .aspectRatio(1)
@@ -65,14 +62,11 @@ struct SettingAbout {
         .draggable(false)
       Text(this.vm.appName)
         .fontSize(this.vm.fontModel.getFg(16))
-        .fontColor($r('sys.color.font_primary'))
+        .fontColor($r('app.color.color_text_on_primary'))
         .fontWeight(FontWeight.Medium)
       Row()
         .layoutWeight(1)
-        .constraintSize({
-          minHeight: 16,
-          maxHeight: 32,
-        })
+        .constraintSize({ minHeight: 16, maxHeight: 32 })
     }
     .width(CommonConstants.FULL_PERCENT)
     .justifyContent(FlexAlign.Center)
@@ -84,44 +78,39 @@ struct SettingAbout {
       Row() {
         Column({ space: CommonConstants.SPACE_XXS }) {
           Row({ space: CommonConstants.SPACE_XS }) {
-            Text('版本信息')
+            Text($r('app.string.setting_about_version_info'))
               .fontSize(this.vm.fontModel.getFg(16))
-              .fontColor($r('sys.color.font_primary'))
+              .fontColor($r('app.color.color_text_on_primary'))
               .fontWeight(FontWeight.Medium)
               .maxFontScale(2)
             Circle()
               .width(6)
               .aspectRatio(1)
-              .backgroundColor($r('sys.color.warning'))
+              .backgroundColor($r('app.color.color_warning'))
               .visibility(this.vm.hasNewVersion ? Visibility.Visible : Visibility.None)
           }
-
           Text(this.vm.appVersionName)
             .fontSize(this.vm.fontModel.getFg(14))
-            .fontColor($r('sys.color.font_secondary'))
+            .fontColor($r('app.color.color_text_on_primary'))
             .maxFontScale(2)
         }
         .layoutWeight(1)
-        .alignItems(HorizontalAlign.Start)
-        .padding({
-          top: 10,
-          bottom: 10,
-        })
+        .padding({ top: 10, bottom: 10 })
 
         Row({ space: CommonConstants.SPACE_XS }) {
           if (this.vm.loading) {
             LoadingProgress()
               .width(24)
               .aspectRatio(1)
-              .color($r('sys.color.icon_secondary'))
+              .color($r('app.color.color_icon_secondary'))
           } else {
             Text(this.vm.updateLabel)
               .fontSize(this.vm.fontModel.getFg(14))
-              .fontColor($r('sys.color.font_secondary'))
+              .fontColor($r('app.color.color_text_on_primary'))
               .maxFontScale(1.3)
             SymbolGlyph($r('sys.symbol.chevron_right'))
               .fontSize($r('app.float.normal_img_size'))
-              .fontColor([$r('sys.color.font_fourth')])
+              .fontColor([$r('app.color.color_icon_tertiary')])
           }
         }
       }
@@ -134,22 +123,18 @@ struct SettingAbout {
 
       Row() {
         Column({ space: CommonConstants.SPACE_XXS }) {
-          Text('客服电话')
+          Text($r('app.string.setting_about_hotline'))
             .fontSize(this.vm.fontModel.getFg(16))
-            .fontColor($r('sys.color.font_primary'))
+            .fontColor($r('app.color.color_text_on_primary'))
             .fontWeight(FontWeight.Medium)
             .maxFontScale(2)
           Text(this.vm.configInfo.aboutModel.hotline)
             .fontSize(this.vm.fontModel.getFg(14))
-            .fontColor($r('sys.color.font_secondary'))
+            .fontColor($r('app.color.color_text_on_primary'))
             .maxFontScale(2)
         }
         .layoutWeight(1)
-        .alignItems(HorizontalAlign.Start)
-        .padding({
-          top: 10,
-          bottom: 10,
-        })
+        .padding({ top: 10, bottom: 10 })
         .onClick(() => {
           this.vm.callHotline();
         })
@@ -157,7 +142,7 @@ struct SettingAbout {
       .width(CommonConstants.FULL_PERCENT)
     }
     .width(CommonConstants.FULL_PERCENT)
-    .backgroundColor($r('sys.color.comp_background_list_card'))
+  .backgroundColor($r('app.color.color_bg_card'))
     .borderRadius($r('app.float.xxl_radius'))
     .padding({
       top: CommonConstants.PADDING_L,
@@ -169,18 +154,18 @@ struct SettingAbout {
   }
 
   @Builder
-  otherInfo() {
+  copyrightInfo() {
     Column() {
       Text(this.vm.configInfo.aboutModel.icpText)
         .fontSize(this.vm.fontModel.getFg(12))
-        .fontColor(this.vm.configInfo.themeColor)
+        .fontColor($r('app.color.color_text_on_primary'))
         .maxFontScale(2)
         .onClick(() => {
           this.vm.goWebsite();
         })
       Text(this.vm.configInfo.aboutModel.copyrightText)
         .fontSize(this.vm.fontModel.getFg(12))
-        .fontColor($r('sys.color.font_secondary'))
+        .fontColor($r('app.color.color_text_on_primary'))
         .maxFontScale(2)
     }
     .width(CommonConstants.FULL_PERCENT)

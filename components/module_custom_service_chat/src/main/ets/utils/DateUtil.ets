@@ -1,69 +1,65 @@
+import { LanguageManager, resolveResourceToString } from 'lib_foundation';
+
+const TEN_MINUTES_MS = 10 * 60 * 1000;
+const ONE_DAY_MS = 24 * 60 * 60 * 1000;
+
 export class DateUtil {
-  // 格式化时间为聊天显示格式
+  // 格式化时间为聊天显示格式（本地化）
   formatTimeForChat(timestamp: number): string {
     const date = new Date(timestamp);
-    const now = new Date();
-    const diff = now.getTime() - timestamp;
+    const now = Date.now();
+    const diff = now - timestamp;
+  const locale: string | null | undefined = LanguageManager.getInstance().getLocaleTag();
 
-    // 今天内显示时间
-    if (this.isToday(date)) {
-      return this.formatTime(date);
+    // 10 分钟内显示“刚刚”
+    if (diff < TEN_MINUTES_MS) {
+      return resolveResourceToString($r('app.string.time_just_now'));
     }
 
-    // 昨天显示"昨天"
-    if (this.isYesterday(date)) {
-      return '昨天 ' + this.formatTime(date);
-    }
+    const today = new Date(now);
+    const yesterday = new Date(now - ONE_DAY_MS);
 
-    // 一周内显示星期几
-    if (diff < 7 * 24 * 60 * 60 * 1000) {
-      return this.formatDayOfWeek(date);
-    }
-
-    // 更早的日期显示完整日期
-    return this.formatDate(date);
-  }
-
-  // 判断是否为今天
-  private isToday(date: Date): boolean {
-    const today = new Date();
-    return (
-      date.getDate() === today.getDate() &&
+    const isToday =
+      date.getFullYear() === today.getFullYear() &&
       date.getMonth() === today.getMonth() &&
-      date.getFullYear() === today.getFullYear()
-    );
-  }
+      date.getDate() === today.getDate();
 
-  // 判断是否为昨天
-  private isYesterday(date: Date): boolean {
-    const yesterday = new Date();
-    yesterday.setDate(yesterday.getDate() - 1);
-    return (
-      date.getDate() === yesterday.getDate() &&
+    if (isToday) {
+      return new Intl.DateTimeFormat(locale ?? undefined, {
+        hour: '2-digit',
+        minute: '2-digit',
+      }).format(date);
+    }
+
+    const isYesterday =
+      date.getFullYear() === yesterday.getFullYear() &&
       date.getMonth() === yesterday.getMonth() &&
-      date.getFullYear() === yesterday.getFullYear()
-    );
+      date.getDate() === yesterday.getDate();
+
+    if (isYesterday) {
+      return `${resolveResourceToString($r('app.string.time_yesterday'))} ${this.formatTime(date, locale)}`;
+    }
+
+    // 一周内显示星期几（本地化短格式）
+    if (diff < 7 * ONE_DAY_MS) {
+      return new Intl.DateTimeFormat(locale ?? undefined, {
+        weekday: 'short',
+      }).format(date);
+    }
+
+    // 更早的日期显示本地化日期
+    return new Intl.DateTimeFormat(locale ?? undefined, {
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+    }).format(date);
   }
 
-  // 格式化时间 (HH:MM)
-  private formatTime(date: Date): string {
-    const hours = date.getHours().toString().padStart(2, '0');
-    const minutes = date.getMinutes().toString().padStart(2, '0');
-    return `${hours}:${minutes}`;
-  }
-
-  // 格式化星期几
-  private formatDayOfWeek(date: Date): string {
-    const days = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
-    return days[date.getDay()];
-  }
-
-  // 格式化日期 (YYYY-MM-DD)
-  private formatDate(date: Date): string {
-    const year = date.getFullYear();
-    const month = (date.getMonth() + 1).toString().padStart(2, '0');
-    const day = date.getDate().toString().padStart(2, '0');
-    return `${year}-${month}-${day}`;
+  private formatTime(date: Date, locale?: string | null): string {
+    return new Intl.DateTimeFormat(locale ?? undefined, {
+      hour: '2-digit',
+      minute: '2-digit',
+    }).format(date);
   }
 }
 

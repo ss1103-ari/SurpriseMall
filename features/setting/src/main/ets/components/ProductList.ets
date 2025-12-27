@@ -59,7 +59,7 @@ export struct ProductList {
             .width(160)
             .height(160)
             .margin({ bottom: $r('app.float.space_s') })
-          Text('暂无数据~')
+          Text($r('app.string.common_empty_no_data'))
             .fontSize(14)
             .fontColor($r('app.color.font_color_level2'))
         }
@@ -74,11 +74,11 @@ export struct ProductList {
             CheckboxGroup({ group: this._checkboxGroup })
               .checkboxShape(CheckBoxShape.CIRCLE)
               .selectedColor($r('app.color.theme_color'))
-            Text('全选').fontColor($r('app.color.font_color_level1'))
+            Text($r('app.string.action_select_all')).fontColor($r('app.color.font_color_level1'))
           }
           .layoutWeight(1)
 
-          Button('删除')
+          Button($r('app.string.action_delete'))
             .backgroundColor($r('app.color.theme_color'))
             .onClick(() => {
               this.handleDelete?.(Array.from(this.selectedSet))
@@ -128,7 +128,7 @@ export struct ProductList {
           this.buildLabel(product.label)
         }
         Text() {
-          Span('¥');
+          Span($r('app.string.symbol_yuan'));
           Span(product.price.toString()).fontSize(16);
         }
         .fontSize(12)
@@ -159,9 +159,9 @@ export struct ProductList {
             Span(label.data).fontColor($r('app.color.label_color_secondary'));
           }
           if (index < labels.length - 1) {
-            Span(' | ').fontColor($r('app.color.font_color_level3'));
+            Span($r('app.string.symbol_pipe_with_spaces')).fontColor($r('app.color.font_color_level3'));
           }
-        }, (label: LabelItem, index: number) => index + label.data);
+        }, (label: LabelItem, index: number) => index + '_' + label.data);
       }
       .fontSize(12)
       .maxLines(1)
@@ -177,7 +177,7 @@ export struct ProductList {
           .fontColor([$r('app.color.background_color_white')])
           .fontSize(20)
       }
-      .backgroundColor($r('sys.color.warning'))
+      .backgroundColor($r('app.color.color_warning'))
       .width(40)
       .height(40)
       .borderRadius(20)

@@ -1,5 +1,7 @@
 import { HistorySearchItem, HotSearchItem } from '../commons/Types';
 import { ProductSearchApis } from '../https/Apis';
+import type { ResourceStr } from 'lib_foundation';
+import { resolveResourceToString } from 'lib_foundation';
 
 @ObservedV2
 export class SearchVM {
@@ -8,7 +10,7 @@ export class SearchVM {
   @Trace
   historyList: HistorySearchItem[] = [];
   @Trace
-  guessLikeList: string[] = [];
+  guessLikeList: ResourceStr[] = [];
   @Trace
   hotSearchList: HotSearchItem[] = [];
   @Trace
@@ -54,16 +56,19 @@ export class SearchVM {
     this.historyList = await ProductSearchApis.getSearchHistoryList();
   }
 
-  async submitSearch(keyword: string, callback?: Callback<string>) {
-    if (!keyword) {
+  async submitSearch(keyword: ResourceStr | string, callback?: Callback<string>) {
+    // 将ResourceStr转换为string
+    const keywordStr = typeof keyword === 'string' ? keyword : resolveResourceToString(keyword);
+    
+    if (!keywordStr) {
       this.uiContext.getPromptAction().showToast({
-        message: '请输入搜索内容~',
+        message: $r('app.string.search_toast_input_empty'),
       });
       return;
     }
-    this.searchWords = keyword;
-    callback?.(keyword);
-    await ProductSearchApis.addSearchHistory(keyword);
+    this.searchWords = keywordStr;
+    callback?.(keywordStr);
+    await ProductSearchApis.addSearchHistory(keywordStr);
     this.historyList = await ProductSearchApis.getSearchHistoryList();
   }
 }

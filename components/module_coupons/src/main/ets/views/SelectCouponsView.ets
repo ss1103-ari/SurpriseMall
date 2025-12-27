@@ -1,12 +1,13 @@
 import { CouponCardComp } from '../components/CouponCardComp';
 import { TabComp } from '../components/TabComp';
-import { CommonConstants, SELECT_TAB_BAR } from '../constants/Contants';
+import { CommonConstants } from '../constants/Contants';
 import { CouponItem } from '../network/types/responseTypes/GetCouponsResp';
 import { OnPopParams, ScenarioStatus, SelectCouponParams } from '../types/Types';
 import { getCouponList, getReduceAmount, getScenarioStatus } from '../utils/Service';
 import { WindowUtil } from '../utils/WindowUtil';
 import { ComponentContent, window } from '@kit.ArkUI';
 import { FullLoading } from '../utils/FullLoading';
+import { resolveResourceToString } from 'lib_foundation';
 
 @ComponentV2
 struct SelectCouponView {
@@ -46,7 +47,10 @@ struct SelectCouponView {
   }
 
   aboutToAppear() {
-    this._tabBar = SELECT_TAB_BAR;
+    this._tabBar = [
+      resolveResourceToString($r('app.string.coupon_select_tab_available')),
+      resolveResourceToString($r('app.string.coupon_select_tab_unavailable'))
+    ];
     getCouponList().then((res) => {
       this.myCouponsAll = res;
     });
@@ -105,13 +109,13 @@ struct SelectCouponView {
   bottomBuilder() {
     Row() {
       Text($r('app.string.selected_coupon', `${this.selectId ? 1 : 0}`))
-        .fontColor($r('sys.color.font_secondary'))
+        .fontColor($r('app.color.color_text_secondary'))
         .fontSize($r('sys.float.Caption_M'))
         .lineHeight($r('app.string.line_height_14'))
 
       Row() {
         Text($r('app.string.currency_symbol'))
-          .fontColor($r('sys.color.multi_color_09'))
+          .fontColor($r('app.color.sys_brand_fuchsia'))
           .fontSize($r('app.string.font_size_8'))
           .fontWeight(FontWeight.Medium)
           .lineHeight($r('app.string.line_height_12'))
@@ -126,7 +130,7 @@ struct SelectCouponView {
       .alignItems(VerticalAlign.Bottom)
 
       Button($r('app.string.confirm'))
-        .fontColor($r('sys.color.comp_background_list_card'))
+        .fontColor($r('app.color.color_text_on_primary'))
         .fontSize($r('sys.float.Body_L'))
         .fontWeight(FontWeight.Bold)
         .height(32)
@@ -159,7 +163,7 @@ export function selectCouponViewBuilder(params: SelectCouponParams) {
 export class Coupons {
   public static uiContext: UIContext;
   private static _sheetOption: SheetOptions = {
-    title: { title: '选择优惠券' },
+    title: { title: $r('app.string.coupons_select_sheet_title') },
     showClose: false,
     height: '80%',
   };

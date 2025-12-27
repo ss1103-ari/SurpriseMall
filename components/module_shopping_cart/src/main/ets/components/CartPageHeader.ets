@@ -16,15 +16,15 @@ export struct CartPageHeader {
   @Builder
   titleContentView() {
     Row() {
-      Text('购物车')
+      Text($r('app.string.page_cart_title'))
         .fontSize(this.isChildRoute ? $r('sys.float.Title_S') : $r('sys.float.Title_M'))
-        .fontColor($r('sys.color.font_primary'))
+        .fontColor($r('app.color.color_text_primary'))
         .fontWeight(FontWeight.Bold)
 
       if (this.showEdit) {
         Column() {
-          Text(this.isEdit ? '退出管理' : '管理')
-            .fontColor($r('sys.color.mask_secondary'))
+          Text(this.isEdit ? $r('app.string.action_exit_manage') : $r('app.string.action_manage'))
+            .fontColor($r('app.color.color_text_secondary'))
             .fontSize(14)
         }
         .justifyContent(FlexAlign.Center)

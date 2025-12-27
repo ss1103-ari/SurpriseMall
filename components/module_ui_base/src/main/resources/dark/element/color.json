@@ -1,0 +1,64 @@
+{
+    "color": [
+        {
+            "name": "theme_color",
+            "value": "#20C997"
+        },
+        {
+            "name": "theme_color_second",
+            "value": "#4DD9B4"
+        },
+        {
+            "name": "font_color_level1",
+            "value": "#E6E6E6"
+        },
+        {
+            "name": "font_color_level1_invert",
+            "value": "#121212"
+        },
+        {
+            "name": "font_color_level2",
+            "value": "#9E9E9E"
+        },
+        {
+            "name": "font_color_level2_invert",
+            "value": "#9E1E1E1E"
+        },
+        {
+            "name": "font_color_level3",
+            "value": "#B3B3B3"
+        },
+        {
+            "name": "divider_color",
+            "value": "#2A2A2A"
+        },
+        {
+            "name": "warning_color",
+            "value": "#FF453A"
+        },
+        {
+            "name": "background_color_white",
+            "value": "#1E1E1E"
+        },
+        {
+            "name": "background_color_grey",
+            "value": "#121212"
+        },
+        {
+            "name": "background_color_theme",
+            "value": "#1A20C997"
+        },
+        {
+            "name": "background_color_grey_light",
+            "value": "#1A1A1A"
+        },
+        {
+            "name": "background_color_transparent",
+            "value": "#00000000"
+        },
+        {
+            "name": "icon_color_grey",
+            "value": "#666666"
+        }
+    ]
+}

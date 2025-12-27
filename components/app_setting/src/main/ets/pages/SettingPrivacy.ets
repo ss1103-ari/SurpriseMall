@@ -15,7 +15,7 @@ struct SettingPrivacy {
 
   build() {
     NavDestination() {
-      NavHeaderBar({ title: '隐私设置' })
+      NavHeaderBar({ title: $r('app.string.setting_privacy_title') })
       if (this.vm.configInfo.isSheet) {
         this.coreView()
       } else {
@@ -31,7 +31,7 @@ struct SettingPrivacy {
       }
     }
     .attributeModifier(this.vm.pageModifier)
-    .backgroundColor(this.vm.configInfo.isSheet ? $r('app.color.page_bg') : $r('sys.color.background_secondary'))
+    .backgroundColor(this.vm.configInfo.isSheet ? $r('app.color.page_bg') : $r('app.color.color_bg_page'))
   }
 
   @Builder

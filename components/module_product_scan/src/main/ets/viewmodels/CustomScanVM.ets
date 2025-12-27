@@ -4,6 +4,7 @@ import { image } from '@kit.ImageKit';
 import { photoAccessHelper } from '@kit.MediaLibraryKit';
 import { customScan, detectBarcode, scanBarcode, scanCore } from '@kit.ScanKit';
 import { Logger } from 'module_ui_base';
+import { resolveResourceToString } from 'lib_foundation';
 import { TabIndexMap } from '../commons/Enums';
 import { CustomScanOptions } from '../commons/Types';
 import { AlbumUtil } from '../utils/AlbumUtil';
@@ -358,7 +359,7 @@ export class CustomScanVM {
               this.scanResult = result;
               this.handleScanResult(result[0].originalValue);
             } else {
-              this.toast('未识别到有效码图，请重新扫描');
+              this.toast(resolveResourceToString($r('app.string.toast_scan_no_valid_code')));
               this.initScan();
             }
           },

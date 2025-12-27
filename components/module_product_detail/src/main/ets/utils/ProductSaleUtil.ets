@@ -30,7 +30,7 @@ export class ProductSaleUtil {
     PopViewUtil.openSheet(
       wrapBuilder(buildProductSelector),
       {
-        title: { title: '商品规格选择' },
+        title: { title: $r('app.string.product_selector_title') },
         detents: [SheetSize.LARGE],
         preferType:SheetType.CENTER,
         backgroundColor: Constants.BACKGROUND_COLOR,

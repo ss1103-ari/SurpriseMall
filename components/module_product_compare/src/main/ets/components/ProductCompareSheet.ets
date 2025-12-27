@@ -38,20 +38,20 @@ export struct ProductCompareSheet {
     Column() {
       // 顶部操作栏
       Row() {
-        Text('商品对比')
+        Text($r('app.string.page_product_compare_title'))
           .fontSize(18)
           .fontWeight(FontWeight.Bold)
-          .fontColor($r('app.color.font_color_level1'));
+          .fontColor($r('app.color.color_text_primary'));
 
         Blank();
 
-        Button('✕')
+        Button($r('app.string.symbol_close'))
           .type(ButtonType.Normal)
           .width(36)
           .height(36)
           .fontSize(20)
-          .fontColor($r('app.color.font_color_level2'))
-          .backgroundColor($r('app.color.background_color_grey'))
+          .fontColor($r('app.color.color_text_secondary'))
+          .backgroundColor($r('app.color.color_bg_page'))
           .onClick(() => {
             this.onClose();
           });
@@ -66,9 +66,9 @@ export struct ProductCompareSheet {
           Image($r('app.media.ic_search_empty'))
             .width(100)
             .height(100);
-          Text('暂未选择商品')
+          Text($r('app.string.empty_compare_selection'))
             .fontSize(14)
-            .fontColor($r('app.color.font_color_level2'))
+            .fontColor($r('app.color.color_text_secondary'))
             .margin({ top: 12 });
         }
         .layoutWeight(1)
@@ -92,23 +92,23 @@ export struct ProductCompareSheet {
 
       // 底部操作按钮
       Row({ space: 12 }) {
-        Button('清空')
+        Button($r('app.string.action_clear'))
           .layoutWeight(1)
           .height(44)
           .fontSize(16)
-          .fontColor($r('app.color.theme_color'))
-          .backgroundColor($r('app.color.background_color_grey'))
+          .fontColor($r('app.color.color_brand_primary'))
+          .backgroundColor($r('app.color.color_bg_page'))
           .onClick(() => {
             this.compareManager.clearAll();
             this.updateCompareData();
           });
 
-        Button('加入购物车')
+        Button($r('app.string.action_add_to_cart'))
           .layoutWeight(1)
           .height(44)
           .fontSize(16)
-          .fontColor($r('sys.color.ohos_id_color_text_primary_contrary'))
-          .backgroundColor($r('app.color.theme_color'))
+          .fontColor($r('app.color.color_on_brand_primary'))
+          .backgroundColor($r('app.color.color_brand_primary'))
           .onClick(() => {
             this.onConfirm(this.selectedProducts);
             this.onClose();
@@ -119,7 +119,7 @@ export struct ProductCompareSheet {
     }
     .height('100%')
     .width('100%')
-    .backgroundColor($r('app.color.background_color_white'));
+    .backgroundColor($r('app.color.color_bg_card'));
   }
 
   @Builder
@@ -137,13 +137,13 @@ export struct ProductCompareSheet {
             Column() {
               Row() {
                 Blank();
-                Button('移除')
+                Button($r('app.string.action_remove'))
                   .width(56)
                   .height(28)
                   .type(ButtonType.Normal)
                   .fontSize(12)
-                  .backgroundColor('rgba(0,0,0,0.6)')
-                  .fontColor($r('sys.color.ohos_id_color_text_primary_contrary'))
+                  .backgroundColor($r('app.color.color_mask_60'))
+                  .fontColor($r('app.color.color_on_brand_primary'))
                   .onClick(() => {
                     this.compareManager.removeProduct(item.id);
                     this.updateCompareData();
@@ -162,24 +162,30 @@ export struct ProductCompareSheet {
 
           Text(item.title)
             .fontSize(13)
-            .fontColor($r('app.color.font_color_level1'))
+            .fontColor($r('app.color.color_text_primary'))
             .maxLines(2)
             .textOverflow({ overflow: TextOverflow.Ellipsis })
             .fontWeight(FontWeight.Medium);
 
           Row({ space: 8 }) {
-            Text(`¥${item.price}`)
-              .fontSize(15)
-              .fontWeight(FontWeight.Bold)
-              .fontColor($r('app.color.theme_color'));
+            Text() {
+              Span($r('app.string.symbol_yuan'))
+              Span(item.price.toString())
+            }
+            .fontSize(15)
+            .fontWeight(FontWeight.Bold)
+            .fontColor($r('app.color.color_brand_primary'));
 
             if (item.dashPrice > item.price) {
-              Text(`¥${item.dashPrice}`)
-                .fontSize(11)
-                .fontColor($r('app.color.font_color_level2'))
-                .decoration({
-                  type: TextDecorationType.LineThrough
-                });
+              Text() {
+                Span($r('app.string.symbol_yuan'))
+                Span(item.dashPrice.toString())
+              }
+              .fontSize(11)
+              .fontColor($r('app.color.color_text_secondary'))
+              .decoration({
+                type: TextDecorationType.LineThrough
+              });
             }
           };
 
@@ -187,20 +193,26 @@ export struct ProductCompareSheet {
             Image($r('app.media.ic_star_filled'))
               .width(12)
               .height(12);
-            Text(`${item.rating}分`)
-              .fontSize(11)
-              .fontColor($r('app.color.font_color_level2'));
+            Text() {
+              Span(item.rating.toString())
+              Span($r('app.string.unit_score'))
+            }
+            .fontSize(11)
+            .fontColor($r('app.color.color_text_secondary'));
             Blank();
-            Text(`已售${item.sales}`)
-              .fontSize(11)
-              .fontColor($r('app.color.font_color_level2'));
+            Text() {
+              Span($r('app.string.label_sold_prefix'))
+              Span(item.sales.toString())
+            }
+            .fontSize(11)
+            .fontColor($r('app.color.color_text_secondary'));
           }
           .width('100%');
         }
         .width('100%')
         .padding(12)
         .borderRadius(8)
-        .backgroundColor($r('app.color.background_color_grey'));
+        .backgroundColor($r('app.color.color_bg_page'));
       }, (item: CompareProductItem) => item.id);
     }
     .loop(false)
@@ -212,17 +224,17 @@ export struct ProductCompareSheet {
   @Builder
   compareParametersBuilder() {
     Column({ space: 12 }) {
-      Text('对比参数')
+      Text($r('app.string.section_compare_params'))
         .fontSize(14)
         .fontWeight(FontWeight.Bold)
-        .fontColor($r('app.color.font_color_level1'));
+        .fontColor($r('app.color.color_text_primary'));
 
       ForEach(this.compareParameters, (param: CompareParameter) => {
         Row() {
           Text(param.name)
             .width(70)
             .fontSize(12)
-            .fontColor($r('app.color.font_color_level2'))
+            .fontColor($r('app.color.color_text_secondary'))
             .fontWeight(FontWeight.Medium);
 
           Row({ space: 8 }) {
@@ -230,11 +242,11 @@ export struct ProductCompareSheet {
               Text(param.values[product.skuCode] ?? '-')
                 .layoutWeight(1)
                 .fontSize(12)
-                .fontColor($r('app.color.font_color_level1'))
+                .fontColor($r('app.color.color_text_primary'))
                 .padding({ top: 8, bottom: 8, left: 4, right: 4 })
                 .textAlign(TextAlign.Center)
                 .borderRadius(4)
-                .backgroundColor($r('app.color.background_color_grey'))
+                .backgroundColor($r('app.color.color_bg_page'))
                 .lineHeight(1.4);
             }, (item: CompareProductItem) => item.id);
           }
@@ -247,6 +259,6 @@ export struct ProductCompareSheet {
     .width('100%')
     .padding(12)
     .borderRadius(8)
-    .backgroundColor($r('app.color.background_color_grey'));
+    .backgroundColor($r('app.color.color_bg_page'));
   }
 }

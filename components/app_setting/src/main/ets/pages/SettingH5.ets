@@ -62,6 +62,6 @@ struct SettingH5 {
 
   @Computed
   get pageBg() {
-    return this.vm.configInfo.isSheet ? $r('app.color.page_bg') : $r('sys.color.background_secondary')
+    return this.vm.configInfo.isSheet ? $r('app.color.page_bg') : $r('app.color.color_bg_page')
   }
 }

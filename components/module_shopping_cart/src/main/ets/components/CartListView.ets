@@ -59,13 +59,13 @@ export struct CartListView {
   CardItemEnd(card: Product, index: number) {
     Row() {
       Button({ type: ButtonType.Normal, stateEffect: true }) {
-        Text('删除')
+        Text($r('app.string.action_delete'))
           .fontSize(14)
-          .fontColor(Color.White)
+          .fontColor($r('app.color.color_on_brand_secondary'))
       }
       .height('100%')
       .padding({ left: 14, right: 14 })
-      .backgroundColor('#18A999')
+      .backgroundColor($r('app.color.color_brand_secondary'))
       .onClick(() => {
         this.onDelete && this.onDelete(card.skuCode);
       })

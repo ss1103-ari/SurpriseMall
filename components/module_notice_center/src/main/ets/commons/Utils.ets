@@ -1,41 +1,45 @@
-export function formatTimestamp(timestamp: number): string {
-  const currentTime = Date.now();
-  const diff = currentTime - timestamp;
+import { LanguageManager, resolveResourceToString } from 'lib_foundation';
 
-  // 判断是否在十分钟内
+export function formatTimestamp(timestamp: number): string {
+  const now = Date.now();
+  const diff = now - timestamp;
+  const locale = LanguageManager.getInstance().getLocaleTag();
+
+  // Within 10 minutes -> "just now"
   if (diff < 10 * 60 * 1000) {
-    return '刚刚';
+    return resolveResourceToString($r('app.string.time_just_now'));
   }
 
-  // 获取传入时间的 Date 对象
   const inputDate = new Date(timestamp);
-  const today = new Date(currentTime);
-  const yesterday = new Date(currentTime - 24 * 60 * 60 * 1000);
+  const today = new Date(now);
+  const yesterday = new Date(now - 24 * 60 * 60 * 1000);
 
-  // 判断是否是当天
-  if (
+  const isSameDay =
     inputDate.getFullYear() === today.getFullYear() &&
     inputDate.getMonth() === today.getMonth() &&
-    inputDate.getDate() === today.getDate()
-  ) {
-    // 格式化为 HH:mm
-    const hours = inputDate.getHours().toString().padStart(2, '0');
-    const minutes = inputDate.getMinutes().toString().padStart(2, '0');
-    return `${hours}:${minutes}`;
+    inputDate.getDate() === today.getDate();
+
+  if (isSameDay) {
+    // Locale-aware time, 2-digit hour/minute
+    return new Intl.DateTimeFormat(locale ?? undefined, {
+      hour: '2-digit',
+      minute: '2-digit',
+    }).format(inputDate);
   }
 
-  // 判断是否是昨天
-  if (
+  const isYesterday =
     inputDate.getFullYear() === yesterday.getFullYear() &&
     inputDate.getMonth() === yesterday.getMonth() &&
-    inputDate.getDate() === yesterday.getDate()
-  ) {
-    return '昨天';
+    inputDate.getDate() === yesterday.getDate();
+
+  if (isYesterday) {
+    return resolveResourceToString($r('app.string.time_yesterday'));
   }
 
-  // 更早的时间，格式化为 'd/M/y'
-  const day = inputDate.getDate().toString().padStart(2, '0');
-  const month = (inputDate.getMonth() + 1).toString().padStart(2, '0');
-  const year = inputDate.getFullYear().toString().slice(-2);
-  return `${day}/${month}/${year}`;
+  // Older dates -> locale-aware short date
+  return new Intl.DateTimeFormat(locale ?? undefined, {
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).format(inputDate);
 }

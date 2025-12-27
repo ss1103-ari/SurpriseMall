@@ -89,7 +89,7 @@ export class OrderExpressInfoVM {
     this.mapController?.addPolyline({
       points: result.routes[0].overviewPolyline,
       width: 16,
-      color: 0xFFE64566,
+      color: 0xFF007AFF, // 使用16进制颜色代替Resource
     })
     console.info('Succeeded in getting driving routes.');
   }

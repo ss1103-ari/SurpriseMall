@@ -19,7 +19,7 @@ struct SettingFont {
 
   build() {
     NavDestination() {
-      NavHeaderBar({ title: '字体大小' })
+      NavHeaderBar({ title: $r('app.string.setting_font_size_title') })
 
       if (this.vm.configInfo.isSheet) {
         this.coreView()
@@ -35,7 +35,7 @@ struct SettingFont {
       }
     }
     .attributeModifier(this.vm.pageModifier)
-    .backgroundColor(this.vm.configInfo.isSheet ? $r('app.color.page_bg') : $r('sys.color.background_secondary'))
+    .backgroundColor(this.vm.configInfo.isSheet ? $r('app.color.page_bg') : $r('app.color.color_bg_page'))
   }
 
   @Builder
@@ -53,18 +53,18 @@ struct SettingFont {
   @Builder
   previewInfo() {
     Column({ space: CommonConstants.PADDING_M }) {
-      Text('Hello World')
+      Text($r('app.string.sample_hello_world'))
         .fontSize(this.vm.fontModel.getFg(16))
-        .fontColor($r('sys.color.font_primary'))
+        .fontColor($r('app.color.color_text_primary'))
         .fontWeight(FontWeight.Medium)
-      Text('预览字体效果')
+      Text($r('app.string.setting_font_preview_desc'))
         .fontSize(this.vm.fontModel.getFg(14))
-        .fontColor($r('sys.color.font_secondary'))
+        .fontColor($r('app.color.color_text_secondary'))
         .fontWeight(FontWeight.Regular)
     }
     .width(CommonConstants.FULL_PERCENT)
     .borderRadius($r('app.float.xl_radius'))
-    .backgroundColor($r('sys.color.comp_background_list_card'))
+  .backgroundColor($r('app.color.color_bg_card'))
     .justifyContent(FlexAlign.Center)
     .padding(CommonConstants.PADDING_M)
     .constraintSize({
@@ -75,9 +75,9 @@ struct SettingFont {
   @Builder
   followSwitch() {
     Row() {
-      Text('跟随系统')
+      Text($r('app.string.setting_font_follow_system'))
         .fontSize(this.vm.getDescFg(14))
-        .fontColor($r('sys.color.font_primary'))
+        .fontColor($r('app.color.color_text_primary'))
         .fontWeight(FontWeight.Medium)
       Toggle({ type: ToggleType.Switch, isOn: this.vm.fontModel.followSystem })
         .selectedColor(this.vm.configInfo.themeColor)
@@ -89,7 +89,7 @@ struct SettingFont {
     .height(48)
     .justifyContent(FlexAlign.SpaceBetween)
     .borderRadius($r('app.float.xl_radius'))
-    .backgroundColor($r('sys.color.comp_background_list_card'))
+    .backgroundColor($r('app.color.color_bg_card'))
     .margin({
       top: CommonConstants.PADDING_S,
     })

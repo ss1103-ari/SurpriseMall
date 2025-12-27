@@ -17,7 +17,7 @@ export struct LanguageSelector {
       })
     }
     .width('100%')
-    .backgroundColor('#FFFFFF')
+    .backgroundColor($r('app.color.color_bg_card'))
     .borderRadius(12)
   }
 
@@ -28,21 +28,21 @@ export struct LanguageSelector {
         Column({ space: 4 }) {
           Text(config.label)
             .fontSize(16)
-            .fontColor(this.selectedLanguage === config.code ? '#007AFF' : '#000000')
+            .fontColor(this.selectedLanguage === config.code ? $r('app.color.color_brand_primary') : $r('app.color.color_text_on_light'))
             .fontWeight(this.selectedLanguage === config.code ? FontWeight.Medium : FontWeight.Normal)
           
           Text(config.name)
             .fontSize(12)
-            .fontColor('#999999')
+            .fontColor($r('app.color.color_text_secondary'))
         }
         .alignItems(HorizontalAlign.Start)
         .layoutWeight(1)
 
         // 选中指示器
         if (this.selectedLanguage === config.code) {
-          Text('✓')
+          Text($r('app.string.symbol_check'))
             .fontSize(20)
-            .fontColor('#007AFF')
+            .fontColor($r('app.color.color_brand_primary'))
             .fontWeight(FontWeight.Bold)
         }
       }
@@ -55,7 +55,7 @@ export struct LanguageSelector {
       if (!isLast) {
         Divider()
           .strokeWidth(1)
-          .color('#F0F0F0')
+          .color($r('app.color.color_divider'))
           .margin({ left: 16, right: 16 })
       }
     }
@@ -95,19 +95,19 @@ export struct LanguageSelectorDialog {
     Column() {
       // 标题栏
       Row({ space: 12 }) {
-        Text('语言选择')
+        Text($r('app.string.dialog_language_select_title'))
           .fontSize(18)
           .fontWeight(FontWeight.Bold)
           .layoutWeight(1)
         
         Button({ type: ButtonType.Normal }) {
-          Text('✕')
+          Text($r('app.string.symbol_close'))
             .fontSize(20)
-            .fontColor('#333333')
+            .fontColor($r('app.color.color_text_primary'))
         }
         .width(40)
         .height(40)
-        .backgroundColor('transparent')
+        .backgroundColor(Color.Transparent)
         .onClick(() => {
           this.isVisible = false
           if (this.onClose) {
@@ -122,7 +122,7 @@ export struct LanguageSelectorDialog {
 
       Divider()
         .strokeWidth(1)
-        .color('#F0F0F0')
+        .color($r('app.color.color_divider'))
 
       // 语言选项列表
       Scroll() {
@@ -136,13 +136,13 @@ export struct LanguageSelectorDialog {
       .layoutWeight(1)
 
       // 确定按钮
-      Button('确定')
+      Button($r('app.string.action_confirm'))
         .width('90%')
         .height(44)
-        .backgroundColor('#007AFF')
+        .backgroundColor($r('app.color.color_brand_primary'))
         .borderRadius(8)
         .fontSize(16)
-        .fontColor('#FFFFFF')
+        .fontColor($r('app.color.color_on_brand_primary'))
         .margin({ top: 16, bottom: 20 })
         .onClick(() => {
           this.isVisible = false
@@ -153,7 +153,7 @@ export struct LanguageSelectorDialog {
     }
     .width('100%')
     .padding(16)
-    .backgroundColor('#FFFFFF')
+  .backgroundColor($r('app.color.color_bg_card'))
     .borderRadius(16)
   }
 
@@ -164,21 +164,21 @@ export struct LanguageSelectorDialog {
         Column({ space: 4 }) {
           Text(config.label)
             .fontSize(16)
-            .fontColor(this.selectedLanguage === config.code ? '#007AFF' : '#000000')
+            .fontColor(this.selectedLanguage === config.code ? $r('app.color.color_brand_primary') : $r('app.color.color_text_on_light'))
             .fontWeight(this.selectedLanguage === config.code ? FontWeight.Medium : FontWeight.Normal)
           
           Text(config.name)
             .fontSize(12)
-            .fontColor('#999999')
+            .fontColor($r('app.color.color_text_secondary'))
         }
         .alignItems(HorizontalAlign.Start)
         .layoutWeight(1)
 
         // 选中指示器
         if (this.selectedLanguage === config.code) {
-          Text('✓')
+          Text($r('app.string.symbol_check'))
             .fontSize(20)
-            .fontColor('#007AFF')
+            .fontColor($r('app.color.color_brand_primary'))
             .fontWeight(FontWeight.Bold)
         }
       }
@@ -191,7 +191,7 @@ export struct LanguageSelectorDialog {
       if (!isLast) {
         Divider()
           .strokeWidth(1)
-          .color('#F0F0F0')
+          .color($r('app.color.color_divider'))
           .margin({ left: 16, right: 16 })
       }
     }
@@ -230,20 +230,20 @@ export struct LanguageSelectorSimple {
         Row({ space: 12 }) {
           Text(item.label)
             .fontSize(16)
-            .fontColor(this.currentLanguage === item.code ? '#007AFF' : '#333333')
+            .fontColor(this.currentLanguage === item.code ? $r('app.color.color_brand_primary') : $r('app.color.color_text_primary'))
             .layoutWeight(1)
 
           if (this.currentLanguage === item.code) {
-            Text('✓')
+            Text($r('app.string.symbol_check'))
               .fontSize(18)
-              .fontColor('#007AFF')
+              .fontColor($r('app.color.color_brand_primary'))
               .fontWeight(FontWeight.Bold)
           }
         }
         .width('100%')
         .height(48)
         .padding({ left: 16, right: 16 })
-        .backgroundColor(this.currentLanguage === item.code ? '#F5F5F5' : 'white')
+  .backgroundColor(this.currentLanguage === item.code ? $r('app.color.color_bg_grey_light') : $r('app.color.color_bg_card'))
         .borderRadius(8)
         .onClick(() => {
           this.currentLanguage = item.code

@@ -1,0 +1,52 @@
+{
+    "string": [
+        {
+            "name": "product_title_knitwear",
+            "value": "時尚輕商務系列針織打底純羊毛內搭"
+        },
+        {
+            "name": "product_title_shirt",
+            "value": "休閒簡約經典商務襯衫T恤日系風高級感"
+        },
+        {
+            "name": "sku_pink_160",
+            "value": "粉色;160/80A"
+        },
+        {
+            "name": "sku_pink_165",
+            "value": "粉色;165/84A"
+        },
+        {
+            "name": "sku_pink_170",
+            "value": "粉色;170/88A"
+        },
+        {
+            "name": "sku_white_160",
+            "value": "白色;160/80A"
+        },
+        {
+            "name": "sku_black_s",
+            "value": "黑色;S"
+        },
+        {
+            "name": "sku_black_m",
+            "value": "黑色;M"
+        },
+        {
+            "name": "sku_black_l",
+            "value": "黑色;L"
+        },
+        {
+            "name": "sku_white_s",
+            "value": "白色;S"
+        },
+        {
+            "name": "sku_blue_s",
+            "value": "淺藍色長袖;S"
+        },
+        {
+            "name": "service_desc",
+            "value": "運費險｜7天無理由"
+        }
+    ]
+}

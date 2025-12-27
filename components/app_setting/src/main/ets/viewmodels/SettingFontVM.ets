@@ -9,7 +9,7 @@ export class SettingFontViewModel extends BaseViewModel {
   confirm(ratio: number) {
     this.currentRatio = ratio;
     this.fontModel.fontSizeRatio = ratio;
-    this.uiContext?.getPromptAction().showToast({ message: '字号设置已成功' });
+    this.uiContext?.getPromptAction().showToast({ message: $r('app.string.toast_font_size_updated') });
   }
 
   setUIContext(uiContext: UIContext) {

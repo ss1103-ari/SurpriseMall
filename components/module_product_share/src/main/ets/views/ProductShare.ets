@@ -32,7 +32,7 @@ export struct ProductShare {
     }
     .bindSheet($$this.showPanel, this.sharePanelBuilder(), {
       height: this.panelHeight,
-      title: { title: '分享' },
+      title: { title: $r('app.string.product_share_title') },
       preferType:SheetType.CENTER,
       onWillDismiss: (action) => {
         PopViewUtil.closeAllDialog();
@@ -72,7 +72,7 @@ export struct ProductShare {
           .onClick(() => {
             this.handleShareSelection(item.type);
           });
-        }, (item: ShareItem) => item.label);
+        }, (item: ShareItem) => item.type.toString());
 
         Column() {
           Column() {
@@ -82,10 +82,10 @@ export struct ProductShare {
           .width(48)
           .height(48)
           .borderRadius(Constants.BORDER_RADIUS_4)
-          .backgroundColor(Color.White)
+          .backgroundColor($r('app.color.color_bg_card'))
           .justifyContent(FlexAlign.Center);
 
-          Text('系统分享')
+          Text($r('app.string.product_share_system_share'))
             .margin({ top: Constants.SPACE_M })
             .fontSize(12)
             .fontColor(Constants.FONT_COLOR_LEVEL2);
@@ -99,9 +99,9 @@ export struct ProductShare {
       .justifyContent(FlexAlign.Start);
 
       Blank();
-      Button('取消')
+      Button($r('app.string.action_cancel'))
         .backgroundColor(Constants.BACKGROUND_COLOR_GREY_2)
-        .fontColor($r('sys.color.font_primary'))
+        .fontColor($r('app.color.color_text_primary'))
         .width('100%')
         .onClick(() => {
           this.showPanel = false;
@@ -115,7 +115,7 @@ export struct ProductShare {
 
   @Builder
   defaultIconBuilder() {
-    Button('分享')
+    Button($r('app.string.product_share_title'))
   }
 
   handleShareSelection(type: ShareType) {

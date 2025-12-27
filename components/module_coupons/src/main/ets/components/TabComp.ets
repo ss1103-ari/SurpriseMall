@@ -14,15 +14,15 @@ export class TabConstant {
   // 选中颜色: Tab文字
   static readonly ACTIVE_COLOR: ResourceColor = $r('app.color.sys_brand_fuchsia');
   // 待选颜色: Tab文字
-  static readonly FROZEN_COLOR: ResourceColor = $r('sys.color.font_secondary');
+  static readonly FROZEN_COLOR: ResourceColor = $r('app.color.color_text_secondary');
   // 选中大小: Tab文字
   static readonly ACTIVE_SIZE: string | number | Resource = 16;
   // 待选大小: Tab文字
   static readonly FROZEN_SIZE: string | number | Resource = 16;
   // 导航区背景颜色
-  static readonly TAB_BAR_BGCOLOR: ResourceColor = '#F1F3F5';
+  static readonly TAB_BAR_BGCOLOR: ResourceColor = $r('app.color.color_bg_page');
   // 内容背景颜色
-  static readonly TAB_CONTENT_BGCOLOR: ResourceColor = '#F1F3F5';
+  static readonly TAB_CONTENT_BGCOLOR: ResourceColor = $r('app.color.color_bg_page');
   // 选中文字粗细
   static readonly ACTIVE_WEIGHT: number | string | FontWeight = FontWeight.Medium;
   // 待选文字粗细
@@ -274,7 +274,7 @@ export struct TabComp {
 
   @Builder
   tabContentsDefaultBuilder(index: number) {
-    Text('TabContent' + index)
+    Text($r('app.string.coupons_tab_content_default', index))
       .fontWeight(FontWeight.Medium)
       .height(TabConstant.FULL_HEIGHT)
       .fontSize($r('sys.float.Title_M'))

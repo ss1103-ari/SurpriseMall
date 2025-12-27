@@ -1,0 +1,52 @@
+{
+    "string": [
+        {
+            "name": "product_title_knitwear",
+            "value": "ファッションライトビジネスシリーズニットベース純毛インナー"
+        },
+        {
+            "name": "product_title_shirt",
+            "value": "カジュアルシンプルクラシックビジネスシャツTシャツ日本風高級感"
+        },
+        {
+            "name": "sku_pink_160",
+            "value": "ピンク;160/80A"
+        },
+        {
+            "name": "sku_pink_165",
+            "value": "ピンク;165/84A"
+        },
+        {
+            "name": "sku_pink_170",
+            "value": "ピンク;170/88A"
+        },
+        {
+            "name": "sku_white_160",
+            "value": "ホワイト;160/80A"
+        },
+        {
+            "name": "sku_black_s",
+            "value": "ブラック;S"
+        },
+        {
+            "name": "sku_black_m",
+            "value": "ブラック;M"
+        },
+        {
+            "name": "sku_black_l",
+            "value": "ブラック;L"
+        },
+        {
+            "name": "sku_white_s",
+            "value": "ホワイト;S"
+        },
+        {
+            "name": "sku_blue_s",
+            "value": "ライトブルー長袖;S"
+        },
+        {
+            "name": "service_desc",
+            "value": "送料保険｜7日間理由なし返品"
+        }
+    ]
+}

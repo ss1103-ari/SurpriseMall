@@ -1,6 +1,42 @@
 ﻿import { ReviewMediaType } from '../commons/Enums';
 import { ProductInfo, ProductReviewItem } from '../commons/Types';
 
+const MOCK_PRODUCT_SALES_3000: ResourceStr = $r('app.string.mock_product_sales_3000_plus');
+const MOCK_PRODUCT_SALES_5000: ResourceStr = $r('app.string.mock_product_sales_5000_plus');
+
+const MOCK_PRODUCT_TITLE_1: ResourceStr = $r('app.string.mock_product_detail_title_1');
+const MOCK_PRODUCT_TITLE_2: ResourceStr = $r('app.string.mock_product_detail_title_2');
+
+const MOCK_PRODUCT_TAG_RETURN_SHIPPING_DISCOUNT_5: ResourceStr = $r('app.string.mock_product_detail_tag_return_shipping_discount_5');
+const MOCK_PRODUCT_TAG_7DAYS_NO_REASON: ResourceStr = $r('app.string.mock_product_detail_tag_7days_no_reason');
+
+const MOCK_PRODUCT_LOGISTICS_48H_FREE_SHIPPING: ResourceStr = $r('app.string.mock_product_detail_logistics_48h_free_shipping');
+const MOCK_PRODUCT_LOGISTICS_24H: ResourceStr = $r('app.string.mock_product_detail_logistics_24h_ship');
+const MOCK_PRODUCT_SERVICE_FREIGHT_INSURANCE_7DAYS: ResourceStr = $r('app.string.mock_product_detail_service_freight_insurance_7days');
+const MOCK_PRODUCT_LOGISTICS_48H: ResourceStr = $r('app.string.mock_product_detail_logistics_48h_ship');
+
+const MOCK_PRODUCT_PRICE_REMARK_PAID: ResourceStr = $r('app.string.mock_product_detail_price_remark_paid');
+const MOCK_PRODUCT_TOTAL_PRICE_REMARK_PAID: ResourceStr = $r('app.string.mock_product_detail_total_price_remark_paid');
+
+const MOCK_PRODUCT_SPEC_LABEL_SIZE: ResourceStr = $r('app.string.mock_product_detail_spec_label_size');
+const MOCK_PRODUCT_SPEC_LABEL_COLOR: ResourceStr = $r('app.string.mock_product_detail_spec_label_color');
+
+const MOCK_PRODUCT_COLOR_PINK: ResourceStr = $r('app.string.mock_product_color_pink');
+const MOCK_PRODUCT_COLOR_WHITE: ResourceStr = $r('app.string.mock_product_color_white');
+const MOCK_PRODUCT_COLOR_YELLOW: ResourceStr = $r('app.string.mock_product_color_yellow');
+const MOCK_PRODUCT_COLOR_GREEN: ResourceStr = $r('app.string.mock_product_color_green');
+const MOCK_PRODUCT_COLOR_BLACK: ResourceStr = $r('app.string.mock_product_color_black');
+const MOCK_PRODUCT_COLOR_LIGHT_BLUE_LONG_SLEEVE: ResourceStr = $r('app.string.mock_product_color_light_blue_long_sleeve');
+const MOCK_PRODUCT_COLOR_DARK_BLUE_LONG_SLEEVE: ResourceStr = $r('app.string.mock_product_color_dark_blue_long_sleeve');
+
+const MOCK_REVIEW_USER_ZHANG: ResourceStr = $r('app.string.mock_review_user_zhang');
+const MOCK_REVIEW_USER_LI: ResourceStr = $r('app.string.mock_review_user_li');
+const MOCK_REVIEW_USER_XIAO: ResourceStr = $r('app.string.mock_review_user_xiao');
+
+const MOCK_REVIEW_CONTENT_1: ResourceStr = $r('app.string.mock_review_content_1');
+const MOCK_REVIEW_CONTENT_2: ResourceStr = $r('app.string.mock_review_content_2');
+const MOCK_REVIEW_CONTENT_3: ResourceStr = $r('app.string.mock_review_content_3');
+
 export const PRODUCT_ITEM1: ProductInfo = {
   id: 'product_10001',
   banners: [
@@ -10,16 +46,16 @@ export const PRODUCT_ITEM1: ProductInfo = {
   ],
   price: '188',
   dashPrice: '200',
-  sales: '已售 3000+',
-  title: '时尚轻商务系列针织打底纯羊毛内搭',
-  tags: ['退货包邮费最高减￥5'],
+  sales: MOCK_PRODUCT_SALES_3000,
+  title: MOCK_PRODUCT_TITLE_1,
+  tags: [MOCK_PRODUCT_TAG_RETURN_SHIPPING_DISCOUNT_5],
   logistics: [
     {
       icon: $r('app.media.ic_truck'),
-      content: '48小时内发货 | 免运费',
+      content: MOCK_PRODUCT_LOGISTICS_48H_FREE_SHIPPING,
     },
   ],
-  service: [{ icon: $r('app.media.ic_heart'), content: '运费险｜7天无理由' }],
+  service: [{ icon: $r('app.media.ic_heart'), content: MOCK_PRODUCT_SERVICE_FREIGHT_INSURANCE_7DAYS }],
   pictures: [
     $r('app.media.mock_pink'),
     $r('app.media.mock_white'),
@@ -30,9 +66,9 @@ export const PRODUCT_ITEM1: ProductInfo = {
     defaultBanner: $r('app.media.mock_pink'),
     basicPrice: '188',
     priceRange: '188-200',
-    priceRemark: '实付',
-    totalPriceRemark: '共实付',
-    services: ['运费险｜7天无理由', '48小时内发货'],
+  priceRemark: MOCK_PRODUCT_PRICE_REMARK_PAID,
+  totalPriceRemark: MOCK_PRODUCT_TOTAL_PRICE_REMARK_PAID,
+  services: [MOCK_PRODUCT_SERVICE_FREIGHT_INSURANCE_7DAYS, MOCK_PRODUCT_LOGISTICS_48H],
     skuItems: [
       {
         skuCode: 'sku_100001',
@@ -122,7 +158,7 @@ export const PRODUCT_ITEM1: ProductInfo = {
     specOptions: [
       {
         key: 'size',
-        label: '尺码',
+        label: MOCK_PRODUCT_SPEC_LABEL_SIZE,
         values: [
           { id: 'uuid_160_80A', text: '160/80A' },
           { id: 'uuid_165_84A', text: '165/84A' },
@@ -132,26 +168,26 @@ export const PRODUCT_ITEM1: ProductInfo = {
     ],
     specOptionWithImage: {
       key: 'color',
-      label: '颜色',
+      label: MOCK_PRODUCT_SPEC_LABEL_COLOR,
       values: [
         {
           id: 'uuid_pink',
-          text: '粉色',
+          text: MOCK_PRODUCT_COLOR_PINK,
           image: $r('app.media.mock_pink'),
         },
         {
           id: 'uuid_white',
-          text: '白色',
+          text: MOCK_PRODUCT_COLOR_WHITE,
           image: $r('app.media.mock_white'),
         },
         {
           id: 'uuid_stripe',
-          text: '黄色',
+          text: MOCK_PRODUCT_COLOR_YELLOW,
           image: $r('app.media.mock_yellow'),
         },
         {
           id: 'uuid_green',
-          text: '绿色',
+          text: MOCK_PRODUCT_COLOR_GREEN,
           image: $r('app.media.mock_green'),
         },
       ],
@@ -164,13 +200,13 @@ export const PRODUCT_ITEM2: ProductInfo = {
   banners: [],
   price: '98',
   dashPrice: '128',
-  sales: '已售 5000+',
-  title: '休闲简约经典商务衬衫T恤日系风高级感',
-  tags: ['7天无理由'],
+  sales: MOCK_PRODUCT_SALES_5000,
+  title: MOCK_PRODUCT_TITLE_2,
+  tags: [MOCK_PRODUCT_TAG_7DAYS_NO_REASON],
   logistics: [
-    { icon: $r('app.media.ic_truck'), content: '24小时发货' },
+    { icon: $r('app.media.ic_truck'), content: MOCK_PRODUCT_LOGISTICS_24H },
   ],
-  service: [{ icon: $r('app.media.ic_heart'), content: '运费险｜7天无理由' }],
+  service: [{ icon: $r('app.media.ic_heart'), content: MOCK_PRODUCT_SERVICE_FREIGHT_INSURANCE_7DAYS }],
   pictures: [
     $r('app.media.mock2_white'),
     $r('app.media.mock2_shirt'),
@@ -181,9 +217,9 @@ export const PRODUCT_ITEM2: ProductInfo = {
     defaultBanner: $r('app.media.mock2_white'),
     basicPrice: '98',
     priceRange: '98-128',
-    priceRemark: '实付',
-    totalPriceRemark: '共实付',
-    services: ['运费险｜7天无理由', '48小时内发货'],
+  priceRemark: MOCK_PRODUCT_PRICE_REMARK_PAID,
+  totalPriceRemark: MOCK_PRODUCT_TOTAL_PRICE_REMARK_PAID,
+  services: [MOCK_PRODUCT_SERVICE_FREIGHT_INSURANCE_7DAYS, MOCK_PRODUCT_LOGISTICS_48H],
     skuItems: [
       {
         skuCode: 'sku_200001',
@@ -273,7 +309,7 @@ export const PRODUCT_ITEM2: ProductInfo = {
     specOptions: [
       {
         key: 'size',
-        label: '尺码',
+        label: MOCK_PRODUCT_SPEC_LABEL_SIZE,
         values: [
           { id: 'S', text: 'S' },
           { id: 'M', text: 'M' },
@@ -283,26 +319,26 @@ export const PRODUCT_ITEM2: ProductInfo = {
     ],
     specOptionWithImage: {
       key: 'color',
-      label: '颜色',
+      label: MOCK_PRODUCT_SPEC_LABEL_COLOR,
       values: [
         {
           id: 'uuid_black',
-          text: '黑色',
+          text: MOCK_PRODUCT_COLOR_BLACK,
           image: $r('app.media.mock2_black'),
         },
         {
           id: 'uuid_white',
-          text: '白色',
+          text: MOCK_PRODUCT_COLOR_WHITE,
           image: $r('app.media.mock2_white'),
         },
         {
           id: 'uuid_blue',
-          text: '浅蓝色长袖',
+          text: MOCK_PRODUCT_COLOR_LIGHT_BLUE_LONG_SLEEVE,
           image: $r('app.media.mock2_blue'),
         },
         {
           id: 'uuid_shirt',
-          text: '深蓝色长袖',
+          text: MOCK_PRODUCT_COLOR_DARK_BLUE_LONG_SLEEVE,
           image: $r('app.media.mock2_shirt'),
         },
       ],
@@ -346,38 +382,35 @@ export function getProductListMock(): ProductInfo[] {
 export const REVIEW_ITEM_MOCK1: ProductReviewItem = {
   productId: 'product_10001',
   userAvatar: $r('app.media.ic_default_avatar'),
-  userName: '张**',
+  userName: MOCK_REVIEW_USER_ZHANG,
   skuCode: 'sku_100012',
-  skuDesc: ['170/88A', '绿色'],
+  skuDesc: ['170/88A', MOCK_PRODUCT_COLOR_GREEN],
   rating: 5,
   date: 1704220800000, // 2023-11-01 00:00:00
-  content:
-  '这款针织打底衫质量非常棒，纯羊毛材质，穿着舒适，保暖性很好。适合商务场合，搭配西装外套也很合适。',
+  content: MOCK_REVIEW_CONTENT_1,
   mediaList: [],
 };
 
 export const REVIEW_ITEM_MOCK2: ProductReviewItem = {
   productId: 'product_10001',
   userAvatar: $r('app.media.ic_default_avatar'),
-  userName: '李**',
+  userName: MOCK_REVIEW_USER_LI,
   skuCode: 'sku_100005',
-  skuDesc: ['165/84A', '白色'],
+  skuDesc: ['165/84A', MOCK_PRODUCT_COLOR_WHITE],
   rating: 4,
   date: 1703616000000, // 2023-10-25 00:00:00
-  content:
-  '颜色很百搭，颜色看起来很高级。版型修身，穿上显得很精神。不过稍微有点紧身，建议选大一码。',
+  content: MOCK_REVIEW_CONTENT_2,
   mediaList: [],
 };
 
 export const REVIEW_ITEM_MOCK3: ProductReviewItem = {
   productId: 'product_10001',
   userAvatar: $r('app.media.ic_default_avatar'),
-  userName: '小**',
+  userName: MOCK_REVIEW_USER_XIAO,
   skuCode: 'sku_100004',
-  skuDesc: ['160/80A', '白色'],
+  skuDesc: ['160/80A', MOCK_PRODUCT_COLOR_WHITE],
   rating: 5,
   date: 1704393600000, // 2023-11-02 00:00:00
-  content:
-  '深蓝色非常显气质，适合秋冬季节。羊毛材质柔软，洗涤后不易起球，质量上乘。',
+  content: MOCK_REVIEW_CONTENT_3,
   mediaList: [],
 };

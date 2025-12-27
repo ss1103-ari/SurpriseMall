@@ -12,6 +12,8 @@ import {
   WindowUtil,
   BreakpointSystem,
   BreakpointTypeEnum,
+  type ResourceStr,
+  resolveResourceToString,
 } from 'lib_foundation';
 import { CategoryItem, HomeApis } from 'lib_network';
 import { LoneTakeAnimationsTransition, LongTakeTransitionParam } from 'module_transition';
@@ -30,9 +32,9 @@ export class HomePageVM {
   @Trace
   categoryList: CategoryItem[] = [];
   @Trace
-  searchList: string[] = [];
+  searchList: ResourceStr[] = [];
   @Trace
-  currentSearchStr: string = '';
+  currentSearchStr: ResourceStr = '';
 
   @Computed
   get isTablet() {
@@ -103,7 +105,7 @@ export class HomePageVM {
           });
         } else {
           Logger.warn(TAG, 'No foreground image in segmentation result');
-          WindowUtil.toast('未识别到有效主体，请重新拍摄或选择图片');
+          WindowUtil.toast(resolveResourceToString($r('app.string.toast_image_subject_not_found')))
         }
       })
       .catch((error: BusinessError) => {
@@ -111,7 +113,7 @@ export class HomePageVM {
           TAG,
           `Image segmentation failed errCode: ${error.code}, errMessage: ${error.message}`,
         );
-        WindowUtil.toast('未识别到有效主体，请重新拍摄或选择图片');
+        WindowUtil.toast(resolveResourceToString($r('app.string.toast_image_subject_not_found')))
       });
   }
 

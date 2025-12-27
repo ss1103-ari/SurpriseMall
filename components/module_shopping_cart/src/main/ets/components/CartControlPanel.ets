@@ -30,14 +30,14 @@ export struct CartControlPanel {
       Row() {
         Row() {
           CheckboxGroup({ group: 'checkboxGroup' })
-            .selectedColor('#18A999')
+            .selectedColor($r('app.color.color_brand_secondary'))
             .checkboxShape(CheckBoxShape.CIRCLE)
             .onChange((event: CheckboxGroupResult) => {
               this.visible = false;
               this.onSelectAll && this.onSelectAll();
             })
-          Text('全选')
-            .fontColor($r('sys.color.mask_secondary'))
+          Text($r('app.string.action_select_all'))
+            .fontColor($r('app.color.color_text_secondary'))
             .fontSize(13)
             .baselineOffset(-1)
             .margin({ left: 8, right: 8 })
@@ -64,8 +64,8 @@ export struct CartControlPanel {
       .width('100%')
       .height(60)
       .borderWidth(this.isChildRoute ? { top: 0.1 } : {})
-      .borderColor('#30000000')
-      .backgroundColor(Color.White)
+  .borderColor($r('app.color.color_divider'))
+  .backgroundColor($r('app.color.color_bg_card'))
       .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.BOTTOM])
       .justifyContent(FlexAlign.SpaceBetween)
       .padding({ left: 16, right: 16 })
@@ -77,11 +77,11 @@ export struct CartControlPanel {
         customContentBuilder: () => {
           this.PopupContentBuilder();
         },
-        title: '金额明细',
+        title: $r('app.string.sheet_amount_detail_title'),
       })
     }
     .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.BOTTOM])
-    .backgroundColor(Color.White)
+    .backgroundColor($r('app.color.color_bg_card'))
     .onAreaChange((ov, nv) => {
       if (nv.globalPosition.y) {
         this.popupMaskHeight = nv.globalPosition.y;
@@ -91,13 +91,13 @@ export struct CartControlPanel {
 
   @Builder
   DeleteBtn() {
-    Button('删除')
+    Button($r('app.string.action_delete'))
       .width(80)
-      .backgroundColor($r('app.color.theme_color'))
+      .backgroundColor($r('app.color.color_brand_primary'))
       .margin({ left: 16 })
       .onClick(() => {
         CommonConfirmDialog.show({
-          content: '确认删除选中的商品吗？',
+          content: $r('app.string.cart_delete_confirm'),
           confirm: () => {
             this.onDelete();
           },
@@ -108,16 +108,16 @@ export struct CartControlPanel {
   @Builder
   TotalView() {
     Row() {
-      Text('合计: ')
+      Text($r('app.string.label_total_prefix'))
         .fontSize(12)
-        .fontColor('#E6000000')
-      Text('¥')
+        .fontColor($r('app.color.color_text_primary'))
+      Text($r('app.string.symbol_yuan'))
         .fontSize(12)
-        .fontColor('#18A999')
+        .fontColor($r('app.color.color_brand_secondary'))
         .fontWeight(FontWeight.Medium)
       Text(this.totalPrice.toString())
         .fontSize(16)
-        .fontColor('#18A999')
+        .fontColor($r('app.color.color_brand_secondary'))
         .fontWeight(FontWeight.Medium)
     }
     .justifyContent(FlexAlign.End)
@@ -128,7 +128,9 @@ export struct CartControlPanel {
   TotalCostDetailView() {
     Column({ space: 4 }) {
       Row() {
-        Text(`已选${this.quantity}件, `).fontSize(12).fontColor('#959496')
+        Text($r('app.string.cart_selected_count_with_quantity', this.quantity))
+          .fontSize(12)
+          .fontColor($r('app.color.color_text_secondary'))
         this.TotalView();
       }
       .justifyContent(FlexAlign.End)
@@ -137,18 +139,21 @@ export struct CartControlPanel {
       Row() {
         if (this.discountAmount) {
           Text() {
-            Span('共减 ¥')
+            Span($r('app.string.label_total_discount_prefix'))
             Span(this.discountAmount.toString())
           }
-          .fontSize(10).fontColor('#18A999')
+          .fontSize(10).fontColor($r('app.color.color_brand_secondary'))
           .margin({ right: 8 })
         }
-        Text('查看明细').fontSize(10).fontColor('#18A999').margin({ right: 2 })
+        Text($r('app.string.action_view_detail'))
+          .fontSize(10)
+          .fontColor($r('app.color.color_brand_secondary'))
+          .margin({ right: 2 })
         Image($r('app.media.ic_left_arrow'))
           .height(12)
           .objectFit(ImageFit.Contain)
           .rotate({ angle: 90 })
-          .fillColor('#18A999')
+          .fillColor($r('app.color.color_brand_secondary'))
           .draggable(false)
       }
       .onClick(() => {
@@ -161,15 +166,15 @@ export struct CartControlPanel {
   @Builder
   CheckoutBtn() {
     Button() {
-      Text('结算')
+      Text($r('app.string.action_checkout'))
         .fontSize(13)
-        .fontColor(Color.White)
+        .fontColor($r('app.color.color_on_brand_secondary'))
         .fontWeight(500)
     }
     .width(80)
     .height(32)
     .type(ButtonType.Normal)
-    .backgroundColor('#18A999')
+    .backgroundColor($r('app.color.color_brand_secondary'))
     .borderRadius(21)
     .margin({ left: 16 })
     .onClick(() => {
@@ -180,24 +185,24 @@ export struct CartControlPanel {
   @Builder
   PopupContentBuilder() {
     Column({ space: 14 }) {
-      this.PopupContentItem('商品金额', this.totalPrice + (this.discountAmount || 0));
+      this.PopupContentItem($r('app.string.label_goods_amount'), this.totalPrice + (this.discountAmount || 0));
       // 是否有优惠
       if (this.discountAmount) {
-        this.PopupContentItem('活动优惠', this.discountAmount);
+        this.PopupContentItem($r('app.string.label_promo_discount'), this.discountAmount);
       }
       // 合计
       Row() {
-        Text('合计')
+        Text($r('app.string.label_total'))
           .fontSize(16)
-          .fontColor($r('sys.color.ohos_id_color_text_primary'))
+          .fontColor($r('app.color.color_text_primary'))
           .fontWeight(FontWeight.Medium)
 
         Text() {
-          Span('¥').fontSize(12)
+          Span($r('app.string.symbol_yuan')).fontSize(12)
           Span(this.totalPrice.toString())
             .fontSize(16)
         }
-        .fontColor('#18A999')
+        .fontColor($r('app.color.color_brand_secondary'))
         .fontWeight(FontWeight.Medium)
       }
       .width('100%')
@@ -205,21 +210,24 @@ export struct CartControlPanel {
     }
     .width('100%')
     .alignItems(HorizontalAlign.Start)
-    .backgroundColor($r('sys.color.white'))
+    .backgroundColor($r('app.color.color_bg_card'))
   }
 
   @Builder
-  PopupContentItem(label: string, value: number) {
+  PopupContentItem(label: string | Resource, value: number) {
     Row() {
       Text(label)
         .fontSize(14)
-        .fontColor($r('sys.color.ohos_id_color_text_tertiary'))
+        .fontColor($r('app.color.color_text_tertiary'))
         .fontWeight(FontWeight.Regular)
 
-      Text(`¥${value}`)
-        .fontSize(14)
-        .fontColor($r('sys.color.ohos_id_color_text_primary'))
-        .fontWeight(FontWeight.Medium)
+      Text() {
+        Span($r('app.string.symbol_yuan'))
+        Span(value.toString())
+      }
+      .fontSize(14)
+      .fontColor($r('app.color.color_text_primary'))
+      .fontWeight(FontWeight.Medium)
     }
     .width('100%')
     .justifyContent(FlexAlign.SpaceBetween)

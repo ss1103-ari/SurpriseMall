@@ -34,18 +34,18 @@ export struct UpdateAddressSheet {
       Stack({ alignContent: Alignment.Bottom }) {
         Column() {
           NavTitleBar({
-            title: '修改地址',
+            title: $r('app.string.sheet_update_address_title'),
             showBackBtn: true,
           })
           Column({ space: 12 }) {
-            Text('原地址')
+            Text($r('app.string.label_original_address'))
               .fontSize($r('app.float.font_size_18'))
               .fontColor($r('app.color.font_color_level1'))
             ContainerColumn(){
               buildAddressInfo(this.originalAddress)
             }
             Row() {
-              Text('新地址')
+              Text($r('app.string.label_new_address'))
                 .fontSize($r('app.float.font_size_18'))
                 .fontColor($r('app.color.font_color_level1'))
               AddressManage({
@@ -59,7 +59,7 @@ export struct UpdateAddressSheet {
                   }
                 },
               }) {
-                Button('选择地址')
+                Button($r('app.string.action_select_address'))
                   .attributeModifier(new MyButtonModifier(OrderButtonStyleMap.OUTLINE, ControlSize.SMALL))
               }
             }
@@ -73,7 +73,7 @@ export struct UpdateAddressSheet {
             }
 
             Blank()
-            Button('提交修改')
+            Button($r('app.string.action_submit_update'))
               .attributeModifier(new MyButtonModifier(OrderButtonStyleMap.FULFILL))
               .enabled(Boolean(this.newAddress))
               .width($r('app.string.size_percent_full'))
@@ -104,7 +104,7 @@ export struct UpdateAddressSheet {
       }
       .height($r('app.string.size_percent_full'))
       .width($r('app.string.size_percent_full'))
-      .backgroundColor($r('sys.color.mask_fourth'))
+      .backgroundColor($r('app.color.color_mask_40'))
       .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.TOP, SafeAreaEdge.BOTTOM])
     }
     .mode(NavDestinationMode.DIALOG)

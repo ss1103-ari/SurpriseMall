@@ -5,6 +5,7 @@ import {
   OrderCreateReq, OrderReviewReq, OrderUpdateReq, PreOrderInfoReq,
 } from '../../types/RequestTypes';
 import { BaseResponse } from '../../types/responses/BaseResponse';
+import { resolveResourceToString } from 'lib_foundation';
 import {
   OrderCreateResp,
   OrderExpressInfo,
@@ -75,8 +76,8 @@ export class OrderMockApis {
         );
         if (keywords) {
           list = list.filter((order) => {
-            const titles = order.skuInfo.map((sku) => sku.title);
-            return titles.some((title) => title.includes(keywords));
+            const titles = order.skuInfo.map((sku) => resolveResourceToString(sku.title));
+            return titles.some((title: string) => title.includes(keywords));
           });
         }
         const orders = list.slice(startIndex, endIndex);

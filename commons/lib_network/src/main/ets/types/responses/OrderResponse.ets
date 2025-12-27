@@ -62,11 +62,11 @@ export interface DiscountItem {
 export interface OrderSkuItem {
   productId: string;
   skuCode: string;
-  skuDesc: string;
+  skuDesc: ResourceStr;
   count: number;
   banner: ResourceStr;
-  title: string;
-  serviceDesc: string;
+  title: ResourceStr;
+  serviceDesc: ResourceStr;
   dashPrice: number;
   price: number;
   skuReview?: SkuReview;
@@ -75,7 +75,7 @@ export interface OrderSkuItem {
 export interface LogisticsItem {
   icon: ResourceStr;
   status: number; //1: 待确认  2: 已发货  3: 运输中  4:已签收
-  desc: string;
+  desc: ResourceStr;
   time: string;
 }
 

@@ -40,7 +40,7 @@ export struct OrderInfoPageNew {
       }
 
     }
-    .title('订单详情')
+    .title($r('app.string.page_order_detail_title'))
     .onReady((context) => {
       const param = context.pathInfo.param as string | undefined
       if (param) {
@@ -55,8 +55,8 @@ export struct OrderInfoPageNew {
       Text() {
         Span(OrderUtil.getStatusLabel(orderInfo.status))
         if (orderInfo.status === OrderStatusMap.REFUNDED) {
-          Span(' ').letterSpacing(2)
-          Span('¥').fontSize(16)
+          Span($r('app.string.symbol_space')).letterSpacing(2)
+          Span($r('app.string.symbol_yuan')).fontSize(16)
           Span(orderInfo.finalPrice.toString())
         }
       }
@@ -66,9 +66,9 @@ export struct OrderInfoPageNew {
 
       if (orderInfo.status === OrderStatusMap.PENDING_PAYMENT) {
         Text() {
-          Span('订单将在 ')
+          Span($r('app.string.order_auto_cancel_prefix'))
           Span(this.vm.countdown).fontColor($r('app.color.theme_color'))
-          Span(' 后取消，请尽快支付')
+          Span($r('app.string.order_auto_cancel_suffix'))
         }
         .fontColor($r('app.color.font_color_level2'))
         .fontSize($r('app.float.font_size_12'))
@@ -127,20 +127,32 @@ export struct OrderInfoPageNew {
       if (orderItem.orderInfo.status === OrderStatusMap.REFUNDED) {
         Column({ space: 12 }) {
           OrderFormItem({
-            label: '退回华为支付',
+            label: $r('app.string.order_refund_to_huawei_pay'),
             labelColor: $r('app.color.font_color_level1'),
-            content: '¥' + orderItem.orderInfo.finalPrice,
-          })
+          }) {
+            Text() {
+              Span($r('app.string.symbol_yuan'))
+              Span(orderItem.orderInfo.finalPrice.toString())
+            }
+            .fontSize($r('app.float.font_size_12'))
+            .fontColor($r('app.color.font_color_level2'))
+          }
 
           ForEach(orderItem.orderInfo.discounts, (discount: DiscountItem) => {
             OrderFormItem({
               labelColor: $r('app.color.font_color_level1'),
-              label: '退回优惠券包',
-              content: '¥' + discount.discountPrice,
-            })
+              label: $r('app.string.order_refund_to_coupon_pack'),
+            }) {
+              Text() {
+                Span($r('app.string.symbol_yuan'))
+                Span(discount.discountPrice.toString())
+              }
+              .fontSize($r('app.float.font_size_12'))
+              .fontColor($r('app.color.font_color_level2'))
+            }
           }, (discount: DiscountItem, index: number) => index + '_' + discount.type)
           Divider()
-            .color($r('sys.color.comp_divider'))
+            .color($r('app.color.color_divider'))
             .margin({
               bottom: $r('app.float.space_l'),
             })
@@ -157,21 +169,29 @@ export struct OrderInfoPageNew {
 
     ContainerColumn() {
       Column({ space: 12 }) {
-        OrderFormItem({ label: '商品金额' }) {
-          Text('¥' + orderItem.orderInfo.originalPrice)
-            .fontSize($r('app.float.font_size_12'))
-            .fontColor($r('app.color.font_color_level2'))
-        }
-
-        OrderFormItem({ label: '优惠' }) {
-          Text(`- ¥${(orderItem.orderInfo.finalPrice - orderItem.orderInfo.originalPrice).toFixed(2)}`)
-            .fontSize($r('app.float.font_size_12'))
-            .fontColor($r('app.color.theme_color'))
-        }
-
-        OrderFormItem({ label: '实付金额' }) {
+        OrderFormItem({ label: $r('app.string.label_goods_amount') }) {
           Text() {
-            Span('¥').fontSize($r('app.float.font_size_12'))
+            Span($r('app.string.symbol_yuan'))
+            Span(orderItem.orderInfo.originalPrice.toString())
+          }
+          .fontSize($r('app.float.font_size_12'))
+          .fontColor($r('app.color.font_color_level2'))
+        }
+
+        OrderFormItem({ label: $r('app.string.label_discount') }) {
+          Text() {
+            Span($r('app.string.symbol_minus'))
+            Span(' ')
+            Span($r('app.string.symbol_yuan'))
+            Span((orderItem.orderInfo.originalPrice - orderItem.orderInfo.finalPrice).toFixed(2))
+          }
+          .fontSize($r('app.float.font_size_12'))
+          .fontColor($r('app.color.theme_color'))
+        }
+
+        OrderFormItem({ label: $r('app.string.label_paid_amount') }) {
+          Text() {
+            Span($r('app.string.symbol_yuan')).fontSize($r('app.float.font_size_12'))
             Span(orderItem.orderInfo.finalPrice.toString())
           }
           .fontSize($r('app.float.font_size_18'))
@@ -181,14 +201,14 @@ export struct OrderInfoPageNew {
       }
     }
 
-    ContainerColumn({ title: '订单信息' }) {
+    ContainerColumn({ title: $r('app.string.section_order_info_title') }) {
       Column({ space: 12 }) {
-        OrderFormItem({ label: '订单号码' }) {
+        OrderFormItem({ label: $r('app.string.label_order_no') }) {
           Text(orderItem.orderInfo.orderNo)
             .fontSize($r('app.float.font_size_12'))
             .fontColor($r('app.color.font_color_level1'))
             .margin({ right: $r('app.float.space_m') })
-          Text('复制')
+          Text($r('app.string.action_copy'))
             .fontSize($r('app.float.font_size_10'))
             .borderWidth(1)
             .borderColor($r('app.color.theme_color'))
@@ -206,12 +226,20 @@ export struct OrderInfoPageNew {
             })
         }
 
-        OrderFormItem({ label: '下单时间', content: Formatter.formatFullDate(new Date(orderItem.orderInfo.orderTime)) })
+        OrderFormItem({ label: $r('app.string.label_order_time') }) {
+          Text(Formatter.formatFullDate(new Date(orderItem.orderInfo.orderTime)))
+            .fontSize($r('app.float.font_size_12'))
+            .fontColor($r('app.color.font_color_level1'))
+        }
         OrderFormItem({
-          label: '配送方式',
+          label: $r('app.string.label_shipping_method'),
           content: OrderUtil.getReceiveMethodLabel(orderItem.orderInfo.receivingMethod),
         })
-        OrderFormItem({ label: '用户备注', content: orderItem.orderInfo.remark ?? '' })
+        OrderFormItem({ label: $r('app.string.label_user_remark') }) {
+          Text(orderItem.orderInfo.remark ?? '')
+            .fontSize($r('app.float.font_size_12'))
+            .fontColor($r('app.color.font_color_level1'))
+        }
       }
 
     }
@@ -239,7 +267,7 @@ export struct OrderInfoPageNew {
   @Builder
   buildDivider() {
     Divider()
-      .color($r('sys.color.comp_divider'))
+      .color($r('app.color.color_divider'))
       .margin({
         top: $r('app.float.space_l'),
         bottom: $r('app.float.space_l'),

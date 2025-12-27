@@ -1,5 +1,6 @@
 import { promptAction } from '@kit.ArkUI';
 import { pasteboard } from '@kit.BasicServicesKit';
+import { resolveResourceToString } from 'lib_foundation';
 
 export function assign(target: Object, ...source: Object[]) {
   for (let s of source) {
@@ -28,13 +29,11 @@ export function copyText(text: string) {
     // 读取剪贴板内容
     if (data) {
       promptAction.showToast({
-        message: '复制成功',
-        alignment: Alignment.Center,
+        message: resolveResourceToString($r('app.string.toast_copy_success')),
       });
     } else {
       promptAction.showToast({
-        message: '复制失败',
-        alignment: Alignment.Center,
+        message: resolveResourceToString($r('app.string.toast_copy_failed')),
       });
     }
   });
@@ -49,7 +48,8 @@ export function formatFullDate(date: Date): string {
   const hours = pad(date.getHours());
   const minutes = pad(date.getMinutes());
 
-  return `${year}年${month}月${day}日 ${hours}:${minutes}`;
+  // 使用通用的 yyyy-MM-dd HH:mm 格式，避免中文分隔符
+  return `${year}-${month}-${day} ${hours}:${minutes}`;
 }
 
 export function formatTime(timestamp: number) {

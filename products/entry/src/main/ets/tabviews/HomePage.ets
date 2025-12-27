@@ -15,9 +15,9 @@ export struct HomePage {
   build(): void {
     Column() {
       NavTitleBar({
-        title: '惊喜好物',
-        bgColor: this.vm.isTablet ? $r('app.color.background_color_transparent') :
-          $r('app.color.background_color_white'),
+        title: $r('app.string.home_title'),
+        bgColor: this.vm.isTablet ? $r('app.color.color_overlay_transparent') :
+          $r('app.color.color_bg_card'),
       }) {
         if (this.vm.isTablet) {
           Blank()
@@ -48,12 +48,12 @@ export struct HomePage {
               })
                 .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.BOTTOM])
             } else {
-              Text('页面开小差了，点下面再试一次～')
+              Text($r('app.string.home_load_failed'))
                 .fontSize($r('app.float.font_size_14'))
                 .margin({ bottom: $r('app.float.space_l') })
-                .fontColor($r('sys.color.mask_secondary'));
-              Button('再试一次')
-                .backgroundColor($r('app.color.theme_color'))
+                .fontColor($r('app.color.color_text_secondary'));
+              Button($r('app.string.home_retry'))
+                .backgroundColor($r('app.color.color_route_primary'))
                 .onClick(() => {
                   this.vm.loadHomePage()
                 });
@@ -77,12 +77,12 @@ export struct HomePage {
         this.vm.onRefreshStateChange(state)
       })
       .pullDownRatio(this.vm.loadingStatus === LoadingStatus.SUCCESS ? 1 : 0)
-      .backgroundColor($r('app.color.background_color_grey'))
+      .backgroundColor($r('app.color.color_bg_page'))
       .expandSafeArea([SafeAreaType.SYSTEM, SafeAreaType.CUTOUT], [SafeAreaEdge.BOTTOM]);
     }
     .width($r('app.string.size_percent_full'))
     .height($r('app.string.size_percent_full'))
-    .backgroundColor($r('app.color.background_color_grey'))
+    .backgroundColor($r('app.color.color_bg_page'))
     .alignItems(HorizontalAlign.Start)
     .justifyContent(FlexAlign.Start)
     .expandSafeArea([SafeAreaType.SYSTEM, SafeAreaType.CUTOUT], [SafeAreaEdge.TOP, SafeAreaEdge.BOTTOM]);
@@ -98,11 +98,11 @@ export struct HomePage {
             right: $r('app.float.space_l'),
           })
         Swiper() {
-          ForEach(this.vm.searchList, (str: string) => {
+          ForEach(this.vm.searchList, (str: ResourceStr) => {
             Text(str).fontColor($r('app.color.font_color_level2'))
-          }, (str: string, index: number) => index + str)
+          }, (str: ResourceStr, index: number) => index + str.toString())
           if (!this.vm.searchList.length) {
-            Text('搜一搜今日惊喜好物').fontColor($r('app.color.font_color_level2'))
+            Text($r('app.string.home_search_placeholder')).fontColor($r('app.color.color_text_secondary'))
           }
         }
         .indicator(false)
@@ -116,7 +116,7 @@ export struct HomePage {
         })
       }
       .height(40)
-      .backgroundColor($r('sys.color.comp_background_tertiary'))
+  .backgroundColor($r('app.color.color_bg_grey_light'))
       .borderRadius(20)
       .layoutWeight(1)
       .padding({
@@ -131,7 +131,7 @@ export struct HomePage {
     }
     .width(this.vm.isTablet ? 400 : $r('app.string.size_percent_full'))
     .height(56)
-    .backgroundColor(this.vm.isTablet ? $r('app.color.background_color_grey') : $r('app.color.background_color_white'))
+    .backgroundColor(this.vm.isTablet ? $r('app.color.color_bg_page') : $r('app.color.color_bg_card'))
     .alignItems(VerticalAlign.Center)
     .padding({
       left: $r('app.float.space_l'),
@@ -145,14 +145,14 @@ export struct HomePage {
       if (this.vm.refreshStatus === RefreshStatus.Refresh) {
         LoadingProgress().width($r('app.float.loading_icon_size'))
       } else if (this.vm.refreshStatus === RefreshStatus.OverDrag) {
-        Text('松手刷新好物')
-          .fontColor($r('sys.color.font_secondary'))
+        Text($r('app.string.home_refresh_release'))
+          .fontColor($r('app.color.color_text_secondary'))
           .fontSize($r('sys.float.Body_M'))
           .lineHeight(32)
           .halfLeading(true);
       } else if (this.vm.refreshStatus === RefreshStatus.Drag) {
-        Text('下拉发现惊喜')
-          .fontColor($r('sys.color.font_secondary'))
+        Text($r('app.string.home_refresh_pull'))
+          .fontColor($r('app.color.color_text_secondary'))
           .fontSize($r('sys.float.Body_M'))
           .lineHeight(32)
           .halfLeading(true);
@@ -162,7 +162,7 @@ export struct HomePage {
     .clip(true)
     .constraintSize({ minHeight: 32 })
     .width('100%')
-    .backgroundColor($r('app.color.background_color_grey'))
+    .backgroundColor($r('app.color.color_bg_page'))
   }
 }
 

@@ -11,7 +11,7 @@ struct OrderSearchPage {
   build() {
     NavDestination() {
       NavTitleBar({
-        title: '订单搜索',
+        title: $r('app.string.page_order_search_title'),
       })
 
       this.buildSearch();
@@ -59,13 +59,13 @@ struct OrderSearchPage {
       Search({
         value: $$this.vm.searchKey,
         controller: this.vm.searchController,
-        placeholder: '输入商品名称',
+        placeholder: $r('app.string.placeholder_search_product_name'),
       })
         .width('100%')
         .backgroundColor($r('app.color.background_color_white'))
-        .borderColor($r('sys.color.font_fourth'))
+        .borderColor($r('app.color.color_border_default'))
         .defaultFocus(true)
-        .placeholderColor($r('sys.color.mask_secondary'))
+        .placeholderColor($r('app.color.color_text_tertiary'))
         .caretStyle({ color: $r('app.color.theme_color') })
         .onSubmit((value) => {
           this.vm.searchOrder(value);

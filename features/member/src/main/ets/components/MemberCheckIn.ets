@@ -15,16 +15,16 @@ export struct MemberCheckIn {
   build() {
     Column({ space: 16 }) {
       Row() {
-        Text('签到7天 赚积分')
-          .fontColor($r('app.color.font_color_level1'))
+        Text($r('app.string.member_checkin_title'))
+          .fontColor($r('app.color.color_text_primary'))
           .fontWeight(FontWeight.Bold)
         Text() {
-          Span('已打卡')
+          Span($r('app.string.member_checked_prefix'))
           Span(this.checkedDays.toString()).fontColor($r('app.color.warning_color'))
-          Span('/7天')
+          Span($r('app.string.member_checked_suffix'))
         }
         .fontSize($r('app.float.font_size_12'))
-        .fontColor($r('app.color.font_color_level2'))
+        .fontColor($r('app.color.color_text_secondary'))
       }
       .width($r('app.string.size_percent_full'))
       .justifyContent(FlexAlign.SpaceBetween)
@@ -38,19 +38,19 @@ export struct MemberCheckIn {
                 .opacity(index < this.checkedDays ? 0.4 : 1)
               Text(points.toString())
                 .fontSize($r('app.float.font_size_12'))
-                .fontColor($r('app.color.font_color_level1_invert'))
+                .fontColor($r('app.color.color_text_on_primary'))
                 .margin({ bottom: $r('app.float.space_xs') })
             }
 
-            Text(`第${index + 1}天`)
-              .fontColor($r('app.color.font_color_level1'))
+            Text($r('app.string.member_day_with_index', index + 1))
+              .fontColor($r('app.color.color_text_primary'))
               .fontSize($r('app.float.font_size_10'))
           }
         }, (point: number, index: number) => index + '__' + point)
       }
 
-      Button(this.isCheckedToday ? '已签到' : '签到')
-        .backgroundColor($r('app.color.theme_color'))
+      Button(this.isCheckedToday ? $r('app.string.status_checked_in') : $r('app.string.action_check_in'))
+        .backgroundColor($r('app.color.color_brand_primary'))
         .width($r('app.string.size_percent_full'))
         .constraintSize({ maxWidth: 280 })
         .enabled(!this.isCheckedToday)
@@ -63,7 +63,7 @@ export struct MemberCheckIn {
     .borderRadius($r('app.float.border_radius_l'))
     .padding($r('app.float.space_m'))
     .linearGradient({
-      colors: [['#FEE0F8', 0], ['#ffffff', 0.4]],
+      colors: [[$r('app.color.color_member_checkin_gradient_0'), 0], [$r('app.color.color_member_checkin_gradient_1'), 0.4]],
     })
   }
 }

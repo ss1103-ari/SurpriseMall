@@ -22,7 +22,7 @@ export struct BaseTitle {
             Image($r('app.media.ic_left_arrow'))
               .height(Style.TITLE_BAR_BACK_ICON_HEIGHT)
               .objectFit(ImageFit.Contain)
-              .fillColor($r('sys.color.mask_secondary'))
+              .fillColor($r('app.color.color_text_secondary'))
           }
           .width(Style.TITLE_BAR_BACK_BTN_WIDTH)
           .height(Style.TITLE_BAR_HEIGHT)

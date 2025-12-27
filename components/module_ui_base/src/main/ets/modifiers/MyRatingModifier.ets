@@ -19,6 +19,7 @@ function buildRating(config: RatingConfiguration) {
       Image(config.rating >= item ? $r('app.media.ic_star_filled') : $r('app.media.ic_star_grey'))
         .height('100%')
         .margin({ right: (config.contentModifier as MyRatingStyle).space})
+        .fillColor(config.rating >= item ? $r('app.color.color_star_filled') : $r('app.color.color_star_empty'))
         .onClick(() => {
           if (!config.indicator) {
             config.triggerChange(item)

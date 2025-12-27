@@ -8,7 +8,7 @@ export class CustomConfigModel {
   // 展示形式
   @Trace displayType: DisplayType = DisplayType.PAGE;
   // 主题色
-  @Trace themeColor: ResourceColor = $r('sys.color.brand');
+  @Trace themeColor: ResourceColor = $r('app.color.color_route_primary');
   // 相关协议
   @Trace agreementModel: AgreementModel = new AgreementModel();
   // 关于我们

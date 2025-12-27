@@ -43,8 +43,8 @@ class ConfirmDialogParams implements IConfirmDialogParams {
   primaryTitle: ResourceStr = '';
   secondaryTitle: ResourceStr = '';
   content: ResourceStr = '';
-  priBtnV: ResourceStr = '取消';
-  secBtnV: ResourceStr = '确定';
+  priBtnV: ResourceStr = $r('app.string.action_cancel');
+  secBtnV: ResourceStr = $r('app.string.action_confirm');
   priBtnFg: ResourceColor = this.configInfo.themeColor;
   secBtnFg: ResourceColor = this.configInfo.themeColor;
   confirm: () => void = () => {
@@ -92,13 +92,13 @@ struct ConfirmDialog {
         Column() {
           Text(this.data.primaryTitle)
             .fontSize(this.fontModel.getFg(20))
-            .fontColor($r('sys.color.font_primary'))
+            .fontColor($r('app.color.color_text_primary'))
             .fontWeight(FontWeight.Bold)
             .visibility(this.data.primaryTitle ? Visibility.Visible : Visibility.None)
 
           Text(this.data.secondaryTitle)
             .fontSize(this.fontModel.getFg(14))
-            .fontColor($r('sys.color.font_secondary'))
+            .fontColor($r('app.color.color_text_secondary'))
             .fontWeight(FontWeight.Regular)
             .visibility(this.data.secondaryTitle ? Visibility.Visible : Visibility.None)
             .margin({
@@ -116,7 +116,7 @@ struct ConfirmDialog {
         Scroll() {
           Text(this.data.content)
             .fontSize(this.fontModel.getFg(16))
-            .fontColor($r('sys.color.font_primary'))
+            .fontColor($r('app.color.color_text_primary'))
             .fontWeight(FontWeight.Regular)
             .padding({
               left: CommonConstants.PADDING_XXL,
@@ -170,7 +170,7 @@ struct ConfirmDialog {
       }
       .width(CommonConstants.FULL_PERCENT)
       .borderRadius($r('app.float.xxl_radius'))
-      .backgroundColor($r('sys.color.comp_background_primary'))
+  .backgroundColor($r('app.color.color_bg_card'))
       .constraintSize({ maxWidth: GridRowColSetting.DIALOG_MAX_WIDTH })
       .clip(true)
     }

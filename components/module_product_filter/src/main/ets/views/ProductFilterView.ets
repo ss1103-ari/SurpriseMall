@@ -45,17 +45,17 @@ struct ProductFilterView {
       .margin({ bottom: 16 })
 
       Flex() {
-        Button('重置')
+        Button($r('app.string.action_reset'))
           .flexGrow(1)
-          .backgroundColor($r('app.color.background_color_grey_light'))
-          .fontColor($r('sys.color.font_primary'))
+          .backgroundColor($r('app.color.color_bg_grey_light'))
+          .fontColor($r('app.color.color_text_primary'))
           .onClick(() => {
             this.reset()
           })
         Blank().width(16)
-        Button('确定')
+        Button($r('app.string.action_confirm'))
           .flexGrow(1)
-          .backgroundColor($r('app.color.theme_color'))
+          .backgroundColor($r('app.color.color_brand_primary'))
           .onClick(() => {
             const result: FilterSelectionItem[] = this.result.list.map((item) => {
               return {

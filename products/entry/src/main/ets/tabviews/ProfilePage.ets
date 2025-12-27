@@ -35,7 +35,7 @@ export struct ProfilePage {
   build() {
     Column() {
       NavTitleBar({
-        title: '我的',
+        title: $r('app.string.page_profile_title'),
       })
 
       Scroll() {
@@ -72,7 +72,7 @@ export struct ProfilePage {
     .width('100%')
     .linearGradient({
       angle: 180,
-      colors: [['#FFFFFF', 0], ['#F5F7FA', 0.6], ['#F0F3F8', 1]]
+      colors: [[$r('app.color.color_profile_page_gradient_0'), 0], [$r('app.color.color_profile_page_gradient_1'), 0.6], [$r('app.color.color_profile_page_gradient_2'), 1]]
     })
     .alignItems(HorizontalAlign.Start)
     .expandSafeArea([SafeAreaType.SYSTEM, SafeAreaType.CUTOUT], [SafeAreaEdge.TOP]);
@@ -92,7 +92,7 @@ function buildUserInfoArea() {
             .height(72)
             .linearGradient({
               angle: 135,
-              colors: [['#FFD700', 0], ['#FFA500', 1]]
+              colors: [[$r('app.color.color_profile_vip_gradient_0'), 0], [$r('app.color.color_profile_vip_gradient_1'), 1]]
             })
             .borderRadius(36)
             .opacity(0.15);
@@ -103,27 +103,27 @@ function buildUserInfoArea() {
             .height(64)
             .borderRadius(64)
             .draggable(false)
-            .border({ width: 2, color: '#FFFFFF' });
+            .border({ width: 2, color: $r('app.color.color_on_brand_primary') });
 
           // VIP标签
           Column() {
-            Text('VIP')
+            Text($r('app.string.label_vip'))
               .fontSize(8)
               .fontWeight(FontWeight.Bold)
-              .fontColor('#FFFFFF')
+              .fontColor($r('app.color.color_on_brand_primary'))
               .textAlign(TextAlign.Center);
           }
           .width(26)
           .height(26)
           .linearGradient({
             angle: 135,
-            colors: [['#FFD700', 0], ['#FFA500', 1]]
+            colors: [[$r('app.color.color_profile_vip_gradient_0'), 0], [$r('app.color.color_profile_vip_gradient_1'), 1]]
           })
           .borderRadius(13)
           .justifyContent(FlexAlign.Center)
           .alignItems(HorizontalAlign.Center)
           .position({ bottom: -2, right: -2 })
-          .border({ width: 2, color: '#FFFFFF' });
+          .border({ width: 2, color: $r('app.color.color_on_brand_primary') });
         }
         .width(72)
         .height(72)
@@ -133,22 +133,22 @@ function buildUserInfoArea() {
           Text(iData.global.userInfo.nickname ? iData.global.userInfo.nickname : '华为用户')
             .fontSize(20)
             .fontWeight(FontWeight.Bold)
-            .fontColor('#FFFFFF');
+            .fontColor($r('app.color.color_on_brand_primary'));
 
           // 会员等级显示
           Row({ space: 6 }) {
             Circle()
               .width(6)
               .height(6)
-              .backgroundColor('#FFD700');
-            Text('会员等级：黄金会员')
+              .backgroundColor($r('app.color.color_profile_vip_gradient_0'));
+            Text($r('app.string.label_member_level_gold'))
               .fontSize(12)
-              .fontColor('#FFE4B5');
+              .fontColor($r('app.color.color_on_brand_primary'));
           }
 
           Text(iData.global.userInfo.anonymousPhone)
             .fontSize(12)
-            .fontColor('#FFFFFF');
+            .fontColor($r('app.color.color_on_brand_primary'));
         }
         .layoutWeight(1)
         .alignItems(HorizontalAlign.Start)
@@ -161,12 +161,12 @@ function buildUserInfoArea() {
     .width('100%')
     .linearGradient({
       angle: 135,
-      colors: [['#FF69B4', 0], ['#87CEEB', 1]]
+      colors: [[$r('app.color.color_profile_user_card_gradient_0'), 0], [$r('app.color.color_profile_user_card_gradient_1'), 1]]
     })
     .borderRadius(18)
     .shadow({
       radius: 8,
-      color: 'rgba(255, 105, 180, 0.3)',
+      color: $r('app.color.color_profile_user_card_shadow'),
       offsetX: 0,
       offsetY: 4
     })
@@ -184,13 +184,13 @@ function buildUserInfoArea() {
           .opacity(0.3);
 
         Column({ space: 4 }) {
-          Text('登录账户')
+            Text($r('app.string.title_login_account'))
             .fontSize(18)
             .fontWeight(FontWeight.Bold)
-            .fontColor('#FFFFFF');
-          Text('享受专属优惠和福利')
+            .fontColor($r('app.color.color_on_brand_primary'));
+            Text($r('app.string.desc_login_benefits'))
             .fontSize(12)
-            .fontColor('#F0F0F0');
+            .fontColor($r('app.color.color_on_brand_primary'));
         }
         .layoutWeight(1)
         .alignItems(HorizontalAlign.Start)
@@ -199,11 +199,11 @@ function buildUserInfoArea() {
       .width('100%')
       .alignItems(VerticalAlign.Center)
 
-      Button('立即登录')
+      Button($r('app.string.action_login_now'))
         .width('100%')
         .height(44)
-        .backgroundColor('#FFFFFF')
-        .fontColor('#FF69B4')
+        .backgroundColor($r('app.color.color_on_brand_primary'))
+        .fontColor($r('app.color.color_profile_user_card_gradient_0'))
         .fontSize(14)
         .fontWeight(FontWeight.Bold)
         .borderRadius(10)
@@ -214,13 +214,13 @@ function buildUserInfoArea() {
     .width('100%')
     .linearGradient({
       angle: 135,
-      colors: [['#FF69B4', 0], ['#87CEEB', 1]]
+      colors: [[$r('app.color.color_profile_user_card_gradient_0'), 0], [$r('app.color.color_profile_user_card_gradient_1'), 1]]
     })
     .borderRadius(18)
     .padding(16)
     .shadow({
       radius: 8,
-      color: 'rgba(255, 105, 180, 0.3)',
+      color: $r('app.color.color_profile_user_card_shadow'),
       offsetX: 0,
       offsetY: 4
     })
@@ -235,11 +235,11 @@ function buildMainMenuArea() {
         Image($r('app.media.ic_mine_coupon'))
           .width(24)
           .height(24)
-          .fillColor('#1E90FF');
+          .fillColor($r('app.color.color_profile_menu_coupon'));
 
-        Text('优惠券')
+        Text($r('app.string.menu_coupon'))
           .fontSize(13)
-          .fontColor('#333333')
+          .fontColor($r('app.color.color_text_primary'))
           .fontWeight(FontWeight.Medium)
           .textAlign(TextAlign.Center);
       }
@@ -256,11 +256,11 @@ function buildMainMenuArea() {
         Image($r('app.media.ic_mine_collection'))
           .width(24)
           .height(24)
-          .fillColor('#9C27B0');
+          .fillColor($r('app.color.color_profile_menu_collection'));
 
-        Text('我的收藏')
+        Text($r('app.string.menu_collection'))
           .fontSize(13)
-          .fontColor('#333333')
+          .fontColor($r('app.color.color_text_primary'))
           .fontWeight(FontWeight.Medium)
           .textAlign(TextAlign.Center);
       }
@@ -277,11 +277,11 @@ function buildMainMenuArea() {
         Image($r('app.media.ic_mine_message'))
           .width(24)
           .height(24)
-          .fillColor('#FF9800');
+          .fillColor($r('app.color.color_profile_menu_message'));
 
-        Text('我的消息')
+        Text($r('app.string.menu_message'))
           .fontSize(13)
-          .fontColor('#333333')
+          .fontColor($r('app.color.color_text_primary'))
           .fontWeight(FontWeight.Medium)
           .textAlign(TextAlign.Center);
       }
@@ -308,11 +308,11 @@ function buildMainMenuArea() {
           Image($r('app.media.ic_mine_address'))
             .width(24)
             .height(24)
-            .fillColor('#00D96F');
+            .fillColor($r('app.color.color_profile_menu_address'));
 
-          Text('地址管理')
+          Text($r('app.string.menu_address_manage'))
             .fontSize(13)
-            .fontColor('#333333')
+            .fontColor($r('app.color.color_text_primary'))
             .fontWeight(FontWeight.Medium)
             .textAlign(TextAlign.Center);
         }
@@ -326,12 +326,12 @@ function buildMainMenuArea() {
   .rowsGap(16)
   .columnsGap(12)
   .width('100%')
-  .backgroundColor('#FFFFFF')
+  .backgroundColor($r('app.color.color_bg_card'))
   .borderRadius(18)
   .padding(16)
   .shadow({
     radius: 8,
-    color: 'rgba(0, 0, 0, 0.08)',
+    color: $r('app.color.color_shadow_soft'),
     offsetX: 0,
     offsetY: 2
   })
@@ -341,20 +341,20 @@ function buildMainMenuArea() {
 function buildOrderInfoArea() {
   Column() {
     Row({ space: 8 }) {
-      Text('我的订单')
+      Text($r('app.string.section_my_orders'))
         .fontSize(18)
         .fontWeight(FontWeight.Bold)
-        .fontColor('#1A1A1A');
+        .fontColor($r('app.color.color_text_primary'));
       Blank();
       Row({ space: 4 }) {
-        Text('全部订单')
+        Text($r('app.string.action_all_orders'))
           .fontSize(13)
-          .fontColor('#1E90FF')
+          .fontColor($r('app.color.color_brand_primary'))
           .fontWeight(FontWeight.Medium);
         Image($r('app.media.ic_arrow_right'))
           .width(14)
           .height(14)
-          .fillColor('#1E90FF');
+          .fillColor($r('app.color.color_brand_primary'));
       }
     }
     .onClick(() => {
@@ -367,7 +367,7 @@ function buildOrderInfoArea() {
     .width('100%')
     .margin({ bottom: 14 })
     .padding({ bottom: 14 })
-    .border({ width: { bottom: 1 }, color: '#F0F0F0' })
+  .border({ width: { bottom: 1 }, color: $r('app.color.color_divider') })
     .alignItems(VerticalAlign.Center);
 
     Grid() {
@@ -376,11 +376,11 @@ function buildOrderInfoArea() {
           Image($r('app.media.ic_order_pending_payment'))
             .width(24)
             .height(24)
-            .fillColor('#1E90FF');
+            .fillColor($r('app.color.color_profile_menu_coupon'));
 
-          Text('待付款')
+          Text($r('app.string.order_status_pending_payment'))
             .fontSize(12)
-            .fontColor('#333333')
+            .fontColor($r('app.color.color_text_primary'))
             .fontWeight(FontWeight.Medium);
         }
         .width('100%')
@@ -400,11 +400,11 @@ function buildOrderInfoArea() {
           Image($r('app.media.ic_order_pending_shipment'))
             .width(24)
             .height(24)
-            .fillColor('#FF9800');
+            .fillColor($r('app.color.color_profile_menu_message'));
 
-          Text('待发货')
+          Text($r('app.string.order_status_pending_shipment'))
             .fontSize(12)
-            .fontColor('#333333')
+            .fontColor($r('app.color.color_text_primary'))
             .fontWeight(FontWeight.Medium);
         }
         .width('100%')
@@ -424,11 +424,11 @@ function buildOrderInfoArea() {
           Image($r('app.media.ic_order_pending_receipt'))
             .width(24)
             .height(24)
-            .fillColor('#9C27B0');
+            .fillColor($r('app.color.color_profile_menu_collection'));
 
-          Text('待收货')
+          Text($r('app.string.order_status_pending_receipt'))
             .fontSize(12)
-            .fontColor('#333333')
+            .fontColor($r('app.color.color_text_primary'))
             .fontWeight(FontWeight.Medium);
         }
         .width('100%')
@@ -448,11 +448,11 @@ function buildOrderInfoArea() {
           Image($r('app.media.ic_order_pending_review'))
             .width(24)
             .height(24)
-            .fillColor('#E91E63');
+            .fillColor($r('app.color.color_profile_menu_review'));
 
-          Text('待评价')
+          Text($r('app.string.order_status_pending_review'))
             .fontSize(12)
-            .fontColor('#333333')
+            .fontColor($r('app.color.color_text_primary'))
             .fontWeight(FontWeight.Medium);
         }
         .width('100%')
@@ -472,11 +472,11 @@ function buildOrderInfoArea() {
           Image($r('app.media.ic_order_refund_after_sale'))
             .width(24)
             .height(24)
-            .fillColor('#00D96F');
+            .fillColor($r('app.color.color_profile_menu_after_sale'));
 
-          Text('售后')
+          Text($r('app.string.order_status_after_sale'))
             .fontSize(12)
-            .fontColor('#333333')
+            .fontColor($r('app.color.color_text_primary'))
             .fontWeight(FontWeight.Medium);
         }
         .width('100%')
@@ -497,12 +497,12 @@ function buildOrderInfoArea() {
     .width('100%')
   }
   .width('100%')
-  .backgroundColor('#FFFFFF')
+  .backgroundColor($r('app.color.color_bg_card'))
   .borderRadius(18)
   .padding(16)
   .shadow({
     radius: 8,
-    color: 'rgba(0, 0, 0, 0.08)',
+    color: $r('app.color.color_shadow_soft'),
     offsetX: 0,
     offsetY: 2
   })
@@ -518,18 +518,18 @@ function buildSubMenuArea() {
             .fontSize(20)
             .width(20)
             .height(20)
-            .fontColor([index % 5 === 0 ? '#1E90FF' : (index % 5 === 1 ? '#00D96F' : (index % 5 === 2 ? '#FF6B6B' : (index % 5 === 3 ? '#FF9800' : '#9C27B0')))]);
+            .fontColor([index % 5 === 0 ? $r('app.color.color_profile_menu_sub_icon_0') : (index % 5 === 1 ? $r('app.color.color_profile_menu_sub_icon_1') : (index % 5 === 2 ? $r('app.color.color_profile_menu_sub_icon_2') : (index % 5 === 3 ? $r('app.color.color_profile_menu_sub_icon_3') : $r('app.color.color_profile_menu_sub_icon_4'))))]);
 
           Text(item.label)
             .fontSize(15)
-            .fontColor('#1A1A1A')
+            .fontColor($r('app.color.color_text_primary'))
             .fontWeight(FontWeight.Medium)
             .layoutWeight(1);
 
           Image($r('app.media.ic_arrow_right'))
             .width(16)
             .height(16)
-            .fillColor('#E0E0E0');
+            .fillColor($r('app.color.color_profile_icon_muted'));
         }
         .width('100%')
         .height(56)
@@ -542,20 +542,20 @@ function buildSubMenuArea() {
         if (index < ProfileUtil.SUB_MENU_LIST.length - 1) {
           Divider()
             .strokeWidth(1)
-            .color('#F5F5F5')
+            .color($r('app.color.color_divider'))
             .margin({ left: 64 });
         }
       }
       .width('100%')
-    }, (item: SubMenuItem) => item.label)
+    }, (item: SubMenuItem, index: number) => index + '_submenu')
   }
   .width('100%')
-  .backgroundColor('#FFFFFF')
+  .backgroundColor($r('app.color.color_bg_card'))
   .borderRadius(18)
   .clip(true)
   .shadow({
     radius: 8,
-    color: 'rgba(0, 0, 0, 0.08)',
+    color: $r('app.color.color_shadow_soft'),
     offsetX: 0,
     offsetY: 2
   })
@@ -580,7 +580,7 @@ function commonLabelStyle() {
 @Extend(Text)
 function formLabelStyle() {
   .fontWeight(FontWeight.Medium)
-  .fontColor($r('app.color.font_color_level1'))
+  .fontColor($r('app.color.color_text_primary'))
 }
 
 @Extend(Image)
@@ -593,7 +593,7 @@ function commonIconStyle() {
 
 @Extend(Row)
 function tabletContainerStyle(isLogin: boolean) {
-  .backgroundColor($r('app.color.background_color_white'))
+  .backgroundColor($r('app.color.color_bg_card'))
   .borderRadius(16)
   .height(isLogin ? 128 : 78)
   .alignItems(VerticalAlign.Center)

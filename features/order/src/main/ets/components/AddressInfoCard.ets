@@ -18,7 +18,7 @@ export function buildAddressInfo(address?: AddressInfo, showEdit: boolean = fals
         .textOverflow({ overflow: TextOverflow.Ellipsis })
       Text() {
         Span(address?.name ?? '')
-        Span(' ').letterSpacing(8)
+        Span($r('app.string.symbol_space')).letterSpacing(8)
         Span(address?.cellphone ?? '')
       }
       .fontSize($r('app.float.font_size_12'))
@@ -29,7 +29,7 @@ export function buildAddressInfo(address?: AddressInfo, showEdit: boolean = fals
     .margin({ right: $r('app.float.space_m') })
 
     if (showEdit) {
-      Button('修改')
+      Button($r('app.string.action_edit'))
         .attributeModifier(new MyButtonModifier(OrderButtonStyleMap.GREY, ControlSize.SMALL))
         .onClick(() => {
           handleEdit?.()

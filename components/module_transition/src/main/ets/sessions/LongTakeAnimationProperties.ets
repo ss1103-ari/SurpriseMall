@@ -7,9 +7,10 @@ import { LongTakeSessionOptions } from '../utils/Options';
 
 const TAG: string = 'LongTakeSession';
 
-const INIT_BG_COLOR = '#00000000';
+const INIT_BG_COLOR: ResourceColor = $r('app.color.color_overlay_transparent');
 
-const DEFAULT_FINAL_BG_COLOR = '#33000000';
+// 转场结束时的背景遮罩色（半透明黑），统一走主题资源
+const DEFAULT_FINAL_BG_COLOR: ResourceColor = $r('app.color.color_shadow_medium');
 
 const DEFAULT_SCREEN_RADIUS = 9;
 
@@ -310,7 +311,8 @@ export class LongTakeAnimationProperties {
       this.options = options;
       this.navDestinationId = context.navDestinationId;
       this.type = param.options?.type ?? LongTakeTransitionType.CardLongTake;
-      this.finalBgColor = this.type ? Color.Black : DEFAULT_FINAL_BG_COLOR;
+  this.finalBgColor = DEFAULT_FINAL_BG_COLOR;
+
 
       CustomTransition.getInstance().registerNavParam(context.navDestinationId,
         (isPush: boolean, isExit: boolean, transitionProxy: NavigationTransitionProxy) => {

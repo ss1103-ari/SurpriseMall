@@ -1,5 +1,4 @@
-﻿import { ProductSkuItem } from '../commons/Model';
-import type { ResourceStr } from 'lib_foundation';
+﻿import type { ProductSkuItem } from '../commons/Model';
 
 export class MockProductData {
   public static readonly PRODUCT_SKU_TABLE: ProductSkuItem[] = [
@@ -8,9 +7,9 @@ export class MockProductData {
       productId: 'product_10001',
       skuDesc: '粉色;160/80A',
       stock: 10,
-      banner: $r('app.media.mock_pink') as ResourceStr,
-      title: '时尚轻商务系列针织打底纯羊毛内搭',
-      serviceDesc: '运费险｜7天无理由',
+      banner: $r('app.media.mock_pink'),
+      title: $r('app.string.mock_product_title_1'),
+      serviceDesc: $r('app.string.mock_service_desc_free_return_7days'),
       price: 188,
       dashPrice: 200,
     },
@@ -19,9 +18,9 @@ export class MockProductData {
       productId: 'product_10001',
       skuDesc: '粉色;165/84A',
       stock: 10,
-      banner: $r('app.media.mock_pink') as ResourceStr,
-      title: '时尚轻商务系列针织打底纯羊毛内搭',
-      serviceDesc: '运费险｜7天无理由',
+      banner: $r('app.media.mock_pink'),
+      title: $r('app.string.mock_product_title_1'),
+      serviceDesc: $r('app.string.mock_service_desc_free_return_7days'),
       price: 188,
     },
     {
@@ -29,9 +28,9 @@ export class MockProductData {
       productId: 'product_10001',
       skuDesc: '粉色;170/88A',
       stock: 10,
-      banner: $r('app.media.mock_pink') as ResourceStr,
-      title: '时尚轻商务系列针织打底纯羊毛内搭',
-      serviceDesc: '运费险｜7天无理由',
+      banner: $r('app.media.mock_pink'),
+      title: $r('app.string.mock_product_title_1'),
+      serviceDesc: $r('app.string.mock_service_desc_free_return_7days'),
       price: 188,
     },
     {
@@ -39,9 +38,9 @@ export class MockProductData {
       productId: 'product_10001',
       skuDesc: '白色;160/80A',
       stock: 10,
-      banner: $r('app.media.mock_white') as ResourceStr,
-      title: '时尚轻商务系列针织打底纯羊毛内搭',
-      serviceDesc: '运费险｜7天无理由',
+      banner: $r('app.media.mock_white'),
+      title: $r('app.string.mock_product_title_1'),
+      serviceDesc: $r('app.string.mock_service_desc_free_return_7days'),
       price: 200,
     },
     {
@@ -49,9 +48,9 @@ export class MockProductData {
       productId: 'product_20001',
       skuDesc: '黑色;S',
       stock: 10,
-      banner: $r('app.media.mock2_black') as ResourceStr,
-      title: '休闲简约经典商务衬衫T恤日系风高级感',
-      serviceDesc: '运费险｜7天无理由',
+      banner: $r('app.media.mock2_black'),
+      title: $r('app.string.mock_product_title_2'),
+      serviceDesc: $r('app.string.mock_service_desc_free_return_7days'),
       price: 98,
     },
     {
@@ -59,9 +58,9 @@ export class MockProductData {
       productId: 'product_20001',
       skuDesc: '黑色;M',
       stock: 10,
-      banner: $r('app.media.mock2_black') as ResourceStr,
-      title: '休闲简约经典商务衬衫T恤日系风高级感',
-      serviceDesc: '运费险｜7天无理由',
+      banner: $r('app.media.mock2_black'),
+      title: $r('app.string.mock_product_title_2'),
+      serviceDesc: $r('app.string.mock_service_desc_free_return_7days'),
       price: 200,
     },
     {
@@ -69,9 +68,9 @@ export class MockProductData {
       productId: 'product_20001',
       skuDesc: '黑色;L',
       stock: 10,
-      banner: $r('app.media.mock2_black') as ResourceStr,
-      title: '休闲简约经典商务衬衫T恤日系风高级感',
-      serviceDesc: '运费险｜7天无理由',
+      banner: $r('app.media.mock2_black'),
+      title: $r('app.string.mock_product_title_2'),
+      serviceDesc: $r('app.string.mock_service_desc_free_return_7days'),
       price: 98,
     },
     {
@@ -79,9 +78,9 @@ export class MockProductData {
       productId: 'product_20001',
       skuDesc: '白色;S',
       stock: 10,
-      banner: $r('app.media.mock2_white') as ResourceStr,
-      title: '休闲简约经典商务衬衫T恤日系风高级感',
-      serviceDesc: '运费险｜7天无理由',
+      banner: $r('app.media.mock2_white'),
+      title: $r('app.string.mock_product_title_2'),
+      serviceDesc: $r('app.string.mock_service_desc_free_return_7days'),
       price: 128,
     },
     {
@@ -89,9 +88,9 @@ export class MockProductData {
       productId: 'product_20001',
       skuDesc: '浅蓝色长袖;S',
       stock: 10,
-      banner: $r('app.media.mock2_blue') as ResourceStr,
-      title: '休闲简约经典商务衬衫T恤日系风高级感',
-      serviceDesc: '运费险｜7天无理由',
+      banner: $r('app.media.mock2_blue'),
+      title: $r('app.string.mock_product_title_2'),
+      serviceDesc: $r('app.string.mock_service_desc_free_return_7days'),
       price: 128,
     },
   ];

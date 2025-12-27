@@ -1,8 +1,10 @@
+import type { ResourceStr } from 'lib_foundation';
+
 @ObservedV2
 export class Product {
   public productId: string = '';
   public skuCode: string = '';
-  @Trace public skuDesc: ResourceStr = '';
+  @Trace public skuDesc: string = '';
   @Trace public stock: number = 0;
   @Trace public count: number = 0;
   @Trace public banner: ResourceStr = '';
@@ -24,9 +26,9 @@ export interface CartCardDto {
   skuDesc: string;
   stock: number;
   count: number;
-  banner: string;
-  title: string;
-  serviceDesc: string;
+  banner: ResourceStr;
+  title: ResourceStr;
+  serviceDesc: ResourceStr;
   price: number;
   dashPrice?: number;
   isSelected: boolean;
@@ -40,7 +42,7 @@ export interface CartDto {
 
 export interface AddProductInfo {
   productId: string;
-  title: string;
+  title: ResourceStr;
   banner: ResourceStr;
   price: number;
   dashPrice?: number;
@@ -52,9 +54,9 @@ export interface ProductSkuItem {
   skuCode: string;
   skuDesc: string;
   stock: number;
-  banner: string;
-  title: string;
-  serviceDesc: string;
+  banner: ResourceStr;
+  title: ResourceStr;
+  serviceDesc: ResourceStr;
   price: number;
   dashPrice?: number;
 }

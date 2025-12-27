@@ -9,7 +9,7 @@ import {
   AddProductInfo,
 } from '../commons/Model';
 import { MockProductData } from './MockProductData';
-import type { ResourceStr } from 'lib_foundation';
+import { resolveResourceToString, type ResourceStr } from 'lib_foundation';
 
 function handleBannerIcon(banner: ResourceStr): ResourceStr {
   if (typeof banner === 'string' && banner.startsWith('app://')) {
@@ -121,12 +121,12 @@ export class CartApi {
         const cartItem: CartCardDto = {
           productId: productId,
           skuCode: skuCode,
-          skuDesc: '默认规格',
+          skuDesc: resolveResourceToString($r('app.string.product_selector_title')),
           stock: 10,
           count: count,
           banner: 'app://dev/media/spec/mock_pink.jpg',
-          title: '时尚轻商务系列针织打底纯羊毛内搭',
-          serviceDesc: '运费险｜7天无理由',
+          title: $r('app.string.mock_product_title_1'),
+          serviceDesc: $r('app.string.mock_service_desc_free_return_7days'),
           price: 188,
           dashPrice: 200,
           isSelected: false,
@@ -153,12 +153,12 @@ export class CartApi {
       const cartItem: CartCardDto = {
         productId: productInfo.productId,
         skuCode: skuCode,
-        skuDesc: '默认规格',
+          skuDesc: resolveResourceToString($r('app.string.product_selector_title')),
         stock: 10,
         count: productInfo.count || 1,
         banner: productInfo.banner,
         title: productInfo.title,
-        serviceDesc: '运费险｜7天无理由',
+        serviceDesc: $r('app.string.mock_service_desc_free_return_7days'),
         price: productInfo.price,
         dashPrice: productInfo.dashPrice || 0,
         isSelected: false,

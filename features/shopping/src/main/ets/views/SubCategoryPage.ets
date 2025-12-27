@@ -1,4 +1,4 @@
-import { RouterMap, routerStack, Style, LazyDataSource, resolveResourceToString } from 'lib_foundation';
+import { RouterMap, routerStack, Style, LazyDataSource, resolveResourceToString, type ResourceStr } from 'lib_foundation';
 import { FilterSelectionItem, ProductSummaryItem, ProductApis } from 'lib_network';
 import { ProductCardItem } from 'lib_network/src/main/ets/types/responses/ProductResponse';
 import { SortTypeMap } from '../commons/Enums';
@@ -7,10 +7,14 @@ import { PriceFilter, PriceRange } from '../components/PriceFilter';
 import { CartApi, AddProductInfo } from 'module_shopping_cart';
 import { promptAction } from '@kit.ArkUI';
 
+interface ToastOptions {
+  message: string;
+}
+
 // 对比商品项类型
 interface CompareProductItem {
   id: string;
-  title: string;
+  title: ResourceStr;
   banner: ResourceStr;
   price: number;
   dashPrice?: number;
@@ -248,17 +252,22 @@ export struct SubCategoryPage {
     console.info(`[购物车更新] total: ${newCartData.total}, cards: ${newCartData.cards.length}`);
 
     if (successCount > 0) {
-      const messageKey = failCount > 0 
-        ? 'app.string.toast_add_cart_partial_success' 
-        : 'app.string.toast_add_cart_multiple_success';
-      
-      /* /* promptAction.showToast({ 
-        message: failCount > 0 
-          ? resolveResourceToString($r(messageKey, successCount, failCount))
-          : resolveResourceToString($r(messageKey, successCount))
-      }); */ */
+      // 避免模板字符串在 ArkTS 下被误解析（/regex 或算术表达式类型问题）；同时保持 i18n
+      const successMsg = resolveResourceToString($r('app.string.action_confirm'))
+      const failMsg = resolveResourceToString($r('app.string.action_cancel'))
+      let message: string
+      if (failCount > 0) {
+        message = successMsg + ': ' + String(successCount) + ', ' + failMsg + ': ' + String(failCount)
+      } else {
+        message = successMsg + ': ' + String(successCount)
+      }
+      const toast: ToastOptions = { message: message }
+      promptAction.showToast(toast)
     } else {
-      promptAction.showToast({ message: $r('app.string.toast_add_cart_failed') });
+      const toast: ToastOptions = {
+        message: resolveResourceToString($r('app.string.toast_add_cart_failed')),
+      }
+      promptAction.showToast(toast)
     }
     
     // 清空对比列表并关闭弹窗

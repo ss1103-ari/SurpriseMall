@@ -11,24 +11,13 @@ import { Logger } from '../common/Logger'
 import { FileUtils } from '../common/FileUtils'
 import { AppGalleryUtils } from '../common/AppGalleryUtils'
 import { lightDarkOptions } from '../constants/LightDarkOptions'
-import { CommonConfirmDialog } from '../components/CommonConfirmDialog'
+import type { IRouterParams } from '../types/SettingItem'
+import { CommonConfirmDialog, type IConfirmDialogParams } from '../components/CommonConfirmDialog'
 
 const TAG = '[SettingViewModel]'
 
-// ✅ 给对象字面量一个“显式类型壳”，避免 arkts-no-untyped-obj-literals
-interface RouterParam {
-  routerName: SettingPageEnum
-  routerParams?: string
-}
-
 interface ToastOptions {
   message: string
-}
-
-interface ConfirmDialogOptions {
-  primaryTitle: ResourceStr | string
-  content: ResourceStr | string
-  confirm: () => void
 }
 
 @ObservedV2
@@ -76,10 +65,10 @@ export class SettingViewModel extends BaseViewModel {
   }
 
   handlePrivacy(item: SettingItem) {
-    const param: RouterParam = { routerName: SettingPageEnum.SETTING_PRIVACY }
+    const param: IRouterParams = { routerName: SettingPageEnum.SETTING_PRIVACY }
     item
       .setType(SettingType.ROUTER)
-      .setLabel(item.label ?? '隐私设置')
+      .setLabel(item.label ?? $r('app.string.setting_privacy_title'))
       .setRouterParam(param)
 
     this.handleGlobalAgreement(item.extraParams as AgreementModel)
@@ -91,7 +80,7 @@ export class SettingViewModel extends BaseViewModel {
 
     item
       .setType(SettingType.SWITCH)
-      .setLabel(item.label ?? '通知开关')
+      .setLabel(item.label ?? $r('app.string.setting_item_push_notifications'))
       .setSwitchValue(isOn)
       .setItemId(this.PUSH_ITEM_ID)
       .setClickEvent(() => {
@@ -107,14 +96,14 @@ export class SettingViewModel extends BaseViewModel {
 
     item
       .setType(SettingType.TEXT)
-      .setLabel(item.label ?? '清理缓存')
+      .setLabel(item.label ?? $r('app.string.setting_clear_cache_title'))
       .setClickEvent(() => {
         const hostCtx = vm.uiContext?.getHostContext()
         if (!hostCtx) return
 
-        const dialog: ConfirmDialogOptions = {
-          primaryTitle: '温馨提示',
-          content: 'APP使用过程中下载的图片、音频、视频等资源将被清除，不可还原。',
+        const dialog: IConfirmDialogParams = {
+          primaryTitle: $r('app.string.setting_title'),
+          content: $r('app.string.setting_clear_cache_confirm'),
           confirm: () => {
             FileUtils.clearCache(hostCtx)
 
@@ -133,7 +122,7 @@ export class SettingViewModel extends BaseViewModel {
           },
         }
 
-        CommonConfirmDialog.show(dialog as unknown as Record<string, unknown>)
+        CommonConfirmDialog.show(dialog)
       })
 
     const cache = await SettingViewModel.getCacheText()
@@ -151,7 +140,7 @@ export class SettingViewModel extends BaseViewModel {
 
     item
       .setType(SettingType.SELECT)
-      .setLabel(item.label ?? '夜间模式')
+      .setLabel(item.label ?? $r('app.string.setting_item_push_notifications'))
       .setSelectOptions(item.selectOptions ?? lightDarkOptions)
       .setSelectEvent((index: number) => {
         const colorMode = lightDarkOptions[index].value as ConfigurationConstant.ColorMode
@@ -161,10 +150,10 @@ export class SettingViewModel extends BaseViewModel {
   }
 
   handleFont(item: SettingItem) {
-    const param: RouterParam = { routerName: SettingPageEnum.SETTING_FONT }
+    const param: IRouterParams = { routerName: SettingPageEnum.SETTING_FONT }
     item
       .setType(SettingType.ROUTER)
-      .setLabel(item.label ?? '字体大小')
+      .setLabel(item.label ?? $r('app.string.setting_font_size_title'))
       .setRouterParam(param)
 
     this.handleGlobalFont(item.extraParams as IFontModel)
@@ -175,7 +164,7 @@ export class SettingViewModel extends BaseViewModel {
 
     item
       .setType(SettingType.TEXT)
-      .setLabel(item.label ?? '检测版本')
+      .setLabel(item.label ?? $r('app.string.setting_about_version_info'))
       .setClickEvent(async () => {
         const ctx = vm.uiContext?.getHostContext() as common.UIAbilityContext | undefined
         if (!ctx) return
@@ -195,19 +184,22 @@ export class SettingViewModel extends BaseViewModel {
   }
 
   handleAbout(item: SettingItem) {
-    const param: RouterParam = { routerName: SettingPageEnum.SETTING_ABOUT }
+    const param: IRouterParams = { routerName: SettingPageEnum.SETTING_ABOUT }
     item
       .setType(SettingType.ROUTER)
-      .setLabel(item.label ?? '关于我们')
+      .setLabel(item.label ?? $r('app.string.setting_about_title'))
       .setRouterParam(param)
 
     this.handleGlobalAbout(item.extraParams as AboutModel)
   }
 
   handleWeb(item: SettingItem) {
-    const param: RouterParam = {
+    const raw = (item.extraParams as WebModel).src as ResourceStr
+    const src: string = typeof raw === 'string' ? raw : resolveResourceToString(raw)
+
+    const param: IRouterParams = {
       routerName: SettingPageEnum.SETTING_AGREEMENT,
-      routerParams: (item.extraParams as WebModel).src,
+      routerParams: src,
     }
     item.setRouterParam(param)
   }

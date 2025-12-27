@@ -4,6 +4,7 @@ import {
   iData,
   CartCardModel,
   iResourceMgr,
+  resolveResourceToString,
 } from 'lib_foundation';
 import { CartApi } from 'module_shopping_cart';
 
@@ -114,8 +115,8 @@ export class CartPageVM {
           vm.stock = card.stock;
           vm.count = card.count;
           vm.banner = iResourceMgr.resolveUri(card.banner);
-          vm.title = card.title;
-          vm.serviceDesc = card.serviceDesc;
+          vm.title = resolveResourceToString(card.title);
+          vm.serviceDesc = resolveResourceToString(card.serviceDesc);
           vm.price = card.price;
           if (this.selectedSkuCodes.has(vm.skuCode)) {
             vm.isSelected = true;

@@ -1,4 +1,4 @@
-import { LanguageManager, LanguageType, LanguageConfig, iData, routerStack, RouterMap, WindowUtil, resolveResourceToString } from 'lib_foundation'
+import { LanguageManager, LanguageType, LanguageConfig, iData, routerStack, RouterMap, WindowUtil, resolveResourceToString, ThemeManager, ThemeType } from 'lib_foundation'
 import { LanguageSelector, NavTitleBar, CommonConfirmDialog } from 'lib_widget'
 
 /**
@@ -6,9 +6,35 @@ import { LanguageSelector, NavTitleBar, CommonConfirmDialog } from 'lib_widget'
  */
 @ComponentV2
 export struct SettingPageEnhanced {
-  @State showLanguageSelector: boolean = false
+  /**
+   * 统一弹窗状态，避免两个 boolean 在同一帧切换导致“先弹A再弹B/点了不弹”等串扰。
+   */
+  @State private activePopup: 'none' | 'language' | 'theme' = 'none'
+
   @State currentLanguage: LanguageType = LanguageManager.getInstance().getLanguage()
   @State currentLanguageLabel: string = LanguageManager.getInstance().getLanguageLabel()
+
+  @State currentTheme: ThemeType = ThemeManager.getInstance().getTheme()
+  @State currentThemeLabel: string = ThemeManager.getInstance().getThemeLabel()
+
+  private openLanguageSelector(): void {
+    this.activePopup = 'none'
+    // 下一轮再打开，规避同帧“关一个开一个”不生效/排队弹窗
+    setTimeout(() => {
+      this.activePopup = 'language'
+    }, 0)
+  }
+
+  private openThemeSelector(): void {
+    this.activePopup = 'none'
+    setTimeout(() => {
+      this.activePopup = 'theme'
+    }, 0)
+  }
+
+  private closePopup(): void {
+    this.activePopup = 'none'
+  }
 
   build() {
     NavDestination() {
@@ -30,7 +56,10 @@ export struct SettingPageEnhanced {
             // 通知与显示区域
             this.SettingGroup($r('app.string.setting_group_notifications_display'), () => {
               this.SettingItem($r('app.string.setting_item_language_select'), this.currentLanguageLabel, true, () => {
-                this.showLanguageSelector = true
+                this.openLanguageSelector()
+              })
+              this.SettingItem($r('app.string.setting_item_theme_select'), this.currentThemeLabel, true, () => {
+                this.openThemeSelector()
               })
               this.SettingSwitch($r('app.string.setting_item_push_notifications'), true)
             })
@@ -76,7 +105,7 @@ export struct SettingPageEnhanced {
                 confirm: () => {
                   iData.global.userInfo.reset()
                   iData.global.isLogin = false
-                  /* /* WindowUtil.toast(resolveResourceToString($r('app.string.logout_toast_success'))) */ */
+                  WindowUtil.toast(resolveResourceToString($r('app.string.logout_toast_success')))
                   routerStack.pop()
                 },
               })
@@ -93,7 +122,7 @@ export struct SettingPageEnhanced {
     .hideTitleBar(true)
 
     // 语言选择器弹窗
-    if (this.showLanguageSelector) {
+    if (this.activePopup === 'language') {
       Column() {
         // 半透明背景
         Column()
@@ -101,7 +130,7 @@ export struct SettingPageEnhanced {
           .height('100%')
           .backgroundColor($r('app.color.color_mask_50'))
           .onClick(() => {
-            this.showLanguageSelector = false
+            this.closePopup()
           })
 
         // 语言选择器面板
@@ -117,7 +146,7 @@ export struct SettingPageEnhanced {
               .height(40)
               .backgroundColor(Color.Transparent)
               .onClick(() => {
-                this.showLanguageSelector = false
+                this.closePopup()
               })
           }
           .width('100%')
@@ -143,7 +172,98 @@ export struct SettingPageEnhanced {
             .onClick(() => {
               this.currentLanguage = LanguageManager.getInstance().getLanguage()
               this.currentLanguageLabel = LanguageManager.getInstance().getLanguageLabel()
-              this.showLanguageSelector = false
+              this.closePopup()
+            })
+        }
+        .width('85%')
+        .backgroundColor($r('app.color.color_bg_card'))
+        .borderRadius(16)
+        .padding(0)
+      }
+      .width('100%')
+      .height('100%')
+      .justifyContent(FlexAlign.Center)
+      .alignItems(HorizontalAlign.Center)
+      .zIndex(999)
+    }
+
+    // 主题选择弹窗（仅控制显示，真正主题切换策略由 ThemeManager 自己决定）
+    if (this.activePopup === 'theme') {
+      Column() {
+        Column()
+          .width('100%')
+          .height('100%')
+          .backgroundColor($r('app.color.color_mask_50'))
+          .onClick(() => {
+            this.closePopup()
+          })
+
+        Column() {
+          Row({ space: 12 }) {
+            Text($r('app.string.dialog_theme_title'))
+              .fontSize(18)
+              .fontWeight(FontWeight.Bold)
+              .layoutWeight(1)
+
+            Button($r('app.string.symbol_close'))
+              .width(40)
+              .height(40)
+              .backgroundColor(Color.Transparent)
+              .onClick(() => {
+                this.closePopup()
+              })
+          }
+          .width('100%')
+          .height(50)
+          .padding({ left: 16, right: 16 })
+          .alignItems(VerticalAlign.Center)
+
+          Divider()
+            .strokeWidth(1)
+            .color($r('app.color.color_divider'))
+
+          Column({ space: 8 }) {
+            Button($r('app.string.theme_light'))
+              .width('90%')
+              .height(44)
+              .borderRadius(8)
+              .backgroundColor($r('app.color.color_bg_page'))
+              .fontColor($r('app.color.color_text_primary'))
+              .onClick(() => {
+                ThemeManager.getInstance().setTheme(ThemeType.LIGHT)
+                this.currentTheme = ThemeManager.getInstance().getTheme()
+                this.currentThemeLabel = ThemeManager.getInstance().getThemeLabel()
+              })
+
+            Button($r('app.string.theme_dark'))
+              .width('90%')
+              .height(44)
+              .borderRadius(8)
+              .backgroundColor($r('app.color.color_bg_page'))
+              .fontColor($r('app.color.color_text_primary'))
+              .onClick(() => {
+                ThemeManager.getInstance().setTheme(ThemeType.DARK)
+                this.currentTheme = ThemeManager.getInstance().getTheme()
+                this.currentThemeLabel = ThemeManager.getInstance().getThemeLabel()
+              })
+          }
+          .layoutWeight(1)
+          .width('100%')
+          .padding({ top: 16 })
+          .alignItems(HorizontalAlign.Center)
+
+          Button($r('app.string.action_confirm'))
+            .width('90%')
+            .height(44)
+            .backgroundColor($r('app.color.color_brand_primary'))
+            .borderRadius(8)
+            .fontSize(16)
+            .fontColor($r('app.color.color_on_brand_primary'))
+            .margin({ top: 16, bottom: 20 })
+            .onClick(() => {
+              this.currentTheme = ThemeManager.getInstance().getTheme()
+              this.currentThemeLabel = ThemeManager.getInstance().getThemeLabel()
+              this.closePopup()
             })
         }
         .width('85%')
@@ -253,9 +373,9 @@ export struct SettingPageEnhanced {
       confirm: () => {
         try {
           // TODO: 实现清除缓存逻辑
-          /* /* WindowUtil.toast(resolveResourceToString($r('app.string.setting_clear_cache_toast_success'))) */ */
+          WindowUtil.toast(resolveResourceToString($r('app.string.setting_clear_cache_toast_success')))
         } catch (err) {
-          /* /* WindowUtil.toast(resolveResourceToString($r('app.string.setting_clear_cache_toast_failed'))) */ */
+          WindowUtil.toast(resolveResourceToString($r('app.string.setting_clear_cache_toast_failed')))
         }
       },
     })
@@ -271,9 +391,9 @@ export struct SettingPageEnhanced {
       confirm: () => {
         try {
           // TODO: 实现清除数据逻辑
-          /* /* WindowUtil.toast(resolveResourceToString($r('app.string.setting_clear_data_toast_success'))) */ */
+          WindowUtil.toast(resolveResourceToString($r('app.string.setting_clear_data_toast_success')))
         } catch (err) {
-          /* /* WindowUtil.toast(resolveResourceToString($r('app.string.setting_clear_data_toast_failed'))) */ */
+          WindowUtil.toast(resolveResourceToString($r('app.string.setting_clear_data_toast_failed')))
         }
       },
     })

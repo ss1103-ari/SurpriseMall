@@ -72,9 +72,7 @@ export struct SettingSelectPop {
     .height(CommonConstants.FULL_PERCENT)
     .justifyContent(FlexAlign.Center)
     .alignItems(HorizontalAlign.Center)
-    .onClick(() => {
-      // 点击外部区域关闭
-      this.item.setShowPop(false);
-    })
+    // 简化交互：不提供“点击外部区域关闭”（避免遮罩点击穿透/误触导致弹窗一闪而过）
+    // 关闭时机统一由选项点击（autoClose）或上层显式控制。
   }
 }

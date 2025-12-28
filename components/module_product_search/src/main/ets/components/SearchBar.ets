@@ -19,12 +19,7 @@ export struct SearchBar {
   @Event
   submitSearch: (value: string) => void = () => {
   };
-  
-  private searchButtonText: string = '';
-  
-  aboutToAppear(): void {
-    this.searchButtonText = resolveResourceToString($r('app.string.action_search'));
-  }
+
   controller: SearchController = new SearchController();
   SEARCH_BAR_ID = 'search_bar';
 
@@ -72,7 +67,8 @@ export struct SearchBar {
         })
           .layoutWeight(1)
           .backgroundColor(Constants.BACKGROUND_COLOR_GREY_2)
-          .searchButton(this.searchButtonText)
+          // Search.searchButton 需要 string，这里在构建时解析资源，随界面重建可跟随语言刷新
+          .searchButton(resolveResourceToString($r('app.string.action_search')))
           .defaultFocus(true)
           .enableKeyboardOnFocus(true)
           .searchIcon({ size: 0 })

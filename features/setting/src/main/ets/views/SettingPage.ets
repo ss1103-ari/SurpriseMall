@@ -28,9 +28,9 @@ interface AgreementParam {
 @ComponentV2
 export struct SettingPage {
   @Local
-  showLanguageSelector: boolean = false
+  private activePopup: 'none' | 'language' | 'theme' = 'none'
   @Local
-  showThemeSelector: boolean = false
+  private showPopup: boolean = false
   @Local
   currentLanguage: LanguageType = LanguageManager.getInstance().getLanguage()
   @Local
@@ -44,6 +44,30 @@ export struct SettingPage {
   pendingLanguage: LanguageType = LanguageManager.getInstance().getLanguage()
   @Local
   pendingTheme: ThemeType = ThemeManager.getInstance().getTheme()
+
+  private openLanguageSelector(): void {
+    this.activePopup = 'none'
+    this.showPopup = false
+    // 延迟到下一帧，避免同帧切换导致弹窗串场
+    setTimeout(() => {
+      this.activePopup = 'language'
+      this.showPopup = true
+    }, 0)
+  }
+
+  private openThemeSelector(): void {
+    this.activePopup = 'none'
+    this.showPopup = false
+    setTimeout(() => {
+      this.activePopup = 'theme'
+      this.showPopup = true
+    }, 0)
+  }
+
+  private closePopup(): void {
+    this.showPopup = false
+    this.activePopup = 'none'
+  }
 
   build() {
     NavDestination() {
@@ -154,7 +178,7 @@ export struct SettingPage {
                 .alignItems(VerticalAlign.Center)
                 .onClick(() => {
                   this.pendingLanguage = this.currentLanguage
-                  this.showLanguageSelector = true
+                  this.openLanguageSelector()
                 })
 
                 Divider()
@@ -184,7 +208,7 @@ export struct SettingPage {
                 .alignItems(VerticalAlign.Center)
                 .onClick(() => {
                   this.pendingTheme = this.currentTheme
-                  this.showThemeSelector = true
+                  this.openThemeSelector()
                 })
 
                 Divider()
@@ -341,12 +365,21 @@ export struct SettingPage {
       .expandSafeArea([SafeAreaType.SYSTEM, SafeAreaType.CUTOUT], [SafeAreaEdge.TOP, SafeAreaEdge.BOTTOM])
     }
     .hideTitleBar(true)
-    .bindContentCover($$this.showLanguageSelector, this.languageSelectorBuilder(), {
-      modalTransition: ModalTransition.DEFAULT
+    .bindContentCover($$this.showPopup, this.popupBuilder(), {
+      modalTransition: ModalTransition.DEFAULT,
+      onWillDismiss: () => {
+        this.closePopup()
+      },
     })
-    .bindContentCover($$this.showThemeSelector, this.themeSelectorBuilder(), {
-      modalTransition: ModalTransition.DEFAULT
-    })
+  }
+
+  @Builder
+  popupBuilder() {
+    if (this.activePopup === 'language') {
+      this.languageSelectorBuilder()
+    } else if (this.activePopup === 'theme') {
+      this.themeSelectorBuilder()
+    }
   }
 
   @Builder
@@ -358,7 +391,7 @@ export struct SettingPage {
         .height('100%')
         .backgroundColor('rgba(0, 0, 0, 0.4)')
         .onClick(() => {
-          this.showLanguageSelector = false
+          this.closePopup()
         })
 
       // 内容层
@@ -376,7 +409,7 @@ export struct SettingPage {
               .fontSize(20)
               .fontColor($r('app.color.color_text_secondary'))
               .onClick(() => {
-                this.showLanguageSelector = false
+                this.closePopup()
               })
           }
           .width('100%')
@@ -438,7 +471,7 @@ export struct SettingPage {
               .fontSize(16)
               .fontColor($r('app.color.color_text_primary'))
               .onClick(() => {
-                this.showLanguageSelector = false
+                this.closePopup()
               })
 
             Button($r('app.string.common_confirm'))
@@ -453,7 +486,7 @@ export struct SettingPage {
                 this.currentLanguage = LanguageManager.getInstance().getLanguage()
                 this.currentLanguageLabel = LanguageManager.getInstance().getLanguageLabel()
                 WindowUtil.toast(resolveResourceToString($r('app.string.toast_language_changed_restart')))
-                this.showLanguageSelector = false
+                this.closePopup()
               })
           }
           .width('100%')
@@ -482,7 +515,7 @@ export struct SettingPage {
         .height('100%')
         .backgroundColor('rgba(0, 0, 0, 0.4)')
         .onClick(() => {
-          this.showThemeSelector = false
+          this.closePopup()
         })
 
       // 内容层
@@ -500,7 +533,7 @@ export struct SettingPage {
               .fontSize(20)
               .fontColor($r('app.color.color_text_secondary'))
               .onClick(() => {
-                this.showThemeSelector = false
+                this.closePopup()
               })
           }
           .width('100%')
@@ -527,7 +560,7 @@ export struct SettingPage {
               .fontSize(16)
               .fontColor($r('app.color.color_text_primary'))
               .onClick(() => {
-                this.showThemeSelector = false
+                this.closePopup()
               })
 
             Button($r('app.string.common_confirm'))
@@ -541,7 +574,7 @@ export struct SettingPage {
                 ThemeManager.getInstance().setTheme(this.pendingTheme)
                 this.currentTheme = ThemeManager.getInstance().getTheme()
                 this.currentThemeLabel = ThemeManager.getInstance().getThemeLabel()
-                this.showThemeSelector = false
+                this.closePopup()
               })
           }
           .width('100%')

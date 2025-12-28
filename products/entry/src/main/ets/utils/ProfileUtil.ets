@@ -88,7 +88,9 @@ export class ProfileUtil {
       //   CustomServiceSheet.show();
       //   break;
       case SubMenuOption.SETTINGS:
-        routerStack.pushPathByName(RouterMap.SETTING, null);
+        // 强制定位：直接传字符串路由名，避免枚举值在某些构建/混淆场景下被替换。
+        // 若此时依旧没有命中 [INLINE_MARK]，说明存在运行时路由覆盖/别名映射。
+        routerStack.pushPathByName('SettingPage', null);
         break;
       default:
         break;

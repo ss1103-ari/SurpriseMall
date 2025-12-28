@@ -9,6 +9,12 @@ import { SettingType } from '../types/SettingType';
 import { SettingSelectPop } from './SettingSelectDialog';
 import { CustomTouchItem } from '../common/CustomModifier';
 
+// AppStorageV2.connect 需要显式声明的 class/constructor 类型；ArkTS 也禁止对象字面量作为类型声明。
+@ObservedV2
+class ActiveSelectState {
+  @Trace id: string = '';
+}
+
 @ComponentV2
 export struct SettingCard {
   @Param title: ResourceStr = '';
@@ -22,6 +28,13 @@ export struct SettingCard {
   @Local fontModel: FontModel = AppStorageV2.connect(FontModel, () => new FontModel())!;
   @Local breakPointModel: BreakpointModel = AppStorageV2.connect(BreakpointModel, () => new BreakpointModel())!;
   @Local touchItem: CustomTouchItem = new CustomTouchItem();
+
+  // 全局互斥：同一时刻只允许一个 SELECT 弹层打开。
+  // 用 AppStorageV2 在多个 SettingCard 实例间共享状态。
+  @Local activeSelectState: ActiveSelectState = AppStorageV2.connect(
+    ActiveSelectState,
+    () => new ActiveSelectState(),
+  )!;
 
   build() {
     Column() {
@@ -148,6 +161,8 @@ export struct SettingCard {
         .margin({ left: CommonConstants.SPACE_XS })
     }
     .onClick(() => {
+      // 打开当前前，先关闭其它已打开的弹层
+      this.activeSelectState.id = v.id;
       v.setShowPop(true);
     })
     .bindContentCover(v.showPop, this.selectDialog(v), {
@@ -155,8 +170,23 @@ export struct SettingCard {
       backgroundColor: Color.Transparent,
       onWillDismiss: () => {
         v.setShowPop(false);
+        // 只有当前项仍是 active 时才清空，避免其它项刚刚接管 activeSelectId 被误清。
+        if (this.activeSelectState.id === v.id) {
+          this.activeSelectState.id = '';
+        }
       }
     })
+  }
+
+  @Monitor('activeSelectState')
+  onActiveSelectChange() {
+    // 当 activeSelectId 变更时，关闭本卡片内所有非 active 的 SELECT。
+    // 这样可避免“点主题先弹语言再弹主题”这类串弹。
+    for (const item of this.list) {
+      if (item.type === SettingType.SELECT && item.showPop && item.id !== this.activeSelectState.id) {
+        item.setShowPop(false);
+      }
+    }
   }
 
   @Builder

@@ -1,5 +1,7 @@
+import type { UIContext } from '@kit.ArkUI';
 import { fp2pxUtil } from '../common/FontUtils';
 import { BaseViewModel } from '../models/BaseViewModel';
+import { ToastUtils, resolveResourceToString } from 'lib_foundation';
 
 @ObservedV2
 export class SettingFontViewModel extends BaseViewModel {
@@ -9,7 +11,7 @@ export class SettingFontViewModel extends BaseViewModel {
   confirm(ratio: number) {
     this.currentRatio = ratio;
     this.fontModel.fontSizeRatio = ratio;
-    this.uiContext?.getPromptAction().showToast({ message: $r('app.string.toast_font_size_updated') });
+    ToastUtils.show(resolveResourceToString($r('app.string.toast_font_size_updated')), this.uiContext);
   }
 
   setUIContext(uiContext: UIContext) {

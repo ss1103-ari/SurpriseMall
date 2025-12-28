@@ -4,7 +4,7 @@ import { image } from '@kit.ImageKit';
 import { photoAccessHelper } from '@kit.MediaLibraryKit';
 import { customScan, detectBarcode, scanBarcode, scanCore } from '@kit.ScanKit';
 import { Logger } from 'module_ui_base';
-import { resolveResourceToString } from 'lib_foundation';
+import { resolveResourceToString, ToastUtils } from 'lib_foundation';
 import { TabIndexMap } from '../commons/Enums';
 import { CustomScanOptions } from '../commons/Types';
 import { AlbumUtil } from '../utils/AlbumUtil';
@@ -382,7 +382,7 @@ export class CustomScanVM {
 
   toast(message: string) {
     try {
-      this._uiContext.getPromptAction().showToast({ message });
+      ToastUtils.show(message, this._uiContext);
     } catch (error) {
       Logger.error(TAG, 'show toast failed. error: ' + JSON.stringify(error));
     }

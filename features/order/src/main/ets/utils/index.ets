@@ -1,4 +1,4 @@
-import { promptAction } from '@kit.ArkUI';
+import { ToastUtils } from 'lib_foundation';
 import { pasteboard } from '@kit.BasicServicesKit';
 import { resolveResourceToString } from 'lib_foundation';
 
@@ -28,13 +28,9 @@ export function copyText(text: string) {
   systemPasteboard.getData().then((data) => {
     // 读取剪贴板内容
     if (data) {
-      promptAction.showToast({
-        message: resolveResourceToString($r('app.string.toast_copy_success')),
-      });
+      ToastUtils.show(resolveResourceToString($r('app.string.toast_copy_success')));
     } else {
-      promptAction.showToast({
-        message: resolveResourceToString($r('app.string.toast_copy_failed')),
-      });
+      ToastUtils.show(resolveResourceToString($r('app.string.toast_copy_failed')));
     }
   });
 }

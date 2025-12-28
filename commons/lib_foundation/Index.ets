@@ -33,3 +33,5 @@ export { LanguageManager, LanguageType, type LanguageConfig } from './src/main/e
 export { ThemeManager, ThemeType, type ThemeConfig, THEME_CONFIGS } from './src/main/ets/utils/ThemeManager'
 
 export { resolveResourceToString, type ResourceStr } from './src/main/ets/utils/ResourceUtil'
+
+export { ToastUtils } from './src/main/ets/utils/ToastUtils'

@@ -2,6 +2,7 @@ import { Product } from '../commons/Model';
 import { NumberStepper } from './basic/NumberStepper';
 import { promptAction } from '@kit.ArkUI';
 import { resolveResourceToString } from 'lib_foundation';
+import { ToastUtils } from 'lib_foundation';
 
 @ComponentV2
 export struct CartCard {
@@ -140,17 +141,11 @@ export struct CartCard {
             buttonType: ButtonType.Circle,
             onChange: (value) => {
               if (value <= 0) {
-                promptAction.showToast({
-                  message: resolveResourceToString($r('app.string.cart_toast_min_quantity')),
-                  alignment: Alignment.Center,
-                });
+                ToastUtils.show(resolveResourceToString($r('app.string.cart_toast_min_quantity')));
                 return;
               }
               if (value > this.data.stock) {
-                promptAction.showToast({
-                  message: resolveResourceToString($r('app.string.cart_toast_max_stock')),
-                  alignment: Alignment.Center,
-                });
+                ToastUtils.show(resolveResourceToString($r('app.string.cart_toast_max_stock')));
                 return;
               }
               this.data.count = value;

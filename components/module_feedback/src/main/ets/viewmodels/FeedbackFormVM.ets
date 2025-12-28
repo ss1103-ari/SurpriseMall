@@ -1,5 +1,5 @@
 import { UIContext } from '@kit.ArkUI';
-
+import { ToastUtils } from '../utils/ToastUtils';
 import { isPhoneOrEmail } from '../utils/ValidationUtils';
 import { Config } from '../common/Config';
 import { FeedbackSubmitDTO } from '../models/FeedbackSubmitDTO';
@@ -35,9 +35,7 @@ export class FeedbackFormVM {
     if (this.contact && !isPhoneOrEmail(this.contact)) {
       this.contactErrorMessage = '手机号或邮箱格式不正确';
       if (showToast) {
-        this.uiContext
-          .getPromptAction()
-          .showToast({ message: this.contactErrorMessage });
+        ToastUtils.show(this.contactErrorMessage, this.uiContext);
       }
       return false;
     } else {
@@ -61,9 +59,7 @@ export class FeedbackFormVM {
     ) {
       this.descriptionErrorMessage = `请至少用 ${Config.DESC_TEXT_MIN_LENGTH} 个字描述问题`;
       if (showToast) {
-        this.uiContext
-          .getPromptAction()
-          .showToast({ message: this.descriptionErrorMessage });
+        ToastUtils.show(this.descriptionErrorMessage, this.uiContext);
       }
       return false;
     } else {

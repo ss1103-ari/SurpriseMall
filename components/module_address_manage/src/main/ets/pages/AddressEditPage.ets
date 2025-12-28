@@ -6,7 +6,7 @@ import { ParsedAddressDTO } from '../model/ParsedAddressDTO';
 import { AddressDTO } from '../model/AddressDTO';
 import { AddressVM } from '../viewmodel/AddressVM';
 import { Config, IColor, IFontSize, IStyle, Operation, ShippingAddressErrorCode } from '../common/CommonConst';
-import { resolveResourceToString } from 'lib_foundation'
+import { resolveResourceToString, ToastUtils } from 'lib_foundation'
 
 import shippingAddress from '@hms.core.account.shippingAddress';
 import pasteboard from '@ohos.pasteboard';
@@ -359,7 +359,7 @@ struct AddressEditPage {
         this.address.city = info.cityName;
         this.address.district = info.districtName;
         this.address.street = info.streetName ?? '';
-        this.promptAction.showToast({ message: resolveResourceToString($r('app.string.address_toast_get_huawei_success')) });
+  ToastUtils.show(resolveResourceToString($r('app.string.address_toast_get_huawei_success')), this.getUIContext());
       })
       .catch((e: BusinessError<void>) => {
         // 用户未完成操作就退出了地址管理服务
@@ -415,7 +415,7 @@ struct AddressEditPage {
           this.address.detail = result.detail;
           isSuccess = true;
         }
-        this.promptAction.showToast({ message: isSuccess ? resolveResourceToString($r('app.string.toast_parse_success')) : resolveResourceToString($r('app.string.toast_parse_failed')) });
+    ToastUtils.show(isSuccess ? resolveResourceToString($r('app.string.toast_parse_success')) : resolveResourceToString($r('app.string.toast_parse_failed')), this.getUIContext());
       })
       .catch((e: BusinessError<void>) => {
         this.showErrorToast(e);
@@ -435,12 +435,7 @@ struct AddressEditPage {
     } else {
       message = `code: ${error.code}, msg: ${error.message}`;
     }
-    this.promptAction.showToast({
-      message: message,
-      backgroundBlurStyle: BlurStyle.NONE,
-      backgroundColor: $r('app.color.color_bg_card'),
-      textColor: $r('app.color.color_text_primary'),
-    });
+    ToastUtils.show(message, this.getUIContext());
   }
 
   private measureTextHeight(text: string, fontSizeVP: number): number {
@@ -451,19 +446,19 @@ struct AddressEditPage {
 
   private verify(): boolean {
     if (!this.address.name) {
-      this.promptAction.showToast({ message: resolveResourceToString($r('app.string.address_validate_receiver_required')) });
+      ToastUtils.show(resolveResourceToString($r('app.string.address_validate_receiver_required')), this.getUIContext());
       return false;
     }
     if (!this.address.phone) {
-      this.promptAction.showToast({ message: resolveResourceToString($r('app.string.address_validate_phone_required')) });
+      ToastUtils.show(resolveResourceToString($r('app.string.address_validate_phone_required')), this.getUIContext());
       return false;
     }
     if (!this.address.region) {
-      this.promptAction.showToast({ message: resolveResourceToString($r('app.string.address_validate_region_required')) });
+      ToastUtils.show(resolveResourceToString($r('app.string.address_validate_region_required')), this.getUIContext());
       return false;
     }
     if (!this.address.detail) {
-      this.promptAction.showToast({ message: resolveResourceToString($r('app.string.address_validate_detail_required')) });
+      ToastUtils.show(resolveResourceToString($r('app.string.address_validate_detail_required')), this.getUIContext());
       return false;
     }
     return true;

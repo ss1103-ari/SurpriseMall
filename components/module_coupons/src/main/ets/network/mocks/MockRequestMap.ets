@@ -1,4 +1,4 @@
-import { promptAction } from '@kit.ArkUI';
+import { ToastUtils } from 'lib_foundation';
 import { CommonConstants } from '../../constants/Contants';
 import { FullLoading } from '../../utils/FullLoading';
 import { Logger } from '../../utils/Logger';
@@ -41,7 +41,7 @@ function simulateDelay<T>(data: T, delay: number): Promise<T> {
 function mockErrorHandler(msg?: string): Promise<string> {
   const errMsg: string = 'replace mock data failed!';
   FullLoading.close();
-  promptAction.showToast({ message: errMsg });
+  ToastUtils.show(errMsg);
   Logger.error('[MockRequest]', msg ?? '', errMsg);
   return Promise.reject(errMsg);
 }

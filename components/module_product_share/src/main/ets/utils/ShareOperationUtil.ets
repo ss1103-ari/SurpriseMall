@@ -9,6 +9,7 @@ import { posterDialogBuilder } from '../components/PosterDialog';
 import { Logger } from './Logger';
 import { PopViewUtil } from './PopViewUtil';
 import { WindowUtil } from './WindowUtil';
+import { resolveResourceToString, ToastUtils } from './ToastUtils';
 
 const TAG: string = '[ShareOperationUtil]';
 
@@ -36,13 +37,11 @@ class ShareOperationUtil {
     systemPasteboard
       .setData(pasteData)
       .then(() => {
-        uiContext.getPromptAction().showToast({ message: $r('app.string.toast_link_copied') });
+        ToastUtils.show(resolveResourceToString($r('app.string.toast_link_copied')), uiContext);
       })
       .catch((err: BusinessError) => {
         Logger.error(TAG, 'set pasteboard failed.error:' + JSON.stringify(err));
-        uiContext
-          .getPromptAction()
-          .showToast({ message: $r('app.string.toast_link_copy_failed') });
+        ToastUtils.show(resolveResourceToString($r('app.string.toast_link_copy_failed')), uiContext);
       });
   }
 

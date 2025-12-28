@@ -1,6 +1,7 @@
 import { AppStorageV2, display, UIContext, window } from '@kit.ArkUI';
 import { BusinessError } from '@kit.BasicServicesKit';
 import { Logger } from './Logger';
+import { ToastUtils } from './ToastUtils'
 
 const TAG: string = '[WindowUtil]';
 
@@ -30,7 +31,7 @@ export class WindowUtil {
 
   public static toast(message: string) {
     try {
-      WindowUtil._uiContext.getPromptAction().showToast({ message });
+      ToastUtils.show(message, WindowUtil._uiContext)
     } catch (err) {
       Logger.error(TAG, 'open toast failed. error:' + JSON.stringify(err));
     }

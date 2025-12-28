@@ -2,6 +2,7 @@ import { AppStorageV2 } from '@kit.ArkUI';
 import { CommonConstants } from '../constants/CommonConstants';
 import { FontModel } from '../models/FontModel';
 import { CommonConfirmDialog } from './CommonConfirmDialog';
+import { resolveResourceToString, ToastUtils } from 'lib_foundation';
 
 @ComponentV2
 export struct LogoutBtn {
@@ -49,10 +50,10 @@ export struct LogoutBtn {
         this.signOutApi()
           .then(() => {
             this.visible = false;
-            this.getUIContext().getPromptAction().showToast({ message: $r('app.string.logout_toast_success') });
+            ToastUtils.show(resolveResourceToString($r('app.string.logout_toast_success')), this.getUIContext());
           })
           .catch(() => {
-            this.getUIContext().getPromptAction().showToast({ message: $r('app.string.logout_toast_failed') });
+            ToastUtils.show(resolveResourceToString($r('app.string.logout_toast_failed')), this.getUIContext());
           })
           .finally(() => {
             this.isLoading = false;

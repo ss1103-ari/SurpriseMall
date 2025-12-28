@@ -3,6 +3,7 @@ import { MessageGroup } from '../commons/Types'
 import { formatTimestamp } from '../commons/Utils';
 import { NoticeApis } from '../https/Apis';
 import { MOCK_MESSAGE_GROUP } from '../https/MockData';
+import { resolveResourceToString, ToastUtils } from 'lib_foundation';
 
 @Builder
 export function buildNoticeCenterPage() {
@@ -100,9 +101,7 @@ export struct NoticeCenterPage {
       NoticeApis.changeAllNoticeReadStatus().then(async (res) => {
         if (res === 0) {
           await this.getMessageGroup()
-          this.getUIContext().getPromptAction().showToast({
-            message: $r('app.string.action_success'),
-          })
+          ToastUtils.show(resolveResourceToString($r('app.string.action_success')), this.getUIContext())
         }
       })
     })

@@ -1,8 +1,9 @@
 import { common, Want, bundleManager } from '@kit.AbilityKit';
-import { LayeredDrawableDescriptor, promptAction } from '@kit.ArkUI';
+import { LayeredDrawableDescriptor } from '@kit.ArkUI';
 import { AppGalleryUtils } from '../common/AppGalleryUtils';
 import { TelephoneUtils } from '../common/TelephoneUtils';
 import { BaseViewModel } from '../models/BaseViewModel';
+import { ToastUtils } from 'lib_foundation';
 
 @ObservedV2
 export class SettingAboutVM extends BaseViewModel {
@@ -51,7 +52,7 @@ export class SettingAboutVM extends BaseViewModel {
         if (this.hasNewVersion) {
           AppGalleryUtils.showUpdateDialog(context);
         } else {
-          promptAction.showToast({ message: this.updateLabel });
+          ToastUtils.show(this.updateLabel);
         }
       })
       .finally(() => {

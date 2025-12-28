@@ -5,6 +5,7 @@ import { Config } from '../common/Config';
 import { pickImage } from '../utils/PickImageUtils';
 import { FeedbackFormVM } from '../viewmodels/FeedbackFormVM';
 import { Api } from '../http/Api';
+import { resolveResourceToString, ToastUtils } from '../utils/ToastUtils';
 
 @ComponentV2
 struct FeedbackSubmitPage {
@@ -267,10 +268,10 @@ struct FeedbackSubmitPage {
                   this.isSubmitting = true;
                   const isSuccess: boolean = await Api.submitFeedback(this.form.toSubmitDTO());
                   if (isSuccess) {
-                    this.uiContext.getPromptAction().showToast({ message: $r('app.string.feedback_toast_submit_success') });
+                    ToastUtils.show(resolveResourceToString($r('app.string.feedback_toast_submit_success')), this.uiContext);
                     this.navPathStack.replacePathByName(PageName.FeedbackHistory, null);
                   } else {
-                    this.uiContext.getPromptAction().showToast({ message: $r('app.string.feedback_toast_submit_failed') });
+                    ToastUtils.show(resolveResourceToString($r('app.string.feedback_toast_submit_failed')), this.uiContext);
                   }
                   this.isSubmitting = false;
                 })

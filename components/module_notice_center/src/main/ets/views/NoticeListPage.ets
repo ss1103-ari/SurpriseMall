@@ -2,7 +2,7 @@ import { CommonConfirmDialog } from 'module_ui_base';
 import { MessageGroup, MessageItem } from '../commons/Types'
 import { formatTimestamp } from '../commons/Utils';
 import { NoticeApis } from '../https/Apis'
-import { resolveResourceToString } from 'lib_foundation'
+import { resolveResourceToString, ToastUtils } from 'lib_foundation'
 
 import('../https/MockApis');
 
@@ -150,7 +150,7 @@ export struct NoticeListPage {
         NoticeApis.deleteNotice(id)
           .then(async (res) => {
             if (res === 0) {
-              this.getUIContext().getPromptAction().showToast({ message: $r('app.string.notice_delete_success') })
+              ToastUtils.show(resolveResourceToString($r('app.string.notice_delete_success')), this.getUIContext())
               this.isLoading = true
               this.list = await NoticeApis.getNoticeList(this.group!.type)
               this.isLoading = false

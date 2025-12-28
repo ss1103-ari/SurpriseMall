@@ -1,7 +1,7 @@
 import { HistorySearchItem, HotSearchItem } from '../commons/Types';
 import { ProductSearchApis } from '../https/Apis';
 import type { ResourceStr } from 'lib_foundation';
-import { resolveResourceToString } from 'lib_foundation';
+import { resolveResourceToString, ToastUtils } from 'lib_foundation';
 
 @ObservedV2
 export class SearchVM {
@@ -61,9 +61,7 @@ export class SearchVM {
     const keywordStr = typeof keyword === 'string' ? keyword : resolveResourceToString(keyword);
     
     if (!keywordStr) {
-      this.uiContext.getPromptAction().showToast({
-        message: $r('app.string.search_toast_input_empty'),
-      });
+      ToastUtils.show(resolveResourceToString($r('app.string.search_toast_input_empty')));
       return;
     }
     this.searchWords = keywordStr;

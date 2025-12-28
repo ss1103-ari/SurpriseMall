@@ -1,4 +1,4 @@
-import { RouterMap, routerStack, Style, LazyDataSource, resolveResourceToString, type ResourceStr } from 'lib_foundation';
+import { RouterMap, routerStack, Style, LazyDataSource, resolveResourceToString, type ResourceStr, ToastUtils } from 'lib_foundation';
 import { FilterSelectionItem, ProductSummaryItem, ProductApis } from 'lib_network';
 import { ProductCardItem } from 'lib_network/src/main/ets/types/responses/ProductResponse';
 import { SortTypeMap } from '../commons/Enums';
@@ -262,12 +262,12 @@ export struct SubCategoryPage {
         message = successMsg + ': ' + String(successCount)
       }
       const toast: ToastOptions = { message: message }
-      promptAction.showToast(toast)
+  ToastUtils.show(toast.message)
     } else {
       const toast: ToastOptions = {
         message: resolveResourceToString($r('app.string.toast_add_cart_failed')),
       }
-      promptAction.showToast(toast)
+  ToastUtils.show(toast.message)
     }
     
     // 清空对比列表并关闭弹窗

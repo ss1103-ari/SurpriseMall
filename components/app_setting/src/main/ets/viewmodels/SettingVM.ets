@@ -1,5 +1,6 @@
-import { promptAction, UIContext } from '@kit.ArkUI'
+import { UIContext } from '@kit.ArkUI'
 import { resolveResourceToString, type ResourceStr } from 'lib_foundation'
+import { ToastUtils } from 'lib_foundation'
 import { common, ConfigurationConstant, EnvironmentCallback } from '@kit.AbilityKit'
 import { notificationManager } from '@kit.NotificationKit'
 
@@ -114,7 +115,7 @@ export class SettingViewModel extends BaseViewModel {
                 const toast: ToastOptions = {
                   message: resolveResourceToString($r('app.string.toast_cache_cleared')),
                 }
-                promptAction.showToast(toast)
+                ToastUtils.show(toast.message)
 
                 if (item.onChange) item.onChange(cache)
               })
@@ -176,7 +177,7 @@ export class SettingViewModel extends BaseViewModel {
           const toast: ToastOptions = {
             message: resolveResourceToString($r('app.string.toast_already_latest_version')),
           }
-          vm.uiContext?.getPromptAction()?.showToast(toast)
+          ToastUtils.show(toast.message, vm.uiContext)
         }
 
         if (item.onChange) item.onChange(resp)

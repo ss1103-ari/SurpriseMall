@@ -4,6 +4,7 @@ import { image } from '@kit.ImageKit';
 import { photoAccessHelper } from '@kit.MediaLibraryKit';
 import { Logger } from '../utils/Logger';
 import { PosterType } from '../commons/Enums';
+import { resolveResourceToString, ToastUtils } from '../utils/ToastUtils';
 
 export interface PosterDialogOptions {
   posterType: PosterType;
@@ -67,7 +68,7 @@ struct PosterDialog {
                   photoAccessHelper.MediaAssetChangeRequest.createAssetRequest(context, photoType, extension);
                 assetChangeRequest.addResource(photoAccessHelper.ResourceType.IMAGE_RESOURCE, buffer);
                 await helper.applyChanges(assetChangeRequest);
-                uiContext.getPromptAction().showToast({ message: $r('app.string.product_share_poster_save_success') });
+                ToastUtils.show(resolveResourceToString($r('app.string.product_share_poster_save_success')), uiContext);
                 Logger.info(TAG, 'save poster successfully');
               } catch (err) {
                 Logger.error(TAG, `save poster failed. error: ${err.code}, ${err.message}`);

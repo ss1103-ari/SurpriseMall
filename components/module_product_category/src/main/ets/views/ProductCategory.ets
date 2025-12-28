@@ -407,14 +407,11 @@ export struct ProductCategory {
         .margin({ top: 8 });
 
       Row() {
-        Blank();
-
-        Text() {
-          Span($r('app.string.symbol_check'))
-          Span(' ' + (item.rating ?? 0).toString())
-        }
-        .fontSize(12)
-        .fontColor($r('app.color.color_text_secondary'));
+        Text($r('app.string.user_rating_with_value', Number(item.rating ?? 0).toFixed(1)))
+          .width('100%')
+          .textAlign(TextAlign.Start)
+          .fontSize(12)
+          .fontColor($r('app.color.color_text_secondary'));
       }
       .width('100%')
       .margin({ top: 4 });
@@ -446,10 +443,7 @@ export struct ProductCategory {
           .fontWeight(FontWeight.Medium);
 
         Row({ space: 4 }) {
-          Text() {
-            Span($r('app.string.symbol_check'))
-            Span(' ' + (item.rating ?? 0).toString())
-          }
+          Text($r('app.string.user_rating_with_value', Number(item.rating ?? 0).toFixed(1)))
           .fontSize(12)
           .fontColor($r('app.color.color_text_secondary'));
 

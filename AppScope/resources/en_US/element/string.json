@@ -49,6 +49,10 @@
             "value": "; "
         },
         {
+            "name": "user_rating_with_value",
+            "value": "User rating: %s"
+        },
+        {
             "name": "preview_image_title",
             "value": "Image preview"
         },

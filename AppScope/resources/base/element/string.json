@@ -49,6 +49,10 @@
       "value": "; "
     },
     {
+      "name": "user_rating_with_value",
+      "value": "用户评分：%s"
+    },
+    {
       "name": "preview_image_title",
       "value": "Image preview"
     },

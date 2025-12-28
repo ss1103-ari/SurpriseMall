@@ -4,7 +4,7 @@ import type { ResourceStr } from 'lib_foundation';
 export class Product {
   public productId: string = '';
   public skuCode: string = '';
-  @Trace public skuDesc: string = '';
+  @Trace public skuDesc: ResourceStr = '';
   @Trace public stock: number = 0;
   @Trace public count: number = 0;
   @Trace public banner: ResourceStr = '';
@@ -23,7 +23,7 @@ export class MockCart {
 export interface CartCardDto {
   productId: string;
   skuCode: string;
-  skuDesc: string;
+  skuDesc: ResourceStr;
   stock: number;
   count: number;
   banner: ResourceStr;
@@ -52,7 +52,7 @@ export interface AddProductInfo {
 export interface ProductSkuItem {
   productId: string;
   skuCode: string;
-  skuDesc: string;
+  skuDesc: ResourceStr;
   stock: number;
   banner: ResourceStr;
   title: ResourceStr;

@@ -2559,6 +2559,26 @@
     {
       "name": "toast_already_latest_version",
       "value": "已是最新版本"
+    },
+    {
+      "name": "rating_desc_1",
+      "value": "??"
+    },
+    {
+      "name": "rating_desc_2",
+      "value": "??"
+    },
+    {
+      "name": "rating_desc_3",
+      "value": "??"
+    },
+    {
+      "name": "rating_desc_4",
+      "value": "??"
+    },
+    {
+      "name": "rating_desc_5",
+      "value": "???"
     }
   ]
 }

@@ -1,4 +1,4 @@
-import { iResourceMgr, Style } from 'lib_foundation';
+import { iResourceMgr, Style, resolveResourceToString, type ResourceStr } from 'lib_foundation';
 import { OrderSkuItem } from 'lib_network';
 
 @ComponentV2
@@ -9,7 +9,7 @@ export struct OrderItemCard {
   build() {
     if (this.sku) {
       Row() {
-        Image(iResourceMgr.resolveUri(this.sku.banner as string))
+        Image(this.getBanner(this.sku))
           .width(100)
           .height(100)
           .objectFit(ImageFit.Cover)
@@ -18,7 +18,7 @@ export struct OrderItemCard {
           .backgroundColor($r('app.color.color_bg_grey_light'))
           .shadow({ radius: 8, color: $r('app.color.color_overlay_04'), offsetX: 0, offsetY: 2 });
         Column() {
-          Text(this.sku.title)
+          Text(this.resolveText(this.sku.title))
             .maxLines(2)
             .textOverflow({ overflow: TextOverflow.Ellipsis })
             .fontSize(15)
@@ -27,7 +27,7 @@ export struct OrderItemCard {
             .lineHeight(22);
           
           Row() {
-            Text(this.sku.skuDesc)
+            Text(this.resolveText(this.sku.skuDesc))
               .fontSize(12)
               .fontColor($r('app.color.color_text_secondary'))
               .backgroundColor($r('app.color.color_bg_grey_light'))
@@ -48,7 +48,7 @@ export struct OrderItemCard {
           Blank();
           
           Row() {
-            Text(this.sku.serviceDesc)
+            Text(this.resolveText(this.sku.serviceDesc))
               .fontSize(11)
               .fontColor($r('app.color.color_success'))
               .backgroundColor($r('app.color.color_success_bg'))
@@ -93,6 +93,49 @@ export struct OrderItemCard {
       .margin({ bottom: 12 });
     }
 
+  }
+
+  private getBanner(sku: OrderSkuItem): ResourceStr {
+    return typeof sku.banner === 'string' ? iResourceMgr.resolveUri(sku.banner) : sku.banner;
+  }
+
+  private resolveText(value: ResourceStr): string {
+    if (typeof value !== 'string') {
+      return resolveResourceToString(value);
+    }
+    const legacyTitleMap: Record<string, ResourceStr> = {
+      '时尚轻商务系列针织打底纯羊毛内搭': $r('app.string.mock_product_title_1'),
+      '休闲简约经典商务衬衫T恤日系风高级感': $r('app.string.mock_product_title_2'),
+    };
+    if (legacyTitleMap[value]) {
+      return resolveResourceToString(legacyTitleMap[value]);
+    }
+    const legacyServiceMap: Record<string, ResourceStr> = {
+      '运费险｜7天无理由': $r('app.string.mock_service_desc_free_return_7days'),
+      '运费险|7天无理由': $r('app.string.mock_service_desc_free_return_7days'),
+    };
+    if (legacyServiceMap[value]) {
+      return resolveResourceToString(legacyServiceMap[value]);
+    }
+    if (value.includes(';') || value.includes('；')) {
+      const parts = value.split(value.includes('；') ? '；' : ';');
+      if (parts.length >= 2) {
+        const color = parts[0];
+        const size = parts.slice(1).join(value.includes('；') ? '；' : ';');
+        const colorMap: Record<string, ResourceStr> = {
+          '粉色': $r('app.string.mock_product_color_pink'),
+          '白色': $r('app.string.mock_product_color_white'),
+          '黑色': $r('app.string.mock_product_color_black'),
+          '浅蓝色长袖': $r('app.string.mock_product_color_light_blue_long_sleeve'),
+        };
+        const colorRes = colorMap[color];
+        if (colorRes) {
+          const sep = resolveResourceToString($r('app.string.symbol_semicolon'));
+          return resolveResourceToString(colorRes) + sep + size;
+        }
+      }
+    }
+    return value;
   }
 }
 

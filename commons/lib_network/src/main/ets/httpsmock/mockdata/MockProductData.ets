@@ -78,12 +78,16 @@ const PRODUCT_SIZE_M: string = 'm';
 const PRODUCT_SIZE_L: string = 'l';
 const PRODUCT_SIZE_XL: string = 'xl';
 
+function buildSkuDesc(color: ResourceStr, size: string): string {
+  return resolveResourceToString(color) + SYMBOL_SEMICOLON + size;
+}
+
 export class MockProductData {
   public static readonly PRODUCT_SKU_TABLE: ProductSkuItem[] = [
     {
       skuCode: SKU_CODE_100001,
       productId: PRODUCT_ID_10001,
-      skuDesc: `${MOCK_PRODUCT_COLOR_PINK}${SYMBOL_SEMICOLON}160/80A`,
+      skuDesc: buildSkuDesc(MOCK_PRODUCT_COLOR_PINK, '160/80A'),
       stock: 10,
       banner: BANNER_URI_SPEC_MOCK_PINK,
       title: MOCK_PRODUCT_TITLE_1,
@@ -94,7 +98,7 @@ export class MockProductData {
     {
       skuCode: SKU_CODE_100002,
       productId: PRODUCT_ID_10001,
-      skuDesc: `${MOCK_PRODUCT_COLOR_PINK}${SYMBOL_SEMICOLON}165/84A`,
+      skuDesc: buildSkuDesc(MOCK_PRODUCT_COLOR_PINK, '165/84A'),
       stock: 10,
       banner: BANNER_URI_SPEC_MOCK_PINK,
       title: MOCK_PRODUCT_TITLE_1,
@@ -104,7 +108,7 @@ export class MockProductData {
     {
       skuCode: SKU_CODE_100003,
       productId: PRODUCT_ID_10001,
-      skuDesc: `${MOCK_PRODUCT_COLOR_PINK}${SYMBOL_SEMICOLON}170/88A`,
+      skuDesc: buildSkuDesc(MOCK_PRODUCT_COLOR_PINK, '170/88A'),
       stock: 10,
       banner: BANNER_URI_SPEC_MOCK_PINK,
       title: MOCK_PRODUCT_TITLE_1,
@@ -114,7 +118,7 @@ export class MockProductData {
     {
       skuCode: SKU_CODE_100004,
       productId: PRODUCT_ID_10001,
-      skuDesc: `${MOCK_PRODUCT_COLOR_WHITE}${SYMBOL_SEMICOLON}160/80A`,
+      skuDesc: buildSkuDesc(MOCK_PRODUCT_COLOR_WHITE, '160/80A'),
       stock: 10,
       banner: BANNER_URI_SPEC_MOCK_WHITE,
       title: MOCK_PRODUCT_TITLE_1,
@@ -124,7 +128,7 @@ export class MockProductData {
     {
       skuCode: SKU_CODE_200001,
       productId: PRODUCT_ID_20001,
-      skuDesc: `${MOCK_PRODUCT_COLOR_BLACK}${SYMBOL_SEMICOLON}S`,
+      skuDesc: buildSkuDesc(MOCK_PRODUCT_COLOR_BLACK, 'S'),
       stock: 10,
       banner: BANNER_URI_SPEC_MOCK2_BLACK,
       title: MOCK_PRODUCT_TITLE_2,
@@ -134,7 +138,7 @@ export class MockProductData {
     {
       skuCode: SKU_CODE_200002,
       productId: PRODUCT_ID_20001,
-      skuDesc: `${MOCK_PRODUCT_COLOR_BLACK}${SYMBOL_SEMICOLON}M`,
+      skuDesc: buildSkuDesc(MOCK_PRODUCT_COLOR_BLACK, 'M'),
       stock: 10,
       banner: BANNER_URI_SPEC_MOCK2_BLACK,
       title: MOCK_PRODUCT_TITLE_2,
@@ -144,7 +148,7 @@ export class MockProductData {
     {
       skuCode: SKU_CODE_200003,
       productId: PRODUCT_ID_20001,
-      skuDesc: `${MOCK_PRODUCT_COLOR_BLACK}${SYMBOL_SEMICOLON}L`,
+      skuDesc: buildSkuDesc(MOCK_PRODUCT_COLOR_BLACK, 'L'),
       stock: 10,
       banner: BANNER_URI_SPEC_MOCK2_BLACK,
       title: MOCK_PRODUCT_TITLE_2,
@@ -154,7 +158,7 @@ export class MockProductData {
     {
       skuCode: SKU_CODE_200004,
       productId: PRODUCT_ID_20001,
-      skuDesc: `${MOCK_PRODUCT_COLOR_WHITE}${SYMBOL_SEMICOLON}S`,
+      skuDesc: buildSkuDesc(MOCK_PRODUCT_COLOR_WHITE, 'S'),
       stock: 10,
       banner: BANNER_URI_SPEC_MOCK2_WHITE,
       title: MOCK_PRODUCT_TITLE_2,
@@ -164,7 +168,7 @@ export class MockProductData {
     {
       skuCode: SKU_CODE_200008,
       productId: PRODUCT_ID_20001,
-      skuDesc: `${MOCK_PRODUCT_COLOR_LIGHT_BLUE_LONG_SLEEVE}${SYMBOL_SEMICOLON}S`,
+      skuDesc: buildSkuDesc(MOCK_PRODUCT_COLOR_LIGHT_BLUE_LONG_SLEEVE, 'S'),
       stock: 10,
       banner: BANNER_URI_SPEC_MOCK2_BLUE,
       title: MOCK_PRODUCT_TITLE_2,

@@ -3,7 +3,7 @@ import { getReduceDays, getReduceDesc, getScenarioStatus } from '../utils/Servic
 import { CommonConstants } from '../constants/Contants';
 import { CouponItem } from '../network/types/responseTypes/GetCouponsResp';
 import type { ResourceStr } from 'lib_foundation';
-import { resolveResourceToString } from 'lib_foundation';
+import { LanguageManager, resolveResourceToString } from 'lib_foundation';
 
 @ComponentV2
 export struct CouponCardComp {
@@ -138,8 +138,8 @@ export struct CouponCardComp {
             .width('100%')
 
             Row({ space: 4 }) {
-              Text(`${this.coupon.startTime} 00:00 - ${this.coupon.endTime} 23:59`)
-                .fontColor($r('app.color.color_text_tertiary'))
+              Text(this.formatCouponDateRange())
+                .fontColor($r('app.color.color_text_secondary'))
                 .fontSize(11)
                 .textOverflow({ overflow: TextOverflow.Ellipsis })
             }
@@ -189,7 +189,7 @@ export struct CouponCardComp {
 
         if (this.showInstruction) {
           Column({ space: 6 }) {
-            Text(`${resolveResourceToString($r('app.string.coupon_instruction_time_label'))}: ${this.coupon.startTime} 00:00 - ${this.coupon.endTime} 23:59`).descTextStyle()
+            Text(`${resolveResourceToString($r('app.string.coupon_instruction_time_label'))}: ${this.formatCouponDateRange()}`).descTextStyle()
             Text(`${resolveResourceToString($r('app.string.coupon_instruction_method_label'))}: ${resolveResourceToString(getReduceDesc(this.coupon))}`).descTextStyle()
             Text(this.scenarioHint()).descTextStyle()
           }
@@ -199,7 +199,7 @@ export struct CouponCardComp {
       .clip(true)
       .width(CommonConstants.FULL_WIDTH)
       .borderRadius(18)
-      .backgroundColor($r('app.color.sys_background_white'))
+      .backgroundColor($r('app.color.color_bg_card'))
       .padding({ left: 14, right: 14, top: 16, bottom: 12 })
   .shadow({ radius: 14, color: $r('app.color.color_shadow_medium'), offsetX: 0, offsetY: 6 })
       .opacity(this.cardOpacity)
@@ -259,7 +259,7 @@ export struct CouponCardComp {
     if (this.isOrder) {
       Radio({ value: '', group: 'radioGroup' })
         .checked(this.selectId === this.coupon.couponID)
-        .radioStyle({ checkedBackgroundColor: $r('app.color.sys_brand_fuchsia') })
+        .radioStyle({ checkedBackgroundColor: $r('app.color.color_brand_primary') })
         .height(22)
         .width(22)
         .opacity(this._status === ScenarioStatus.NOW_USE ? 1 : 0.5)
@@ -272,7 +272,7 @@ export struct CouponCardComp {
       Text($r('app.string.use_now'))
         .fontSize(14)
         .lineHeight(18)
-        .fontColor($r('app.color.sys_background_white'))
+        .fontColor($r('app.color.color_on_brand_primary'))
         .borderRadius(10)
         .backgroundColor(this.statusColor)
         .opacity(this.isAvailable ? 1 : 0.55)
@@ -319,24 +319,39 @@ export struct CouponCardComp {
         return $r('app.string.coupon_hint_expired');
     }
   }
+
+  private formatCouponDateRange(): string {
+    const locale = LanguageManager.getInstance().getLocaleTag();
+    const start = new Date(this.coupon.startTime + 'T00:00:00');
+    const end = new Date(this.coupon.endTime + 'T23:59:59');
+    if (isNaN(start.getTime()) || isNaN(end.getTime())) {
+      return `${this.coupon.startTime} - ${this.coupon.endTime}`;
+    }
+    const formatter = new Intl.DateTimeFormat(locale ?? undefined, {
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+    });
+    return formatter.format(start) + ' - ' + formatter.format(end);
+  }
 }
 
 @Extend(Text)
 function leftMainNumberStyle() {
   .fontWeight(FontWeight.Bold)
-  .fontColor($r('app.color.sys_brand_fuchsia'))
+  .fontColor($r('app.color.color_brand_secondary'))
   .fontSize(28);
 }
 
 @Extend(Text)
 function leftMainUnitStyle() {
-  .fontColor($r('app.color.sys_brand_fuchsia'))
+  .fontColor($r('app.color.color_brand_secondary'))
   .fontSize(12);
 }
 
 @Extend(Text)
 function leftSubStyle() {
-  .fontColor($r('app.color.sys_brand_fuchsia'))
+  .fontColor($r('app.color.color_brand_secondary'))
   .fontSize(11)
   .lineHeight(14);
 }
@@ -345,14 +360,14 @@ function leftSubStyle() {
 function rightSubStyle() {
   .fontSize(12)
   .lineHeight(16)
-  .fontColor($r('app.color.sys_brand_fuchsia'));
+  .fontColor($r('app.color.color_brand_secondary'));
 }
 
 
 @Extend(Text)
 function rightReminderStyle() {
   .fontSize(11)
-  .fontColor($r('app.color.sys_brand_fuchsia'));
+  .fontColor($r('app.color.color_brand_secondary'));
 }
 
 @Extend(Text)

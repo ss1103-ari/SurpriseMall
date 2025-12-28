@@ -1,6 +1,7 @@
 import { Constants } from '../commons/Constants'
 import { ReviewMediaType } from '../commons/Enums'
 import { ProductReviewItem, ReviewMediaItem } from '../commons/Types'
+import { LanguageManager } from 'lib_foundation'
 
 @ComponentV2
 export struct ProductReviewCard {
@@ -175,14 +176,13 @@ export struct ProductReviewCard {
   }
 
   formatFullDate(date: Date): string {
-    const pad = (n: number) => n < 10 ? '0' + n : n.toString();
-
-    const year = date.getFullYear();
-    const month = pad(date.getMonth() + 1);
-    const day = pad(date.getDate());
-    const hours = pad(date.getHours());
-    const minutes = pad(date.getMinutes());
-
-    return `${year}年${month}月${day}日 ${hours}:${minutes}`;
+    const locale = LanguageManager.getInstance().getLocaleTag();
+    return new Intl.DateTimeFormat(locale ?? undefined, {
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+      hour: '2-digit',
+      minute: '2-digit',
+    }).format(date);
   }
 }

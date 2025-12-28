@@ -170,7 +170,7 @@ export struct SubCategoryPage {
   convertToCompareItem(item: ProductCardItem): CompareProductItem {
     const compareItem: CompareProductItem = {
       id: item.productId,
-      title: resolveResourceToString(item.title),
+      title: item.title,
       banner: item.banner,
       price: item.price,
       dashPrice: item.dashPrice

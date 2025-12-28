@@ -1,7 +1,7 @@
 import { Product } from '../commons/Model';
 import { NumberStepper } from './basic/NumberStepper';
 import { promptAction } from '@kit.ArkUI';
-import { resolveResourceToString } from 'lib_foundation';
+import { resolveResourceToString, type ResourceStr } from 'lib_foundation';
 import { ToastUtils } from 'lib_foundation';
 
 @ComponentV2
@@ -69,20 +69,20 @@ export struct CartCard {
   @Builder
   cardInfoBuilder() {
     Column() {
-      Text(this.data.title)
+      Text(this.resolveText(this.data.title))
         .width('100%')
         .maxLines(1)
         .textOverflow({ overflow: TextOverflow.Ellipsis })
         .fontSize(14)
         .fontColor($r('app.color.color_text_primary'))
 
-      Text(this.data.serviceDesc)
+      Text(this.resolveText(this.data.serviceDesc))
         .fontColor($r('app.color.color_text_tertiary'))
         .fontSize(12)
         .margin({ top: 2 })
 
       Row({ space: 4 }) {
-        Text(this.data.skuDesc)
+        Text(this.resolveText(this.data.skuDesc))
           .fontColor($r('app.color.color_text_tertiary'))
           .fontSize(10)
         Image($r('app.media.ic_left_arrow'))
@@ -162,5 +162,45 @@ export struct CartCard {
     .layoutWeight(1)
     .justifyContent(FlexAlign.SpaceBetween)
     .alignItems(HorizontalAlign.Start)
+  }
+
+  private resolveText(value: ResourceStr | string): string {
+    if (typeof value !== 'string') {
+      return resolveResourceToString(value);
+    }
+    // Migrate legacy Chinese strings to localized resources when possible.
+    const legacyTitleMap: Record<string, ResourceStr> = {
+      '时尚轻商务系列针织打底纯羊毛内搭': $r('app.string.mock_product_title_1'),
+      '休闲简约经典商务衬衫T恤日系风高级感': $r('app.string.mock_product_title_2'),
+    };
+    if (legacyTitleMap[value]) {
+      return resolveResourceToString(legacyTitleMap[value]);
+    }
+    const legacyServiceMap: Record<string, ResourceStr> = {
+      '运费险｜7天无理由': $r('app.string.mock_service_desc_free_return_7days'),
+      '运费险|7天无理由': $r('app.string.mock_service_desc_free_return_7days'),
+    };
+    if (legacyServiceMap[value]) {
+      return resolveResourceToString(legacyServiceMap[value]);
+    }
+    if (value.includes(';') || value.includes('；')) {
+      const parts = value.split(value.includes('；') ? '；' : ';');
+      if (parts.length >= 2) {
+        const color = parts[0];
+        const size = parts.slice(1).join(value.includes('；') ? '；' : ';');
+        const colorMap: Record<string, ResourceStr> = {
+          '粉色': $r('app.string.mock_product_color_pink'),
+          '白色': $r('app.string.mock_product_color_white'),
+          '黑色': $r('app.string.mock_product_color_black'),
+          '浅蓝色长袖': $r('app.string.mock_product_color_light_blue_long_sleeve'),
+        };
+        const colorRes = colorMap[color];
+        if (colorRes) {
+          const sep = resolveResourceToString($r('app.string.symbol_semicolon'));
+          return resolveResourceToString(colorRes) + sep + size;
+        }
+      }
+    }
+    return value;
   }
 }

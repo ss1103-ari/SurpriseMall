@@ -3,7 +3,7 @@ import { MessageGroup } from '../commons/Types'
 import { formatTimestamp } from '../commons/Utils';
 import { NoticeApis } from '../https/Apis';
 import { MOCK_MESSAGE_GROUP } from '../https/MockData';
-import { resolveResourceToString, ToastUtils } from 'lib_foundation';
+import { resolveResourceToString, ToastUtils, type ResourceStr } from 'lib_foundation';
 
 @Builder
 export function buildNoticeCenterPage() {
@@ -171,7 +171,7 @@ export struct NoticeCenterPage {
 
               Column({ space: 6 }) {
                 Row({ space: 6 }) {
-                  Text(group.title)
+                  Text(this.getGroupTitle(group))
                     .layoutWeight(1)
                     .maxLines(1)
                     .textOverflow({ overflow: TextOverflow.Ellipsis })
@@ -217,5 +217,20 @@ export struct NoticeCenterPage {
       this.groups = res;
     }
     this.loading = false;
+  }
+
+  private getGroupTitle(group: MessageGroup): ResourceStr {
+    switch (group.type) {
+      case 1:
+        return $r('app.string.mock_notice_group_system')
+      case 2:
+        return $r('app.string.mock_notice_group_logistics')
+      case 3:
+        return $r('app.string.mock_notice_group_activity')
+      case 4:
+        return $r('app.string.mock_notice_group_customer_service')
+      default:
+        return group.title
+    }
   }
 }

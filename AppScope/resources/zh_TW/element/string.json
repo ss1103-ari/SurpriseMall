@@ -1098,19 +1098,19 @@
     },
     {
       "name": "mock_notice_group_system",
-      "value": "系統訊息"
+      "value": "????"
     },
     {
       "name": "mock_notice_group_logistics",
-      "value": "物流訊息"
+      "value": "????"
     },
     {
       "name": "mock_notice_group_activity",
-      "value": "活動推送"
+      "value": "????"
     },
     {
       "name": "mock_notice_group_customer_service",
-      "value": "客服訊息"
+      "value": "????"
     },
     {
       "name": "mock_notice_latest_double11",
@@ -2559,6 +2559,50 @@
     {
       "name": "toast_already_latest_version",
       "value": "已是最新版本"
+    },
+    {
+      "name": "rating_desc_1",
+      "value": "??"
+    },
+    {
+      "name": "rating_desc_2",
+      "value": "??"
+    },
+    {
+      "name": "rating_desc_3",
+      "value": "??"
+    },
+    {
+      "name": "rating_desc_4",
+      "value": "??"
+    },
+    {
+      "name": "rating_desc_5",
+      "value": "???"
+    },
+    {
+      "name": "time_just_now",
+      "value": "??"
+    },
+    {
+      "name": "time_yesterday",
+      "value": "??"
+    },
+    {
+      "name": "coupon_instruction_time_label",
+      "value": "優惠期間"
+    },
+    {
+      "name": "coupon_instruction_method_label",
+      "value": "優惠方式"
+    },
+    {
+      "name": "coupon_select_tab_available",
+      "value": "可使用"
+    },
+    {
+      "name": "coupon_select_tab_unavailable",
+      "value": "不可使用"
     }
   ]
 }

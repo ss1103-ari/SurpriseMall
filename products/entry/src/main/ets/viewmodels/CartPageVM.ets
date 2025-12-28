@@ -111,7 +111,7 @@ export class CartPageVM {
           vm.productId = card.productId;
           vm.skuCode = card.skuCode;
           vm.controller = new ListScroller();
-          vm.skuDesc = card.skuDesc;
+          vm.skuDesc = resolveResourceToString(card.skuDesc);
           vm.stock = card.stock;
           vm.count = card.count;
           vm.banner = iResourceMgr.resolveUri(card.banner);

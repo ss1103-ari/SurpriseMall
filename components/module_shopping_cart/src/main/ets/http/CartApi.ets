@@ -23,7 +23,7 @@ function handleBannerIcon(banner: ResourceStr): ResourceStr {
 
 export class CartApi {
   public static getCartData(): Promise<CartDto> {
-    let data = CartApi._getCartData();
+    let data = CartApi._normalizeCartData(CartApi._getCartData());
     return Promise.resolve(data);
   }
 
@@ -32,17 +32,17 @@ export class CartApi {
     let mockCart: MockCart = CartApi._getMockCart();
     let resList: Product[] = [];
     if (mockCart.data) {
-      const resData = JSON.parse(mockCart.data) as CartDto;
+      const resData = CartApi._normalizeCartData(JSON.parse(mockCart.data) as CartDto);
       resList = resData.cards.map((item: CartCardDto) => {
         let itemData: Product = new Product();
         itemData.productId = item.productId;
         itemData.skuCode = item.skuCode;
-        itemData.skuDesc = item.skuDesc;
+        itemData.skuDesc = CartApi._normalizeText(item.skuDesc);
         itemData.stock = 10;
         itemData.count = item.count;
         itemData.banner = handleBannerIcon(item.banner);
-        itemData.title = item.title;
-        itemData.serviceDesc = item.serviceDesc;
+        itemData.title = CartApi._normalizeText(item.title);
+        itemData.serviceDesc = CartApi._normalizeText(item.serviceDesc);
         itemData.price = item.price;
         itemData.dashPrice = item.dashPrice;
         itemData.isSelected = item.isSelected;
@@ -121,7 +121,7 @@ export class CartApi {
         const cartItem: CartCardDto = {
           productId: productId,
           skuCode: skuCode,
-          skuDesc: resolveResourceToString($r('app.string.product_selector_title')),
+          skuDesc: $r('app.string.product_selector_title'),
           stock: 10,
           count: count,
           banner: 'app://dev/media/spec/mock_pink.jpg',
@@ -153,7 +153,7 @@ export class CartApi {
       const cartItem: CartCardDto = {
         productId: productInfo.productId,
         skuCode: skuCode,
-          skuDesc: resolveResourceToString($r('app.string.product_selector_title')),
+        skuDesc: $r('app.string.product_selector_title'),
         stock: 10,
         count: productInfo.count || 1,
         banner: productInfo.banner,
@@ -187,6 +187,91 @@ export class CartApi {
   private static _setCartData(data: CartDto) {
     let mockCart: MockCart = CartApi._getMockCart();
     mockCart.data = JSON.stringify(data);
+  }
+
+  private static _normalizeText(value: ResourceStr): ResourceStr {
+    if (typeof value !== 'string') {
+      return value;
+    }
+    const legacyTitleMap: Record<string, ResourceStr> = {
+      '时尚轻商务系列针织打底纯羊毛内搭': $r('app.string.mock_product_title_1'),
+      '休闲简约经典商务衬衫T恤日系风高级感': $r('app.string.mock_product_title_2'),
+      '時尚輕商務系列針織打底純羊毛內搭': $r('app.string.mock_product_title_1'),
+      '休閒簡約經典商務襯衫T恤日系風高階感': $r('app.string.mock_product_title_2'),
+      'Fashion light business knit wool inner': $r('app.string.mock_product_title_1'),
+      'Casual minimalist classic business shirt': $r('app.string.mock_product_title_2'),
+      'ファッション軽ビジネスシリーズニット下着純ウールインナー': $r('app.string.mock_product_title_1'),
+      'カジュアルシンプル定番ビジネスシャツTシャツ日系風高級感': $r('app.string.mock_product_title_2'),
+    };
+    if (legacyTitleMap[value]) {
+      return legacyTitleMap[value];
+    }
+    const legacyServiceMap: Record<string, ResourceStr> = {
+      '运费险｜7天无理由': $r('app.string.mock_service_desc_free_return_7days'),
+      '运费险|7天无理由': $r('app.string.mock_service_desc_free_return_7days'),
+      '運費險｜7天無理由': $r('app.string.mock_service_desc_free_return_7days'),
+      'Shipping insurance | 7-day free return': $r('app.string.mock_service_desc_free_return_7days'),
+      '送料保険｜7日間無条件返品': $r('app.string.mock_service_desc_free_return_7days'),
+    };
+    if (legacyServiceMap[value]) {
+      return legacyServiceMap[value];
+    }
+    if (value.includes(';') || value.includes('；')) {
+      const parts = value.split(value.includes('；') ? '；' : ';');
+      if (parts.length >= 2) {
+        const color = parts[0];
+        const size = parts.slice(1).join(value.includes('；') ? '；' : ';');
+        const colorMap: Record<string, ResourceStr> = {
+          '粉色': $r('app.string.mock_product_color_pink'),
+          '白色': $r('app.string.mock_product_color_white'),
+          '黑色': $r('app.string.mock_product_color_black'),
+          '浅蓝色长袖': $r('app.string.mock_product_color_light_blue_long_sleeve'),
+          '淺藍色長袖': $r('app.string.mock_product_color_light_blue_long_sleeve'),
+          'Pink': $r('app.string.mock_product_color_pink'),
+          'White': $r('app.string.mock_product_color_white'),
+          'Black': $r('app.string.mock_product_color_black'),
+          'Light blue (long sleeve)': $r('app.string.mock_product_color_light_blue_long_sleeve'),
+          'ピンク': $r('app.string.mock_product_color_pink'),
+          'ホワイト': $r('app.string.mock_product_color_white'),
+          'ブラック': $r('app.string.mock_product_color_black'),
+          'ライトブルー長袖': $r('app.string.mock_product_color_light_blue_long_sleeve'),
+        };
+        const colorRes = colorMap[color];
+        if (colorRes) {
+          const sep = resolveResourceToString($r('app.string.symbol_semicolon'));
+          return resolveResourceToString(colorRes) + sep + size;
+        }
+      }
+    }
+    return value;
+  }
+
+  private static _normalizeCartData(data: CartDto): CartDto {
+    if (!data || !data.cards?.length) {
+      return data;
+    }
+    const cards: CartCardDto[] = data.cards.map((card: CartCardDto) => {
+      const normalized: CartCardDto = {
+        productId: card.productId,
+        skuCode: card.skuCode,
+        skuDesc: CartApi._normalizeText(card.skuDesc),
+        stock: card.stock,
+        count: card.count,
+        banner: card.banner,
+        title: CartApi._normalizeText(card.title),
+        serviceDesc: CartApi._normalizeText(card.serviceDesc),
+        price: card.price,
+        dashPrice: card.dashPrice,
+        isSelected: card.isSelected,
+      };
+      return normalized;
+    });
+    const normalizedData: CartDto = {
+      version: data.version,
+      total: data.total,
+      cards: cards,
+    };
+    return normalizedData;
   }
 
   private static _getMockCart(){

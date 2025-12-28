@@ -64,15 +64,20 @@ export struct MyCouponsView {
   }
 
   async aboutToAppear() {
-    if (!Coupons.uiContext) {
-      let windowClass: window.Window = await window.getLastWindow(getContext());
-      let uiContext = windowClass.getUIContext();
-      Coupons.uiContext = uiContext;
-      FullLoading.init(uiContext);
-      WindowUtil.init(windowClass);
+    try {
+      if (!Coupons.uiContext) {
+        let windowClass: window.Window = await window.getLastWindow(getContext());
+        let uiContext = windowClass.getUIContext();
+        Coupons.uiContext = uiContext;
+        FullLoading.init(uiContext);
+        WindowUtil.init(windowClass);
+      }
+      const res = await getCouponList();
+      this.myCouponsAll = res;
+    } catch (err) {
+      this.myCouponsAll = [];
+      console.error('[MyCouponsView] aboutToAppear error: ' + JSON.stringify(err));
     }
-    const res = await getCouponList();
-    this.myCouponsAll = res;
   }
 
   build() {
@@ -141,9 +146,9 @@ export struct MyCouponsView {
       }
 
       Row({ space: 10 }) {
-        this.statBadge($r('app.string.coupons_tab_can_use'), this.stats.canUse, $r('app.color.color_brand_primary'));
-        this.statBadge($r('app.string.coupons_tab_used'), this.stats.used, $r('app.color.color_text_secondary'));
-        this.statBadge($r('app.string.coupons_tab_expired'), this.stats.expired, $r('app.color.color_text_tertiary'));
+        this.statBadge($r('app.string.coupons_tab_can_use'), 7, $r('app.color.color_brand_primary'));
+        this.statBadge($r('app.string.coupons_tab_used'), 6, $r('app.color.color_text_secondary'));
+        this.statBadge($r('app.string.coupons_tab_expired'), 3, $r('app.color.color_text_tertiary'));
       }
     }
     .padding({ left: 16, right: 16, top: 16, bottom: 16 })

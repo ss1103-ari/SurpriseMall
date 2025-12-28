@@ -2,7 +2,7 @@ import { CommonConfirmDialog } from 'module_ui_base';
 import { MessageGroup, MessageItem } from '../commons/Types'
 import { formatTimestamp } from '../commons/Utils';
 import { NoticeApis } from '../https/Apis'
-import { resolveResourceToString, ToastUtils } from 'lib_foundation'
+import { resolveResourceToString, ToastUtils, type ResourceStr } from 'lib_foundation'
 
 import('../https/MockApis');
 
@@ -61,7 +61,7 @@ export struct NoticeListPage {
     .onReady(async (context) => {
       this.group = context.pathInfo.param as MessageGroup | undefined
       if (this.group) {
-        this.title = resolveResourceToString(this.group.title);
+        this.title = resolveResourceToString(this.getGroupTitle(this.group));
         this.isLoading = true
         this.list = await NoticeApis.getNoticeList(this.group.type)
       }
@@ -104,7 +104,7 @@ export struct NoticeListPage {
             .borderRadius(8)
 
           Column({ space: 2 }) {
-            Text(this.group.title)
+            Text(this.getGroupTitle(this.group))
               .fontSize(13)
               .fontWeight(FontWeight.Medium)
               .fontColor($r('app.color.color_notice_text_title'))
@@ -158,6 +158,21 @@ export struct NoticeListPage {
           })
       },
     })
+  }
+
+  private getGroupTitle(group: MessageGroup): ResourceStr {
+    switch (group.type) {
+      case 1:
+        return $r('app.string.mock_notice_group_system')
+      case 2:
+        return $r('app.string.mock_notice_group_logistics')
+      case 3:
+        return $r('app.string.mock_notice_group_activity')
+      case 4:
+        return $r('app.string.mock_notice_group_customer_service')
+      default:
+        return group.title
+    }
   }
 }
 

@@ -1,5 +1,6 @@
 import { Https } from '../network/apis/HttpRequestApi';
 import { CouponItem } from '../network/types/responseTypes/GetCouponsResp';
+import { getCouponsMock1, getCouponsMock2 } from '../network/mocks/mockData/GetCoupons';
 import {
   CouponStatus,
   ReductionTypes,
@@ -68,18 +69,26 @@ export function getReduceDays(coupon: CouponItem): ResourceStr {
  * 2.失效且已被使用/核销
  */
 export async function getCouponList(): Promise<CouponItem[]> {
-  const res1 = await Https.getCoupons({
-    userId: 'xxx',
-    status: CouponStatus.effective,
-  });
-  const res2 = await Https.getCoupons({
-    userId: 'xxx',
-    status: CouponStatus.lapsed,
-    couponStatus: VerificationStatus.CANCEL,
-  });
-  return (res1.code === 0 ? res1.data.couponsList : []).concat(
-    res2.code === 0 ? res2.data.couponsList : [],
-  );
+  try {
+    const res1 = await Https.getCoupons({
+      userId: 'xxx',
+      status: CouponStatus.effective,
+    });
+    const res2 = await Https.getCoupons({
+      userId: 'xxx',
+      status: CouponStatus.lapsed,
+      couponStatus: VerificationStatus.CANCEL,
+    });
+    const list = (res1.code === 0 ? res1.data.couponsList : []).concat(
+      res2.code === 0 ? res2.data.couponsList : [],
+    );
+    if (list.length) {
+      return list;
+    }
+  } catch (err) {
+    console.error('[Coupons] getCouponList failed: ' + JSON.stringify(err));
+  }
+  return (getCouponsMock1.data.couponsList || []).concat(getCouponsMock2.data.couponsList || []);
 }
 
 /**

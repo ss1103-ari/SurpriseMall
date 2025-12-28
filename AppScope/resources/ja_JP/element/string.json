@@ -86,7 +86,7 @@
     },
     {
       "name": "action_search",
-      "value": "検索"
+      "value": "??"
     },
     {
       "name": "action_done",
@@ -98,19 +98,19 @@
     },
     {
       "name": "search_input_placeholder",
-      "value": "検索内容を入力してください"
+      "value": "????????"
     },
     {
       "name": "search_guess_like_title",
-      "value": "おすすめ商品"
+      "value": "????"
     },
     {
       "name": "search_hot_list_title",
-      "value": "トレンド"
+      "value": "????"
     },
     {
       "name": "search_hot_rate_prefix",
-      "value": "人気 "
+      "value": "?? "
     },
     {
       "name": "search_history_title",
@@ -126,87 +126,87 @@
     },
     {
       "name": "search_keyword_shirt",
-      "value": "シャツ"
+      "value": "???"
     },
     {
       "name": "search_keyword_base_layer",
-      "value": "インナー"
+      "value": "????"
     },
     {
       "name": "search_keyword_summer_cardigan",
-      "value": "夏カーディガン"
+      "value": "???????"
     },
     {
       "name": "search_keyword_summer_plus_size",
-      "value": "夏プラスサイズ"
+      "value": "???????"
     },
     {
       "name": "search_keyword_xinjiang_cotton",
-      "value": "新疆綿"
+      "value": "???"
     },
     {
       "name": "search_keyword_cotton_linen_shirt",
-      "value": "綿麻シャツ"
+      "value": "?????"
     },
     {
       "name": "search_keyword_office_commute",
-      "value": "オフィスウェア"
+      "value": "???????"
     },
     {
       "name": "search_keyword_business",
-      "value": "ビジネス"
+      "value": "????"
     },
     {
       "name": "search_keyword_trending_item",
-      "value": "トレンドアイテム"
+      "value": "????????"
     },
     {
       "name": "search_keyword_inner_tshirt",
-      "value": "インナーTシャツ"
+      "value": "????T???"
     },
     {
       "name": "search_keyword_knit_base",
-      "value": "ニットインナー"
+      "value": "???????"
     },
     {
       "name": "search_hot_business_series",
-      "value": "ビジネスシリーズ"
+      "value": "????????"
     },
     {
       "name": "search_hot_pure_wool",
-      "value": "純ウール下着"
+      "value": "??????"
     },
     {
       "name": "search_hot_summer_trending",
-      "value": "夏のトレンドアイテム"
+      "value": "??????"
     },
     {
       "name": "search_hot_travel_outfit",
-      "value": "トラベルウェア"
+      "value": "???????"
     },
     {
       "name": "search_hot_huawei_laptop",
-      "value": "Huawei HarmonyOSノートPC"
+      "value": "Huawei HarmonyOS???PC"
     },
     {
       "name": "search_hot_cosmetics",
-      "value": "Vitality MAX化粧品"
+      "value": "Vitality MAX???"
     },
     {
       "name": "search_hot_fashion_item",
-      "value": "ファッションアイテム"
+      "value": "??????????"
     },
     {
       "name": "search_hot_knit_base",
-      "value": "ニットインナー"
+      "value": "???????"
     },
     {
       "name": "search_hot_air_conditioner",
-      "value": "1.5HP Air Conditioner"
+      "value": "1.5HP ????"
     },
     {
       "name": "search_hot_summer_slimming",
-      "value": "Summer Slimming Clothes"
+      "value": "????????"
     },
     {
       "name": "product_share_title",
@@ -1098,19 +1098,19 @@
     },
     {
       "name": "mock_notice_group_system",
-      "value": "システムメッセージ"
+      "value": "??????"
     },
     {
       "name": "mock_notice_group_logistics",
-      "value": "配送メッセージ"
+      "value": "????"
     },
     {
       "name": "mock_notice_group_activity",
-      "value": "キャンペーン通知"
+      "value": "??????"
     },
     {
       "name": "mock_notice_group_customer_service",
-      "value": "カスタマーサポートメッセージ"
+      "value": "?????????"
     },
     {
       "name": "mock_notice_latest_double11",
@@ -1326,7 +1326,7 @@
     },
     {
       "name": "coupons_tab_can_use",
-      "value": "未使用"
+      "value": "使用可能"
     },
     {
       "name": "coupons_tab_used",
@@ -1338,7 +1338,7 @@
     },
     {
       "name": "coupons_total_in_record",
-      "value": "%d 枚"
+      "value": "%d ??????"
     },
     {
       "name": "coupons_empty_title",
@@ -2559,6 +2559,50 @@
     {
       "name": "toast_already_latest_version",
       "value": "最新バージョンです"
+    },
+    {
+      "name": "rating_desc_1",
+      "value": "?????"
+    },
+    {
+      "name": "rating_desc_2",
+      "value": "??"
+    },
+    {
+      "name": "rating_desc_3",
+      "value": "??"
+    },
+    {
+      "name": "rating_desc_4",
+      "value": "??"
+    },
+    {
+      "name": "rating_desc_5",
+      "value": "?????"
+    },
+    {
+      "name": "time_just_now",
+      "value": "????"
+    },
+    {
+      "name": "time_yesterday",
+      "value": "??"
+    },
+    {
+      "name": "coupon_instruction_time_label",
+      "value": "割引期間"
+    },
+    {
+      "name": "coupon_instruction_method_label",
+      "value": "割引方法"
+    },
+    {
+      "name": "coupon_select_tab_available",
+      "value": "利用可能"
+    },
+    {
+      "name": "coupon_select_tab_unavailable",
+      "value": "利用不可"
     }
   ]
 }

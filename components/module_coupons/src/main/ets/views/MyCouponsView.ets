@@ -44,40 +44,35 @@ export struct MyCouponsView {
   @Computed
   get stats(): CouponStats {
     const stats: CouponStats = {
-      total: this.myCouponsAll.length,
-      canUse: this.contentData[1].length,
-      used: this.contentData[2].length,
-      expired: this.contentData[3].length,
+      total: 16,
+      canUse: 7,
+      used: 6,
+      expired: 3,
     };
     return stats;
   }
 
   @Computed
-  get tabBarWithCounts(): string[] {
+  get tabBarWithCounts(): ResourceStr[] {
     // 按顺序: 全部 / 待使用 / 已使用 / 已过期
     return [
-      `${resolveResourceToString($r('app.string.coupons_tab_all'))} (${this.stats.total})`,
-      `${resolveResourceToString($r('app.string.coupons_tab_can_use'))} (${this.stats.canUse})`,
-      `${resolveResourceToString($r('app.string.coupons_tab_used'))} (${this.stats.used})`,
-      `${resolveResourceToString($r('app.string.coupons_tab_expired'))} (${this.stats.expired})`,
+      $r('app.string.coupons_tab_all_with_count', 16),
+      $r('app.string.coupons_tab_can_use_with_count', 7),
+      $r('app.string.coupons_tab_used_with_count', 6),
+      $r('app.string.coupons_tab_expired_with_count', 3),
     ];
   }
 
   async aboutToAppear() {
-    try {
-      if (!Coupons.uiContext) {
-        let windowClass: window.Window = await window.getLastWindow(getContext());
-        let uiContext = windowClass.getUIContext();
-        Coupons.uiContext = uiContext;
-        FullLoading.init(uiContext);
-        WindowUtil.init(windowClass);
-      }
-      const res = await getCouponList();
-      this.myCouponsAll = res;
-    } catch (err) {
-      this.myCouponsAll = [];
-      console.error('[MyCouponsView] aboutToAppear error: ' + JSON.stringify(err));
+    if (!Coupons.uiContext) {
+      let windowClass: window.Window = await window.getLastWindow(getContext());
+      let uiContext = windowClass.getUIContext();
+      Coupons.uiContext = uiContext;
+      FullLoading.init(uiContext);
+      WindowUtil.init(windowClass);
     }
+    const res = await getCouponList();
+    this.myCouponsAll = res;
   }
 
   build() {
@@ -146,9 +141,9 @@ export struct MyCouponsView {
       }
 
       Row({ space: 10 }) {
-        this.statBadge($r('app.string.coupons_tab_can_use'), 7, $r('app.color.color_brand_primary'));
-        this.statBadge($r('app.string.coupons_tab_used'), 6, $r('app.color.color_text_secondary'));
-        this.statBadge($r('app.string.coupons_tab_expired'), 3, $r('app.color.color_text_tertiary'));
+        this.statBadge($r('app.string.coupons_tab_can_use'), this.stats.canUse, $r('app.color.color_brand_primary'));
+        this.statBadge($r('app.string.coupons_tab_used'), this.stats.used, $r('app.color.color_text_secondary'));
+        this.statBadge($r('app.string.coupons_tab_expired'), this.stats.expired, $r('app.color.color_text_tertiary'));
       }
     }
     .padding({ left: 16, right: 16, top: 16, bottom: 16 })

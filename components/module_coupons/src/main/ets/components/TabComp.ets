@@ -1,3 +1,5 @@
+import type { ResourceStr } from 'lib_foundation';
+
 export class TabConstant {
   // 占满全宽
   static readonly FULL_WIDTH: string = '100%';
@@ -44,7 +46,7 @@ export struct TabComp {
   @Param index: number = 0;
   @Event $index: (val: number) => void;
   // 页签名数组
-  @Require @Param tabBar: string[];
+  @Require @Param tabBar: ResourceStr[];
   // TabContent内容,注意使用()=>{},防止this指向性问题、不动态刷新
   @BuilderParam contentUi: (index: number) => void = this.tabContentsDefaultBuilder;
   // TabBar自定义内容,背景色跟随tabBar栏,注意设置内边距
@@ -97,6 +99,7 @@ export struct TabComp {
   private _listController: Scroller = new Scroller();
 
   aboutToAppear(): void {
+    this._textInfos = [];
     for (let i = 0; i < this.tabBar.length; i++) {
       this._textInfos.push([0, 0]);
     }
@@ -155,7 +158,7 @@ export struct TabComp {
       Row() {
         if (this.start) {
           List({ space: this.space, scroller: this._listController }) {
-            ForEach(this.tabBar, (item: string, index) => {
+            ForEach(this.tabBar, (item: ResourceStr, index) => {
               ListItem() {
                 this.tabBarBuilder(item, index);
               }
@@ -165,7 +168,7 @@ export struct TabComp {
                   this._setIndicatorAttr(this._textInfos[this.localIndex][0], this._textInfos[this.localIndex][1]);
                 }
               })
-            }, (item: string, index) => item + '_' + index)
+            }, (_item: ResourceStr, index: number) => index.toString())
           }
           .layoutWeight(1)
           .lanes(1)
@@ -195,7 +198,7 @@ export struct TabComp {
           .backgroundColor(this.tabBarBgColor)
         } else {
           Row({ space: this.space }) {
-            ForEach(this.tabBar, (item: string, index) => {
+            ForEach(this.tabBar, (item: ResourceStr, index) => {
               Row() {
                 this.tabBarBuilder(item, index);
               }
@@ -205,7 +208,7 @@ export struct TabComp {
                   this._setIndicatorAttr(this._textInfos[this.localIndex][0], this._textInfos[this.localIndex][1]);
                 }
               })
-            }, (item: string, index) => item + '_' + index)
+            }, (_item: ResourceStr, index: number) => index.toString())
           }.justifyContent(FlexAlign.Center).width(TabConstant.FULL_WIDTH)
 
           Column()
@@ -260,7 +263,7 @@ export struct TabComp {
   }
 
   @Builder
-  tabBarBuilder(name: string, index: number) {
+  tabBarBuilder(name: ResourceStr, index: number) {
     Text(name)
       .height(TabConstant.FULL_HEIGHT)
       .fontColor(this.localIndex === index ? this.activeColor : this.frozenColor)

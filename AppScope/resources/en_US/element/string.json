@@ -9,6 +9,22 @@
       "value": "All"
     },
     {
+      "name": "coupons_tab_all_with_count",
+      "value": "All (%d)"
+    },
+    {
+      "name": "coupons_tab_can_use_with_count",
+      "value": "Available (%d)"
+    },
+    {
+      "name": "coupons_tab_used_with_count",
+      "value": "Used (%d)"
+    },
+    {
+      "name": "coupons_tab_expired_with_count",
+      "value": "Expired (%d)"
+    },
+    {
       "name": "review_label_product",
       "value": "Product review"
     },

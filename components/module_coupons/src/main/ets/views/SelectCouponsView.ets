@@ -7,7 +7,7 @@ import { getCouponList, getReduceAmount, getScenarioStatus } from '../utils/Serv
 import { WindowUtil } from '../utils/WindowUtil';
 import { ComponentContent, window } from '@kit.ArkUI';
 import { FullLoading } from '../utils/FullLoading';
-import { resolveResourceToString } from 'lib_foundation';
+import type { ResourceStr } from 'lib_foundation';
 
 @ComponentV2
 struct SelectCouponView {
@@ -17,7 +17,7 @@ struct SelectCouponView {
   @Once @Param selectId: string = '';
   @Once @Param totalMoney: number = 0;
   @Event confirm: (onPopParams: OnPopParams) => void;
-  private _tabBar: string[] = [];
+  private _tabBar: ResourceStr[] = [];
 
   @Computed
   get contentData() {
@@ -48,8 +48,8 @@ struct SelectCouponView {
 
   aboutToAppear() {
     this._tabBar = [
-      resolveResourceToString($r('app.string.coupon_select_tab_available')),
-      resolveResourceToString($r('app.string.coupon_select_tab_unavailable'))
+      $r('app.string.coupon_select_tab_available'),
+      $r('app.string.coupon_select_tab_unavailable'),
     ];
     getCouponList().then((res) => {
       this.myCouponsAll = res;

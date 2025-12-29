@@ -189,8 +189,16 @@ export struct CouponCardComp {
 
         if (this.showInstruction) {
           Column({ space: 6 }) {
-            Text(`${resolveResourceToString($r('app.string.coupon_instruction_time_label'))}: ${this.formatCouponDateRange()}`).descTextStyle()
-            Text(`${resolveResourceToString($r('app.string.coupon_instruction_method_label'))}: ${resolveResourceToString(getReduceDesc(this.coupon))}`).descTextStyle()
+            Text() {
+              Span($r('app.string.coupon_instruction_time_label'));
+              Span(': ');
+              Span(this.formatCouponDateRange());
+            }.descTextStyle()
+            Text() {
+              Span($r('app.string.coupon_instruction_method_label'));
+              Span(': ');
+              Span(getReduceDesc(this.coupon));
+            }.descTextStyle()
             Text(this.scenarioHint()).descTextStyle()
           }
           .padding({ left: 4, right: 4, top: 2 })

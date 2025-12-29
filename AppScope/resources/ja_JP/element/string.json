@@ -9,6 +9,22 @@
       "value": "すべて"
     },
     {
+      "name": "coupons_tab_all_with_count",
+      "value": "すべて (%d)"
+    },
+    {
+      "name": "coupons_tab_can_use_with_count",
+      "value": "妏蚚褫夔 (%d)"
+    },
+    {
+      "name": "coupons_tab_used_with_count",
+      "value": "妏蚚𦤦心 (%d)"
+    },
+    {
+      "name": "coupons_tab_expired_with_count",
+      "value": "ヽ癹ピ木 (%d)"
+    },
+    {
       "name": "review_label_product",
       "value": "商品レビュー"
     },

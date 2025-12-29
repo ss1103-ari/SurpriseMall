@@ -9,6 +9,22 @@
       "value": "全部"
     },
     {
+      "name": "coupons_tab_all_with_count",
+      "value": "全部 (%d)"
+    },
+    {
+      "name": "coupons_tab_can_use_with_count",
+      "value": "待使用 (%d)"
+    },
+    {
+      "name": "coupons_tab_used_with_count",
+      "value": "已使用 (%d)"
+    },
+    {
+      "name": "coupons_tab_expired_with_count",
+      "value": "已過期 (%d)"
+    },
+    {
       "name": "review_label_product",
       "value": "商品評價"
     },

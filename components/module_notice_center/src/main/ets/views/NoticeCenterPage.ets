@@ -3,7 +3,7 @@ import { MessageGroup } from '../commons/Types'
 import { formatTimestamp } from '../commons/Utils';
 import { NoticeApis } from '../https/Apis';
 import { MOCK_MESSAGE_GROUP } from '../https/MockData';
-import { resolveResourceToString, ToastUtils, type ResourceStr } from 'lib_foundation';
+import { LanguageManager, LanguageType, resolveResourceToString, ToastUtils, type ResourceStr } from 'lib_foundation';
 
 @Builder
 export function buildNoticeCenterPage() {
@@ -18,6 +18,20 @@ export struct NoticeCenterPage {
   stack: NavPathStack = new NavPathStack()
   @Local
   loading:boolean = false
+  @Local private _languageKey: LanguageType = LanguageManager.getInstance().getLanguage();
+  private _unsubLanguage?: () => void;
+
+  aboutToAppear(): void {
+    this._unsubLanguage?.();
+    this._unsubLanguage = LanguageManager.getInstance().subscribe((language) => {
+      this._languageKey = language;
+    });
+  }
+
+  aboutToDisappear(): void {
+    this._unsubLanguage?.();
+    this._unsubLanguage = undefined;
+  }
 
   @Computed
   get unreadTotal(): number {
@@ -38,6 +52,7 @@ export struct NoticeCenterPage {
         }
       }
       .layoutWeight(1)
+      .id(this._languageKey.toString())
     }
     .hideTitleBar(true)
     .padding({

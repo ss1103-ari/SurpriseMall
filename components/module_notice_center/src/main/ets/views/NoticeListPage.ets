@@ -2,7 +2,7 @@ import { CommonConfirmDialog } from 'module_ui_base';
 import { MessageGroup, MessageItem } from '../commons/Types'
 import { formatTimestamp } from '../commons/Utils';
 import { NoticeApis } from '../https/Apis'
-import { resolveResourceToString, ToastUtils, type ResourceStr } from 'lib_foundation'
+import { LanguageManager, LanguageType, resolveResourceToString, ToastUtils, type ResourceStr } from 'lib_foundation'
 
 import('../https/MockApis');
 
@@ -14,18 +14,33 @@ export function buildNoticeListPage() {
 @ComponentV2
 export struct NoticeListPage {
   @Local
-  title: string = ''
+  title: ResourceStr = ''
   @Local
   group: MessageGroup | undefined
   @Local
   list: MessageItem[] = []
   @Local
   isLoading: boolean = false
+  @Local private _languageKey: LanguageType = LanguageManager.getInstance().getLanguage();
+  private _unsubLanguage?: () => void;
+
+  aboutToAppear(): void {
+    this._unsubLanguage?.();
+    this._unsubLanguage = LanguageManager.getInstance().subscribe((language) => {
+      this._languageKey = language;
+    });
+  }
+
+  aboutToDisappear(): void {
+    this._unsubLanguage?.();
+    this._unsubLanguage = undefined;
+  }
 
   build() {
     NavDestination() {
       if (this.isLoading) {
         LoadingProgress().height(32)
+          .id(this._languageKey.toString())
       } else if (!this.list.length) {
         Column({ space: 12 }) {
           Image($r('app.media.ic_search_empty')).width(120).opacity(0.8)
@@ -38,6 +53,7 @@ export struct NoticeListPage {
         }
         .layoutWeight(1)
         .justifyContent(FlexAlign.Center)
+        .id(this._languageKey.toString())
       } else {
         List({ space: 12 }) {
           Repeat<MessageItem>(this.list)
@@ -54,6 +70,7 @@ export struct NoticeListPage {
           left: $r('app.string.space_l'),
           right: $r('app.string.space_l'),
         })
+        .id(this._languageKey.toString())
       }
 
     }
@@ -61,7 +78,7 @@ export struct NoticeListPage {
     .onReady(async (context) => {
       this.group = context.pathInfo.param as MessageGroup | undefined
       if (this.group) {
-        this.title = resolveResourceToString(this.getGroupTitle(this.group));
+        this.title = this.getGroupTitle(this.group);
         this.isLoading = true
         this.list = await NoticeApis.getNoticeList(this.group.type)
       }

@@ -1,5 +1,5 @@
 import type { ResourceStr } from 'lib_foundation';
-import { resolveResourceToString } from 'lib_foundation';
+import { LanguageManager, LanguageType, resolveResourceToString } from 'lib_foundation';
 import { Constants } from '../commons/Constants';
 
 @ComponentV2
@@ -22,6 +22,26 @@ export struct SearchBar {
 
   controller: SearchController = new SearchController();
   SEARCH_BAR_ID = 'search_bar';
+  @Local private _languageKey: LanguageType = LanguageManager.getInstance().getLanguage();
+  private _unsubLanguage?: () => void;
+
+  aboutToAppear(): void {
+    this._unsubLanguage?.();
+    this._unsubLanguage = LanguageManager.getInstance().subscribe((language) => {
+      this._languageKey = language;
+    });
+  }
+
+  aboutToDisappear(): void {
+    this._unsubLanguage?.();
+    this._unsubLanguage = undefined;
+  }
+
+  private get searchButtonText(): string {
+    const _languageKey = this._languageKey;
+    void _languageKey;
+    return resolveResourceToString($r('app.string.action_search'));
+  }
 
   build() {
     Row() {
@@ -67,8 +87,8 @@ export struct SearchBar {
         })
           .layoutWeight(1)
           .backgroundColor(Constants.BACKGROUND_COLOR_GREY_2)
-          // Search.searchButton 需要 string，这里在构建时解析资源，随界面重建可跟随语言刷新
-          .searchButton(resolveResourceToString($r('app.string.action_search')))
+          // Search.searchButton 需要 string，这里通过语言变更订阅触发重建后再解析资源
+          .searchButton(this.searchButtonText)
           .defaultFocus(true)
           .enableKeyboardOnFocus(true)
           .searchIcon({ size: 0 })

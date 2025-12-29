@@ -16,6 +16,31 @@
       "name": "coupons_tab_can_use_with_count",
       "value": "妏蚚褫夔 (%d)"
     },
+    { "name": "coupon_name_limited_time_discount", "value": "期間限定の満額割引" },
+    { "name": "coupon_name_store_wide_discount", "value": "全品割引" },
+    { "name": "coupon_scenario_new_user_registration", "value": "新規ユーザー登録" },
+    { "name": "coupon_reduce_desc_full_reduction", "value": "ご利用金額が所定の基準に達すると、割引（値引き）が適用されます" },
+    { "name": "coupon_reduce_desc_direct_reduction", "value": "対象のお客様は直接割引（値引き）を受けられます" },
+    { "name": "coupon_reduce_desc_discount_reduction", "value": "指定の割引率に応じて割引（値引き）が適用されます" },
+
+
+    { "name": "coupon_instruction_scenario_label", "value": "利用シーン" },
+    { "name": "time_unit_day", "value": "%s日" },
+    { "name": "time_unit_days", "value": "%s日" },
+    { "name": "time_unit_week", "value": "%s週間" },
+    { "name": "time_unit_weeks", "value": "%s週間" },
+    { "name": "time_unit_month", "value": "%sか月" },
+    { "name": "time_unit_months", "value": "%sか月" },
+    { "name": "time_unit_year", "value": "%s年" },
+    { "name": "time_unit_years", "value": "%s年" },
+    { "name": "coupon_name_new_user_exclusive", "value": "新規限定" },
+    { "name": "coupon_name_no_threshold_instant", "value": "条件なし即時割引" },
+    { "name": "coupon_name_daily_necessities", "value": "日用品" },
+    { "name": "coupon_name_digital_products", "value": "デジタル製品" },
+    { "name": "coupon_name_fashion_beauty", "value": "ファッション・コスメ" },
+    { "name": "coupon_name_food_fresh", "value": "食品・生鮮" },
+    { "name": "coupon_name_home_textiles", "value": "ホーム・インテリア" },
+    { "name": "use_now", "value": "今すぐ使う" },
     {
       "name": "coupons_tab_used_with_count",
       "value": "妏蚚𦤦心 (%d)"

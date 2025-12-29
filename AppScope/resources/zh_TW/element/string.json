@@ -4,6 +4,32 @@
       "name": "page_my_coupons_title",
       "value": "我的優惠券"
     },
+    { "name": "coupon_name_limited_time_discount", "value": "限時滿減" },
+    { "name": "coupon_name_store_wide_discount", "value": "全場折扣" },
+    { "name": "coupon_scenario_new_user_registration", "value": "新用戶註冊" },
+    { "name": "coupon_reduce_desc_full_reduction", "value": "消費金額達到指定標準，即可享受減免" },
+    { "name": "coupon_reduce_desc_direct_reduction", "value": "消費者直接享受相應減免" },
+    { "name": "coupon_reduce_desc_discount_reduction", "value": "按指定折扣享受相應減免" },
+
+    { "name": "coupon_instruction_scenario_label", "value": "使用場景" },
+    { "name": "time_unit_day", "value": "%s 天" },
+    { "name": "time_unit_days", "value": "%s 天" },
+    { "name": "time_unit_week", "value": "%s 週" },
+    { "name": "time_unit_weeks", "value": "%s 週" },
+    { "name": "time_unit_month", "value": "%s 月" },
+    { "name": "time_unit_months", "value": "%s 月" },
+    { "name": "time_unit_year", "value": "%s 年" },
+    { "name": "time_unit_years", "value": "%s 年" },
+
+
+    { "name": "coupon_name_new_user_exclusive", "value": "新人專享" },
+    { "name": "coupon_name_no_threshold_instant", "value": "無門檻立減" },
+    { "name": "coupon_name_daily_necessities", "value": "生活用品" },
+    { "name": "coupon_name_digital_products", "value": "數碼產品" },
+    { "name": "coupon_name_fashion_beauty", "value": "服飾美妝" },
+    { "name": "coupon_name_food_fresh", "value": "食品生鮮" },
+    { "name": "coupon_name_home_textiles", "value": "家居家紡" },
+    { "name": "use_now", "value": "立即使用" },
     {
       "name": "coupons_tab_all",
       "value": "全部"

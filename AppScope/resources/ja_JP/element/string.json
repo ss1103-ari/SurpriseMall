@@ -178,35 +178,35 @@
     },
     {
       "name": "search_hot_summer_trending",
-      "value": "??????"
+      "value": "夏のトレンドアイテム"
     },
     {
       "name": "search_hot_travel_outfit",
-      "value": "???????"
+      "value": "旅行映えコーデ"
     },
     {
       "name": "search_hot_huawei_laptop",
-      "value": "Huawei HarmonyOS???PC"
+      "value": "Huawei初のHarmonyOS搭載PC"
     },
     {
       "name": "search_hot_cosmetics",
-      "value": "Vitality MAX???"
+      "value": "元気MAXコスメ"
     },
     {
       "name": "search_hot_fashion_item",
-      "value": "??????????"
+      "value": "ファッションアイテム"
     },
     {
       "name": "search_hot_knit_base",
-      "value": "???????"
+      "value": "ニットインナー"
     },
     {
       "name": "search_hot_air_conditioner",
-      "value": "1.5HP ????"
+      "value": "1.5馬力エアコン"
     },
     {
       "name": "search_hot_summer_slimming",
-      "value": "????????"
+      "value": "夏の体型カバー服"
     },
     {
       "name": "product_share_title",
@@ -1366,7 +1366,7 @@
     },
     {
       "name": "coupons_total_in_record",
-      "value": "%d ??????"
+      "value": "%d枚登録済み"
     },
     {
       "name": "coupons_empty_title",
@@ -2590,31 +2590,31 @@
     },
     {
       "name": "rating_desc_1",
-      "value": "?????"
+      "value": "非常に悪い"
     },
     {
       "name": "rating_desc_2",
-      "value": "??"
+      "value": "悪い"
     },
     {
       "name": "rating_desc_3",
-      "value": "??"
+      "value": "普通"
     },
     {
       "name": "rating_desc_4",
-      "value": "??"
+      "value": "良い"
     },
     {
       "name": "rating_desc_5",
-      "value": "?????"
+      "value": "非常に良い"
     },
     {
       "name": "time_just_now",
-      "value": "????"
+      "value": "たった今"
     },
     {
       "name": "time_yesterday",
-      "value": "??"
+      "value": "昨日"
     },
     {
       "name": "coupon_instruction_time_label",

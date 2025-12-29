@@ -21,6 +21,24 @@ export class SearchVM {
     this.uiContext = uiContext;
   }
 
+  private resolveKeywordToString(keyword: ResourceStr | string): string {
+    if (keyword == null) {
+      return '';
+    }
+    if (typeof keyword === 'string') {
+      return keyword;
+    }
+    try {
+      const hostContext = this.uiContext.getHostContext();
+      if (hostContext?.resourceManager) {
+        return hostContext.resourceManager.getStringSync(keyword);
+      }
+    } catch (_err) {
+      // ignore and fallback
+    }
+    return resolveResourceToString(keyword);
+  }
+
   async initData() {
     this.isLoading = true;
     const promises = [
@@ -57,9 +75,8 @@ export class SearchVM {
   }
 
   async submitSearch(keyword: ResourceStr | string, callback?: Callback<string>) {
-    // 将ResourceStr转换为string
-    const keywordStr = typeof keyword === 'string' ? keyword : resolveResourceToString(keyword);
-    
+    const keywordStr = this.resolveKeywordToString(keyword);
+     
     if (!keywordStr) {
       ToastUtils.show(resolveResourceToString($r('app.string.search_toast_input_empty')));
       return;

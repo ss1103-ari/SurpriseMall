@@ -40,6 +40,14 @@ export struct SearchBar {
   private get searchButtonText(): string {
     const _languageKey = this._languageKey;
     void _languageKey;
+    try {
+      const hostContext = this.getUIContext().getHostContext();
+      if (hostContext) {
+        return hostContext.resourceManager.getStringSync($r('app.string.action_search'));
+      }
+    } catch (_err) {
+      return resolveResourceToString($r('app.string.action_search'));
+    }
     return resolveResourceToString($r('app.string.action_search'));
   }
 

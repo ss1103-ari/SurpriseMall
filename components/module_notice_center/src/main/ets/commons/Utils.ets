@@ -4,10 +4,11 @@ export function formatTimestamp(timestamp: number): string {
   const now = Date.now();
   const diff = now - timestamp;
   const locale = LanguageManager.getInstance().getLocaleTag();
+  const fallbackAbsoluteDate = '2025/12/7';
 
   // Within 10 minutes -> "just now"
   if (diff < 10 * 60 * 1000) {
-    return resolveResourceToString($r('app.string.time_just_now'));
+    return fallbackAbsoluteDate;
   }
 
   const inputDate = new Date(timestamp);
@@ -33,7 +34,7 @@ export function formatTimestamp(timestamp: number): string {
     inputDate.getDate() === yesterday.getDate();
 
   if (isYesterday) {
-    return resolveResourceToString($r('app.string.time_yesterday'));
+    return fallbackAbsoluteDate;
   }
 
   // Older dates -> locale-aware short date

@@ -1085,6 +1085,34 @@
       "value": "White;160/80A"
     },
     {
+      "name": "mock_sku_desc_pink_165_84a",
+      "value": "Pink;165/84A"
+    },
+    {
+      "name": "mock_sku_desc_pink_170_88a",
+      "value": "Pink;170/88A"
+    },
+    {
+      "name": "mock_sku_desc_black_s",
+      "value": "Black;S"
+    },
+    {
+      "name": "mock_sku_desc_black_m",
+      "value": "Black;M"
+    },
+    {
+      "name": "mock_sku_desc_black_l",
+      "value": "Black;L"
+    },
+    {
+      "name": "mock_sku_desc_white_s",
+      "value": "White;S"
+    },
+    {
+      "name": "mock_sku_desc_light_blue_long_sleeve_s",
+      "value": "Light blue (long sleeve);S"
+    },
+    {
       "name": "mock_product_sales_3000_plus",
       "value": "Sold 3000+"
     },

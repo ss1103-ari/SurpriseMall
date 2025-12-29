@@ -981,6 +981,34 @@
       "value": "ホワイト;160/80A"
     },
     {
+      "name": "mock_sku_desc_pink_165_84a",
+      "value": "ピンク;165/84A"
+    },
+    {
+      "name": "mock_sku_desc_pink_170_88a",
+      "value": "ピンク;170/88A"
+    },
+    {
+      "name": "mock_sku_desc_black_s",
+      "value": "ブラック;S"
+    },
+    {
+      "name": "mock_sku_desc_black_m",
+      "value": "ブラック;M"
+    },
+    {
+      "name": "mock_sku_desc_black_l",
+      "value": "ブラック;L"
+    },
+    {
+      "name": "mock_sku_desc_white_s",
+      "value": "ホワイト;S"
+    },
+    {
+      "name": "mock_sku_desc_light_blue_long_sleeve_s",
+      "value": "ライトブルー長袖;S"
+    },
+    {
       "name": "mock_product_sales_3000_plus",
       "value": "販売数 3000+"
     },

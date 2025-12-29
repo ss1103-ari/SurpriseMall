@@ -216,12 +216,51 @@ export class CartApi {
     if (legacyServiceMap[value]) {
       return legacyServiceMap[value];
     }
-    if (value.includes(';') || value.includes('；')) {
-      const parts = value.split(value.includes('；') ? '；' : ';');
+    const normalizedSkuDesc = value.replace('；', ';');
+    if (normalizedSkuDesc.includes(';')) {
+      const parts = normalizedSkuDesc.split(';');
       if (parts.length >= 2) {
-        const color = parts[0];
-        const size = parts.slice(1).join(value.includes('；') ? '；' : ';');
-        const colorMap: Record<string, ResourceStr> = {
+        const color = parts[0].trim();
+        const size = parts.slice(1).join(';').trim();
+
+        const colorIdMap: Record<string, string> = {
+          '粉色': 'pink',
+          '白色': 'white',
+          '黑色': 'black',
+          '浅蓝色长袖': 'light_blue_long_sleeve',
+          '淺藍色長袖': 'light_blue_long_sleeve',
+          'Pink': 'pink',
+          'White': 'white',
+          'Black': 'black',
+          'Light blue (long sleeve)': 'light_blue_long_sleeve',
+          'ピンク': 'pink',
+          'ホワイト': 'white',
+          'ブラック': 'black',
+          'ライトブルー長袖': 'light_blue_long_sleeve',
+        };
+        const skuDescMap: Record<string, ResourceStr> = {
+          'pink_160_80a': $r('app.string.mock_sku_desc_pink_160_80a'),
+          'pink_165_84a': $r('app.string.mock_sku_desc_pink_165_84a'),
+          'pink_170_88a': $r('app.string.mock_sku_desc_pink_170_88a'),
+          'white_160_80a': $r('app.string.mock_sku_desc_white_160_80a'),
+          'black_s': $r('app.string.mock_sku_desc_black_s'),
+          'black_m': $r('app.string.mock_sku_desc_black_m'),
+          'black_l': $r('app.string.mock_sku_desc_black_l'),
+          'white_s': $r('app.string.mock_sku_desc_white_s'),
+          'light_blue_long_sleeve_s': $r('app.string.mock_sku_desc_light_blue_long_sleeve_s'),
+        };
+
+        const colorId = colorIdMap[color];
+        const sizeKey = (size.includes('/')
+          ? size.replace(/\s+/g, '').replace('/', '_').toLowerCase()
+          : size.toLowerCase());
+        const skuRes = skuDescMap[`${colorId}_${sizeKey}`];
+        if (skuRes) {
+          return skuRes;
+        }
+
+        // Fallback for unexpected SKU combinations: still translate color when possible.
+        const colorResMap: Record<string, ResourceStr> = {
           '粉色': $r('app.string.mock_product_color_pink'),
           '白色': $r('app.string.mock_product_color_white'),
           '黑色': $r('app.string.mock_product_color_black'),
@@ -236,7 +275,7 @@ export class CartApi {
           'ブラック': $r('app.string.mock_product_color_black'),
           'ライトブルー長袖': $r('app.string.mock_product_color_light_blue_long_sleeve'),
         };
-        const colorRes = colorMap[color];
+        const colorRes = colorResMap[color];
         if (colorRes) {
           const sep = resolveResourceToString($r('app.string.symbol_semicolon'));
           return resolveResourceToString(colorRes) + sep + size;

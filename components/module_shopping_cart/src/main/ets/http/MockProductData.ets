@@ -1,18 +1,12 @@
 ﻿import type { ProductSkuItem } from '../commons/Model';
-import { resolveResourceToString, type ResourceStr } from 'lib_foundation';
 
-function buildSkuDesc(colorKey: ResourceStr, size: string): string {
-  const color = resolveResourceToString(colorKey);
-  const semicolon = resolveResourceToString($r('app.string.symbol_semicolon'));
-  return color + semicolon + size;
-}
 
 export class MockProductData {
   public static readonly PRODUCT_SKU_TABLE: ProductSkuItem[] = [
     {
       skuCode: 'sku_100001',
       productId: 'product_10001',
-      skuDesc: buildSkuDesc($r('app.string.mock_product_color_pink'), '160/80A'),
+      skuDesc: $r('app.string.mock_sku_desc_pink_160_80a'),
       stock: 10,
       banner: $r('app.media.mock_pink'),
       title: $r('app.string.mock_product_title_1'),
@@ -23,7 +17,7 @@ export class MockProductData {
     {
       skuCode: 'sku_100002',
       productId: 'product_10001',
-      skuDesc: buildSkuDesc($r('app.string.mock_product_color_pink'), '165/84A'),
+      skuDesc: $r('app.string.mock_sku_desc_pink_165_84a'),
       stock: 10,
       banner: $r('app.media.mock_pink'),
       title: $r('app.string.mock_product_title_1'),
@@ -33,7 +27,7 @@ export class MockProductData {
     {
       skuCode: 'sku_100003',
       productId: 'product_10001',
-      skuDesc: buildSkuDesc($r('app.string.mock_product_color_pink'), '170/88A'),
+      skuDesc: $r('app.string.mock_sku_desc_pink_170_88a'),
       stock: 10,
       banner: $r('app.media.mock_pink'),
       title: $r('app.string.mock_product_title_1'),
@@ -43,7 +37,7 @@ export class MockProductData {
     {
       skuCode: 'sku_100004',
       productId: 'product_10001',
-      skuDesc: buildSkuDesc($r('app.string.mock_product_color_white'), '160/80A'),
+      skuDesc: $r('app.string.mock_sku_desc_white_160_80a'),
       stock: 10,
       banner: $r('app.media.mock_white'),
       title: $r('app.string.mock_product_title_1'),
@@ -53,7 +47,7 @@ export class MockProductData {
     {
       skuCode: 'sku_200001',
       productId: 'product_20001',
-      skuDesc: buildSkuDesc($r('app.string.mock_product_color_black'), 'S'),
+      skuDesc: $r('app.string.mock_sku_desc_black_s'),
       stock: 10,
       banner: $r('app.media.mock2_black'),
       title: $r('app.string.mock_product_title_2'),
@@ -63,7 +57,7 @@ export class MockProductData {
     {
       skuCode: 'sku_200002',
       productId: 'product_20001',
-      skuDesc: buildSkuDesc($r('app.string.mock_product_color_black'), 'M'),
+      skuDesc: $r('app.string.mock_sku_desc_black_m'),
       stock: 10,
       banner: $r('app.media.mock2_black'),
       title: $r('app.string.mock_product_title_2'),
@@ -73,7 +67,7 @@ export class MockProductData {
     {
       skuCode: 'sku_200003',
       productId: 'product_20001',
-      skuDesc: buildSkuDesc($r('app.string.mock_product_color_black'), 'L'),
+      skuDesc: $r('app.string.mock_sku_desc_black_l'),
       stock: 10,
       banner: $r('app.media.mock2_black'),
       title: $r('app.string.mock_product_title_2'),
@@ -83,7 +77,7 @@ export class MockProductData {
     {
       skuCode: 'sku_200004',
       productId: 'product_20001',
-      skuDesc: buildSkuDesc($r('app.string.mock_product_color_white'), 'S'),
+      skuDesc: $r('app.string.mock_sku_desc_white_s'),
       stock: 10,
       banner: $r('app.media.mock2_white'),
       title: $r('app.string.mock_product_title_2'),
@@ -93,7 +87,7 @@ export class MockProductData {
     {
       skuCode: 'sku_200008',
       productId: 'product_20001',
-      skuDesc: buildSkuDesc($r('app.string.mock_product_color_light_blue_long_sleeve'), 'S'),
+      skuDesc: $r('app.string.mock_sku_desc_light_blue_long_sleeve_s'),
       stock: 10,
       banner: $r('app.media.mock2_blue'),
       title: $r('app.string.mock_product_title_2'),

@@ -973,6 +973,34 @@
       "value": "白色;160/80A"
     },
     {
+      "name": "mock_sku_desc_pink_165_84a",
+      "value": "粉色;165/84A"
+    },
+    {
+      "name": "mock_sku_desc_pink_170_88a",
+      "value": "粉色;170/88A"
+    },
+    {
+      "name": "mock_sku_desc_black_s",
+      "value": "黑色;S"
+    },
+    {
+      "name": "mock_sku_desc_black_m",
+      "value": "黑色;M"
+    },
+    {
+      "name": "mock_sku_desc_black_l",
+      "value": "黑色;L"
+    },
+    {
+      "name": "mock_sku_desc_white_s",
+      "value": "白色;S"
+    },
+    {
+      "name": "mock_sku_desc_light_blue_long_sleeve_s",
+      "value": "浅蓝色长袖;S"
+    },
+    {
       "name": "mock_product_sales_3000_plus",
       "value": "已售 3000+"
     },

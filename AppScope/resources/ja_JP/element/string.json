@@ -366,6 +366,10 @@
       "value": "これ以上ありません"
     },
     {
+      "name": "list_pull_up_to_load_more",
+      "value": "上にスワイプして読み込む"
+    },
+    {
       "name": "mock_product_place_china",
       "value": "中国"
     },

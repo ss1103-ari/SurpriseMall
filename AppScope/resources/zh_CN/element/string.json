@@ -333,6 +333,10 @@
       "value": "已经到达底部"
     },
     {
+      "name": "list_pull_up_to_load_more",
+      "value": "向上滑动加载数据"
+    },
+    {
       "name": "mock_product_place_china",
       "value": "中国"
     },

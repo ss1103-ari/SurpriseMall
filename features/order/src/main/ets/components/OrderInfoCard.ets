@@ -1,4 +1,4 @@
-import { iResourceMgr, resolveResourceToString, RouterMap, routerStack } from 'lib_foundation';
+import { iResourceMgr, RouterMap, routerStack } from 'lib_foundation';
 import { OrderInfo, OrderItem, OrderSkuItem } from 'lib_network';
 import { OrderActionMap, OrderShipmentMap } from '../common/Enums';
 import { MyButtonModifier, OrderAction } from '../common/Types';
@@ -34,11 +34,17 @@ export function buildOrderBaseInfoCard(skuInfo: OrderSkuItem) {
     .layoutWeight(1)
 
     Column({ space: 8 }) {
-      Text(resolveResourceToString($r('app.string.symbol_yuan')) + skuInfo.price)
+      Text() {
+        Span($r('app.string.symbol_yuan'))
+        Span(`${skuInfo.price}`)
+      }
         .fontSize(16)
         .fontColor($r('app.color.color_text_primary'))
         .fontWeight(FontWeight.Bold)
-      Text(resolveResourceToString($r('app.string.symbol_multiply')) + skuInfo.count)
+      Text() {
+        Span($r('app.string.symbol_multiply'))
+        Span(`${skuInfo.count}`)
+      }
         .fontSize(13)
         .fontColor($r('app.color.color_text_secondary'))
     }
@@ -119,20 +125,34 @@ export function buildOrderInfoCard(order: OrderItem) {
     
     Row() {
       Text() {
-        Span(resolveResourceToString($r('app.string.label_total_price')) + resolveResourceToString($r('app.string.symbol_space')))
+        Span($r('app.string.label_total_price'))
           .fontSize(12)
           .fontColor($r('app.color.color_text_secondary'))
-        Span(resolveResourceToString($r('app.string.symbol_yuan')) + order.orderInfo.originalPrice)
+        Span($r('app.string.symbol_space'))
+          .fontSize(12)
+          .fontColor($r('app.color.color_text_secondary'))
+        Span($r('app.string.symbol_yuan'))
+          .fontSize(12)
+          .fontColor($r('app.color.color_text_secondary'))
+          .decoration({ type: TextDecorationType.LineThrough })
+        Span(`${order.orderInfo.originalPrice}`)
           .fontSize(12)
           .fontColor($r('app.color.color_text_secondary'))
           .decoration({ type: TextDecorationType.LineThrough })
       }
       
       Text() {
-        Span(resolveResourceToString($r('app.string.label_amount_paid')) + resolveResourceToString($r('app.string.symbol_space')))
+        Span($r('app.string.label_amount_paid'))
           .fontSize(13)
           .fontColor($r('app.color.color_text_tertiary'))
-        Span(resolveResourceToString($r('app.string.symbol_yuan')) + order.orderInfo.finalPrice)
+        Span($r('app.string.symbol_space'))
+          .fontSize(13)
+          .fontColor($r('app.color.color_text_tertiary'))
+        Span($r('app.string.symbol_yuan'))
+          .fontSize(18)
+          .fontColor($r('app.color.color_brand_secondary'))
+          .fontWeight(FontWeight.Bold)
+        Span(`${order.orderInfo.finalPrice}`)
           .fontSize(18)
           .fontColor($r('app.color.color_brand_secondary'))
           .fontWeight(FontWeight.Bold)

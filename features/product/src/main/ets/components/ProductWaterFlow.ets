@@ -249,7 +249,7 @@ export struct ProductWaterFlow {
       if (this.dataList.totalCount() && this.isLoading) {
         LoadingProgress().width(32);
       } else if (!this.isLoading) {
-        Text(this.reachEnd ? '已经到达底部' : '向上滑动加载数据')
+        Text(this.reachEnd ? $r('app.string.product_review_reach_end') : $r('app.string.list_pull_up_to_load_more'))
           .fontSize(12)
           .fontColor($r('app.color.font_color_level3'));
       }

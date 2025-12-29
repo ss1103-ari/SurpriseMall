@@ -409,6 +409,10 @@
       "value": "No more"
     },
     {
+      "name": "list_pull_up_to_load_more",
+      "value": "Swipe up to load more"
+    },
+    {
       "name": "mock_product_place_china",
       "value": "China"
     },

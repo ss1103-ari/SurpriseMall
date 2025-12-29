@@ -367,6 +367,10 @@
       "value": "沒有更多了"
     },
     {
+      "name": "list_pull_up_to_load_more",
+      "value": "向上滑動載入資料"
+    },
+    {
       "name": "mock_product_place_china",
       "value": "中國"
     },

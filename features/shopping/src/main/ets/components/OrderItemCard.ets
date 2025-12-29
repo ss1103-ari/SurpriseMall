@@ -96,39 +96,106 @@ export struct OrderItemCard {
   }
 
   private getBanner(sku: OrderSkuItem): ResourceStr {
-    return typeof sku.banner === 'string' ? iResourceMgr.resolveUri(sku.banner) : sku.banner;
+    if (typeof sku.banner !== 'string') {
+      return sku.banner;
+    }
+    if (sku.banner.startsWith('app://') && sku.banner.includes('/spec/')) {
+      const imgPath: string | undefined = sku.banner.split('/spec/')[1];
+      const imgUrl = imgPath?.split('.')[0];
+      if (imgUrl) {
+        const path: string = 'app.media.' + imgUrl;
+        return $r(path);
+      }
+    }
+    return iResourceMgr.resolveUri(sku.banner);
   }
 
-  private resolveText(value: ResourceStr): string {
+  private resolveText(value: ResourceStr): ResourceStr {
     if (typeof value !== 'string') {
-      return resolveResourceToString(value);
+      return value;
     }
     const legacyTitleMap: Record<string, ResourceStr> = {
       '时尚轻商务系列针织打底纯羊毛内搭': $r('app.string.mock_product_title_1'),
       '休闲简约经典商务衬衫T恤日系风高级感': $r('app.string.mock_product_title_2'),
+      '時尚輕商務系列針織打底純羊毛內搭': $r('app.string.mock_product_title_1'),
+      '休閒簡約經典商務襯衫T恤日系風高階感': $r('app.string.mock_product_title_2'),
+      'Fashion light business knit wool inner': $r('app.string.mock_product_title_1'),
+      'Casual minimalist classic business shirt': $r('app.string.mock_product_title_2'),
+      'ファッション軽ビジネスシリーズニット下着純ウールインナー': $r('app.string.mock_product_title_1'),
+      'カジュアルシンプル定番ビジネスシャツTシャツ日系風高級感': $r('app.string.mock_product_title_2'),
     };
     if (legacyTitleMap[value]) {
-      return resolveResourceToString(legacyTitleMap[value]);
+      return legacyTitleMap[value];
     }
     const legacyServiceMap: Record<string, ResourceStr> = {
       '运费险｜7天无理由': $r('app.string.mock_service_desc_free_return_7days'),
       '运费险|7天无理由': $r('app.string.mock_service_desc_free_return_7days'),
+      '運費險｜7天無理由': $r('app.string.mock_service_desc_free_return_7days'),
+      'Shipping insurance | 7-day free return': $r('app.string.mock_service_desc_free_return_7days'),
+      '送料保険｜7日間無条件返品': $r('app.string.mock_service_desc_free_return_7days'),
     };
     if (legacyServiceMap[value]) {
-      return resolveResourceToString(legacyServiceMap[value]);
+      return legacyServiceMap[value];
     }
-    if (value.includes(';') || value.includes('；')) {
-      const parts = value.split(value.includes('；') ? '；' : ';');
+    const normalizedSkuDesc = value.replace('；', ';');
+    if (normalizedSkuDesc.includes(';')) {
+      const parts = normalizedSkuDesc.split(';');
       if (parts.length >= 2) {
-        const color = parts[0];
-        const size = parts.slice(1).join(value.includes('；') ? '；' : ';');
-        const colorMap: Record<string, ResourceStr> = {
+        const color = parts[0].trim();
+        const size = parts.slice(1).join(';').trim();
+
+        const colorIdMap: Record<string, string> = {
+          '粉色': 'pink',
+          '白色': 'white',
+          '黑色': 'black',
+          '浅蓝色长袖': 'light_blue_long_sleeve',
+          '淺藍色長袖': 'light_blue_long_sleeve',
+          'Pink': 'pink',
+          'White': 'white',
+          'Black': 'black',
+          'Light blue (long sleeve)': 'light_blue_long_sleeve',
+          'ピンク': 'pink',
+          'ホワイト': 'white',
+          'ブラック': 'black',
+          'ライトブルー長袖': 'light_blue_long_sleeve',
+        };
+        const skuDescMap: Record<string, ResourceStr> = {
+          'pink_160_80a': $r('app.string.mock_sku_desc_pink_160_80a'),
+          'pink_165_84a': $r('app.string.mock_sku_desc_pink_165_84a'),
+          'pink_170_88a': $r('app.string.mock_sku_desc_pink_170_88a'),
+          'white_160_80a': $r('app.string.mock_sku_desc_white_160_80a'),
+          'black_s': $r('app.string.mock_sku_desc_black_s'),
+          'black_m': $r('app.string.mock_sku_desc_black_m'),
+          'black_l': $r('app.string.mock_sku_desc_black_l'),
+          'white_s': $r('app.string.mock_sku_desc_white_s'),
+          'light_blue_long_sleeve_s': $r('app.string.mock_sku_desc_light_blue_long_sleeve_s'),
+        };
+
+        const colorId = colorIdMap[color];
+        const sizeKey = (size.includes('/')
+          ? size.replace(/\s+/g, '').replace('/', '_').toLowerCase()
+          : size.toLowerCase());
+        const skuRes = skuDescMap[`${colorId}_${sizeKey}`];
+        if (skuRes) {
+          return skuRes;
+        }
+
+        const colorResMap: Record<string, ResourceStr> = {
           '粉色': $r('app.string.mock_product_color_pink'),
           '白色': $r('app.string.mock_product_color_white'),
           '黑色': $r('app.string.mock_product_color_black'),
           '浅蓝色长袖': $r('app.string.mock_product_color_light_blue_long_sleeve'),
+          '淺藍色長袖': $r('app.string.mock_product_color_light_blue_long_sleeve'),
+          'Pink': $r('app.string.mock_product_color_pink'),
+          'White': $r('app.string.mock_product_color_white'),
+          'Black': $r('app.string.mock_product_color_black'),
+          'Light blue (long sleeve)': $r('app.string.mock_product_color_light_blue_long_sleeve'),
+          'ピンク': $r('app.string.mock_product_color_pink'),
+          'ホワイト': $r('app.string.mock_product_color_white'),
+          'ブラック': $r('app.string.mock_product_color_black'),
+          'ライトブルー長袖': $r('app.string.mock_product_color_light_blue_long_sleeve'),
         };
-        const colorRes = colorMap[color];
+        const colorRes = colorResMap[color];
         if (colorRes) {
           const sep = resolveResourceToString($r('app.string.symbol_semicolon'));
           return resolveResourceToString(colorRes) + sep + size;

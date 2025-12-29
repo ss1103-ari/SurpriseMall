@@ -5,7 +5,7 @@ import {
   OrderCreateReq, OrderReviewReq, OrderUpdateReq, PreOrderInfoReq,
 } from '../../types/RequestTypes';
 import { BaseResponse } from '../../types/responses/BaseResponse';
-import { resolveResourceToString } from 'lib_foundation';
+import { resolveResourceToString, type ResourceStr } from 'lib_foundation';
 import {
   OrderCreateResp,
   OrderExpressInfo,
@@ -17,6 +17,18 @@ import {
 } from '../../types/responses/OrderResponse';
 import { mockExpress, MockOrderData } from '../mockdata/MockOrderData';
 import { MockProductData } from '../mockdata/MockProductData';
+
+function handleBannerIcon(banner: string): ResourceStr {
+  if (banner.startsWith('app://') && banner.includes('/spec/')) {
+    const imgPath: string | undefined = banner.split('/spec/')[1];
+    const imgUrl = imgPath?.split('.')[0];
+    if (imgUrl) {
+      const path: string = 'app.media.' + imgUrl;
+      return $r(path);
+    }
+  }
+  return banner;
+}
 
 export class OrderMockApis {
   private readonly PAGE_SIZE = 6;
@@ -41,7 +53,7 @@ export class OrderMockApis {
               skuCode: skuItem.skuCode,
               skuDesc: skuItem.skuDesc,
               count: item.count,
-              banner: skuItem.banner,
+              banner: handleBannerIcon(skuItem.banner),
               title: skuItem.title,
               serviceDesc: skuItem.serviceDesc,
               dashPrice: skuItem.dashPrice ?? skuItem.price,

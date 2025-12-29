@@ -86,7 +86,7 @@
     },
     {
       "name": "action_search",
-      "value": "??"
+      "value": "検索"
     },
     {
       "name": "action_done",
@@ -98,19 +98,19 @@
     },
     {
       "name": "search_input_placeholder",
-      "value": "????????"
+      "value": "検索内容を入力してください"
     },
     {
       "name": "search_guess_like_title",
-      "value": "????"
+      "value": "おすすめ検索"
     },
     {
       "name": "search_hot_list_title",
-      "value": "????"
+      "value": "人気検索ランキング"
     },
     {
       "name": "search_hot_rate_prefix",
-      "value": "?? "
+      "value": "人気度 "
     },
     {
       "name": "search_history_title",
@@ -126,55 +126,55 @@
     },
     {
       "name": "search_keyword_shirt",
-      "value": "???"
+      "value": "シャツ"
     },
     {
       "name": "search_keyword_base_layer",
-      "value": "????"
+      "value": "インナー"
     },
     {
       "name": "search_keyword_summer_cardigan",
-      "value": "???????"
+      "value": "夏用カーディガン"
     },
     {
       "name": "search_keyword_summer_plus_size",
-      "value": "???????"
+      "value": "夏の大きいサイズ"
     },
     {
       "name": "search_keyword_xinjiang_cotton",
-      "value": "???"
+      "value": "新疆綿"
     },
     {
       "name": "search_keyword_cotton_linen_shirt",
-      "value": "?????"
+      "value": "綿麻シャツ"
     },
     {
       "name": "search_keyword_office_commute",
-      "value": "???????"
+      "value": "通勤"
     },
     {
       "name": "search_keyword_business",
-      "value": "????"
+      "value": "ビジネス"
     },
     {
       "name": "search_keyword_trending_item",
-      "value": "????????"
+      "value": "トレンドアイテム"
     },
     {
       "name": "search_keyword_inner_tshirt",
-      "value": "????T???"
+      "value": "インナーTシャツ"
     },
     {
       "name": "search_keyword_knit_base",
-      "value": "???????"
+      "value": "ニットインナー"
     },
     {
       "name": "search_hot_business_series",
-      "value": "????????"
+      "value": "ビジネスシリーズ"
     },
     {
       "name": "search_hot_pure_wool",
-      "value": "??????"
+      "value": "純ウールインナー"
     },
     {
       "name": "search_hot_summer_trending",
@@ -1126,19 +1126,19 @@
     },
     {
       "name": "mock_notice_group_system",
-      "value": "??????"
+      "value": "システムメッセージ"
     },
     {
       "name": "mock_notice_group_logistics",
-      "value": "????"
+      "value": "配送メッセージ"
     },
     {
       "name": "mock_notice_group_activity",
-      "value": "??????"
+      "value": "キャンペーン通知"
     },
     {
       "name": "mock_notice_group_customer_service",
-      "value": "?????????"
+      "value": "カスタマーサービス"
     },
     {
       "name": "mock_notice_latest_double11",

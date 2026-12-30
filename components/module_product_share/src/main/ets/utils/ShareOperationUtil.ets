@@ -20,9 +20,13 @@ class ShareOperationUtil {
   @Trace
   productResource: ProductResource | undefined = undefined;
 
+  private _imageVersion: number = 0;
+  private _imageReady: Promise<void> | undefined = undefined;
+
   public initShareOperation(productResource: ProductResource) {
     this.productResource = productResource;
-    this.copyImageToSandbox(productResource.image);
+    this._imageVersion++;
+    this._imageReady = this.copyImageToSandbox(productResource.image);
     this.startKnockShareListener();
   }
 
@@ -71,6 +75,13 @@ class ShareOperationUtil {
     const contextFaker = WindowUtil.context;
     if (!productResource) {
       return;
+    }
+    const ready = this._imageReady;
+    if (!this._fileUri && ready) {
+      await ready;
+      if (ready !== this._imageReady) {
+        return;
+      }
     }
     if (contextFaker && this._fileUri) {
       let shareData: systemShare.SharedData = new systemShare.SharedData({
@@ -127,15 +138,26 @@ class ShareOperationUtil {
         });
     } else {
       // 将资源文件存入缓存沙箱
-      const mediaContent = context.resourceManager.getMediaContentSync(image);
-      const filePath = parentDir + '/' + `${Date.now()}_local_image.jpg`;
-      let file: fs.File | null = null;
+      const version: number = this._imageVersion;
+      const filePath: string = parentDir + '/' + `${Date.now()}_${version}_local_image.jpg`;
       try {
-        file = fs.openSync(
+        const mediaContent: Uint8Array = await context.resourceManager.getMediaContent(image);
+        if (version !== this._imageVersion) {
+          return;
+        }
+        const file: fs.File = await fs.open(
           filePath,
           fs.OpenMode.READ_WRITE | fs.OpenMode.CREATE,
         );
-        fs.writeSync(file.fd, (mediaContent as Uint8Array).buffer);
+        try {
+          await fs.write(file.fd, mediaContent.buffer);
+        } finally {
+          await fs.close(file);
+        }
+        if (version !== this._imageVersion) {
+          await fs.unlink(filePath);
+          return;
+        }
         Logger.info('write data to file success.');
         this._fileUri = filePath;
       } catch (err) {
@@ -143,15 +165,13 @@ class ShareOperationUtil {
           TAG,
           'write data to file failed. error: ' + JSON.stringify(err),
         );
-      } finally {
-        if (file) {
-          fs.closeSync(file);
-        }
       }
     }
   }
 
   public cleanCacheImage() {
+    this._imageVersion++;
+    this._imageReady = undefined;
     if (this._fileUri) {
       try {
         fs.unlinkSync(this._fileUri);
@@ -174,7 +194,14 @@ class ShareOperationUtil {
     harmonyShare.off('knockShare');
   }
 
-  private _knockCallback(sharableTarget: harmonyShare.SharableTarget) {
+  private async _knockCallback(sharableTarget: harmonyShare.SharableTarget): Promise<void> {
+    const ready = this._imageReady;
+    if (!this._fileUri && ready) {
+      await ready;
+      if (ready !== this._imageReady) {
+        return;
+      }
+    }
     const contextFaker = WindowUtil.context;
     if (!contextFaker || !this._fileUri) {
       return;
